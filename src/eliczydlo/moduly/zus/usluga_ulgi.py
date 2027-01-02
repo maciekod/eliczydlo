@@ -42,7 +42,7 @@ _NAZWY = {
 
 
 @dataclass(frozen=True, slots=True)
-class _Przygotowana:
+class PrzygotowanaUlge:
     # Dzień końca po sprawdzeniu, `None` znaczy okno bez końca (tylko Mały ZUS Plus), i podgląd.
     do: date | None
     podglad: SkutekZapisu
@@ -55,7 +55,7 @@ def _okres(k: Kontekst, okres_id: int) -> OkresOsoby:
     return okres
 
 
-def _rodzaj_osoby(k: Kontekst, osoba_id: int) -> RodzajTytulu:
+def rodzaj_osoby(k: Kontekst, osoba_id: int) -> RodzajTytulu:
     rola = usluga_osoby.osoba(k, osoba_id).rola
     match rola:
         case Rola.OSOBA_WSPOLPRACUJACA:
@@ -66,7 +66,7 @@ def _rodzaj_osoby(k: Kontekst, osoba_id: int) -> RodzajTytulu:
             raise ValueError(f"Okres ubezpieczenia osoby z rolą {rola.value} to błąd programu.")
 
 
-def _objecie(k: Kontekst, osoba_id: int, poczatek: date) -> date | None:
+def objecie_ubezpieczeniami(k: Kontekst, osoba_id: int, poczatek: date) -> date | None:
     # Objęcie to pierwszy okres osoby z emerytalnym, zaczynający się od podjęcia działalności. Brak takiego okresu
     # znaczy, że osoba nie została jeszcze zgłoszona.
     okresy = usluga_kartoteka.okresy(k, osoba_id, Okres(poczatek, _KONIEC_HORYZONTU))
@@ -90,7 +90,7 @@ def _dane_start(
         koniec_poprzedniej_dzialalnosci=p.koniec_poprzedniej,
         praca_dla_bylego_pracodawcy=p.byly_pracodawca,
         ubezpieczenie_rolnicze_art_5a=p.rolnik_art_5a,
-        objecie_ubezpieczeniami_od=_objecie(k, osoba_id, p.poczatek_dzialalnosci),
+        objecie_ubezpieczeniami_od=objecie_ubezpieczeniami(k, osoba_id, p.poczatek_dzialalnosci),
     )
 
 
@@ -100,7 +100,7 @@ def _dane_preferencji(
     rodzaj: RodzajTytulu,
     p: ZapiszUlge,
 ) -> DanePreferencji:
-    objecie = _objecie(k, osoba_id, p.poczatek_dzialalnosci)
+    objecie = objecie_ubezpieczeniami(k, osoba_id, p.poczatek_dzialalnosci)
     if objecie is None:
         # Preferencje biegną od objęcia, więc bez zgłoszenia wynik nie istnieje.
         raise brak_odpowiedzi("objecie_ubezpieczeniami_od")
@@ -123,14 +123,13 @@ def _data_ustalenia(w: Obliczenie, klucz: str) -> date:
     return wartosc
 
 
-def sprawdz_ulge(k: Kontekst, p: ZapiszUlge, dzien: date) -> Obliczenie:
-    okres = _okres(k, p.okres_id)
-    rodzaj = _rodzaj_osoby(k, okres.osoba_id)
+def sprawdz_ulge(k: Kontekst, osoba_id: int, p: ZapiszUlge, dzien: date) -> Obliczenie:
+    rodzaj = rodzaj_osoby(k, osoba_id)
     match p.rodzaj:
         case RodzajUlgi.ULGA_NA_START:
-            return _licz(k, WYBOR_ULGA_NA_START, _dane_start(k, okres.osoba_id, rodzaj, p), dzien)
+            return _licz(k, WYBOR_ULGA_NA_START, _dane_start(k, osoba_id, rodzaj, p), dzien)
         case RodzajUlgi.PREFERENCYJNE:
-            return _licz(k, WYBOR_PREFERENCJI, _dane_preferencji(k, okres.osoba_id, rodzaj, p), dzien)
+            return _licz(k, WYBOR_PREFERENCJI, _dane_preferencji(k, osoba_id, rodzaj, p), dzien)
         case RodzajUlgi.MZP:
             # Podstawę i limit Małego ZUS Plus liczy usluga_mzp, bo ona czyta miesiące z podlegania.
             raise ValueError("Okno Małego ZUS Plus nie ma reguły ulgi, podstawę i limit liczy usluga_mzp.")
@@ -164,11 +163,11 @@ def prawo_do_ulgi(k: Kontekst, osoba_id: int, rodzaj: RodzajUlgi, dzien: date) -
             "Zapisz ulgę albo wybierz inną.",
             pole="rodzaj",
         )
-    return sprawdz_ulge(k, _z_wiersza(wiersz), dzien)
+    return sprawdz_ulge(k, osoba_id, _z_wiersza(wiersz), dzien)
 
 
-def _przygotuj(k: Kontekst, p: ZapiszUlge) -> _Przygotowana:
-    okres = _okres(k, p.okres_id)
+def przygotuj_ulge(k: Kontekst, osoba_id: int, p: ZapiszUlge) -> PrzygotowanaUlge:
+    # Osoba idzie osobno, bo przy zmianie etapu okres dopiero powstaje i jego jeszcze nie ma w bazie.
     if p.rodzaj is RodzajUlgi.MZP:
         # Okno MZP nie ma reguły końca: koniec podaje usluga_mzp z limitu miesięcy, a bez końca okno trwa otwarte.
         if p.do is not None and p.do < p.od:
@@ -178,8 +177,8 @@ def _przygotuj(k: Kontekst, p: ZapiszUlge) -> _Przygotowana:
                 "Sprawdź daty okna.",
                 pole="do",
             )
-        return _podglad(k, p, okres, p.do)
-    w = sprawdz_ulge(k, p, p.od)
+        return _podglad(k, osoba_id, p, p.do)
+    w = sprawdz_ulge(k, osoba_id, p, p.od)
     match p.rodzaj:
         case RodzajUlgi.ULGA_NA_START:
             koniec_bez_do = _data_ustalenia(w, "obowiazek_od")
@@ -205,10 +204,10 @@ def _przygotuj(k: Kontekst, p: ZapiszUlge) -> _Przygotowana:
             f"Sprawdź warunki albo skróć okres do {do_auto:%d.%m.%Y}.",
             pole="do",
         )
-    return _podglad(k, p, okres, do_auto if p.do is None else p.do)
+    return _podglad(k, osoba_id, p, do_auto if p.do is None else p.do)
 
 
-def _podglad(k: Kontekst, p: ZapiszUlge, okres: OkresOsoby, do: date | None) -> _Przygotowana:
+def _podglad(k: Kontekst, osoba_id: int, p: ZapiszUlge, do: date | None) -> PrzygotowanaUlge:
     nachodzace = baza_ulgi.nakladajace(k.conn, p.okres_id, p.rodzaj, p.od, _KONIEC_HORYZONTU if do is None else do, p.id)
     if nachodzace:
         n = nachodzace[0]
@@ -221,7 +220,7 @@ def _podglad(k: Kontekst, p: ZapiszUlge, okres: OkresOsoby, do: date | None) -> 
         )
     # Okno bez końca liczy korektę do końca bieżącego roku, bo rozliczone miesiące nie sięgają dalej.
     skutek_do = max(p.od, k.zegar.dzis().replace(month=12, day=31)) if do is None else do
-    skutek = usluga_zaplata.skutek_zmiany(k, okres.osoba_id, Okres(p.od, skutek_do))
+    skutek = usluga_zaplata.skutek_zmiany(k, osoba_id, Okres(p.od, skutek_do))
     koniec_tekst = "bez końca" if do is None else f"do {do:%d.%m.%Y}"
     podglad = SkutekZapisu(
         id=None,
@@ -230,15 +229,15 @@ def _podglad(k: Kontekst, p: ZapiszUlge, okres: OkresOsoby, do: date | None) -> 
         do_korekty=skutek.do_korekty,
         uwagi=skutek.uwagi,
     )
-    return _Przygotowana(do=do, podglad=podglad)
+    return PrzygotowanaUlge(do=do, podglad=podglad)
 
 
 def podglad_zapisz_ulge(k: Kontekst, p: ZapiszUlge) -> SkutekZapisu:
-    return _przygotuj(k, p).podglad
+    return przygotuj_ulge(k, _okres(k, p.okres_id).osoba_id, p).podglad
 
 
 def zapisz_ulge(k: Kontekst, p: ZapiszUlge) -> WynikZapisu:
-    przygotowana = _przygotuj(k, p)
+    przygotowana = przygotuj_ulge(k, _okres(k, p.okres_id).osoba_id, p)
     potwierdzenie.sprawdz(k, przygotowana.podglad)
     teraz = k.zegar.teraz()
     with transakcja(k.conn):
@@ -275,7 +274,7 @@ def _poczatek_liczenia(k: Kontekst, osoba_id: int, w: WierszUlgi) -> date:
     # Koniec ulgi liczy się od dnia podjęcia, a preferencji od objęcia; bez objęcia od początku okresu.
     if w.rodzaj is RodzajUlgi.ULGA_NA_START:
         return w.liczona_od if w.liczona_od is not None else w.od
-    objecie = _objecie(k, osoba_id, w.liczona_od if w.liczona_od is not None else w.od)
+    objecie = objecie_ubezpieczeniami(k, osoba_id, w.liczona_od if w.liczona_od is not None else w.od)
     return w.od if objecie is None else objecie
 
 
@@ -307,3 +306,40 @@ def ulgi_osoby(k: Kontekst, osoba_id: int) -> tuple[OknoUlgi, ...]:
     for okres in usluga_kartoteka.okresy(k, osoba_id, Okres(_POCZATEK_HORYZONTU, _KONIEC_HORYZONTU)):
         okna.extend(ulgi_okresu(k, okres.id))
     return tuple(sorted(okna, key=lambda okno: okno.od))
+
+
+# Podstawa prawna zapisanej ulgi. Ta sama wartość idzie przy ponownym zapisie wiersza przy obcinaniu, więc jest jedna.
+PODSTAWA_PRAWNA: dict[RodzajUlgi, str] = {
+    RodzajUlgi.ULGA_NA_START: "art. 18 ust. 1 ustawy Prawo przedsiębiorców",
+    RodzajUlgi.PREFERENCYJNE: "art. 18a ust. 1 ustawy o systemie ubezpieczeń społecznych",
+    RodzajUlgi.MZP: "art. 18c ust. 1 ustawy o systemie ubezpieczeń społecznych",
+}
+_OPERACJA_PRZYTNIJ = "zus.ulga_przytnij"
+
+
+def przytnij_ulgi(k: Kontekst, okres_ubezpieczenia_id: int, do: date) -> None:
+    # Okres kończący się dniem `do` nie może mieć ulgi po tym dniu: ulgi zaczęte później znikają, a reszta kończy się `do`.
+    # Wołający ma otwartą transakcję. Każda zmiana idzie do dziennika tak jak zwykły zapis ulgi.
+    teraz = k.zegar.teraz()
+    for w in baza_ulgi.aktywne_okresu(k.conn, okres_ubezpieczenia_id):
+        if w.do is not None and w.do <= do:
+            continue
+        baza_ulgi.wycofaj(k.conn, w.id, teraz)
+        po: WierszUlgi | None = None
+        if w.od <= do:
+            po_id = baza_ulgi.dodaj(
+                k.conn,
+                okres_id=okres_ubezpieczenia_id,
+                rodzaj=w.rodzaj,
+                od=w.od,
+                do=do,
+                podstawa_prawna=PODSTAWA_PRAWNA[w.rodzaj],
+                liczona_od=w.liczona_od if w.liczona_od is not None else w.od,
+                pierwsza=w.pierwsza_dzialalnosc,
+                koniec=w.koniec_poprzedniej,
+                byly=w.byly_pracodawca,
+                rolnik=w.rolnik_art_5a,
+                teraz=teraz,
+            )
+            po = baza_ulgi.wczytaj(k.conn, po_id)
+        dziennik.zapisz(k, _OPERACJA_PRZYTNIJ, _TABELA, w.id, w, po)

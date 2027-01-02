@@ -1,0 +1,190 @@
+opis = "Wierzyciel, ujęte 100 zł, transakcja 300 zł, nieuregulowane 1 zł. Wynik 0,3333 zaokrąglony do grosza to 0,33 zł."
+na_dzien = 2026-12-31
+
+[cechy]
+forma = "SPOLKA_ZOO"
+ksiega = "KSIEGI_RACHUNKOWE"
+opodatkowanie = "CIT"
+vat = "CZYNNY"
+
+[dane]
+poczatek_roku = 2026-01-01
+koniec_okresu = 2026-12-31
+dzien_oceny = 2027-03-31
+powroty = []
+reszty = []
+
+[[dane.pozycje]]
+rozrachunek_id = "1"
+strona = "WIERZYCIEL"
+kwota_ujeta = "100"
+kwota_transakcji = "300"
+nieuregulowane = "1"
+termin = 2026-10-02
+data_dokumentu = 2026-09-01
+powiazany = false
+postepowanie = false
+opodatkowana_w_polsce = true
+w_kosztach_inaczej = false
+wybrana = true
+
+[[fakt]]
+id = "dni"
+klucz = "cit.zle_dlugi_dni"
+czesc = "liczba"
+wartosc = "90"
+podstawy = [8]
+
+[[fakt]]
+id = "lata_od_faktury"
+klucz = "cit.zle_dlugi_lat_od_faktury"
+wartosc = "2"
+podstawy = [6]
+
+[[fakt]]
+id = "lata_odliczenia"
+klucz = "cit.zle_dlugi_lata_odliczenia"
+wartosc = "3"
+podstawy = [3]
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 18f ust. 1 pkt 1"
+cytat = "w którym upłynęło 90 dni od dnia upływu terminu zapłaty określonego na fakturze (rachunku) lub w umowie"
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 18f ust. 1 pkt 2"
+cytat = "podlega zwiększeniu o zaliczaną do kosztów uzyskania przychodów wartość zobowiązania do zapłaty"
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 18f ust. 3"
+cytat = "niedłużej jednak niż przez okres 3 lat, licząc od końca roku podatkowego, za który powstało prawo do zmniejszenia"
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 18f ust. 8"
+cytat = "zmniejszenia podstawy opodatkowania o nieodliczoną wartość dokonuje się w kolejnych latach podatkowych"
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 18f ust. 10 pkt 1"
+cytat = "dłużnik na ostatni dzień miesiąca poprzedzającego dzień złożenia zeznania podatkowego nie jest w trakcie postępowania restrukturyzacyjnego"
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 18f ust. 10 pkt 2"
+cytat = "od daty wystawienia faktury (rachunku) lub zawarcia umowy dokumentującej wierzytelność nie upłynęły 2 lata"
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 18f ust. 10 pkt 3"
+cytat = "transakcja handlowa zawarta jest w ramach działalności wierzyciela oraz działalności dłużnika"
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 18f ust. 11"
+cytat = "liczy się począwszy od pierwszego dnia następującego po określonym na fakturze (rachunku) lub w umowie upływie terminu do uregulowania zobowiązania"
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 18f ust. 13"
+cytat = "nie podlegają odliczeniu od podstawy opodatkowania ani nie zwiększają straty"
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 18f ust. 17"
+cytat = "w przypadku uregulowania lub zbycia części wierzytelności"
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 18f ust. 18"
+cytat = "Przepisów ust. 1 i 2 nie stosuje się do transakcji handlowych dokonywanych między podmiotami powiązanymi"
+
+[[rachunek]]
+krok = "dzien_90.0"
+dzialanie = "przesun:DNI"
+z = ["dane.pozycje.0.termin", "fakt.dni"]
+wynik = 2026-12-31
+podstawy = [8]
+
+[[rachunek]]
+krok = "po_poczatku.0"
+dzialanie = "porownaj_dni:NIE_MNIEJSZE"
+z = ["krok.dzien_90.0", "dane.poczatek_roku"]
+wynik = true
+podstawy = [1]
+
+[[rachunek]]
+krok = "przed_koncem.0"
+dzialanie = "porownaj_dni:NIE_WIEKSZE"
+z = ["krok.dzien_90.0", "dane.koniec_okresu"]
+wynik = true
+podstawy = [2]
+
+[[rachunek]]
+krok = "koniec_roku_dokumentu.0"
+dzialanie = "koniec_roku"
+z = ["dane.pozycje.0.data_dokumentu"]
+wynik = 2026-12-31
+podstawy = [6]
+
+[[rachunek]]
+krok = "granica_dokumentu.0"
+dzialanie = "przesun:LATA"
+z = ["krok.koniec_roku_dokumentu.0", "fakt.lata_od_faktury"]
+wynik = 2028-12-31
+podstawy = [6]
+
+[[rachunek]]
+krok = "w_granicy.0"
+dzialanie = "porownaj_dni:NIE_WIEKSZE"
+z = ["dane.dzien_oceny", "krok.granica_dokumentu.0"]
+wynik = true
+podstawy = [6]
+
+[[rachunek]]
+krok = "iloczyn.0"
+dzialanie = "iloczyn"
+z = ["dane.pozycje.0.kwota_ujeta", "dane.pozycje.0.nieuregulowane"]
+wynik = "100"
+podstawy = []
+
+[[rachunek]]
+krok = "kwota_surowa.0"
+dzialanie = "iloraz"
+z = ["krok.iloczyn.0", "dane.pozycje.0.kwota_transakcji"]
+wynik = "0.3333333333333333333333333333"
+podstawy = [10]
+
+[[rachunek]]
+krok = "kwota.0"
+dzialanie = "zaokraglij:GROSZ_OD_POLOWY"
+z = ["krok.kwota_surowa.0"]
+wynik = "0.33"
+podstawy = []
+
+[[rachunek]]
+krok = "zmniejszenie"
+dzialanie = "suma"
+z = ["krok.kwota.0"]
+wynik = "0.33"
+podstawy = []
+
+[[pominiete]]
+pole = "powroty"
+powod = "W tym przykładzie nie ma powrotów."
+podstawy = []
+
+[[pominiete]]
+pole = "reszty"
+powod = "W tym przykładzie nie ma reszt z lat poprzednich."
+podstawy = []
+
+[wynik]
+zmniejszenie = "0.33"
+
+[autor]
+sesja = "261-P3-N09-3-1Testy"
+dzien = 2027-01-02

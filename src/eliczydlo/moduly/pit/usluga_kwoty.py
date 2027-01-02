@@ -5,8 +5,10 @@ from __future__ import annotations
 from datetime import date
 
 from eliczydlo.moduly.pit.dane import DanePodatku
+from eliczydlo.moduly.pit.dane_skladki import DaneZdrowotnej
 from eliczydlo.moduly.pit.dane_wspolne import DaneWspolne
 from eliczydlo.moduly.pit.reguly import PODATEK_ROCZNY
+from eliczydlo.moduly.pit.reguly_skladki import ODLICZENIE_ZDROWOTNEJ
 from eliczydlo.moduly.pit.reguly_wspolne_rozliczenie import PODATEK_ROCZNY_WSPOLNY
 from eliczydlo.silnik.firma import Cechy
 from eliczydlo.silnik.kontekst import Kontekst
@@ -22,3 +24,8 @@ def podatek_od_danych(k: Kontekst, d: DanePodatku, *, cechy: Cechy, dzien: date)
 def podatek_wspolny_od_danych(k: Kontekst, d: DaneWspolne, *, cechy: Cechy, dzien: date) -> Obliczenie:
     # Doradca liczy wspólne rozliczenie bez sprawdzania prawa do niego, bo prawo ocenia zeznanie.
     return policz(PODATEK_ROCZNY_WSPOLNY, d, cechy=cechy, na_dzien=dzien, przepisy=k.przepisy)
+
+
+def odliczenie_zdrowotnej_od_danych(k: Kontekst, d: DaneZdrowotnej, *, cechy: Cechy, dzien: date) -> Obliczenie:
+    # Doradca pokazuje odliczenie dla formy, której firma może nie mieć, więc cechy i dzień podaje wołający.
+    return policz(ODLICZENIE_ZDROWOTNEJ, d, cechy=cechy, na_dzien=dzien, przepisy=k.przepisy)

@@ -51,7 +51,7 @@ def _osoba(k: Kontekst) -> int:
             id=None,
             imie="Pracownik",
             nazwisko="Testowy",
-            pesel=None,
+            pesel="90010100016",
             data_urodzenia=date(1990, 1, 1),
             kobieta=False,
             nip=None,

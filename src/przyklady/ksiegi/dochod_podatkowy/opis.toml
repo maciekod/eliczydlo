@@ -1,0 +1,25 @@
+pytanie = "Ile wynosi dochód z działalności z ksiąg po różnicach podatkowych za okres, a jeśli firma nie prowadzi ksiąg rachunkowych albo jest spółką z o.o., to dlaczego nie liczy się z ksiąg?"
+dzien = "dzien_zdarzenia"
+
+[pola]
+przychody_ksiag = "przychody według ksiąg za okres, w złotych"
+koszty_ksiag = "koszty według ksiąg za okres, w złotych"
+"roznice.przychody_zwolnione" = "przychody wolne od podatku, w złotych"
+"roznice.przychody_nieopodatkowane_w_roku" = "przychody nieopodatkowane w roku, w złotych"
+"roznice.przychody_z_ksiag_lat_ubieglych" = "przychody z ksiąg lat ubiegłych, w złotych"
+"roznice.przychody_spoza_ksiag" = "przychody spoza ksiąg, w złotych"
+"roznice.koszty_trwale_nkup" = "trwałe wydatki niestanowiące kosztów, w złotych"
+"roznice.koszty_nkup_w_roku" = "wydatki niestanowiące kosztów w roku, w złotych"
+"roznice.koszty_z_ksiag_lat_ubieglych" = "koszty z ksiąg lat ubiegłych, w złotych"
+"roznice.koszty_spoza_ksiag" = "koszty spoza ksiąg, w złotych"
+
+[kwoty]
+przychod = "przychód z działalności po dochodach wolnych i nieopodatkowanych, w złotych"
+koszty = "koszty uzyskania przychodów po wydatkach niestanowiących kosztów, w złotych"
+dochod = "dochód z działalności, w złotych; strata jest ujemna"
+
+[ustalenia]
+
+[odmowy]
+"ksiegi.nie_prowadzi_ksiag" = "firma prowadzi KPiR albo ewidencję ryczałtu, więc dochód z ksiąg jej nie dotyczy"
+"ksiegi.dochod_liczy_cit" = "spółka z o.o. liczy dochód w rozliczeniu CIT, a nie z ksiąg według PIT"

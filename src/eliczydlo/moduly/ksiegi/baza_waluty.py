@@ -60,13 +60,16 @@ def data_ujecia(conn: sqlite3.Connection, dekret_id: int) -> date:
 
 def obroty_wyniku(conn: sqlite3.Connection, od: date, do: date) -> tuple[_SurowyObrot, ...]:
     # Dekrety wyceny i odwrócenia razem z ich stornami. Storno ma `koryguje_id` na dekret, więc wchodzi do tego samego korzenia.
-    # Zwraca rolę, typ salda konta, stronę zapisu i kwotę w groszach; znak i podział na przychody i koszty robi usługa.
+    # Wiersz cofnięcia kopiuje numery dekretów, więc tylko wiersze bez `cofa_id` wchodzą do korzeni, inaczej liczyłyby się dwa razy.
+    # Zwraca rolę, numer konta wynikowego, stronę zapisu i kwotę w groszach. Przychód czy koszt ustala usługa po numerze konta.
     wiersze: list[_SurowyObrot] = conn.execute(
         "WITH korzenie(dekret_id, rola) AS ("
-        "SELECT dekret_wyceny_id, 'wycena' FROM wycena_zobowiazania WHERE dekret_wyceny_id IS NOT NULL "
+        "SELECT dekret_wyceny_id, 'wycena' FROM wycena_zobowiazania "
+        "WHERE dekret_wyceny_id IS NOT NULL AND cofa_id IS NULL "
         "UNION ALL "
-        "SELECT dekret_odwrocenia_id, 'odwrocenie' FROM wycena_zobowiazania WHERE dekret_odwrocenia_id IS NOT NULL) "
-        "SELECT ko.rola, k.typ_salda, z.strona, z.kwota_gr "
+        "SELECT dekret_odwrocenia_id, 'odwrocenie' FROM wycena_zobowiazania "
+        "WHERE dekret_odwrocenia_id IS NOT NULL AND cofa_id IS NULL) "
+        "SELECT ko.rola, k.numer, z.strona, z.kwota_gr "
         "FROM dekret AS d "
         "JOIN korzenie AS ko ON ko.dekret_id = COALESCE(d.koryguje_id, d.id) "
         "JOIN zapis AS z ON z.dekret_id = d.id "

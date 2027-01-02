@@ -1,0 +1,37 @@
+opis = "Krok N03-2-2, przykład 019: zakup 100 zł z różnicą -100 zł, wartość zero, więc odmowa."
+na_dzien = 2026-05-10
+brak = ["wartosc_rynkowa", "wartosc_z_umowy", "przychod_czesciowy", "koszt_wytworzenia", "wlasna_praca", "wartosc_ustalona", "podstawa_wkladu", "powierzchnia_m2"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "LINIOWY"
+vat = "CZYNNY"
+
+[dane]
+sposob = "KUPNO"
+kwota_zbywcy = "100.00"
+vat_naliczony = "0"
+vat_odliczony = "0"
+koszty_zakupu = "0"
+roznice_kursowe = "-100.00"
+montaz = "0"
+uzywany_przed_ewidencja = false
+udzial_licznik = 1
+udzial_mianownik = 1
+wspolnosc_malzenska = false
+malzonkowie_odrebnie = false
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 22g ust. 1 pkt 1"
+cytat = "cenę ich nabycia, niewyższą jednak od ich wartości rynkowej"
+
+[odmowa]
+kod = "kpir.wartosc_niedodatnia"
+z = ["dane.kwota_zbywcy"]
+podstawy = [1]
+
+[autor]
+sesja = "239-P3-N03-2-2"
+dzien = 2027-01-02

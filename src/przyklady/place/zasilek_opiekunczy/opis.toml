@@ -1,0 +1,22 @@
+pytanie = "Ile zasiłku opiekuńczego przysługuje za miesiąc opieki nad dzieckiem albo członkiem rodziny, ile dni mieści się w limitach roku, a kiedy program odmawia?"
+dzien = "dzien_zdarzenia"
+
+[pola]
+rodzaj = "rodzaj opieki z listy RodzajOpieki: dziecko do 8 lat, chore dziecko do 14 lat, dziecko z orzeczeniem 2a albo 2b, inny członek rodziny; wybiera wiek, grupę limitu i zakaz z art. 34"
+okres = "jeden miesiąc kalendarzowy opieki; okres przez dwa miesiące dzieli się przed wpisaniem"
+podstawa = "podstawa wymiaru zasiłku opiekuńczego w złotych, bez zaokrągleń"
+urodzenie_dziecka = "data urodzenia dziecka; wymagana dla każdego rodzaju poza innym członkiem rodziny, gdzie musi być pusta"
+inni_moga_zapewnic_opieke = "czy poza ubezpieczonym są inni członkowie rodziny we wspólnym gospodarstwie domowym, mogący zapewnić opiekę; przy tak blokuje zasiłek, chyba że chore dziecko jest przed drugimi urodzinami"
+wykorzystane = "dni już wykorzystane w roku kalendarzowym, osobno dzieci (grupa A), niepełnosprawne (grupa B) i inni (grupa C), każdy wpis liczba całkowita 0 albo więcej"
+
+[kwoty]
+zasilek_opiekunczy = "zasiłek opiekuńczy za okres: podstawa razy 80 % razy dni zasiłku przez 30, zaokrąglony do grosza od połowy w górę"
+
+[ustalenia]
+
+[odmowy]
+"place.dni_ujemne" = "Liczba dni wykorzystanych w którejś grupie jest ujemna; wpisz 0 albo więcej"
+"place.okres_poza_miesiacem" = "Okres wykracza poza jeden miesiąc kalendarzowy; podziel go na miesiące"
+"place.brak_urodzenia_dziecka" = "Dla dziecka nie podano daty urodzenia; program nie wie, czy dziecko jest w wieku z art. 32"
+"place.urodzenie_nie_dotyczy" = "Dla innego członka rodziny podano datę urodzenia dziecka; wyczyść pole"
+"place.dziecko_za_duze" = "W okresie dziecko kończy wiek z art. 32 ust. 1; okres trzeba skrócić do dnia przed urodzinami"

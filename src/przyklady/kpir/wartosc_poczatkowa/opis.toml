@@ -1,0 +1,39 @@
+pytanie = "Jaka jest wartość początkowa środka trwałego lub wartości niematerialnej i prawnej przy danym sposobie nabycia?"
+dzien = "dzien_zdarzenia"
+
+[pola]
+sposob = "sposób nabycia: KUPNO, CZESCIOWO_ODPLATNE, WYTWORZENIE, SPADEK_DAROWIZNA, WKLAD, LIKWIDACJA_SPOLKI, KONTYNUACJA, LOKAL_SPOLDZIELCZY albo WYCENA"
+kwota_zbywcy = "kwota należna zbywcy netto w złotych"
+vat_naliczony = "VAT naliczony z faktury"
+vat_odliczony = "VAT odliczony; firma zwolniona z VAT ma 0"
+koszty_zakupu = "koszty związane z zakupem naliczone do dnia przekazania"
+roznice_kursowe = "różnice kursowe ze znakiem, suma z wierszy faktury do dnia przyjęcia"
+montaz = "koszt montażu"
+wartosc_rynkowa = "wartość rynkowa z dnia nabycia"
+wartosc_z_umowy = "wartość określona w umowie darowizny albo umowie o nieodpłatnym przekazaniu"
+przychod_czesciowy = "przychód przy częściowo odpłatnym nabyciu"
+koszt_wytworzenia = "suma nakładów na wytworzenie"
+wlasna_praca = "część przypadająca na pracę podatnika, małżonka i małoletnich dzieci"
+wartosc_ustalona = "wartość poprzednika, wartość przyjęta przez podatnika albo kwota wyceny"
+podstawa_wkladu = "AMORTYZOWANY, WYDATKI albo RYNKOWA; przy wkładzie"
+powierzchnia_m2 = "powierzchnia lokalu w metrach kwadratowych"
+uzywany_przed_ewidencja = "czy środek był używany przed wprowadzeniem do ewidencji"
+udzial_licznik = "licznik udziału podatnika"
+udzial_mianownik = "mianownik udziału podatnika"
+wspolnosc_malzenska = "czy składnik stanowi wspólność majątkową małżonków"
+malzonkowie_odrebnie = "czy małżonkowie rozliczają się odrębnie"
+
+[kwoty]
+wartosc_poczatkowa = "wartość początkowa po zaokrągleniu do grosza"
+
+[ustalenia]
+
+[odmowy]
+"kpir.brak_danych_wartosci" = "brakuje kwoty potrzebnej do wartości początkowej"
+"kpir.vat_odliczony_za_duzy" = "odliczony VAT jest większy niż VAT z faktury"
+"kpir.wartosc_niedodatnia" = "wartość początkowa nie jest większa od zera"
+"kpir.spolka_cit" = "spółka z o.o. liczy amortyzację według ustawy o CIT"
+
+[autor]
+sesja = "239-P3-N03-2-2"
+dzien = 2027-01-02

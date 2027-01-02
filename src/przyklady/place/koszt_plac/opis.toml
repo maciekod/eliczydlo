@@ -1,0 +1,38 @@
+pytanie = "Który miesiąc jest kosztem podatkowym płacy, składek albo wpłaty PPK: miesiąc należności, gdy zapłacono w terminie, czy dzień zapłaty albo rachunku, gdy zapłacono po terminie; a kiedy program odmawia albo uznaje, że koszt nie dotyczy tej formy?"
+dzien = "dzien_zdarzenia"
+
+[pola]
+rodzaj = "rodzaj należności: wynagrodzenie, składki płatnika za pracownika, składki od zlecenia, zlecenie, wynagrodzenie zarządu albo PPK"
+kwota = "kwota należności; ujemna przy stornie"
+termin = "dzień, do którego trzeba zapłacić; brak przy zleceniu, zarządzie i składkach od zlecenia"
+zaplacono = "dzień zapłaty albo wpłaty; brak, gdy kwota nie została zapłacona"
+dzien_dowodu = "dzień rachunku albo listy; wymagany przy zleceniu i wynagrodzeniu zarządu"
+
+[kwoty]
+koszt = "kwota, która jest kosztem podatkowym w miesiącu ustalonym przez dzień kosztu"
+poza_kosztami = "kwota, która nie jest kosztem podatkowym, bo nie została zapłacona"
+
+[ustalenia]
+dzien_kosztu = "dzień, w którym kwota jest kosztem podatkowym"
+
+[odmowy]
+"place.brak_dnia_dowodu" = "Zlecenie albo wynagrodzenie zarządu bez dnia rachunku"
+"place.brak_terminu_kosztu" = "Wynagrodzenie, składki albo PPK bez terminu"
+"place.koszt_nie_dotyczy_estonskiego" = "Spółka z o.o. na estońskim CIT: płace nie wpływają na podatek"
+"place.koszt_nie_dotyczy_ryczaltu" = "Ryczałt albo ewidencja ryczałtu: nie ma kosztów podatkowych"
+"place.koszt_plac_cit_dawny" = "Program nie ma przepisów CIT sprzed 18.03.2026"
+
+[[watpliwosc]]
+pole = "dzien_dowodu"
+jednostka = "art. 22 ust. 6b, art. 23 ust. 1 pkt 55"
+opis = "Przy zleceniu plan bierze późniejszy z dnia rachunku i dnia zapłaty. Art. 22 ust. 6b mówi o dniu wystawienia rachunku, a art. 23 ust. 1 pkt 55 wstrzymuje koszt do zapłaty. Ten odczyt wymaga potwierdzenia prowadzącego."
+
+[[watpliwosc]]
+pole = "rodzaj"
+jednostka = "SKLADKI_PLATNIKA_ZLECENIE"
+opis = "Dzień kosztu składek od zlecenia (dzień zapłaty) nie wynika wprost z cytowanych przepisów. Plan wiąże go z wyłączeniem nieopłaconych kwot (pkt 55a). Pytanie do prowadzącego."
+
+[[watpliwosc]]
+pole = "termin"
+jednostka = "SUS art. 47 ust. 1"
+opis = "Termin składek 20.06.2027 przypada w niedzielę; przesunięcie na 21.06 wynika z zasady dnia roboczego, której przepisu nie sprawdzono w tekście. Termin wpłat PPK (plan: 15. dnia) nie jest zweryfikowany w tekście ustawy o PPK, więc przykłady PPK nie są w zbiorze."

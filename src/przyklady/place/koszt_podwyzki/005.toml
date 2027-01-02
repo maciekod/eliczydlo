@@ -1,0 +1,28 @@
+opis = "Podwyżka z 5000 na 6000 od 4.01.2027: stawki FP, FS i FGŚP na 2027 r. nie są ogłoszone, więc program odmawia zamiast brać stawkę z roku poprzedniego."
+na_dzien = 2027-01-04
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+stare = "5000"
+nowe = "6000"
+stopa_wypadkowa = "0.0167"
+dni_miesiaca = "31"
+
+[[rachunek]]
+krok = "nizsza_placa"
+dzialanie = "porownaj:MNIEJSZE"
+z = ["nowe", "stare"]
+wynik = false
+podstawy = []
+
+[odmowa]
+kod = "przepisy.brak_wartosci"
+
+[autor]
+sesja = "265-P3-N06-3-14"
+dzien = 2027-01-02

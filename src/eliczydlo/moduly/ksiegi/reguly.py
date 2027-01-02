@@ -9,6 +9,7 @@ from eliczydlo.moduly.ksiegi import (
     reguly_inwentaryzacja,
     reguly_korekta,
     reguly_obowiazek,
+    reguly_podatek,
     reguly_polityka,
     reguly_rozliczenie,
     reguly_uklad,
@@ -47,6 +48,7 @@ KODY_ODMOW: tuple[str, ...] = (
     *reguly_dekret.KODY_ODMOW,
     *reguly_polityka.KODY_ODMOW,
     *reguly_obowiazek.KODY_ODMOW,
+    *reguly_podatek.KODY_ODMOW,
     *reguly_uklad.KODY_ODMOW,
     *reguly_waluty.KODY_ODMOW,
 )
@@ -60,6 +62,7 @@ WYBORY = (
     *reguly_rozliczenie.WYBORY,
     *reguly_inwentaryzacja.WYBORY,
     *reguly_obowiazek.WYBORY,
+    reguly_podatek.WYBOR_DOCHOD,
     reguly_uklad.WYBOR_UKLAD,
     *reguly_waluty.WYBORY,
     reguly_zestawienie.WYBOR_UZGODNIENIE,

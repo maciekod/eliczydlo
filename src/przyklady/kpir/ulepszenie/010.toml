@@ -1,0 +1,35 @@
+opis = "Krok N03-2-2, przykład ulepszenia 010: prace 2 000 zł, doliczone wcześniej 13 000 zł, ulepszenie."
+na_dzien = 2026-05-10
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "LINIOWY"
+vat = "CZYNNY"
+
+[dane]
+prace = "2000.00"
+wczesniej_w_kosztach = "0"
+wczesniej_doliczone = "13000.00"
+wzrost_wartosci_uzytkowej = true
+
+[[fakt]]
+id = "prog"
+klucz = "kpir.prog_amortyzacji"
+wartosc = "10000.00"
+podstawy = [1]
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 22f ust. 3"
+cytat = "gdy wartość początkowa środka trwałego albo wartości niematerialnej i prawnej w dniu przyjęcia do używania jest wyższa niż"
+
+[wynik]
+zwiekszenie = "2000.00"
+czesci_razem = "0"
+koszt_biezacy = "0"
+koszt_do_cofniecia = "0"
+
+[autor]
+sesja = "239-P3-N03-2-2"
+dzien = 2027-01-02

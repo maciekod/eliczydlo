@@ -1,0 +1,27 @@
+pytanie = "Ile wynosi zasiłek chorobowy właściciela za okres niezdolności, od którego dnia ma prawo i czy zadłużenie wstrzymuje wypłatę?"
+dzien = "dzien_zdarzenia"
+
+[pola]
+od = "pierwszy dzień niezdolności"
+do = "ostatni dzień niezdolności"
+chorobowe_od = "początek nieprzerwanego ubezpieczenia chorobowego"
+miesiace = "pełne miesiące kalendarzowe przed miesiącem od, od początku chorobowego"
+najnizsza_miesiaca_prawa = "najniższa podstawa za miesiąc, w którym powstało prawo"
+zawsze_od_pelnej = "czy każdy miesiąc działalności miał podstawę nie niższą niż pełna"
+odpowiedzi = "odpowiedzi z formularza zasiłkowego"
+
+[kwoty]
+podstawa_wymiaru = "podstawa wymiaru zasiłku"
+zasilek = "zasiłek chorobowy brutto"
+
+[ustalenia]
+prawo_od = "pierwszy dzień z prawem do zasiłku"
+wstrzymany = "czy prawo czeka na spłatę zadłużenia"
+"zus.splata_dla_zasilku" = "termin spłaty zadłużenia po powstaniu prawa"
+"zus.splata_dla_zasilku.ustawowy" = "termin spłaty przed przesunięciem"
+uwaga_miesiecy = "uwaga o miesiącach z niezdolnością"
+
+[odmowy]
+"zus.zasilek_brak_zadluzenia" = "nie podano zaległych składek"
+"zus.zasilek_poprzedni_tytul" = "podstawa zależy od składek z poprzedniego tytułu"
+"zus.zasilek_brak_podstawy" = "brak podstawy składki za miesiąc"

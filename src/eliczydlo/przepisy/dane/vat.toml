@@ -27,7 +27,7 @@ od_podstawa = { eli = "DU/2004/535", jednostka = "art. 146ef ust. 1" }
 wartosc = "0.23"
 podstawy = [{ eli = "DU/2004/535", jednostka = "art. 146ef ust. 1 pkt 1" }]
 koniec_zalezy_od = { opis = "obwieszczenie z art. 146ef ust. 2, do 31 października", fraza = "końca okresu obowiązywania stawek podatku" }
-zbior = ["V1-076"]
+zbior = ["V1-076", "V2-117"]
 
 # Pola ewidencji VAT, czyli kody K_ z JPK_V7M(3). Rozporządzenie podaje, jakie dane ma zawierać
 # ewidencja, a nie numery pól, więc numer i nazwa pochodzą ze schematu XSD. Podstawa każdego pola
@@ -410,7 +410,7 @@ wartosc = "42000"
 podstawy = [{ eli = "DU/2004/535", jednostka = "art. 22a ust. 1 pkt 3" }, { eli = "DU/2004/535", jednostka = "art. 28k ust. 2 pkt 3" }]
 
 [[fakt]]
-klucz = "vat.stawka_obnizona_8"
+klucz = "vat.stawka_obnizona"
 nazwa = "Stawka obniżona 8 procent"
 jednostka = "ULAMEK"
 czytaj_na = "dzien_zdarzenia"
@@ -425,6 +425,7 @@ koniec = "nastepna_wartosc"
 od_rodzaj = "znany_od"
 odczytano_z = "DU/2025/775"
 wartosc = "0.08"
+zbior = ["V1-077", "V2-118"]
 podstawy = [{ eli = "DU/2004/535", jednostka = "art. 146ef ust. 1 pkt 2" }]
 
 # Stary rejestr: od 2024-01-01 do bez końca.
@@ -472,12 +473,23 @@ wartosc = "0.07"
 podstawy = [{ eli = "DU/2004/535", jednostka = "art. 146ef ust. 1 pkt 3" }]
 
 [[fakt]]
-klucz = "vat.stawka_obnizona_5"
+klucz = "vat.stawka_obnizona_druga"
 nazwa = "Stawka obniżona 5 procent"
 jednostka = "ULAMEK"
 czytaj_na = "dzien_zdarzenia"
 odnawiane = "nie"
 gdzie_szukac = "art. 41 ust. 2a ustawy o VAT (stawka 5 % dla załącznika nr 10, stała)"
+
+# Tekst DU/2024/361 (stan 7.02.2024) ma 5 % w art. 41 ust. 2a. Porównanie potrzebuje całego 2025 r., więc wersja zaczyna się od D0 = 7.02.2024.
+[[fakt.wersja]]
+od = 2024-02-07
+do = 2025-05-15
+koniec = "nastepna_wartosc"
+od_rodzaj = "znany_od"
+odczytano_z = "DU/2024/361"
+wartosc = "0.05"
+zbior = ["V1-078", "V2-119"]
+podstawy = [{ eli = "DU/2004/535", jednostka = "art. 41 ust. 2a" }]
 
 # Tekst DU/2025/775 (stan 16.05.2025) ma 5 % w art. 41 ust. 2a, więc wersja zaczyna się tego dnia, a nie dopiero 26.08.2026.
 [[fakt.wersja]]
@@ -2268,6 +2280,73 @@ odczytano_z = "DU/2025/775"
 wartosc = "12"
 podstawy = [{ eli = "DU/2004/535", jednostka = "art. 21 ust. 3" }]
 
+# Stawki 0 %: WDT (art. 41 ust. 3) i eksport (art. 41 ust. 4). Tekst DU/2024/361 ma je od D0 i nie ma zmian do 2026 r.
+[[fakt]]
+klucz = "vat.stawka_wdt"
+nazwa = "Stawka VAT w wewnątrzwspólnotowej dostawie towarów"
+jednostka = "ULAMEK"
+czytaj_na = "dzien_zdarzenia"
+odnawiane = "nie"
+gdzie_szukac = "art. 41 ust. 3 ustawy o VAT (stawka 0 % w WDT, z zastrzeżeniem art. 42)"
+
+[[fakt.wersja]]
+od = 2024-02-07
+od_rodzaj = "znany_od"
+odczytano_z = "DU/2024/361"
+wartosc = "0"
+podstawy = [{ eli = "DU/2004/535", jednostka = "art. 41 ust. 3" }]
+zbior = ["V2-120", "V3-062"]
+
+[[fakt]]
+klucz = "vat.stawka_eksport"
+nazwa = "Stawka VAT w eksporcie towarów"
+jednostka = "ULAMEK"
+czytaj_na = "dzien_zdarzenia"
+odnawiane = "nie"
+gdzie_szukac = "art. 41 ust. 4 ustawy o VAT (stawka 0 % w eksporcie)"
+
+[[fakt.wersja]]
+od = 2024-02-07
+od_rodzaj = "znany_od"
+odczytano_z = "DU/2024/361"
+wartosc = "0"
+podstawy = [{ eli = "DU/2004/535", jednostka = "art. 41 ust. 4" }]
+zbior = ["V2-120", "V3-069"]
+
+# Mechanizm podzielonej płatności: próg należności z art. 108a ust. 1a dla towarów z załącznika nr 15.
+[[fakt]]
+klucz = "vat.mpp_prog"
+nazwa = "Kwota należności, powyżej której wymagany jest mechanizm podzielonej płatności"
+jednostka = "ZL"
+czytaj_na = "dzien_zdarzenia"
+odnawiane = "nie"
+gdzie_szukac = "art. 108a ust. 1a ustawy o VAT (15 000 zł albo równowartość w walucie obcej)"
+
+[[fakt.wersja]]
+od = 2021-01-01
+od_rodzaj = "przepis"
+od_podstawa = { eli = "DU/2020/2419", jednostka = "art. 1 pkt 19" }
+wartosc = "15000"
+podstawy = [{ eli = "DU/2004/535", jednostka = "art. 106e ust. 1 pkt 18a" }, { eli = "DU/2004/535", jednostka = "art. 108a ust. 1a" }]
+zbior = ["V3-016"]
+
+# Remanent likwidacyjny: bezczynność trwa co najmniej 10 miesięcy, po których liczy się VAT od towarów ze spisu (art. 14 ust. 3).
+[[fakt]]
+klucz = "vat.remanent_bezczynnosc"
+nazwa = "Liczba miesięcy bezczynności, po której powstaje obowiązek VAT od remanentu"
+jednostka = "MIESIACE"
+czytaj_na = "dzien_zdarzenia"
+odnawiane = "nie"
+gdzie_szukac = "art. 14 ust. 3 ustawy o VAT (10 miesięcy bez wykonywania czynności opodatkowanych)"
+
+[[fakt.wersja]]
+od = 2025-05-16
+od_rodzaj = "znany_od"
+odczytano_z = "DU/2025/775"
+wartosc = "10"
+podstawy = [{ eli = "DU/2004/535", jednostka = "art. 14 ust. 3" }]
+zbior = ["V1-056"]
+
 # Kwartalne rozliczanie VAT (art. 99 ust. 3a, 4, 4a, 4b). Wartości z tekstu DU/2025/775 (od 16.05.2025) i DU/2026/1263 (od 26.08.2026).
 [[fakt]]
 klucz = "vat.kwartal_zal15_prog"
@@ -2443,6 +2522,48 @@ od_rodzaj = "znany_od"
 odczytano_z = "DU/2026/1263"
 wartosc = "2"
 podstawy = [{ eli = "DU/2004/535", jednostka = "art. 22a ust. 5" }]
+
+# Wpłata VAT za miesiąc: 25. dzień miesiąca po miesiącu powstania obowiązku (art. 103 ust. 1). Zmiana od 1.01.2027 dotyczy odesłań, nie dnia, więc jedna wersja.
+[[termin]]
+klucz = "vat.termin_wplaty_miesiac"
+nazwa = "Wpłata VAT za miesiąc"
+gdzie_szukac = "art. 103 ust. 1 ustawy o VAT (25. dzień miesiąca następującego po miesiącu powstania obowiązku)"
+
+[[termin.wersja]]
+od = 2024-02-07
+od_rodzaj = "znany_od"
+odczytano_z = "DU/2024/361"
+wzor = { typ = "dzien_miesiaca", miesiecy_po = 1, dzien = 25 }
+przesuniecie = "NASTEPNY_ROBOCZY"
+podstawy = [{ eli = "DU/2004/535", jednostka = "art. 103 ust. 1" }, { eli = "DU/1997/926", jednostka = "art. 12 § 5" }]
+
+# Wpłata VAT za pierwszy miesiąc kwartału po utracie prawa do kwartalnego rozliczenia: 25. dzień po drugim miesiącu (art. 103 ust. 1a).
+[[termin]]
+klucz = "vat.termin_wplaty_pierwszy_miesiac"
+nazwa = "Wpłata VAT za pierwszy miesiąc kwartału po utracie prawa do kwartału"
+gdzie_szukac = "art. 103 ust. 1a ustawy o VAT (25. dzień miesiąca następującego po drugim miesiącu kwartału)"
+
+[[termin.wersja]]
+od = 2024-02-07
+od_rodzaj = "znany_od"
+odczytano_z = "DU/2024/361"
+wzor = { typ = "dzien_miesiaca", miesiecy_po = 2, dzien = 25 }
+przesuniecie = "NASTEPNY_ROBOCZY"
+podstawy = [{ eli = "DU/2004/535", jednostka = "art. 103 ust. 1a" }, { eli = "DU/1997/926", jednostka = "art. 12 § 5" }]
+
+# Remanent likwidacyjny: dostawa towarów ze spisu z natury jest zwolniona przez 12 miesięcy od dnia opodatkowania (art. 14 ust. 7).
+[[termin]]
+klucz = "vat.remanent_zwolnienie_dostawy"
+nazwa = "Koniec zwolnienia dostawy towarów ze spisu z natury"
+gdzie_szukac = "art. 14 ust. 7 ustawy o VAT (12 miesięcy od dnia opodatkowania)"
+
+[[termin.wersja]]
+od = 2025-05-16
+od_rodzaj = "znany_od"
+odczytano_z = "DU/2025/775"
+wzor = { typ = "po_miesiacach", liczba = 12 }
+przesuniecie = "BRAK"
+podstawy = [{ eli = "DU/2004/535", jednostka = "art. 14 ust. 7" }]
 
 # Deklaracja OSS za kwartał: do ostatniego dnia miesiąca po kwartale. Weekend nie przesuwa terminu (art. 130c ust. 3).
 [[termin]]

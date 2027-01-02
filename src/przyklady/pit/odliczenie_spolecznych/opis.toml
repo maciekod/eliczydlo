@@ -1,0 +1,22 @@
+pytanie = "Ile składek społecznych odlicza się od dochodu przy tych wpisach i odpowiedzi o wymianę informacji?"
+dzien = "koniec_okresu"
+
+[pola]
+wlasne = "składki własne z wpłat ZUS od początku roku"
+za_wspolpracujacych = "składki za osoby współpracujące z wpłat ZUS"
+zagraniczne = "obowiązkowe składki w UE, EOG i Szwajcarii"
+zagraniczne_wylaczone = "część zagranicznych wyłączona z art. 26 ust. 13b"
+wymiana_informacji = "odpowiedź o wymianę informacji z art. 26 ust. 13c"
+od_dochodu_zwolnionego = "składki od dochodu zwolnionego"
+juz_rozliczone = "składki już rozliczone w księgach, z udziałem wspólnika"
+zwrocone = "składki społeczne zwrócone"
+
+[kwoty]
+krajowe = "składki krajowe"
+zagraniczne_uznane = "składki zagraniczne uznane"
+odliczenie = "składki społeczne do odliczenia"
+
+[ustalenia]
+
+[odmowy]
+"pit.skladki_brak_odpowiedzi" = "brak odpowiedzi o wymianę informacji przy składkach zagranicznych"

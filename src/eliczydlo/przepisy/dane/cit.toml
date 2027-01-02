@@ -2810,3 +2810,52 @@ wzor = { typ = "dzien_miesiaca", miesiecy_po = 1, dzien = 20 }
 przesuniecie = "NASTEPNY_ROBOCZY"
 podstawy = [{ eli = "DU/1992/86", jednostka = "art. 26 ust. 5" }, { eli = "DU/1997/926", jednostka = "art. 12 § 5" }]
 zbior = ["S2b-067"]
+
+# Różnice kursowe CIT, art. 15a. Odchylenie kursu faktycznego od średniego to 5 %, a kurs średni bierze się z ostatniego dnia roboczego przed dniem zdarzenia.
+[[fakt]]
+klucz = "cit.kurs_odchylenie"
+nazwa = "Dopuszczalne odchylenie kursu faktycznego od średniego NBP"
+jednostka = "ULAMEK"
+czytaj_na = "dzien_zdarzenia"
+odnawiane = "nie"
+gdzie_szukac = "art. 15a ust. 5 ustawy o CIT (5 %)"
+
+[[fakt.wersja]]
+od = 2023-12-29
+od_rodzaj = "znany_od"
+odczytano_z = "DU/2023/2805"
+wartosc = "0.05"
+podstawy = [{ eli = "DU/1992/86", jednostka = "art. 15a ust. 5" }]
+zbior = ["S2b-105"]
+
+# Metoda rachunkowa obowiązuje co najmniej trzy lata podatkowe, art. 9b ust. 3.
+[[fakt]]
+klucz = "cit.kurs_metoda_lata"
+nazwa = "Najkrótszy okres stosowania metody rachunkowej różnic kursowych"
+jednostka = "LATA"
+czytaj_na = "koniec_roku_podatkowego"
+odnawiane = "nie"
+gdzie_szukac = "art. 9b ust. 3 ustawy o CIT (trzy lata podatkowe)"
+
+[[fakt.wersja]]
+od = 2023-12-29
+od_rodzaj = "znany_od"
+odczytano_z = "DU/2023/2805"
+wartosc = "3"
+podstawy = [{ eli = "DU/1992/86", jednostka = "art. 9b ust. 3" }]
+zbior = ["S2b-102"]
+
+# Średni kurs NBP do różnic kursowych to kurs z ostatniego dnia roboczego poprzedzającego dzień uzyskania przychodu albo poniesienia kosztu, art. 15a ust. 6.
+[[termin]]
+klucz = "cit.kurs_dzien"
+nazwa = "Dzień średniego kursu NBP do różnic kursowych"
+gdzie_szukac = "art. 15a ust. 6 ustawy o CIT (ostatni dzień roboczy przed)"
+
+[[termin.wersja]]
+od = 2023-12-29
+od_rodzaj = "znany_od"
+odczytano_z = "DU/2023/2805"
+wzor = { typ = "przed_dniach_roboczych", liczba = 1 }
+przesuniecie = "BRAK"
+podstawy = [{ eli = "DU/1992/86", jednostka = "art. 15a ust. 6" }]
+zbior = ["S2b-104"]

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from eliczydlo.moduly.vat import (
+    reguly_faktura,
     reguly_import,
     reguly_kasowa,
     reguly_korekta_roczna,
@@ -21,6 +22,7 @@ from eliczydlo.moduly.vat import (
     reguly_przeliczenie,
     reguly_proporcja,
     reguly_rejestracja,
+    reguly_remanent,
     reguly_stan_ue,
     reguly_zwolnienie,
 )
@@ -36,6 +38,7 @@ WYBORY = (
     *reguly_przelew.WYBORY,
     *reguly_proporcja.WYBORY,
     *reguly_rejestracja.WYBORY,
+    *reguly_faktura.WYBORY,
     *reguly_import.WYBORY,
     *reguly_kasowa.WYBORY,
     *reguly_korekta_roczna.WYBORY,
@@ -45,6 +48,7 @@ WYBORY = (
     *reguly_przekazanie.WYBORY,
     *reguly_sme.WYBORY,
     *reguly_procedury.WYBORY,
+    *reguly_remanent.WYBORY,
     *reguly_stan_ue.WYBORY,
 )
 KODY_ODMOW: tuple[str, ...] = (
@@ -66,5 +70,6 @@ KODY_ODMOW: tuple[str, ...] = (
     *reguly_przekazanie.KODY_ODMOW,
     *reguly_sme.KODY_ODMOW,
     *reguly_procedury.KODY_ODMOW,
+    *reguly_remanent.KODY_ODMOW,
     *reguly_stan_ue.KODY_ODMOW,
 )

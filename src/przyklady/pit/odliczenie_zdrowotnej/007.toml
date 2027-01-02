@@ -1,0 +1,38 @@
+opis = "Wiersz 2-Z7 planu: składka zdrowotna do odliczenia."
+na_dzien = 2026-12-31
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "LINIOWY"
+vat = "CZYNNY"
+
+[dane]
+zaplacone = "6000.00"
+w_kosztach = "0.00"
+odliczone_przy_innej_formie = "1000.00"
+zwrocone = "500.00"
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 30c ust. 2 pkt 2"
+cytat = "składki na ubezpieczenie zdrowotne zapłacone w roku podatkowym na podstawie ustawy z dnia 27 sierpnia 2004 r. o świadczeniach opieki zdrowotnej finansowanych ze środków publicznych"
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 30c ust. 3"
+cytat = "Składki na ubezpieczenia społeczne, o których mowa w art. 26 ust. 1 pkt 2 i 2a, składki na ubezpieczenie zdrowotne, o których mowa w ust. 2 pkt 2, podlegają odliczeniu od dochodu, jeżeli nie zostały"
+
+[[rachunek]]
+krok = "odliczenie"
+dzialanie = "mniejsza z wolnej składki i miejsca w limicie, nie mniej niż zero"
+z = ["dane.zaplacone", "pit.zdrowotna_limit_odliczenia"]
+wynik = "4500.00"
+podstawy = [1]
+
+[wynik]
+odliczenie = "4500.00"
+
+[autor]
+sesja = "267-P3-N01-1-2i3"
+dzien = 2027-01-02

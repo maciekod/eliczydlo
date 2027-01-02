@@ -14,7 +14,7 @@ skladki_nalezne_w_miesiacu = "czy we wskazanym miesiącu są obowiązkowe skład
 chorobowe_w_poprzednim = "czy w miesiącu przed wnioskiem jest chorobowe"
 chorobowe_w_miesiacu_wniosku = "czy w miesiącu złożenia wniosku jest chorobowe"
 wykorzystane_w_roku = "czy zwolnienie zostało już przyznane w roku wskazanego miesiąca"
-skladki = "składki E, R i W za miesiąc, a przy chorobowym także C"
+podstawa_skladek = "podstawa składek za miesiąc zwolnienia; z niej liczy się składka E, R, C i W"
 de_minimis_wolne = "wolny limit pomocy de minimis w złotych; brak odpowiedzi to brak"
 
 [kwoty]
@@ -38,6 +38,3 @@ chorobowe_zwolnione = "czy zwolnienie obejmuje też składkę chorobową (art. 1
 "zus.wakacje_nie_dla_wspolnika" = "wakacje składkowe nie przysługują wspólnikowi spółki z o.o."
 "przepisy.brak_reguly" = "dzień przed początkiem obowiązywania reguły wakacji składkowych"
 
-[autor]
-sesja = "235-P3-N07-2-3"
-dzien = 2027-01-02

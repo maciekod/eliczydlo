@@ -39,6 +39,9 @@ from eliczydlo.moduly.kpir import usluga_pojazd as kpir_usluga_pojazd
 from eliczydlo.moduly.kpir import usluga_obowiazek as kpir_usluga_obowiazek
 from eliczydlo.moduly.kpir import usluga_reczny as kpir_usluga_reczny
 from eliczydlo.moduly.kpir import usluga_wpis as kpir_usluga_wpis
+from eliczydlo.moduly.kpir import usluga_spis as kpir_usluga_spis
+from eliczydlo.moduly.kpir import usluga_spis_podglad as kpir_usluga_spis_podglad
+from eliczydlo.moduly.kpir import usluga_dochod as kpir_usluga_dochod
 from eliczydlo.moduly.ksiegi import usluga as ksiegi_usluga
 from eliczydlo.moduly.pcc import operacje as pcc_operacje
 from eliczydlo.moduly.ryczalt import operacje as ryczalt_operacje
@@ -69,6 +72,8 @@ from eliczydlo.moduly.pit import usluga_ulgi_historia as pit_usluga_ulgi_histori
 from eliczydlo.moduly.pit import usluga_ulgi_rozliczenie as pit_usluga_ulgi_rozliczenie
 from eliczydlo.moduly.place import operacje as place_operacje
 from eliczydlo.moduly.place import reguly as place_reguly
+from eliczydlo.moduly.place import usluga_skladki_platnika as place_usluga_skladki_platnika
+from eliczydlo.moduly.place import usluga_zasilki_odczyt as place_usluga_zasilki_odczyt
 from eliczydlo.moduly.rdzen import operacje as rdzen_operacje
 from eliczydlo.moduly.rdzen import operacje_zlozenia as rdzen_operacje_zlozenia
 from eliczydlo.moduly.rdzen import usluga_deklaracje_odczyt as rdzen_usluga_deklaracje_odczyt
@@ -137,6 +142,8 @@ KODY_MODULOW: tuple[tuple[str, ...], ...] = (
     pit_usluga_ulgi_historia.KODY_ODMOW,
     pit_usluga_ulgi_rozliczenie.KODY_ODMOW,
     place_reguly.KODY_ODMOW,
+    place_usluga_zasilki_odczyt.KODY_ODMOW,
+    place_usluga_skladki_platnika.KODY_ODMOW,
     ryczalt_reguly.KODY_ODMOW,
     ryczalt_usluga_odliczenia.KODY_ODMOW,
     ryczalt_usluga_sankcja.KODY_ODMOW,
@@ -164,6 +171,8 @@ KODY_MODULOW: tuple[tuple[str, ...], ...] = (
     kpir_usluga_wpis.KODY_ODMOW,
     kpir_usluga_reczny.KODY_ODMOW,
     kpir_usluga_pojazd.KODY_ODMOW,
+    kpir_usluga_spis.KODY_ODMOW,
+    kpir_usluga_dochod.KODY_ODMOW,
     pcc_usluga.KODY_ODMOW,
     pcc_usluga_zaplata.KODY_ODMOW,
     rdzen_usluga.KODY_ODMOW,
@@ -210,6 +219,7 @@ ZRODLA_TERMINOW_MODULOW: tuple[tuple[ZrodloTerminow, ...], ...] = (
 ZRODLA_SPRAW_MODULOW: tuple[tuple[ZrodloSpraw, ...], ...] = (
     (ZrodloSpraw("rdzen", rdzen_usluga_wysylki.sprawy_wysylek),),
     (ZrodloSpraw("rdzen.umowy", rdzen_usluga_umowy.sprawy_umow),),
+    (ZrodloSpraw("kpir", kpir_usluga_spis_podglad.sprawy),),
 )
 # Moduł z operacjami wchodzi do rejestru tylko przez ten spis.
 MODULY_OPERACJI: tuple[ModuleType, ...] = (

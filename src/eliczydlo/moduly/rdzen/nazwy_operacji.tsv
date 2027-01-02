@@ -515,6 +515,9 @@ ksiegi.okres_otworz	Otwórz rok obrotowy	nowa	nie
 ksiegi.okres_usun	Usuń rok obrotowy	nowa	nie	
 ksiegi.okres_zakoncz	Zakończ rok obrotowy	nowa	nie	
 ksiegi.okresy	Lata obrotowe	nowa	nie	
+ksiegi.dochod_podatkowy	Dochód z ksiąg	nowa	nie	
+ksiegi.roznice_wpisz	Różnice podatkowe miesiąca	nowa	nie	
+ksiegi.konta_prawa_ip	Konta prawa IP	nowa	nie	
 ksiegi.osoba_ustaw	Osoba odpowiedzialna za zapisy	nowa	nie	
 ksiegi.plan_wzorcowy	Wczytaj plan wzorcowy	nowa	nie	
 ksiegi.polityka	Polityka rachunkowości	nowa	nie	

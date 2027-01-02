@@ -1,0 +1,56 @@
+opis = "Wiersz 2-S1 planu: składki społeczne do odliczenia."
+na_dzien = 2026-12-31
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+wlasne = "12000.00"
+za_wspolpracujacych = "3000.00"
+zagraniczne = "2000.00"
+zagraniczne_wylaczone = "1000.00"
+wymiana_informacji = true
+od_dochodu_zwolnionego = "0.00"
+juz_rozliczone = "0.00"
+zwrocone = "500.00"
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 26 ust. 1 pkt 2 lit. a"
+cytat = "a) zapłaconych w roku podatkowym bezpośrednio na własne ubezpieczenia emerytalne, rentowe, chorobowe oraz wypadkowe podatnika oraz osób z nim współpracujących,"
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 26 ust. 1 pkt 2a"
+cytat = "składek zapłaconych w roku podatkowym ze środków podatnika na obowiązkowe ubezpieczenie społeczne podatnika lub osób z nim współpracujących"
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 26 ust. 13b"
+cytat = "Odliczenie, o którym mowa w ust. 1 pkt 2a, nie dotyczy składek: 1) których podstawę wymiaru stanowi dochód (przychód) zwolniony od podatku na podstawie umów o unikaniu podwójnego opodatkowania"
+
+[[rachunek]]
+krok = "krajowe"
+dzialanie = "suma i odjęcie zwolnionego"
+z = ["dane.wlasne", "dane.za_wspolpracujacych"]
+wynik = "15500.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "odliczenie"
+dzialanie = "nie mniej niż zero"
+z = ["krajowe"]
+wynik = "15500.00"
+podstawy = [1]
+
+[wynik]
+krajowe = "15500.00"
+zagraniczne_uznane = "1000.00"
+odliczenie = "15500.00"
+
+[autor]
+sesja = "267-P3-N01-1-2i3"
+dzien = 2027-01-02

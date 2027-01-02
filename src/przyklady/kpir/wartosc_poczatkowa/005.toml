@@ -1,0 +1,36 @@
+opis = "Krok N03-2-2, przykład 005: częściowo odpłatne nabycie, cena 8 000 zł i przychód 5 000 zł."
+na_dzien = 2026-05-10
+brak = ["wartosc_rynkowa", "wartosc_z_umowy", "koszt_wytworzenia", "wlasna_praca", "wartosc_ustalona", "podstawa_wkladu", "powierzchnia_m2"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "LINIOWY"
+vat = "CZYNNY"
+
+[dane]
+sposob = "CZESCIOWO_ODPLATNE"
+kwota_zbywcy = "8000.00"
+vat_naliczony = "0"
+vat_odliczony = "0"
+koszty_zakupu = "0"
+roznice_kursowe = "0"
+montaz = "0"
+przychod_czesciowy = "5000.00"
+uzywany_przed_ewidencja = false
+udzial_licznik = 1
+udzial_mianownik = 1
+wspolnosc_malzenska = false
+malzonkowie_odrebnie = false
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 22g ust. 3"
+cytat = "Za cenę nabycia uważa się kwotę należną zbywcy, powiększoną o koszty związane z zakupem"
+
+[wynik]
+wartosc_poczatkowa = "13000.00"
+
+[autor]
+sesja = "239-P3-N03-2-2"
+dzien = 2027-01-02

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from eliczydlo.moduly.vat.reguly_import import KODY_ODMOW as KODY_ODMOW_IMPORTU
+from eliczydlo.moduly.vat.usluga_faktura import termin_wplaty as termin_wplaty
 from eliczydlo.moduly.vat.usluga_import import sprawdz_import, wymagaj_importu
 from eliczydlo.moduly.vat.usluga_kasowa import (
     KODY_ODMOW as KODY_ODMOW_KASOWA,
@@ -22,6 +23,11 @@ from eliczydlo.moduly.vat.usluga_metoda import (
 from eliczydlo.moduly.vat.usluga_moment import adnotacje, moment
 from eliczydlo.moduly.vat.usluga_odliczenie import okres_korekty_zakupu
 from eliczydlo.moduly.vat.usluga_okres import byla_czynna as byla_czynna, okres_rozliczenia as okres_rozliczenia
+from eliczydlo.moduly.vat.usluga_remanent import (
+    KODY_ODMOW as KODY_ODMOW_REMANENTU,
+    podglad_rozlicz_remanent,
+    rozlicz_remanent,
+)
 from eliczydlo.moduly.vat.usluga_przelew import (
     ocen_przelew,
     rachunek_banku,
@@ -58,6 +64,7 @@ KODY_ODMOW: tuple[str, ...] = (
     *KODY_ODMOW_KASOWA,
     *KODY_ODMOW_METODY,
     *KODY_ODMOW_KOREKTY_ROCZNEJ,
+    *KODY_ODMOW_REMANENTU,
 )
 
 __all__ = [
@@ -76,6 +83,7 @@ __all__ = [
     "moment_wdt",
     "ocen_przelew",
     "odnotuj_zgloszenie",
+    "podglad_rozlicz_remanent",
     "okres_korekty_zakupu",
     "okres_rozliczenia",
     "ostatni_dzien_ebc",
@@ -86,11 +94,13 @@ __all__ = [
     "sprawdz_vat_r",
     "sprawdz_zmiane_danych",
     "zapisz_sprzedaz_brutto",
+    "rozlicz_remanent",
     "zapisz_zdarzenie",
     "zdarzenia_vat_r",
     "zmien_status_vat",
     "zobowiazania_vat_r",
     "stan_informacji_ue",
+    "termin_wplaty",
     "termin_informacji_ue",
     "wymagaj_importu",
     "wyjasnij_ue",

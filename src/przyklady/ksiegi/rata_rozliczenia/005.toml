@@ -1,0 +1,62 @@
+opis = "Kwota 499,99 zł jest o grosz niższa od progu 500 zł: ustalenie jest prawdziwe, a usługa odmówi rozliczenia, rata w rachunku wynosi 499,99 zł."
+na_dzien = 2027-01-31
+
+[cechy]
+forma = "SPOLKA_ZOO"
+ksiega = "KSIEGI_RACHUNKOWE"
+opodatkowanie = "CIT"
+vat = "CZYNNY"
+
+[dane]
+kwota = "499.99"
+miesiecy = "1"
+numer_raty = "1"
+prog = "500.00"
+
+[[pominiete]]
+pole = "numer_raty"
+powod = "Wybiera, czy rata jest ostatnia; przy jednym miesiącu jest to pierwsza i zarazem ostatnia rata, bez reszty."
+podstawy = [1]
+
+[[podstawa]]
+eli = "DU/1994/591"
+jednostka = "art. 6 ust. 2"
+cytat = "zaliczane będą koszty lub przychody dotyczące przyszłych okresów"
+
+[[rachunek]]
+krok = "ponizej_progu"
+dzialanie = "porownaj:MNIEJSZE"
+z = ["dane.kwota", "dane.prog"]
+wynik = true
+podstawy = [1]
+
+[[rachunek]]
+krok = "rowna"
+dzialanie = "iloraz"
+z = ["dane.kwota", "dane.miesiecy"]
+wynik = "499.99"
+podstawy = [1]
+
+[[rachunek]]
+krok = "zaokraglona"
+dzialanie = "zaokraglij:GROSZ_OD_POLOWY"
+z = ["krok.rowna"]
+wynik = "499.99"
+podstawy = [1]
+
+[[rachunek]]
+krok = "rata"
+dzialanie = "suma"
+z = ["krok.zaokraglona"]
+wynik = "499.99"
+podstawy = [1]
+
+[wynik]
+rata = "499.99"
+
+[ustalenia]
+ponizej_progu = true
+
+[autor]
+sesja = "255-P3-PrzykladyPlace"
+dzien = 2027-01-02

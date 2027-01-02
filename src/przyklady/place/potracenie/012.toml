@@ -1,0 +1,21 @@
+opis = "Płaca ujemna −1 zł: program odmawia i wskazuje pole netto, nie liczy potrącenia."
+na_dzien = 2026-12-15
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+netto = "-1"
+minimalne_netto = "3605"
+alimenty = false
+
+[odmowa]
+kod = "place.potracenie_kwoty"
+pole = "netto"
+
+[autor]
+sesja = "265-P3-N06-3-14"
+dzien = 2027-01-02

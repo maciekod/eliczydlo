@@ -1,0 +1,47 @@
+opis = "Alimenty z 100 zł w najstarszym sprawdzonym dniu tekstu, 13.06.2023: najwyżej 60 zł, zostaje 40 zł."
+na_dzien = 2023-06-13
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+netto = "100"
+minimalne_netto = "3605"
+alimenty = true
+
+[[podstawa]]
+eli = "DU/1974/141"
+jednostka = "art. 87 § 3 pkt 1"
+cytat = "w razie egzekucji świadczeń alimentacyjnych – do wysokości trzech piątych wynagrodzenia;"
+
+[[rachunek]]
+krok = "netto"
+dzialanie = "przyjmij"
+z = ["dane.netto"]
+wynik = "100"
+podstawy = []
+
+[[rachunek]]
+krok = "najwyzej"
+dzialanie = "iloczyn"
+z = ["netto", "0,6 z place.potracenie_alimenty"]
+wynik = "60.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "zostaje"
+dzialanie = "roznica"
+z = ["netto", "najwyzej"]
+wynik = "40.00"
+podstawy = []
+
+[wynik]
+najwyzej = "60.00"
+zostaje = "40.00"
+
+[autor]
+sesja = "265-P3-N06-3-14"
+dzien = 2027-01-02

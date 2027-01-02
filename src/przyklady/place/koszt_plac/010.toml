@@ -1,0 +1,51 @@
+opis = "Składki spółki z o.o. nie zapłacone: kwota nie jest kosztem podatkowym i trafia poza koszty."
+na_dzien = 2027-05-31
+
+[cechy]
+forma = "SPOLKA_ZOO"
+ksiega = "KSIEGI_RACHUNKOWE"
+opodatkowanie = "CIT"
+vat = "CZYNNY"
+
+[dane]
+rodzaj = "SKLADKI_PLATNIKA_PRACOWNIK"
+kwota = "6000"
+termin = 2027-06-15
+brak = ["zaplacono", "dzien_dowodu"]
+
+[[pominiete]]
+pole = "rodzaj"
+powod = "Rodzaj wybiera termin składek płatnika; przy braku zapłaty nie wpływa na wynik."
+podstawy = [1]
+
+[[pominiete]]
+pole = "termin"
+powod = "Termin sprawdza się tylko przy zapłacie; bez zapłaty kwota i tak nie jest kosztem."
+podstawy = [1]
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 16 ust. 1 pkt 57a"
+cytat = "nieopłaconych do Zakładu Ubezpieczeń Społecznych składek, z zastrzeżeniem pkt 40 oraz art. 15 ust. 4h"
+
+[[rachunek]]
+krok = "koszt"
+dzialanie = "zero"
+z = []
+wynik = "0"
+podstawy = [1]
+
+[[rachunek]]
+krok = "poza_kosztami"
+dzialanie = "suma"
+z = ["dane.kwota"]
+wynik = "6000"
+podstawy = [1]
+
+[wynik]
+koszt = "0"
+poza_kosztami = "6000"
+
+[autor]
+sesja = "255-P3-PrzykladyPlace"
+dzien = 2027-01-02

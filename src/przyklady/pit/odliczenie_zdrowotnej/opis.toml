@@ -1,0 +1,18 @@
+pytanie = "Ile składki zdrowotnej odlicza się od dochodu liniowego przy tych wpłatach i limicie na dzień?"
+dzien = "koniec_okresu"
+
+[pola]
+zaplacone = "składki zdrowotne zapłacone w roku, także za współpracujących"
+w_kosztach = "składki zdrowotne już uwzględnione w kosztach"
+odliczone_przy_innej_formie = "składki odliczone przy innej formie opodatkowania"
+zwrocone = "składki zdrowotne zwrócone"
+
+[kwoty]
+odliczenie = "składka zdrowotna do odliczenia"
+
+[ustalenia]
+
+[odmowy]
+"pit.skladki_wiecej_niz_zaplacone" = "składki w kosztach, odliczone i zwrócone są wyższe od zapłaconych"
+"pit.zdrowotna_na_skali" = "na skali składki zdrowotnej nie odlicza się"
+"przepisy.brak_wartosci" = "brak ogłoszonego limitu na ten rok"

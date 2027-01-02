@@ -171,6 +171,16 @@ VAT_8_2 = Podstawa("DU/2004/535", "art. 8 ust. 2")
 VAT_8_5 = Podstawa("DU/2004/535", "art. 8 ust. 5")
 VAT_29A_2 = Podstawa("DU/2004/535", "art. 29a ust. 2")
 VAT_29A_5 = Podstawa("DU/2004/535", "art. 29a ust. 5")
+# Remanent likwidacyjny: art. 14 ust. 1 pkt 1 i 2 (rozwiązanie spółki, zaprzestanie), ust. 2 (zwolnienie), ust. 3 (bezczynność),
+# ust. 4 (tylko towary z prawem do odliczenia), ust. 5 (spis i miejsce wykazania), ust. 6 (obowiązek), ust. 8 (podstawa).
+VAT_14_1_PKT_1 = Podstawa("DU/2004/535", "art. 14 ust. 1 pkt 1")
+VAT_14_1_PKT_2 = Podstawa("DU/2004/535", "art. 14 ust. 1 pkt 2")
+VAT_14_2 = Podstawa("DU/2004/535", "art. 14 ust. 2")
+VAT_14_3 = Podstawa("DU/2004/535", "art. 14 ust. 3")
+VAT_14_4 = Podstawa("DU/2004/535", "art. 14 ust. 4")
+VAT_14_5 = Podstawa("DU/2004/535", "art. 14 ust. 5")
+VAT_14_6 = Podstawa("DU/2004/535", "art. 14 ust. 6")
+VAT_14_8 = Podstawa("DU/2004/535", "art. 14 ust. 8")
 # Mały podatnik i metoda kasowa: limit sprzedaży (art. 2 pkt 25), zawiadomienie i dzień graniczny 180 dni (art. 21 ust. 1),
 # rezygnacja po 12 miesiącach (art. 21 ust. 3) i utrata metody (art. 21 ust. 4).
 VAT_2_25_A = Podstawa("DU/2004/535", "art. 2 pkt 25 lit. a")

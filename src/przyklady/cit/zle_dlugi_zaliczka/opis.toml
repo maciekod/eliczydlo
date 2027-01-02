@@ -1,0 +1,21 @@
+pytanie = "O ile zmniejszyć albo zwiększyć dochód stanowiący podstawę zaliczki CIT z powodu złych długów, narastająco od początku roku?"
+dzien = "koniec_okresu"
+
+[pola]
+poczatek_roku = "Pierwszy dzień roku podatkowego, od którego liczy się zaliczka narastająco"
+koniec_okresu = "Ostatni dzień okresu rozliczeniowego zaliczki"
+dzien_oceny = "Dzień oceny wierzytelności w okresie zaliczki"
+pozycje = "Rozrachunki z terminem: strona, kwoty, nieuregulowana część na dzień oceny i odpowiedzi podatnika. Odpowiedzi brakuje, dopóki podatnik ich nie wpisze."
+powroty = "Kwoty odliczone albo doliczone w latach poprzednich, które wracają po zapłacie"
+reszty = "Reszty z lat poprzednich; zaliczka ich nie liczy, bo to robi dopiero zeznanie roczne"
+
+[kwoty]
+zmniejszenie = "Zmniejszenie dochodu z wierzytelności"
+zwiekszenie = "Zwiększenie dochodu z zobowiązania"
+powrot_wierzyciela = "Powrót wierzyciela po zapłacie wierzytelności odliczonej w zaliczce"
+powrot_dluznika = "Powrót dłużnika: zobowiązanie zapłacone po okresie, w którym je doliczono"
+
+[ustalenia]
+
+[odmowy]
+"cit.zly_dlug_brak_odpowiedzi" = "Brakuje odpowiedzi potrzebnej do ulgi na złe długi"

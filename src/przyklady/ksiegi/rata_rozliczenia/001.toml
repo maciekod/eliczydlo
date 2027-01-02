@@ -1,0 +1,62 @@
+opis = "Kwota 1000 zł rozliczana na dwanaście miesięcy, pierwsza rata: równa rata 83,33 zł, bez reszty."
+na_dzien = 2027-01-31
+
+[cechy]
+forma = "SPOLKA_ZOO"
+ksiega = "KSIEGI_RACHUNKOWE"
+opodatkowanie = "CIT"
+vat = "CZYNNY"
+
+[dane]
+kwota = "1000.00"
+miesiecy = "12"
+numer_raty = "1"
+prog = "500.00"
+
+[[pominiete]]
+pole = "numer_raty"
+powod = "Wybiera, czy rata jest ostatnia; pierwsza rata nie niesie reszty z zaokrąglenia."
+podstawy = [1]
+
+[[podstawa]]
+eli = "DU/1994/591"
+jednostka = "art. 6 ust. 2"
+cytat = "zaliczane będą koszty lub przychody dotyczące przyszłych okresów"
+
+[[rachunek]]
+krok = "ponizej_progu"
+dzialanie = "porownaj:MNIEJSZE"
+z = ["dane.kwota", "dane.prog"]
+wynik = false
+podstawy = [1]
+
+[[rachunek]]
+krok = "rowna"
+dzialanie = "iloraz"
+z = ["dane.kwota", "dane.miesiecy"]
+wynik = "83.33333333333333333333333333"
+podstawy = [1]
+
+[[rachunek]]
+krok = "zaokraglona"
+dzialanie = "zaokraglij:GROSZ_OD_POLOWY"
+z = ["krok.rowna"]
+wynik = "83.33"
+podstawy = [1]
+
+[[rachunek]]
+krok = "rata"
+dzialanie = "suma"
+z = ["krok.zaokraglona"]
+wynik = "83.33"
+podstawy = [1]
+
+[wynik]
+rata = "83.33"
+
+[ustalenia]
+ponizej_progu = false
+
+[autor]
+sesja = "255-P3-PrzykladyPlace"
+dzien = 2027-01-02

@@ -1,0 +1,36 @@
+opis = "Krok N03-2-2, przykład 006: wytworzenie za 40 000 zł, własna praca podatnika 6 000 zł."
+na_dzien = 2026-05-10
+brak = ["kwota_zbywcy", "wartosc_rynkowa", "wartosc_z_umowy", "przychod_czesciowy", "wartosc_ustalona", "podstawa_wkladu", "powierzchnia_m2"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "LINIOWY"
+vat = "CZYNNY"
+
+[dane]
+sposob = "WYTWORZENIE"
+vat_naliczony = "0"
+vat_odliczony = "0"
+koszty_zakupu = "0"
+roznice_kursowe = "0"
+montaz = "0"
+koszt_wytworzenia = "40000.00"
+wlasna_praca = "6000.00"
+uzywany_przed_ewidencja = false
+udzial_licznik = 1
+udzial_mianownik = 1
+wspolnosc_malzenska = false
+malzonkowie_odrebnie = false
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 22g ust. 3"
+cytat = "Za cenę nabycia uważa się kwotę należną zbywcy, powiększoną o koszty związane z zakupem"
+
+[wynik]
+wartosc_poczatkowa = "34000.00"
+
+[autor]
+sesja = "239-P3-N03-2-2"
+dzien = 2027-01-02

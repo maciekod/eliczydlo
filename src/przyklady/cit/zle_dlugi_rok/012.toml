@@ -1,0 +1,142 @@
+opis = "Wierzyciel, kontrahent jest powiązany. Ulga nie działa przy transakcji z podmiotem powiązanym (art. 18f ust. 18)."
+na_dzien = 2026-12-31
+
+[cechy]
+forma = "SPOLKA_ZOO"
+ksiega = "KSIEGI_RACHUNKOWE"
+opodatkowanie = "CIT"
+vat = "CZYNNY"
+
+[dane]
+poczatek_roku = 2026-01-01
+koniec_okresu = 2026-12-31
+dzien_oceny = 2027-03-31
+powroty = []
+reszty = []
+
+[[dane.pozycje]]
+rozrachunek_id = "1"
+strona = "WIERZYCIEL"
+kwota_ujeta = "10000"
+kwota_transakcji = "12300"
+nieuregulowane = "12300"
+termin = 2026-10-02
+data_dokumentu = 2026-09-01
+powiazany = true
+postepowanie = false
+opodatkowana_w_polsce = true
+w_kosztach_inaczej = false
+wybrana = true
+
+[[fakt]]
+id = "lata_od_faktury"
+klucz = "cit.zle_dlugi_lat_od_faktury"
+wartosc = "2"
+podstawy = [6]
+
+[[fakt]]
+id = "lata_odliczenia"
+klucz = "cit.zle_dlugi_lata_odliczenia"
+wartosc = "3"
+podstawy = [3]
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 18f ust. 1 pkt 1"
+cytat = "w którym upłynęło 90 dni od dnia upływu terminu zapłaty określonego na fakturze (rachunku) lub w umowie"
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 18f ust. 1 pkt 2"
+cytat = "podlega zwiększeniu o zaliczaną do kosztów uzyskania przychodów wartość zobowiązania do zapłaty"
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 18f ust. 3"
+cytat = "niedłużej jednak niż przez okres 3 lat, licząc od końca roku podatkowego, za który powstało prawo do zmniejszenia"
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 18f ust. 8"
+cytat = "zmniejszenia podstawy opodatkowania o nieodliczoną wartość dokonuje się w kolejnych latach podatkowych"
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 18f ust. 10 pkt 1"
+cytat = "dłużnik na ostatni dzień miesiąca poprzedzającego dzień złożenia zeznania podatkowego nie jest w trakcie postępowania restrukturyzacyjnego"
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 18f ust. 10 pkt 2"
+cytat = "od daty wystawienia faktury (rachunku) lub zawarcia umowy dokumentującej wierzytelność nie upłynęły 2 lata"
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 18f ust. 10 pkt 3"
+cytat = "transakcja handlowa zawarta jest w ramach działalności wierzyciela oraz działalności dłużnika"
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 18f ust. 11"
+cytat = "liczy się począwszy od pierwszego dnia następującego po określonym na fakturze (rachunku) lub w umowie upływie terminu do uregulowania zobowiązania"
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 18f ust. 13"
+cytat = "nie podlegają odliczeniu od podstawy opodatkowania ani nie zwiększają straty"
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 18f ust. 17"
+cytat = "w przypadku uregulowania lub zbycia części wierzytelności"
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 18f ust. 18"
+cytat = "Przepisów ust. 1 i 2 nie stosuje się do transakcji handlowych dokonywanych między podmiotami powiązanymi"
+
+[[rachunek]]
+krok = "kwota.0"
+dzialanie = "zero"
+z = ["dane.pozycje.0.powiazany"]
+wynik = "0"
+podstawy = [11]
+
+[[rachunek]]
+krok = "zmniejszenie"
+dzialanie = "suma"
+z = ["krok.kwota.0"]
+wynik = "0"
+podstawy = []
+
+[[pominiete]]
+pole = "poczatek_roku"
+powod = "Początek roku nie wchodzi do rachunku tego przykładu."
+podstawy = []
+
+[[pominiete]]
+pole = "koniec_okresu"
+powod = "Koniec okresu nie wchodzi do rachunku tego przykładu."
+podstawy = []
+
+[[pominiete]]
+pole = "dzien_oceny"
+powod = "Dzień oceny nie wchodzi do rachunku tego przykładu."
+podstawy = []
+
+[[pominiete]]
+pole = "powroty"
+powod = "W tym przykładzie nie ma powrotów."
+podstawy = []
+
+[[pominiete]]
+pole = "reszty"
+powod = "W tym przykładzie nie ma reszt z lat poprzednich."
+podstawy = []
+
+[wynik]
+zmniejszenie = "0"
+
+[autor]
+sesja = "261-P3-N09-3-1Testy"
+dzien = 2027-01-02

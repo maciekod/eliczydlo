@@ -1,0 +1,47 @@
+opis = "Alimenty z płacy 4000 zł przy kwocie wolnej 3605 zł: najwyżej 3/5 płacy, czyli 2400 zł, zostaje 1600 zł."
+na_dzien = 2026-12-15
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+netto = "4000"
+minimalne_netto = "3605"
+alimenty = true
+
+[[podstawa]]
+eli = "DU/1974/141"
+jednostka = "art. 87 § 3 pkt 1"
+cytat = "w razie egzekucji świadczeń alimentacyjnych – do wysokości trzech piątych wynagrodzenia;"
+
+[[rachunek]]
+krok = "netto"
+dzialanie = "przyjmij"
+z = ["dane.netto"]
+wynik = "4000"
+podstawy = []
+
+[[rachunek]]
+krok = "najwyzej"
+dzialanie = "iloczyn"
+z = ["netto", "0,6 z place.potracenie_alimenty"]
+wynik = "2400.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "zostaje"
+dzialanie = "roznica"
+z = ["netto", "najwyzej"]
+wynik = "1600.00"
+podstawy = []
+
+[wynik]
+najwyzej = "2400.00"
+zostaje = "1600.00"
+
+[autor]
+sesja = "265-P3-N06-3-14"
+dzien = 2027-01-02

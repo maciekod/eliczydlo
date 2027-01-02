@@ -1,0 +1,61 @@
+opis = "Wiersz 3-20 planu: zły dług w zaliczce."
+na_dzien = 2026-12-31
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+termin_zaliczki = 2027-01-20
+
+[[dane.pozycje]]
+id = "1"
+strona = "DLUZNIK"
+kwota = "4000.00"
+termin_zaplaty = 2026-11-30
+uregulowano = 2027-01-21
+[dane.pozycje.warunki]
+regula = "pit.zly_dlug_warunki"
+dzien = 2026-12-31
+ustalenia = []
+wyniki = []
+kwoty = []
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 44 ust. 17 pkt 1"
+cytat = "może być zmniejszony o zaliczaną do przychodów należnych wartość wierzytelności o zapłatę świadczenia pieniężnego"
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 44 ust. 19"
+cytat = "Zmniejszenia na podstawie ust. 17 pkt 1 dokonuje się, jeżeli do dnia terminu płatności zaliczki, określonego w ust. 6, wierzytelność nie została uregulowana lub zbyta."
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 44 ust. 20"
+cytat = "Zwiększenia na podstawie ust. 17 pkt 2 dokonuje się, jeżeli do dnia terminu płatności zaliczki, określonego w ust. 6, zobowiązanie nie zostało uregulowane."
+
+[[rachunek]]
+krok = "zmniejszenie"
+dzialanie = "suma pozycji wierzycieli, które nie zostały zapłacone do terminu"
+z = ["dane.pozycje"]
+wynik = "0.00"
+podstawy = [1, 2]
+
+[[rachunek]]
+krok = "zwiekszenie"
+dzialanie = "suma pozycji dłużnika, które nie zostały zapłacone do terminu"
+z = ["dane.pozycje"]
+wynik = "4000.00"
+podstawy = [1, 3]
+
+[wynik]
+zmniejszenie = "0.00"
+zwiekszenie = "4000.00"
+
+[autor]
+sesja = "267-P3-N01-1-2i3"
+dzien = 2027-01-02

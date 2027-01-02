@@ -10,6 +10,12 @@ from eliczydlo.moduly.place.reguly_ekwiwalent import (
     WYBOR_TERMIN_EKWIWALENTU,
     WYBOR_TERMIN_WYPLATY,
 )
+from eliczydlo.moduly.place.reguly_doradca_place import (
+    WYBOR_KOSZT_PODWYZKI,
+    WYBOR_POTRACENIA,
+    WYBOR_POWOLANIE_KOSZTY_ROCZNE,
+    WYBOR_POWOLANIE_ZDROWOTNA_ROCZNA,
+)
 from eliczydlo.moduly.place.reguly_fundusze import WYBOR_FUNDUSZY
 from eliczydlo.moduly.place.reguly_kadry import WYBOR_BADAN, WYBOR_REGULAMINOW
 from eliczydlo.moduly.place.reguly_koszt_plac import WYBOR_KOSZT_PLAC
@@ -22,8 +28,15 @@ from eliczydlo.moduly.place.reguly_platnik import (
     WYBOR_WYNAGRODZENIA_PLATNIKA,
 )
 from eliczydlo.moduly.place.reguly_podatek import WYBOR_RODZAJU_PODATKU, WYBOR_RYCZALTU_12, WYBOR_ZALICZKI
+from eliczydlo.moduly.place.reguly_podroz import (
+    WYBOR_DIETA_KRAJOWA_PODROZ,
+    WYBOR_DIETA_ZAGRANICZNA_PODROZ,
+    WYBOR_KILOMETROWKA,
+    WYBOR_TERMIN_ROZLICZENIA_PODROZY,
+)
 from eliczydlo.moduly.place.reguly_podstawa_zasilku import WYBOR_PODSTAWY_ZASILKU
 from eliczydlo.moduly.place.reguly_pozycja import WYBOR_MINIMUM_GODZINOWE, WYBOR_MINIMUM_MIESIECZNE, WYBOR_POZYCJI
+from eliczydlo.moduly.place.reguly_pfron import WYBOR_PFRON
 from eliczydlo.moduly.place.reguly_ppk import WYBOR_STANU_PPK, WYBOR_UMOWY_PPK, WYBOR_WPLAT_PPK
 from eliczydlo.moduly.place.reguly_przychod import WYBOR_KOSZTOW, WYBOR_SAMOCHODU, WYBOR_ZWOLNIENIA_ART21
 from eliczydlo.moduly.place.reguly_skladki import SKLADKI_SPOLECZNE
@@ -130,10 +143,24 @@ KODY_ODMOW: tuple[str, ...] = (
     "place.urodzenie_nie_dotyczy",
     "place.dni_ujemne",
     "place.okres_poza_miesiacem",
+    "place.nieobecnosc_naklada_sie",
     "place.przelom_roku",
     "place.brak_dni_chorobowych",
     "place.stawka_zakladowa_za_niska",
     "place.chorobowe_bez_skladki",
+    "place.powrot_przed_wyjazdem",
+    "place.posilki_ujemne",
+    "place.stawka_diety_bledna",
+    "place.waluta_bledna",
+    "place.kilometry_bledne",
+    "place.kilometrowka_juz_zapisana",
+    "place.kilometrowka_brak",
+    "place.osoba_juz_na_liscie",
+    "place.godziny_ujemne",
+    "place.podwyzka_nizsza",
+    "place.potracenie_kwoty",
+    "place.pfron_wylaczenia",
+    "place.pfron_bez_odpowiedzi",
 )
 
 WYBORY: tuple[Wybor[Never], ...] = (
@@ -172,4 +199,13 @@ WYBORY: tuple[Wybor[Never], ...] = (
     WYBOR_WYROWNANIA_MACIERZYNSKIEGO,
     WYBOR_ZASILEK_OPIEKUNCZY,
     WYBOR_SWIADCZENIA_CHOROBOWEGO,
+    WYBOR_DIETA_KRAJOWA_PODROZ,
+    WYBOR_DIETA_ZAGRANICZNA_PODROZ,
+    WYBOR_TERMIN_ROZLICZENIA_PODROZY,
+    WYBOR_KILOMETROWKA,
+    WYBOR_KOSZT_PODWYZKI,
+    WYBOR_POTRACENIA,
+    WYBOR_POWOLANIE_ZDROWOTNA_ROCZNA,
+    WYBOR_POWOLANIE_KOSZTY_ROCZNE,
+    WYBOR_PFRON,
 )

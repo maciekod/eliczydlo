@@ -7,7 +7,8 @@ from datetime import date
 from decimal import Decimal
 from enum import Enum, StrEnum, auto
 
-from eliczydlo.silnik.okres import Okres
+from eliczydlo.silnik.okres import Okno, Okres
+from eliczydlo.silnik.slad import Obliczenie
 
 
 class RodzajWEwidencji(StrEnum):
@@ -239,8 +240,127 @@ class DaneKwalifikacji:
 
 @dataclass(frozen=True, slots=True)
 class DaneSprzedazy:
-    """Zbycie składnika poza ewidencją. `data_likwidacji` to `None`, gdy działalność trwa."""
+    """Zbycie składnika poza ewidencją. `data_likwidacji` to `None`, gdy działalność trwa.
+
+    `otrzymany_z_likwidacji_spolki` to warunek art. 24a ust. 3 pkt 4 lit. b: składnik otrzymany w związku z likwidacją
+    spółki niebędącej osobą prawną, wystąpieniem z takiej spółki albo zmniejszeniem udziału kapitałowego. Sama
+    otrzymanie od spółki tego nie spełnia.
+    """
 
     data_zbycia: date
     data_likwidacji: date | None
-    otrzymany_od_spolki: bool
+    otrzymany_z_likwidacji_spolki: bool
+
+
+class RodzajIndywidualny(Enum):
+    RUCHOMOSC = auto()
+    TRANSPORT = auto()
+    BUDYNEK = auto()
+    BUDYNEK_KROTKI = auto()
+    BUDYNEK_NIEMIESZKALNY = auto()
+    INWESTYCJA_BUDYNEK = auto()
+    INWESTYCJA_RUCHOMOSC = auto()
+    INWESTYCJA_TRANSPORT = auto()
+
+
+@dataclass(frozen=True, slots=True)
+class DaneStawkiIndywidualnej:
+    """Dane indywidualnej stawki. Pole bez odpowiedzi to `None`, nigdy wartość domyślna."""
+
+    rodzaj: RodzajIndywidualny
+    pierwszy_raz: bool
+    # Używanie przez inny podmiot przed nabyciem, w miesiącach.
+    uzywany_miesiecy: int | None
+    wydatki_na_ulepszenie: Decimal | None
+    wartosc_poczatkowa: Decimal
+    # Dzień pierwszego oddania budynku do używania; wymagany przy BUDYNEK_NIEMIESZKALNY.
+    oddano_pierwszy_raz: date | None
+    data_wprowadzenia: date
+    okres_miesiecy: int
+
+
+@dataclass(frozen=True, slots=True)
+class DaneOdpisu:
+    """Dane odpisu liniowego. `suma_odpisow` to wszystkie podatkowe odpisy przed `okres`, także niebędące kosztem."""
+
+    wartosc_poczatkowa: Decimal
+    stawka: Decimal
+    wspolczynnik: Decimal
+    suma_odpisow: Decimal
+    data_wprowadzenia: date
+    okres: Okres
+    sezon_od: int | None
+    sezon_do: int | None
+    podzial_sezonu: PodzialSezonu | None
+    # Dzień likwidacji, zbycia albo niedoboru; `None` znaczy, że środek jest czynny.
+    koniec: date | None
+    # Zawieszenia są nieprzycięte do okresu.
+    zawieszenia: tuple[Okno, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class DaneOdpisuDoProgu:
+    wartosc_poczatkowa: Decimal
+    suma_odpisow: Decimal
+    data_przyjecia: date
+    okres: Okres
+
+
+@dataclass(frozen=True, slots=True)
+class CzescRaty:
+    okres: Okres
+    obliczenie: Obliczenie
+
+
+@dataclass(frozen=True, slots=True)
+class DaneRaty:
+    czesci: tuple[CzescRaty, ...]
+
+
+class PodstawaWkladu(Enum):
+    AMORTYZOWANY = auto()
+    WYDATKI = auto()
+    RYNKOWA = auto()
+
+
+@dataclass(frozen=True, slots=True)
+class DaneWartosciPoczatkowej:
+    """Pola przyjęcia potrzebne do wartości początkowej. Brak odpowiedzi to `None`, nigdy wartość domyślna."""
+
+    sposob: SposobNabycia
+    kwota_zbywcy: Decimal | None
+    vat_naliczony: Decimal
+    vat_odliczony: Decimal
+    koszty_zakupu: Decimal
+    roznice_kursowe: Decimal
+    montaz: Decimal
+    wartosc_rynkowa: Decimal | None
+    wartosc_z_umowy: Decimal | None
+    przychod_czesciowy: Decimal | None
+    koszt_wytworzenia: Decimal | None
+    wlasna_praca: Decimal | None
+    wartosc_ustalona: Decimal | None
+    podstawa_wkladu: PodstawaWkladu | None
+    powierzchnia_m2: Decimal | None
+    uzywany_przed_ewidencja: bool
+    udzial_licznik: int
+    udzial_mianownik: int
+    wspolnosc_malzenska: bool
+    malzonkowie_odrebnie: bool
+
+
+@dataclass(frozen=True, slots=True)
+class CzescDodatkowa:
+    cena_jednostkowa: Decimal
+    sztuk: int
+
+
+@dataclass(frozen=True, slots=True)
+class DaneUlepszenia:
+    """Prace ulepszeniowe roku dla jednego ulepszenia. `wczesniej_doliczone` to prace roku, które już powiększyły wartość."""
+
+    prace: Decimal
+    wczesniej_w_kosztach: Decimal
+    wczesniej_doliczone: Decimal
+    wzrost_wartosci_uzytkowej: bool
+    czesci: tuple[CzescDodatkowa, ...]

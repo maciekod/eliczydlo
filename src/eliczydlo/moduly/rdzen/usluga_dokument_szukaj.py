@@ -12,6 +12,9 @@ from typing import assert_never
 
 from eliczydlo.moduly.bank import usluga_odczyt as bank_odczyt
 from eliczydlo.moduly.faktury import usluga_odczyt as faktury_odczyt
+from eliczydlo.moduly.kpir import usluga_szukanie as kpir_szukanie
+from eliczydlo.moduly.ksiegi import usluga_szukanie as ksiegi_szukanie
+from eliczydlo.moduly.ryczalt import usluga_szukanie as ryczalt_szukanie
 from eliczydlo.moduly.rdzen import baza_dokumenty, baza_zapisy
 from eliczydlo.moduly.rdzen.dane_dokumenty import (
     CelDokumentu,
@@ -62,6 +65,12 @@ def szukaj_wpisu(k: Kontekst, p: SzukajWpisu) -> tuple[TrafienieWpisu, ...]:
         case CelDokumentu.WPLATA | CelDokumentu.UMOWA:
             wszystkie = _wiersze_rdzenia(k, q.cel)
             return tuple(sorted(wszystkie, key=lambda t: _klucz(q, t))[: q.limit])
+        case CelDokumentu.KPIR_WPIS:
+            return kpir_szukanie.wpisy_do_dokumentu(k, q)
+        case CelDokumentu.RYCZALT_PRZYCHOD:
+            return ryczalt_szukanie.wpisy_do_dokumentu(k, q)
+        case CelDokumentu.DEKRET:
+            return ksiegi_szukanie.wpisy_do_dokumentu(k, q)
         case _ as nieznany:
             assert_never(nieznany)
 
@@ -77,6 +86,12 @@ def wpis_dokumentu(k: Kontekst, cel: CelDokumentu, wiersz_id: int) -> TrafienieW
             raise _cel_niedostepny()
         case CelDokumentu.WPLATA | CelDokumentu.UMOWA:
             return next((t for t in _wiersze_rdzenia(k, cel) if t.wiersz_id == wiersz_id), None)
+        case CelDokumentu.KPIR_WPIS:
+            return kpir_szukanie.wpis_dokumentu(k, cel, wiersz_id)
+        case CelDokumentu.RYCZALT_PRZYCHOD:
+            return ryczalt_szukanie.wpis_dokumentu(k, cel, wiersz_id)
+        case CelDokumentu.DEKRET:
+            return ksiegi_szukanie.wpis_dokumentu(k, cel, wiersz_id)
         case _ as nieznany:
             assert_never(nieznany)
 

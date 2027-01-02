@@ -64,3 +64,81 @@ class DaneKosztowPracowniczych:
     przychod: Decimal
     zwolnione: Decimal
     koszty: Decimal
+
+
+# Odmowy prawa do zwolnienia, które dopisuje się do zbiorczego spisu reguł modułu.
+KOD_BRAK_PLATNIKOW = "pit.zwolnienie_brak_platnikow"
+KOD_KSIEGI = "pit.zwolnienie_ksiegi"
+KOD_BRAK_TYTULU = "pit.zwolnienie_brak_tytulu"
+KODY_ODMOW: tuple[str, ...] = (KOD_BRAK_PLATNIKOW, KOD_KSIEGI, KOD_BRAK_TYTULU)
+
+
+class TytulZwolnienia(Enum):
+    POWROT = auto()
+    RODZINA = auto()
+    SENIOR = auto()
+    PLATNICY = auto()
+
+
+@dataclass(frozen=True, slots=True)
+class PytanieZwolnienia:
+    rok: int
+    # Koniec okresu, dla roku 31 grudnia.
+    na_dzien: date
+    wspolnik_id: str | None
+
+
+@dataclass(frozen=True, slots=True)
+class PozostalyLimitZwolnienia:
+    prawo: bool
+    limit_roku: Decimal
+    # Wykorzystany limit obejmuje też kwoty zwolnione u płatników.
+    wykorzystano: Decimal
+    pozostalo: Decimal
+
+
+@dataclass(frozen=True, slots=True)
+class ZapiszPowrot:
+    rok: int
+    rok_przeniesienia: int
+    od_nastepnego_roku: bool
+    warunki: bool
+    wspolnik_id: str | None
+
+
+@dataclass(frozen=True, slots=True)
+class ZapiszRodzine:
+    rok: int
+    liczba_dzieci: int
+    wspolnik_id: str | None
+
+
+@dataclass(frozen=True, slots=True)
+class ZapiszSenior:
+    rok: int
+    plec: Plec
+    data_urodzenia: date
+    ubezpieczony: bool
+    pobiera_swiadczenie: bool
+    wspolnik_id: str | None
+
+
+@dataclass(frozen=True, slots=True)
+class ZapiszPlatnikow:
+    rok: int
+    kwota: Decimal
+    wspolnik_id: str | None
+
+
+@dataclass(frozen=True, slots=True)
+class CofnijTytul:
+    rok: int
+    tytul: TytulZwolnienia
+    powod: str
+    wspolnik_id: str | None
+
+
+@dataclass(frozen=True, slots=True)
+class PokazZwolnienieRoku:
+    rok: int
+    wspolnik_id: str | None

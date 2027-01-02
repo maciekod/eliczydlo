@@ -12,6 +12,7 @@ from eliczydlo.moduly.zus.dane_spoleczne import DaneCzesciMiesiaca, DanePodstawy
 from eliczydlo.moduly.zus.dane_terminy import DaneChorobowego, DaneTerminu, DaneTerminuMzp, DaneZgloszenia
 from eliczydlo.moduly.zus.dane_zgloszenia import DaneZgloszeniaPlatnika
 from eliczydlo.moduly.zus.dane_tytul import DaneOkresuTytulu, DaneZbiegu
+from eliczydlo.moduly.zus.dane_zasilek_chorobowy import DaneZasilkuWlasciciela
 from eliczydlo.moduly.zus.dane_zdrowotna import (
     DaneKwotowe,
     DaneRokuWspolnika,
@@ -56,6 +57,7 @@ from eliczydlo.moduly.zus.reguly_przerwy import (
     WYBOR_SKUTKI,
 )
 from eliczydlo.moduly.zus.reguly_terminy import WYBOR_CHOROBOWEGO, WYBOR_MZP, WYBOR_SKLADEK, WYBOR_ZGLOSZENIA
+from eliczydlo.moduly.zus.reguly_zasilek_chorobowy import KODY_ZASILKU_CHOROBOWEGO, WYBOR_ZASILKU_CHOROBOWEGO
 from eliczydlo.moduly.zus.reguly_zgloszenia import WYBOR_ZGLOSZENIA_PLATNIKA
 from eliczydlo.moduly.zus.reguly_tytul import WYBOR_OKRESU_TYTULU, WYBOR_ZBIEGU
 from eliczydlo.moduly.zus.reguly_zdrowotna import (
@@ -141,6 +143,7 @@ KODY_ODMOW: tuple[str, ...] = (
     KOD_OPIEKA_ZA_KROTKO,
     KOD_ZAWIESZENIA_NAKLADAJA_SIE,
     KOD_ZWROT_PRZEDAWNIONY,
+    *KODY_ZASILKU_CHOROBOWEGO,
     KOD_IWA_BEZ_PYTANIA,
     KOD_IWA_BEZ_ZGLOSZEN,
     KOD_IWA_ROK_TRWA,
@@ -175,7 +178,8 @@ WYBORY: tuple[
     | Wybor[DaneCzesciMiesiaca]
     | Wybor[DanePodstawy]
     | Wybor[DaneSkladek]
-    | Wybor[DaneFunduszy],
+    | Wybor[DaneFunduszy]
+    | Wybor[DaneZasilkuWlasciciela],
     ...,
 ] = (
     WYBOR_SKLADEK,
@@ -204,6 +208,7 @@ WYBORY: tuple[
     WYBOR_PODSTAWY_SPOLECZNE,
     WYBOR_SKLADKI_MIESIACA,
     WYBOR_FUNDUSZE_WLASCICIELA,
+    WYBOR_ZASILKU_CHOROBOWEGO,
     ZDROWOTNA_ROK,
     ZDROWOTNA_ROK_RYCZALT,
     ZDROWOTNA_WSPOLNIKA_ROKU,

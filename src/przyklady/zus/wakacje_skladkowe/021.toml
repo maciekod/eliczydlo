@@ -1,4 +1,4 @@
-opis = "Krok N07-2-3, przykład 021: W-15, wolny limit pomocy równy składkom, 1 904,66 zł, przysługuje."
+opis = "Krok N07-2-3, przykład 021: W-15. Wolny limit pomocy równy składkom 1 904,66 zł, przysługuje."
 na_dzien = 2026-12-10
 
 [cechy]
@@ -20,8 +20,347 @@ skladki_nalezne_w_miesiacu = true
 chorobowe_w_poprzednim = true
 chorobowe_w_miesiacu_wniosku = true
 wykorzystane_w_roku = false
-skladki = "1904.66"
+podstawa_skladek = "6019.80"
 de_minimis_wolne = "1904.66"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 22 ust. 1 pkt 1"
+cytat = "19,52 % podstawy wymiaru – na ubezpieczenie emerytalne"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 22 ust. 1 pkt 2"
+cytat = "8,00 % podstawy wymiaru – na ubezpieczenia rentowe"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 22 ust. 1 pkt 3"
+cytat = "2,45 % podstawy wymiaru – na ubezpieczenie chorobowe"
+
+[[podstawa]]
+eli = "DU/2002/1673"
+jednostka = "art. 28 ust. 1"
+cytat = "Stopa procentowa składki na ubezpieczenie wypadkowe dla płatnika składek zgłaszającego do ubezpieczenia wypadkowego nie więcej niż 9 ubezpieczonych wynosi 50 % najwyższej stopy procentowej"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 17a ust. 1 pkt 1"
+cytat = "w miesiącu kalendarzowym poprzedzającym miesiąc złożenia wniosku miał zgłoszonych do ubezpieczeń emerytalnego, rentowych i wypadkowego lub ubezpieczenia zdrowotnego niewięcej niż dziesięciu ubezpieczonych"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 17a ust. 1 pkt 2"
+cytat = "w co najmniej jednym roku z 2 ostatnich lat kalendarzowych poprzedzających rok złożenia wniosku osiągnął roczny przychód z pozarolniczej działalności gospodarczej nieprzekraczający równowartości w złotych 2 milionów euro"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 17a ust. 1 pkt 3"
+cytat = "nie wykonywał pozarolniczej działalności gospodarczej na rzecz byłego pracodawcy"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 17a ust. 1 pkt 4"
+cytat = "w miesiącu kalendarzowym poprzedzającym miesiąc złożenia wniosku jako ubezpieczony podlegał ubezpieczeniom emerytalnemu, rentowym i wypadkowemu z tytułu prowadzenia pozarolniczej działalności gospodarczej"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 17a ust. 3"
+cytat = "jeżeli ubezpieczony dobrowolnie podlegał ubezpieczeniu chorobowemu w miesiącu złożenia wniosku, o którym mowa w ust. 1, oraz w miesiącu go poprzedzającym"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 17b ust. 1"
+cytat = "przysługuje wyłącznie za jeden miesiąc kalendarzowy w danym roku kalendarzowym"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 17b ust. 2"
+cytat = "dysponuje limitem pomocy de minimis co najmniej w wysokości sumy obowiązujących go we wskazanym miesiącu kalendarzowym składek na ubezpieczenia społeczne podlegających zwolnieniu"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 36d ust. 1"
+cytat = "Płatnik składek składa wniosek, o którym mowa w art. 17a ust. 1, w miesiącu poprzedzającym miesiąc kalendarzowy, który ma być objęty zwolnieniem."
+
+[[podstawa]]
+eli = "DU/2017/1831"
+jednostka = "§ 5 ust. 2"
+cytat = "Kwoty należnych składek na ubezpieczenia społeczne oraz na ubezpieczenie zdrowotne podlegają zaokrągleniu do pełnych groszy w górę"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 17a ust. 2"
+cytat = "według średniego kursu euro ogłaszanego przez Narodowy Bank Polski w ostatnim dniu roboczym roku kalendarzowego poprzedzającego rok złożenia wniosku"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 17a ust. 1"
+cytat = "zwalnia się go z opłacenia należnych składek z tego tytułu na jego własne obowiązkowe ubezpieczenia emerytalne, rentowe i wypadkowe"
+
+[[fakt]]
+id = "stawka_er"
+klucz = "zus.stawka_emerytalna"
+wartosc = "0.1952"
+podstawy = [1]
+
+[[fakt]]
+id = "stawka_rent"
+klucz = "zus.stawka_rentowa"
+wartosc = "0.08"
+podstawy = [2]
+
+[[fakt]]
+id = "stawka_chor"
+klucz = "zus.stawka_chorobowa"
+wartosc = "0.0245"
+podstawy = [3]
+
+[[fakt]]
+id = "wyp_najwyzsza"
+klucz = "rdzen.wypadkowa_najwyzsza_stopa_grup"
+wartosc = "0.0333"
+podstawy = [4]
+
+[[fakt]]
+id = "wyp_udzial"
+klucz = "rdzen.wypadkowa_udzial_malego_platnika"
+wartosc = "0.50"
+podstawy = [4]
+
+[[fakt]]
+id = "limit_osob"
+klucz = "zus.wakacje_limit_osob"
+wartosc = "10"
+podstawy = [5]
+
+[[fakt]]
+id = "limit_eur"
+klucz = "zus.wakacje_limit_przychodu"
+wartosc = "2000000"
+podstawy = [6]
+
+# Jedynka i dwójka to stałe do przesunięcia o jeden miesiąc wstecz, a nie dane o wniosku.
+[[rachunek]]
+krok = "jeden"
+dzialanie = "jeden"
+z = []
+wynik = "1"
+podstawy = [12]
+
+[[rachunek]]
+krok = "dwa"
+dzialanie = "suma"
+z = ["krok.jeden", "krok.jeden"]
+wynik = "2"
+podstawy = [12]
+
+[[rachunek]]
+krok = "minus_jeden"
+dzialanie = "roznica"
+z = ["krok.jeden", "krok.dwa"]
+wynik = "-1"
+podstawy = [12]
+
+[[rachunek]]
+krok = "poczatek_poprzedniego"
+dzialanie = "przesun:MIESIACE"
+z = ["dane.miesiac.od", "krok.minus_jeden"]
+wynik = 2026-12-01
+podstawy = [12]
+
+[[rachunek]]
+krok = "termin_od"
+dzialanie = "porownaj_dni:NIE_MNIEJSZE"
+z = ["dane.zlozono", "krok.poczatek_poprzedniego"]
+wynik = true
+podstawy = [12]
+
+[[rachunek]]
+krok = "termin_do"
+dzialanie = "porownaj_dni:MNIEJSZE"
+z = ["dane.zlozono", "dane.miesiac.od"]
+wynik = true
+podstawy = [12]
+
+# Wniosek w obu granicach: od pierwszego dnia miesiąca poprzedniego do dnia przed miesiącem zwolnienia.
+[[rachunek]]
+krok = "termin_wniosku"
+dzialanie = "ustal"
+z = ["krok.termin_od", "krok.termin_do"]
+wynik = true
+podstawy = [12]
+
+[[rachunek]]
+krok = "e_przed"
+dzialanie = "iloczyn"
+z = ["dane.podstawa_skladek", "fakt.stawka_er"]
+wynik = "1175.064960"
+podstawy = [1]
+
+[[rachunek]]
+krok = "e"
+dzialanie = "zaokraglij:GROSZ_OD_POLOWY"
+z = ["krok.e_przed"]
+wynik = "1175.06"
+podstawy = [13]
+
+[[rachunek]]
+krok = "r_przed"
+dzialanie = "iloczyn"
+z = ["dane.podstawa_skladek", "fakt.stawka_rent"]
+wynik = "481.584000"
+podstawy = [2]
+
+[[rachunek]]
+krok = "r"
+dzialanie = "zaokraglij:GROSZ_OD_POLOWY"
+z = ["krok.r_przed"]
+wynik = "481.58"
+podstawy = [13]
+
+[[rachunek]]
+krok = "c_przed"
+dzialanie = "iloczyn"
+z = ["dane.podstawa_skladek", "fakt.stawka_chor"]
+wynik = "147.485100"
+podstawy = [3]
+
+[[rachunek]]
+krok = "c"
+dzialanie = "zaokraglij:GROSZ_OD_POLOWY"
+z = ["krok.c_przed"]
+wynik = "147.49"
+podstawy = [13]
+
+[[rachunek]]
+krok = "wyp_przed"
+dzialanie = "iloczyn"
+z = ["fakt.wyp_najwyzsza", "fakt.wyp_udzial"]
+wynik = "0.016650"
+podstawy = [4]
+
+[[rachunek]]
+krok = "stopa_wyp"
+dzialanie = "zaokraglij:SETNA_PROCENTA_OD_POLOWY"
+z = ["krok.wyp_przed"]
+wynik = "0.0167"
+podstawy = [4]
+
+[[rachunek]]
+krok = "w_przed"
+dzialanie = "iloczyn"
+z = ["dane.podstawa_skladek", "krok.stopa_wyp"]
+wynik = "100.530660"
+podstawy = [4]
+
+[[rachunek]]
+krok = "w"
+dzialanie = "zaokraglij:GROSZ_OD_POLOWY"
+z = ["krok.w_przed"]
+wynik = "100.53"
+podstawy = [13]
+
+[[rachunek]]
+krok = "zwolnione_bez_chorobowej"
+dzialanie = "suma"
+z = ["krok.e", "krok.r", "krok.w"]
+wynik = "1757.17"
+podstawy = [15]
+
+# Chorobowe zwalnia się tylko przy dobrowolnym podleganiu w obu miesiącach (art. 17a ust. 3), co ustala przepis, nie arytmetyka.
+[[rachunek]]
+krok = "chorobowe_zwolnione"
+dzialanie = "ustal"
+z = ["dane.chorobowe_w_poprzednim", "dane.chorobowe_w_miesiacu_wniosku"]
+wynik = true
+podstawy = [9]
+
+[[rachunek]]
+krok = "c_zwolniona"
+dzialanie = "ustal"
+z = ["krok.chorobowe_zwolnione", "krok.c"]
+wynik = "147.49"
+podstawy = [9]
+
+[[rachunek]]
+krok = "zwolnione_skladki"
+dzialanie = "suma"
+z = ["krok.zwolnione_bez_chorobowej", "krok.c_zwolniona"]
+wynik = "1904.66"
+podstawy = [15]
+
+[[rachunek]]
+krok = "za_duzo_osob"
+dzialanie = "porownaj:WIEKSZE"
+z = ["dane.ubezpieczeni", "fakt.limit_osob"]
+wynik = false
+podstawy = [5]
+
+[[rachunek]]
+krok = "limit_przychodu_zl"
+dzialanie = "iloczyn"
+z = ["fakt.limit_eur", "dane.kurs_euro"]
+wynik = "8000000.0000"
+podstawy = [6, 14]
+
+[[rachunek]]
+krok = "przychod_najmniejszy"
+dzialanie = "mniejsza"
+z = ["dane.przychod_rok_1", "dane.przychod_rok_2"]
+wynik = "400000"
+podstawy = [6]
+
+[[rachunek]]
+krok = "przychod_w_limicie"
+dzialanie = "porownaj:NIE_WIEKSZE"
+z = ["krok.przychod_najmniejszy", "krok.limit_przychodu_zl"]
+wynik = true
+podstawy = [6]
+
+[[rachunek]]
+krok = "byly_pracodawca"
+dzialanie = "przyjmij"
+z = ["dane.dla_bylego_pracodawcy"]
+wynik = false
+podstawy = [7]
+
+[[rachunek]]
+krok = "podlegal_w_poprzednim"
+dzialanie = "przyjmij"
+z = ["dane.podlegal_w_poprzednim"]
+wynik = true
+podstawy = [8]
+
+[[rachunek]]
+krok = "skladki_nalezne"
+dzialanie = "przyjmij"
+z = ["dane.skladki_nalezne_w_miesiacu"]
+wynik = true
+podstawy = [15]
+
+[[rachunek]]
+krok = "wykorzystane"
+dzialanie = "przyjmij"
+z = ["dane.wykorzystane_w_roku"]
+wynik = false
+podstawy = [10]
+
+[[rachunek]]
+krok = "limit_pomocy_wystarcza"
+dzialanie = "porownaj:NIE_WIEKSZE"
+z = ["krok.zwolnione_skladki", "dane.de_minimis_wolne"]
+wynik = true
+podstawy = [11]
+[[pominiete]]
+pole = "przychod_rok_1"
+powod = "Odmowa albo brak rachunku zatrzymuje wniosek przed tym polem, więc nie wchodzi do rachunku."
+podstawy = []
+
+[[pominiete]]
+pole = "przychod_rok_2"
+powod = "Odmowa albo brak rachunku zatrzymuje wniosek przed tym polem, więc nie wchodzi do rachunku."
+podstawy = []
 
 [wynik]
 zwolnione_skladki = "1904.66"

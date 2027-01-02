@@ -9,6 +9,7 @@ from eliczydlo.moduly.place import usluga_platnik as platnik_usluga
 from eliczydlo.moduly.place import usluga_umowy as usluga
 from eliczydlo.moduly.place.dane_platnik import DaneWyplacajacego, PolecenieKtoWyplaca, Wyplacajacy
 from eliczydlo.moduly.place.operacje_choroba import OPERACJE_CHOROBY, OperacjaChoroby
+from eliczydlo.moduly.place.operacje_nieobecnosci import OPERACJE_NIEOBECNOSCI, OperacjaNieobecnosci
 from eliczydlo.moduly.place.operacje_ekwiwalent import OPERACJE_EKWIWALENTU, OperacjaEkwiwalentu
 from eliczydlo.moduly.place.operacje_kadry import OPERACJE_KADRY, OperacjaKadry
 from eliczydlo.moduly.place.operacje_ppk import OPERACJE_PPK, OperacjaPpk
@@ -16,6 +17,9 @@ from eliczydlo.moduly.place.operacje_zfss import OPERACJE_ZFSS
 from eliczydlo.moduly.place.operacje_terminy_zgloszen import OPERACJE_TERMINOW_ZGLOSZEN, OperacjaTerminowZgloszen
 from eliczydlo.moduly.place.operacje_kedu_zgloszenia import OPERACJE_KEDU_ZGLOSZENIA, OperacjaKedu
 from eliczydlo.moduly.place.operacje_odnotowanie import OPERACJE_ODNOTOWANIA, OperacjaOdnotowania
+from eliczydlo.moduly.place.operacje_podroz import OPERACJE_PODROZY, OperacjaPodroz
+from eliczydlo.moduly.place.operacje_zwolnienie import OPERACJE_ZWOLNIENIA, OperacjaZwolnienia
+from eliczydlo.moduly.place.operacje_pfron import OPERACJE_PFRON, OperacjaPfron
 from eliczydlo.moduly.place.dane_umowa import (
     DodajUmowe,
     InnyTytul,
@@ -175,6 +179,10 @@ type OperacjaPlace = (
     | OperacjaKedu
     | OperacjaOdnotowania
     | OperacjaChoroby
+    | OperacjaNieobecnosci
+    | OperacjaPodroz
+    | OperacjaZwolnienia
+    | OperacjaPfron
 )
 
 OPERACJE: tuple[OperacjaPlace, ...] = (
@@ -281,4 +289,8 @@ OPERACJE: tuple[OperacjaPlace, ...] = (
     *OPERACJE_KEDU_ZGLOSZENIA,
     *OPERACJE_ODNOTOWANIA,
     *OPERACJE_CHOROBY,
+    *OPERACJE_NIEOBECNOSCI,
+    *OPERACJE_PODROZY,
+    *OPERACJE_ZWOLNIENIA,
+    *OPERACJE_PFRON,
 )

@@ -178,6 +178,14 @@ PIT_41_9A = Podstawa("DU/1991/350", "art. 41 ust. 9a")
 PIT_41_12 = Podstawa("DU/1991/350", "art. 41 ust. 12")
 OP_63_1 = Podstawa("DU/1997/926", "art. 63 § 1")
 
+# Ustawa o rehabilitacji (DU/1997/776): wpłata na PFRON, jej odliczenia i obniżki.
+REH_21_1 = Podstawa("DU/1997/776", "art. 21 ust. 1")
+REH_21_2 = Podstawa("DU/1997/776", "art. 21 ust. 2")
+REH_21_3 = Podstawa("DU/1997/776", "art. 21 ust. 3")
+REH_21_5 = Podstawa("DU/1997/776", "art. 21 ust. 5")
+REH_21_8 = Podstawa("DU/1997/776", "art. 21 ust. 8")
+REH_49_1 = Podstawa("DU/1997/776", "art. 49 ust. 1")
+
 # Składka zdrowotna pracownika, zleceniobiorcy i osoby powołanej: podstawa, obniżenie do zaliczki z 2021 r.
 ZDR_79_1 = Podstawa("DU/2004/2135", "art. 79 ust. 1")
 ZDR_81_6 = Podstawa("DU/2004/2135", "art. 81 ust. 6")
@@ -232,6 +240,10 @@ KP_92_1_3 = Podstawa("DU/1974/141", "art. 92 § 1 pkt 3")
 KP_92_2 = Podstawa("DU/1974/141", "art. 92 § 2")
 KP_92_3_2 = Podstawa("DU/1974/141", "art. 92 § 3 pkt 2")
 KP_92_5 = Podstawa("DU/1974/141", "art. 92 § 5")
+# Potrącenia z wynagrodzenia: granice z art. 87 § 3 i kwota wolna od potrąceń z art. 87(1) § 1 pkt 1.
+KP_87_3_1 = Podstawa("DU/1974/141", "art. 87 § 3 pkt 1")
+KP_87_3_2 = Podstawa("DU/1974/141", "art. 87 § 3 pkt 2")
+KP_87_1_1_PKT1 = Podstawa("DU/1974/141", "art. 87(1) § 1 pkt 1")
 ZAS_4_1_1 = Podstawa("DU/1999/636", "art. 4 ust. 1 pkt 1")
 ZAS_4_1_2 = Podstawa("DU/1999/636", "art. 4 ust. 1 pkt 2")
 ZAS_4_3 = Podstawa("DU/1999/636", "art. 4 ust. 3")

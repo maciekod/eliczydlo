@@ -1,0 +1,14 @@
+pytanie = "Ile z niezapłaconych należności i zobowiązań zmienia dochód podstawy zaliczki na ten dzień?"
+dzien = "koniec_okresu"
+
+[pola]
+pozycje = "pozycje z programu złych długów, już po sprawdzeniu 90 dni i warunków"
+termin_zaliczki = "termin zaliczki po przesunięciu"
+
+[kwoty]
+zmniejszenie = "zmniejszenie dochodu o niezapłacone należności"
+zwiekszenie = "zwiększenie dochodu o niezapłacone zobowiązania"
+
+[ustalenia]
+
+[odmowy]

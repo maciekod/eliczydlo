@@ -1,0 +1,37 @@
+opis = "Krok N03-2-2, przykład 018: spadek bez podanej wartości rynkowej, więc odmowa."
+na_dzien = 2026-05-10
+brak = ["kwota_zbywcy", "wartosc_rynkowa", "wartosc_z_umowy", "przychod_czesciowy", "koszt_wytworzenia", "wlasna_praca", "wartosc_ustalona", "podstawa_wkladu", "powierzchnia_m2"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "LINIOWY"
+vat = "CZYNNY"
+
+[dane]
+sposob = "SPADEK_DAROWIZNA"
+vat_naliczony = "0"
+vat_odliczony = "0"
+koszty_zakupu = "0"
+roznice_kursowe = "0"
+montaz = "0"
+uzywany_przed_ewidencja = false
+udzial_licznik = 1
+udzial_mianownik = 1
+wspolnosc_malzenska = false
+malzonkowie_odrebnie = false
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 22g ust. 1 pkt 3"
+cytat = "wartość rynkową z dnia nabycia, chyba że umowa darowizny albo umowa o"
+
+[odmowa]
+kod = "kpir.brak_danych_wartosci"
+pole = "wartosc_rynkowa"
+z = ["dane.sposob"]
+podstawy = [1]
+
+[autor]
+sesja = "239-P3-N03-2-2"
+dzien = 2027-01-02

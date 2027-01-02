@@ -1,0 +1,121 @@
+opis = "Grudzień 2026, zadeklarowana podstawa równa najniższej 5652,00 zł jest przyjęta."
+na_dzien = 2026-12-31
+brak = ["podstawa_mzp"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+rodzaj = "PELNA"
+dni_podlegania = "31"
+dni_niezdolnosci = "0"
+zwolniony = false
+podstawa_zadeklarowana = "5652.00"
+
+[dane.miesiac]
+od = 2026-12-01
+do = 2026-12-31
+
+[[fakt]]
+id = "prognoza"
+klucz = "rdzen.prognozowane_wynagrodzenie"
+wartosc = "9420"
+podstawy = [3, 4, 5]
+
+[[fakt]]
+id = "udzial"
+klucz = "zus.pelna_podstawa_udzial"
+wartosc = "0.60"
+podstawy = [1]
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 18 ust. 8"
+cytat = "nieniższa jednak niż 60 % prognozowanego przeciętnego wynagrodzenia miesięcznego"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 18 ust. 8a"
+cytat = "zadeklarowanie przez ubezpieczonego kwoty wyższej niż obowiązująca go najniższa podstawa wymiaru składek oznacza rezygnację"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 19 ust. 10"
+cytat = "przyjętą do jej ustalenia kwotę prognozowanego przeciętnego wynagrodzenia"
+
+[[podstawa]]
+eli = "MP/2025/1206"
+jednostka = "poz. 1206"
+cytat = "w roku 2026 wynosi 282 600 zł, a przyjęta do jej ustalenia kwota prognozowanego przeciętnego wynagrodzenia wynosi 9420 zł"
+
+[[podstawa]]
+eli = "DU/2026/62"
+jednostka = "art. 24"
+cytat = "Prognozowane przeciętne miesięczne wynagrodzenie brutto w gospodarce narodowej wynosi 9 420 zł."
+
+[[pominiete]]
+pole = "rodzaj"
+powod = "Rodzaj wybiera sposób ustalenia najniższej podstawy, nie wchodzi do kwot."
+podstawy = []
+
+[[pominiete]]
+pole = "miesiac"
+powod = "Miesiąc wyznacza dni miesiąca i dzień odczytu stawek, nie wchodzi do kwot."
+podstawy = []
+
+[[pominiete]]
+pole = "dni_podlegania"
+powod = "Pełny miesiąc: liczba dni tylko potwierdza, że część miesiąca się nie stosuje."
+podstawy = []
+
+[[pominiete]]
+pole = "dni_niezdolnosci"
+powod = "Pełny miesiąc: dni niezdolności nie zmieniają najniższej podstawy."
+podstawy = []
+
+[[pominiete]]
+pole = "zwolniony"
+powod = "Miesiąc nie jest zwolniony, więc gałąź zwolnienia się nie stosuje."
+podstawy = []
+
+[[rachunek]]
+krok = "najnizsza_pelna"
+dzialanie = "iloczyn"
+z = ["fakt.prognoza", "fakt.udzial"]
+wynik = "5652.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "najnizsza_podstawa"
+dzialanie = "suma"
+z = ["krok.najnizsza_pelna"]
+wynik = "5652.00"
+podstawy = []
+
+[[rachunek]]
+krok = "za_niska"
+dzialanie = "porownaj:MNIEJSZE"
+z = ["dane.podstawa_zadeklarowana", "krok.najnizsza_podstawa"]
+wynik = false
+podstawy = [2]
+
+[[rachunek]]
+krok = "podstawa_er"
+dzialanie = "suma"
+z = ["dane.podstawa_zadeklarowana"]
+wynik = "5652.00"
+podstawy = [2]
+
+[wynik]
+podstawa_er = "5652.00"
+najnizsza_podstawa = "5652.00"
+
+[ustalenia]
+za_niska = false
+
+[autor]
+sesja = "254-P3-PrzykladyZus"
+dzien = 2027-01-02

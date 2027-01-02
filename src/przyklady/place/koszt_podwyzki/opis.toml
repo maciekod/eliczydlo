@@ -1,0 +1,20 @@
+pytanie = "O ile rośnie koszt pracodawcy po podwyżce płacy brutto w miesiącu: o ile rośnie płaca, składki płatnika, Fundusz Pracy i FS oraz FGŚP, a kiedy program odmawia, bo nowa płaca jest niższa albo stawek funduszy na ten rok nie ma?"
+dzien = "dzien_zdarzenia"
+
+[pola]
+stare = "płaca brutto przed podwyżką w miesiącu"
+nowe = "płaca brutto po podwyżce w tym samym miesiącu"
+stopa_wypadkowa = "stopa wypadkowa płatnika jako ułamek, z odczytu ZUS"
+dni_miesiaca = "liczba dni w miesiącu, za który płaca jest należna"
+
+[kwoty]
+koszt_podwyzki = "o ile rośnie koszt pracodawcy: koszt po podwyżce minus koszt przed podwyżką"
+wzrost_placy = "o ile rośnie płaca brutto"
+koszt_nowy = "koszt pracodawcy po podwyżce: płaca, składki płatnika, Fundusz Pracy i FS, FGŚP"
+
+[ustalenia]
+zalozenia = "założenia obliczenia, zawsze te same"
+
+[odmowy]
+"place.podwyzka_nizsza" = "Nowa płaca jest niższa od obecnej"
+"przepisy.brak_wartosci" = "Stawki Funduszu Pracy, FS albo FGŚP na ten rok nie są ogłoszone"

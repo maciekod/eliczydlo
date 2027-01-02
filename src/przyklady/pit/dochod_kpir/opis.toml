@@ -1,0 +1,19 @@
+pytanie = "Jaki dochód z księgi przypada na podatnika po różnicy remanentu i udziale?"
+dzien = "koniec_okresu"
+
+[pola]
+przychod = "przychód firmy z okresu"
+koszty = "koszty firmy z okresu"
+roznica_remanentu = "spis końcowy minus początkowy, zero bez spisu końcowego"
+udzial_licznik = "licznik udziału wspólnika, dla JDG 1"
+udzial_mianownik = "mianownik udziału wspólnika, dla JDG 1"
+
+[kwoty]
+przychod_udzialu = "przychód przypadający na podatnika"
+koszty_udzialu = "koszty przypadające na podatnika"
+dochod = "dochód"
+
+[ustalenia]
+
+[odmowy]
+"pit.ryczalt_bez_kosztow" = "ewidencja ryczałtu nie ustala dochodu ani kosztów"

@@ -1,0 +1,64 @@
+opis = "Składki spółki z o.o. od wypłaty w maju zapłacone 16.06.2027, dzień po terminie 15.06: koszt przypada na dzień zapłaty."
+na_dzien = 2027-05-31
+
+[cechy]
+forma = "SPOLKA_ZOO"
+ksiega = "KSIEGI_RACHUNKOWE"
+opodatkowanie = "CIT"
+vat = "CZYNNY"
+
+[dane]
+rodzaj = "SKLADKI_PLATNIKA_PRACOWNIK"
+kwota = "6000"
+termin = 2027-06-15
+zaplacono = 2027-06-16
+brak = ["dzien_dowodu"]
+
+[[pominiete]]
+pole = "rodzaj"
+powod = "Rodzaj wybiera termin składek płatnika i ustalenie dnia kosztu."
+podstawy = [1]
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 16 ust. 1 pkt 57a"
+cytat = "nieopłaconych do Zakładu Ubezpieczeń Społecznych składek, z zastrzeżeniem pkt 40 oraz art. 15 ust. 4h"
+
+[[rachunek]]
+krok = "w_terminie"
+dzialanie = "porownaj_dni:NIE_WIEKSZE"
+z = ["dane.zaplacono", "dane.termin"]
+wynik = false
+podstawy = [1]
+
+[[rachunek]]
+krok = "dzien_kosztu"
+dzialanie = "przyjmij"
+z = ["dane.zaplacono"]
+wynik = 2027-06-16
+podstawy = [1]
+
+[[rachunek]]
+krok = "koszt"
+dzialanie = "suma"
+z = ["dane.kwota"]
+wynik = "6000"
+podstawy = [1]
+
+[[rachunek]]
+krok = "poza_kosztami"
+dzialanie = "zero"
+z = []
+wynik = "0"
+podstawy = [1]
+
+[wynik]
+koszt = "6000"
+poza_kosztami = "0"
+
+[ustalenia]
+dzien_kosztu = 2027-06-16
+
+[autor]
+sesja = "255-P3-PrzykladyPlace"
+dzien = 2027-01-02

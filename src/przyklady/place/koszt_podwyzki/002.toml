@@ -1,0 +1,120 @@
+opis = "Podwyżka z 4800 na 4806 zł: nowa płaca przekracza próg Funduszu Pracy 4806 zł, więc pojawia się składka FP i FS; koszt rośnie o 124,84 zł."
+na_dzien = 2026-12-15
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+stare = "4800"
+nowe = "4806"
+stopa_wypadkowa = "0.0167"
+dni_miesiaca = "31"
+
+# Przy 4800 składki płatnika: 468,48 + 312,00 + 80,16 + 0 = 860,64. Poniżej progu 4806 zł nie ma FP i FS. FGŚP 0,1 % = 4,80.
+# Przy 4806: 469,07 + 312,39 + 80,26 = 861,72. FP i FS 2,45 % z 4806 = 117,75 (próg przekroczony). FGŚP 0,1 % = 4,81.
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 22 ust. 1 pkt 1"
+cytat = "19,52% podstawy wymiaru – na ubezpieczenie emerytalne, z zastrzeżeniem ust. 3 i 4;"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 22 ust. 1 pkt 2"
+cytat = "8,00% podstawy wymiaru – na ubezpieczenia rentowe;"
+
+[[podstawa]]
+eli = "DU/2026/62"
+jednostka = "art. 27"
+cytat = "wynosi 0,10 % podstawy wymiaru składek na ubezpieczenia emerytalne i rentowe"
+
+[[rachunek]]
+krok = "nizsza_placa"
+dzialanie = "porownaj:MNIEJSZE"
+z = ["nowe", "stare"]
+wynik = false
+podstawy = []
+
+[[rachunek]]
+krok = "stare.skladki_platnika"
+dzialanie = "z_obliczenia"
+z = ["składki płatnika przy 4800: 468,48 + 312,00 + 80,16 + 0"]
+wynik = "860.64"
+podstawy = [1, 2]
+
+[[rachunek]]
+krok = "stare.fp_fs"
+dzialanie = "z_obliczenia"
+z = ["poniżej progu 4806 zł"]
+wynik = "0.00"
+podstawy = []
+
+[[rachunek]]
+krok = "stare.fgsp"
+dzialanie = "z_obliczenia"
+z = ["FGŚP przy 4800: 0,1 % = 4,80"]
+wynik = "4.80"
+podstawy = [3]
+
+[[rachunek]]
+krok = "koszt_stary"
+dzialanie = "suma"
+z = ["stare", "stare.skladki_platnika", "stare.fp_fs", "stare.fgsp"]
+wynik = "5665.44"
+podstawy = []
+
+[[rachunek]]
+krok = "nowe.skladki_platnika"
+dzialanie = "z_obliczenia"
+z = ["składki płatnika przy 4806: 469,07 + 312,39 + 80,26 + 0"]
+wynik = "861.72"
+podstawy = [1, 2]
+
+[[rachunek]]
+krok = "nowe.fp_fs"
+dzialanie = "z_obliczenia"
+z = ["Fundusz Pracy i FS przy 4806: 2,45 % = 117,75"]
+wynik = "117.75"
+podstawy = []
+
+[[rachunek]]
+krok = "nowe.fgsp"
+dzialanie = "z_obliczenia"
+z = ["FGŚP przy 4806: 0,1 % = 4,81"]
+wynik = "4.81"
+podstawy = [3]
+
+[[rachunek]]
+krok = "koszt_nowy"
+dzialanie = "suma"
+z = ["nowe", "nowe.skladki_platnika", "nowe.fp_fs", "nowe.fgsp"]
+wynik = "5790.28"
+podstawy = []
+
+[[rachunek]]
+krok = "wzrost_placy"
+dzialanie = "roznica"
+z = ["nowe", "stare"]
+wynik = "6.00"
+podstawy = []
+
+[[rachunek]]
+krok = "koszt_podwyzki"
+dzialanie = "roznica"
+z = ["koszt_nowy", "koszt_stary"]
+wynik = "124.84"
+podstawy = []
+
+[wynik]
+koszt_podwyzki = "124.84"
+wzrost_placy = "6.00"
+koszt_nowy = "5790.28"
+
+[ustalenia]
+zalozenia = "Pełny etat, bez PPK, bez przekroczenia rocznego limitu składek i bez zwolnienia z Funduszu Pracy."
+
+[autor]
+sesja = "265-P3-N06-3-14"
+dzien = 2027-01-02

@@ -606,6 +606,12 @@ TABELE: dict[str, OpisTabeli] = {
         "ksiegi",
         klucze=(Klucz(("okres_obrotowy_id", "pozycja"), gdy=(("wycofano", "IS NULL"),)),),
     ),
+    # Dane sprawozdania wpisane ręcznie. Wiersz jest jeden na rok obrotowy, a grupy kolumn są całe albo puste.
+    "sprawozdanie_dane": OpisTabeli(
+        Klasa.KARTOTEKA,
+        "ksiegi",
+        klucze=(Klucz(("okres_obrotowy_id",)),),
+    ),
     # Wersje polityki zmienia się tylko przez okno, a dawna wersja zostaje w bazie, domknięta dniem przed zmianą.
     "polityka_rachunkowosci": OpisTabeli(Klasa.OKNO, "ksiegi", ksiegi=("handlowe",), data_okresu="od"),
     "ryczalt_przychod": OpisTabeli(
