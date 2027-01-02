@@ -1,0 +1,86 @@
+opis = "Firma zwolniona z VAT, zarejestrowana do VAT UE: art. 100 mówi o zarejestrowanych, więc usługa 300,00 trafia do informacji."
+na_dzien = 2026-02-28
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "ZWOLNIONY"
+
+[dane]
+grupa = "USLUGA"
+zarejestrowany_ue = true
+numer_wazny = true
+do_vat_ue = false
+zwolniona_lub_zero = false
+rozlicza_nabywca = true
+trojstronna = false
+kwoty = ["300.00"]
+
+[[podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 100 ust. 1 pkt 4"
+cytat = "usługach, do których stosuje się art. 28b"
+
+[[podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 100 ust. 10"
+cytat = "Na potrzeby ust. 1 pkt 4 zobowiązanym do zapłaty podatku od wartości dodanej na terytorium państwa"
+
+[[rachunek]]
+krok = "wykazac"
+dzialanie = "ustal"
+z = ["dane.zarejestrowany_ue", "dane.numer_wazny", "dane.grupa", "dane.zwolniona_lub_zero", "dane.rozlicza_nabywca"]
+wynik = true
+podstawy = [1, 2]
+
+[[rachunek]]
+krok = "suma"
+dzialanie = "suma"
+z = ["dane.kwoty.0"]
+wynik = "300.00"
+podstawy = []
+
+[[rachunek]]
+krok = "wartosc"
+dzialanie = "zaokraglij:ZLOTY_OD_50_GR"
+z = ["krok.suma"]
+wynik = "300"
+podstawy = []
+
+[[pominiete]]
+pole = "do_vat_ue"
+powod = "Przy tym stanie faktycznym dana nie wchodzi do rachunku."
+podstawy = [1]
+
+[[pominiete]]
+pole = "trojstronna"
+powod = "Przy tym stanie faktycznym dana nie wchodzi do rachunku."
+podstawy = [1]
+
+[wynik]
+wartosc = "300"
+
+[ustalenia]
+wykazac = true
+
+[autor]
+sesja = "352-E51-VatUe"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B98"
+dzien = 2027-01-02
+skrot = "102aad48a4e11f99a6500187fa775f3770b3e83f0f388e10d809b5dfde6337ec"
+podstawy = ["DU/2004/535 art. 100 ust. 1 pkt 4 i ust. 8 pkt 4; art. 28b"]
+rachunek = "Usługa z rozliczeniem przez nabywcę, nabywca niezwolniony: 300.00 -> 300; wykazuje się."
+
+[sprawdzenie.wynik]
+"wartosc" = "300"
+
+[sprawdzenie.ustalenia]
+"wykazac" = true
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 100 ust. 1 pkt 4; DU/2004/535 art. 100 ust. 10. Tylko drugi rachunek podaje: DU/2004/535 art. 100 ust. 1 pkt 4 i ust. 8 pkt 4; art. 28b."

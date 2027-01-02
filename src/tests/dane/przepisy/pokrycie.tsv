@@ -148,7 +148,7 @@ K1-017	N05-faktury-ksef-bank	E	faktury	czeka		los w pliku paczki: regula; krok N
 K1-018	N05-faktury-ksef-bank	E	faktury	czeka		los w pliku paczki: regula; krok N05-1-11; od 1.01.2028
 K1-019	N05-faktury-ksef-bank	D	faktury	fakt	faktury.kara_od_podatku	od 1.01.2028
 K1-020	N05-faktury-ksef-bank	D	faktury	fakt	faktury.kara_od_naleznosci	od 1.01.2028
-K1-021	N05-faktury-ksef-bank	E	faktury	fakt	faktury.zaplata_kary	od 1.01.2028, bez przesunięcia
+K1-021	N05-faktury-ksef-bank	E	faktury	fakt	faktury.zaplata_kary	od 1.01.2028, z dnia wolnego na roboczy (art. 12 § 5 Ordynacji)
 K1-022	N05-faktury-ksef-bank	G	faktury	czeka		los w pliku paczki: regula; krok N05-1-11; ustalenie bez_postepowania_karnego, działa od 1.02.2026
 K1-023	N05-faktury-ksef-bank	D		poza		przepisy o postępowaniu urzędu nie zmieniają żadnego wyniku programu
 K1-024	N05-faktury-ksef-bank	E	faktury	fakt	faktury.uwierz_wezel	od 14.02.2026
@@ -420,7 +420,7 @@ P1a-003	N01-pit	F	pit	fakt	pit.wybor_formy	brak uzasadnienia w pliku losów
 P1a-004	N01-pit	J	pit	fakt	pit.wybor_formy_grudzien	brak uzasadnienia w pliku losów
 P1a-005	N01-pit	F	pit	regula	pit.forma_opodatkowania	los w pliku paczki: regula; krok N01-1-8; brak uzasadnienia w pliku losów
 P1a-006	N01-pit	F	pit	regula	pit.forma_opodatkowania	los w pliku paczki: regula; krok N01-1-8; brak uzasadnienia w pliku losów
-P1a-007	N01-pit	B	pit	opis	pit.forma_oswiadczenie	los w pliku paczki: regula; krok N01-1-8; droga przez CEIDG w tekście co_dalej, program nie wysyła
+P1a-007	N01-pit	B	pit	czeka		los w pliku paczki: regula; krok N01-1-8; klucz 'forma_opodatkowania' odrzucony, nie ma modułu z listy; droga przez CEIDG w tekście co_dalej, program nie wysyła
 P1a-008	N01-pit	F	pit	regula	pit.forma_opodatkowania	los w pliku paczki: regula; krok N01-1-8; pytanie na fakturze zadaje N05-2-9, krok czyta oświadczenie pit.utrata_liniowego
 P1a-009	N01-pit	G	pit	regula	pit.forma_opodatkowania	los w pliku paczki: regula; krok N01-1-8; przeliczenie zaliczek w N01-1-11b, zaległości i odsetki w N01-1-12
 P1a-010	N01-pit	G	pit	regula	pit.forma_opodatkowania	los w pliku paczki: regula; krok N01-1-8; brak uzasadnienia w pliku losów
@@ -777,7 +777,7 @@ P3-022	N02-ryczalt-ulgi	E	ryczalt	fakt	ryczalt.zwolnienia_art10	22 kody do 31.10
 P3-023	N02-ryczalt-ulgi	E	rdzen	fakt	rdzen.limit_przychodow_zwolnionych	poza paczką; regułę pit.zwolnienie_przychodow daje N01-4-11
 P3-024	N02-ryczalt-ulgi	E	ryczalt	czeka		los w pliku paczki: regula; krok N02-1-8; ogolne_od; dalej skala, art. 4 ust. 1 pkt 8
 P3-025	N02-ryczalt-ulgi	E	ryczalt	czeka		los w pliku paczki: regula; krok N02-1-8; ogolne_od dzieli rok, dochód liczy pit
-P3-026	N02-ryczalt-ulgi	E	ryczalt	czeka		los w pliku paczki: regula; krok N02-1-8; przyczyna SPRZEDAZ_PRODUKTOW
+P3-026	N02-ryczalt-ulgi	E	ryczalt	czeka		los w pliku paczki: regula; krok N02-1-8; przyczyna NIESPELNIENIE_WARUNKOW_SPRZEDAZY
 P3-027	N02-ryczalt-ulgi	E	ryczalt	fakt	ryczalt.stawka_1	od 2027 podstawa pkt 1 lit. a
 P3-028	N02-ryczalt-ulgi	E	ryczalt	czeka		los w pliku paczki: regula; krok N02-1-3; lista w tabeli ryczalt.wolne_zawody, warunek w kodzie
 P3-029	N02-ryczalt-ulgi	D	ryczalt	fakt	ryczalt.stawka_1b	opis za szeroki: 17 % dotyczy własności intelektualnej, także w najmie prywatnym, Z:197

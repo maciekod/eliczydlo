@@ -1,6 +1,6 @@
-opis = "Firma zwolniona z VAT w roku 2025; proporcja dotyczy tylko czynnego podatnika, więc nie ma wyniku."
+opis = "Firma zwolniona z VAT, dzień 31.12.2025 przed początkiem reguły proporcji: odmowa przepisy.brak_reguly."
 na_dzien = 2025-12-31
-brak = ["rodzaj", "cel", "licznik", "mianownik", "niereprezentatywna", "uproszczenie", "szacunkowa", "nieodliczony_rok", "pierwsze_zastosowanie", "przeslanie_jpk"]
+brak = ["szacunkowa", "nieodliczony_rok", "pierwsze_zastosowanie", "przeslanie_jpk"]
 
 [cechy]
 forma = "JDG"
@@ -9,17 +9,62 @@ opodatkowanie = "SKALA"
 vat = "ZWOLNIONY"
 
 [dane]
-
-[[podstawa]]
-eli = "DU/2004/535"
-jednostka = "art. 88 ust. 4"
-cytat = "nie stosuje się również do podatników, którzy nie są zarejestrowani jako podatnicy VAT czynni"
+rodzaj = "SPRZEDAZ"
+cel = "WSTEPNA"
+licznik = "72001.00"
+mianownik = "100000.00"
+niereprezentatywna = false
+uproszczenie = false
 
 [odmowa]
-kod = "vat.tylko_czynny"
-z = []
-podstawy = [1]
+kod = "przepisy.brak_reguly"
+z = ["na_dzien"]
+podstawy = []
 
 [autor]
 sesja = "206-V2-PrzykladyVat"
 dzien = 2027-01-02
+
+[[pominiete]]
+pole = "rodzaj"
+powod = "odmowa zapada przed czytaniem danych, pole nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "cel"
+powod = "odmowa zapada przed czytaniem danych, pole nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "licznik"
+powod = "odmowa zapada przed czytaniem danych, pole nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "mianownik"
+powod = "odmowa zapada przed czytaniem danych, pole nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "niereprezentatywna"
+powod = "odmowa zapada przed czytaniem danych, pole nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "uproszczenie"
+powod = "odmowa zapada przed czytaniem danych, pole nie wchodzi do rachunku"
+podstawy = []
+
+[sprawdzenie]
+sesja = "B97"
+dzien = 2027-01-02
+skrot = "c63bfb8d9f458421d0e4d9188f99f6269e2764e45a2e59c5f193adedebebb3f8"
+podstawy = ["DU/2004/535 art. 90 ust. 3-4"]
+rachunek = "Dzien 2025-12-31 przed pierwszym dniem reguly (1.01.2026): brak wyniku."
+
+[sprawdzenie.odmowa]
+kod = "przepisy.brak_reguly"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2004/535 art. 90 ust. 3-4."

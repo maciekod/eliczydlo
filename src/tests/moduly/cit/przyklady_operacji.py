@@ -115,7 +115,7 @@ PRZYKLADY: tuple[PrzykladOperacji, ...] = (
         opis="W roku nie ma transakcji do dokumentacji: lista jest pusta, a strona pokazuje zdanie stanu pustego.",
         przygotuj=_bez_stanu,
         teksty=(("od", "2026-01-01"), ("do", "2026-12-31")),
-        wynik=ListaTransakcjiTp(wiersze=()),
+        wynik=ListaTransakcjiTp(wiersze=(), uwagi=()),
     ),
     PrzykladOperacji(
         klucz="cit.transakcja_tp_dodaj",
@@ -136,6 +136,7 @@ PRZYKLADY: tuple[PrzykladOperacji, ...] = (
         ),
         wynik=TransakcjaTp(
             id=1,
+            nazwa="Usługa doradcza",
             rodzaj=RodzajTransakcji.USLUGOWA,
             strona=StronaTransakcji.KOSZTOWA,
             wartosc=Decimal("1200.00"),
@@ -164,12 +165,32 @@ PRZYKLADY: tuple[PrzykladOperacji, ...] = (
         kod_odmowy="cit.tp_wartosc",
     ),
     PrzykladOperacji(
+        klucz="cit.transakcja_tp_dodaj",
+        opis="Zwolnienie bez podstawy: transakcja jest zwolniona, ale nie wpisano przepisu, więc odmowa i nic nie zapisane.",
+        przygotuj=_bez_stanu,
+        teksty=(
+            ("od", "2026-01-01"),
+            ("do", "2026-12-31"),
+            ("nazwa", "Usługa doradcza"),
+            ("rodzaj", "USLUGOWA"),
+            ("strona", "KOSZTOWA"),
+            ("kwota", "1200.00"),
+            ("waluta", "PLN"),
+            ("dzien_operacji", "2026-06-15"),
+            ("powiazany", "nie"),
+            ("zwolnienie", "tak"),
+        ),
+        wynik=None,
+        kod_odmowy="cit.tp_podstawa_brak",
+    ),
+    PrzykladOperacji(
         klucz="cit.transakcja_tp_cofnij",
         opis="Cofnięcie transakcji numer 1: wpis wraca z dziennika, a zapis zostaje w dzienniku.",
         przygotuj=_transakcja_do_cofniecia,
         teksty=(("id", "1"), ("powod", "Pomyłka przy wpisie.")),
         wynik=TransakcjaTp(
             id=1,
+            nazwa="Usługa doradcza",
             rodzaj=RodzajTransakcji.USLUGOWA,
             strona=StronaTransakcji.KOSZTOWA,
             wartosc=Decimal("1200.00"),
@@ -285,7 +306,7 @@ PRZYKLADY: tuple[PrzykladOperacji, ...] = (
         opis="Odpowiedzi o roku, który nie ma okresu obrotowego w księgach: zapis odmawia, bo roku podatkowego nie ma.",
         przygotuj=_bez_stanu,
         teksty=(
-            ("rok", "2025-06-30"),
+            ("rok", "2026-06-30"),
             ("rodzaj_roku", "ZWYKLY"),
             ("rodzaj_podatnika", "ZWYKLY"),
             ("dzien_rozpoczecia", "2026-01-01"),

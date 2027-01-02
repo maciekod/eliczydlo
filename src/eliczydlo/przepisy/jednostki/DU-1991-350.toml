@@ -1128,6 +1128,16 @@ sha256 = "5aabd8fb514a2cda70bb1d2f0dc32c5d2b9c928963a1af6d9c1da700f63e2a48"
 tresc = "9b. Przepis ust. 9 pkt 3 stosuje się do przychodów uzyskiwanych z tytułu:\n1) działalności twórczej w zakresie architektury, architektury wnętrz, architektury krajobrazu, inżynierii budowlanej, urbanistyki, literatury, sztuk plastycznych, wzornictwa przemysłowego, muzyki, fotografiki, twórczości audialnej i audiowizualnej, programów komputerowych, gier komputerowych, teatru, kostiumografii, scenografii, reżyserii, choreografii, lutnictwa artystycznego, sztuki ludowej oraz dziennikarstwa;\n2) działalności artystycznej w dziedzinie sztuki aktorskiej, estradowej, tanecznej i cyrkowej oraz w dziedzinie dyrygentury, wokalistyki i instrumentalistyki;\n3) produkcji audialnej i audiowizualnej;\n4) działalności publicystycznej;\n5) działalności muzealniczej w dziedzinie wystawienniczej, naukowej, popularyzatorskiej, edukacyjnej oraz wydawniczej;\n6) działalności konserwatorskiej;\n7) prawa zależnego, o którym mowa w art. 2 ust. 2 ustawy z dnia 4 lutego 1994 r. o prawie autorskim i prawach pokrewnych (Dz. U. z 2025 r. poz. 24), do opracowania cudzego utworu w postaci tłumaczenia;\n8) działalności badawczo-rozwojowej, naukowej, naukowo-dydaktycznej, badawczej, badawczo-dydaktycznej oraz prowadzonej w uczelni działalności dydaktycznej."
 
 [[jednostka]]
+jednostka = "art. 22c pkt 1"
+
+[[jednostka.wersja]]
+od = 2024-02-06
+eli_tekstu = "DU/2024/226"
+stan_prawny = 2024-02-06
+sha256 = "c5ea82243d45d178d249fa503e466f7d2f5212f52d936937780347ea86e9b295"
+tresc = "1)   grunty i prawa wieczystego użytkowania gruntów,"
+
+[[jednostka]]
 jednostka = "art. 22d ust. 1"
 
 [[jednostka.wersja]]
@@ -1474,6 +1484,16 @@ sha256 = "30314bf36613fe59cb6195ed7cdf6385dcca8c0cfad9d0f0f59233c1a6b6f620"
 tresc = "23) kosztów reprezentacji, w szczególności poniesionych na usługi gastronomiczne, zakup żywności oraz napojów, w tym\nalkoholowych;"
 
 [[jednostka]]
+jednostka = "art. 23 ust. 1 pkt 31"
+
+[[jednostka.wersja]]
+od = 2024-02-06
+eli_tekstu = "DU/2024/226"
+stan_prawny = 2024-02-06
+sha256 = "c804e90d1da281745e15e9756de85489268a7f2bab2b7a31729ebf0b8a76f084"
+tresc = "31) kosztów uzyskania przychodów ze źródeł przychodów znajdujących się na obszarze Rzeczypospolitej Polskiej lub za\ngranicą, jeżeli dochody z tych źródeł w ogóle nie podlegają opodatkowaniu albo są zwolnione od podatku dochodowego;"
+
+[[jednostka]]
 jednostka = "art. 23 ust. 1 pkt 33"
 
 [[jednostka.wersja]]
@@ -1600,6 +1620,32 @@ eli_tekstu = "DU/2026/592"
 stan_prawny = 2026-04-01
 sha256 = "78f464f62f126033ff6cb6fce2095010c15b28a4d5fb26bbf1878f167d25bcc6"
 tresc = "47) składek na ubezpieczenie samochodu osobowego, innego niż określony w pkt 46, w wysokości przekraczającej ich część ustaloną w takiej proporcji, w jakiej kwota 150 000 zł pozostaje do wartości samochodu przyjętej dla celów ubezpieczenia;"
+
+[[jednostka]]
+jednostka = "art. 23 ust. 10"
+
+[[jednostka.wersja]]
+od = 2024-02-06
+do = 2025-01-08
+eli_tekstu = "DU/2024/226"
+stan_prawny = 2024-02-06
+sha256 = "3afb125d287a71ee468fcdb381807390f1bc3446f7af6882f597cc57a98188e1"
+tresc = "10. Przepisu ust. 1 pkt 31 nie stosuje się do kosztów uzyskania przychodów poniesionych w celu uzyskania przychodów\nzwolnionych na podstawie art. 21 ust. 1 pkt 152–154."
+
+[[jednostka.wersja]]
+od = 2025-01-09
+do = 2026-03-31
+eli_tekstu = "DU/2025/163"
+stan_prawny = 2025-01-09
+sha256 = "c5cf860145c0c140b0af0f77e2a29895bca63a5dc112a00ba7a8cc0eb4a72052"
+tresc = "10. Przepisu ust. 1 pkt 31 nie stosuje się do kosztów uzyskania przychodów poniesionych w celu uzyskania przychodów\nzwolnionych na podstawie art. 21 ust. 1 pkt 152–154.\nDziennik Ustaw                                             – 91 –                                                 Poz. 163"
+
+[[jednostka.wersja]]
+od = 2026-04-01
+eli_tekstu = "DU/2026/592"
+stan_prawny = 2026-04-01
+sha256 = "2eb46dc5c71b0fa0f0e27eb8c793b2aeaf28b91f618c60e68c5f64fdb01bbf92"
+tresc = "10. Przepisu ust. 1 pkt 31 nie stosuje się do kosztów uzyskania przychodów poniesionych w celu uzyskania przychodów zwolnionych na podstawie art. 21 ust. 1 pkt 152–154."
 
 [[jednostka]]
 jednostka = "art. 23 ust. 1 pkt 55a"
@@ -2144,6 +2190,158 @@ sha256 = "2b45a0c1149c533074320a55f6c2407c23ff2af42e27e3ebd5fe55030335d42b"
 tresc = "10. Zasady ustalania różnic kursowych określone w ust. 1–9 stosują podatnicy prowadzący działalność gospodarczą\nlub działy specjalne produkcji rolnej."
 
 [[jednostka]]
+jednostka = "art. 24c ust. 2"
+
+[[jednostka.wersja]]
+od = 2024-02-06
+do = 2025-01-08
+eli_tekstu = "DU/2024/226"
+stan_prawny = 2024-02-06
+sha256 = "c852a80a612ef2447c6959ab415fdf58dd30d9d0e6af6fe5ae5072916d903b8f"
+tresc = "2. Dodatnie różnice kursowe powstają, jeżeli wartość:\n1)   przychodu należnego wyrażonego w walucie obcej po przeliczeniu na złote według kursu średniego ogłaszanego przez\nNarodowy Bank Polski jest niższa od wartości tego przychodu w dniu jego otrzymania, przeliczonej według faktycznie\nzastosowanego kursu waluty z tego dnia;\n2)   poniesionego kosztu wyrażonego w walucie obcej po przeliczeniu na złote według kursu średniego ogłaszanego przez\nNarodowy Bank Polski jest wyższa od wartości tego kosztu w dniu zapłaty, przeliczonej według faktycznie zastosowanego kursu waluty z tego dnia;\n3)   otrzymanych lub nabytych środków lub wartości pieniężnych w walucie obcej w dniu ich wpływu jest niższa od\nwartości tych środków lub wartości pieniężnych w dniu zapłaty lub innej formy wypływu tych środków lub wartości\npieniężnych, według faktycznie zastosowanego kursu waluty z tych dni, z zastrzeżeniem pkt 4 i 5;\n4)   kredytu (pożyczki) w walucie obcej w dniu jego udzielenia jest niższa od wartości tego kredytu (pożyczki) w dniu jego\nzwrotu, przeliczonej według faktycznie zastosowanego kursu waluty z tych dni;\n5)   kredytu (pożyczki) w walucie obcej w dniu jego otrzymania jest wyższa od wartości tego kredytu (pożyczki) w dniu\njego spłaty, przeliczonej według faktycznie zastosowanego kursu waluty z tych dni."
+
+[[jednostka.wersja]]
+od = 2025-01-09
+do = 2026-03-31
+eli_tekstu = "DU/2025/163"
+stan_prawny = 2025-01-09
+sha256 = "56d8a8c422fdf7d7d14e4a82cd855a0c22c5ca80327ff0984a85eedc99e84e47"
+tresc = "2. Dodatnie różnice kursowe powstają, jeżeli wartość:\n1)    przychodu należnego wyrażonego w walucie obcej po przeliczeniu na złote według kursu średniego ogłaszanego przez\nNarodowy Bank Polski jest niższa od wartości tego przychodu w dniu jego otrzymania, przeliczonej według faktycznie\nzastosowanego kursu waluty z tego dnia;\n\n30) W tym brzmieniu obowiązuje do wejścia w życie zmiany, o której mowa w odnośniku 31.\n31) W brzmieniu ustalonym przez art. 1 pkt 39 lit. c ustawy, o której mowa w odnośniku 29; wejdzie w życie z dniem 1 stycznia 2026 r.\n32) Dodany przez art. 1 pkt 39 lit. d ustawy, o której mowa w odnośniku 29; wejdzie w życie z dniem 1 stycznia 2026 r.\nDziennik Ustaw                                             – 113 –                                                 Poz. 163\n\n2)   poniesionego kosztu wyrażonego w walucie obcej po przeliczeniu na złote według kursu średniego ogłaszanego przez\nNarodowy Bank Polski jest wyższa od wartości tego kosztu w dniu zapłaty, przeliczonej według faktycznie zastosowanego kursu waluty z tego dnia;\n3)   otrzymanych lub nabytych środków lub wartości pieniężnych w walucie obcej w dniu ich wpływu jest niższa od\nwartości tych środków lub wartości pieniężnych w dniu zapłaty lub innej formy wypływu tych środków lub wartości\npieniężnych, według faktycznie zastosowanego kursu waluty z tych dni, z zastrzeżeniem pkt 4 i 5;\n4)   kredytu (pożyczki) w walucie obcej w dniu jego udzielenia jest niższa od wartości tego kredytu (pożyczki) w dniu jego\nzwrotu, przeliczonej według faktycznie zastosowanego kursu waluty z tych dni;\n5)   kredytu (pożyczki) w walucie obcej w dniu jego otrzymania jest wyższa od wartości tego kredytu (pożyczki) w dniu\njego spłaty, przeliczonej według faktycznie zastosowanego kursu waluty z tych dni."
+
+[[jednostka.wersja]]
+od = 2026-04-01
+eli_tekstu = "DU/2026/592"
+stan_prawny = 2026-04-01
+sha256 = "28f38104b7cd39407de7945a5fc887a17bb141d14aebea21ad2b4164b564e987"
+tresc = "2. Dodatnie różnice kursowe powstają, jeżeli wartość:\n1) przychodu należnego wyrażonego w walucie obcej po przeliczeniu na złote według kursu średniego ogłaszanego przez Narodowy Bank Polski jest niższa od wartości tego przychodu w dniu jego otrzymania, przeliczonej według faktycznie zastosowanego kursu waluty z tego dnia;\n2) poniesionego kosztu wyrażonego w walucie obcej po przeliczeniu na złote według kursu średniego ogłaszanego przez Narodowy Bank Polski jest wyższa od wartości tego kosztu w dniu zapłaty, przeliczonej według faktycznie zastosowanego kursu waluty z tego dnia;\n3) otrzymanych lub nabytych środków lub wartości pieniężnych w walucie obcej w dniu ich wpływu jest niższa od wartości tych środków lub wartości pieniężnych w dniu zapłaty lub innej formy wypływu tych środków lub wartości pieniężnych, według faktycznie zastosowanego kursu waluty z tych dni, z zastrzeżeniem pkt 4 i 5;\n4) kredytu (pożyczki) w walucie obcej w dniu jego udzielenia jest niższa od wartości tego kredytu (pożyczki) w dniu jego zwrotu, przeliczonej według faktycznie zastosowanego kursu waluty z tych dni;\n5) kredytu (pożyczki) w walucie obcej w dniu jego otrzymania jest wyższa od wartości tego kredytu (pożyczki) w dniu jego spłaty, przeliczonej według faktycznie zastosowanego kursu waluty z tych dni."
+
+[[jednostka]]
+jednostka = "art. 24c ust. 2 pkt 1"
+
+[[jednostka.wersja]]
+od = 2024-02-06
+eli_tekstu = "DU/2024/226"
+stan_prawny = 2024-02-06
+sha256 = "7084752329418b4287e5f27077e892dba5e21d21cec116f6491c4c1e7237c2bd"
+tresc = "1)   przychodu należnego wyrażonego w walucie obcej po przeliczeniu na złote według kursu średniego ogłaszanego przez\nNarodowy Bank Polski jest niższa od wartości tego przychodu w dniu jego otrzymania, przeliczonej według faktycznie\nzastosowanego kursu waluty z tego dnia;"
+
+[[jednostka]]
+jednostka = "art. 24c ust. 2 pkt 2"
+
+[[jednostka.wersja]]
+od = 2024-02-06
+eli_tekstu = "DU/2024/226"
+stan_prawny = 2024-02-06
+sha256 = "1accbec4eb08765cef6774f78aac81c5facfafa3e1757db8d41a6f6c96ecbfec"
+tresc = "2)   poniesionego kosztu wyrażonego w walucie obcej po przeliczeniu na złote według kursu średniego ogłaszanego przez\nNarodowy Bank Polski jest wyższa od wartości tego kosztu w dniu zapłaty, przeliczonej według faktycznie zastosowanego kursu waluty z tego dnia;"
+
+[[jednostka]]
+jednostka = "art. 24c ust. 2 pkt 3"
+
+[[jednostka.wersja]]
+od = 2024-02-06
+eli_tekstu = "DU/2024/226"
+stan_prawny = 2024-02-06
+sha256 = "1670e25b4c6d6fcf9721b9e791c842e4d941b886cf6e3979d7b14baead14812b"
+tresc = "3)   otrzymanych lub nabytych środków lub wartości pieniężnych w walucie obcej w dniu ich wpływu jest niższa od\nwartości tych środków lub wartości pieniężnych w dniu zapłaty lub innej formy wypływu tych środków lub wartości\npieniężnych, według faktycznie zastosowanego kursu waluty z tych dni, z zastrzeżeniem pkt 4 i 5;"
+
+[[jednostka]]
+jednostka = "art. 24c ust. 2 pkt 4"
+
+[[jednostka.wersja]]
+od = 2024-02-06
+eli_tekstu = "DU/2024/226"
+stan_prawny = 2024-02-06
+sha256 = "dd687a186857b225819857b29f72ee6a093eb1c869d37516bd7dd65653ab0367"
+tresc = "4)   kredytu (pożyczki) w walucie obcej w dniu jego udzielenia jest niższa od wartości tego kredytu (pożyczki) w dniu jego\nzwrotu, przeliczonej według faktycznie zastosowanego kursu waluty z tych dni;"
+
+[[jednostka]]
+jednostka = "art. 24c ust. 2 pkt 5"
+
+[[jednostka.wersja]]
+od = 2024-02-06
+eli_tekstu = "DU/2024/226"
+stan_prawny = 2024-02-06
+sha256 = "285bf113f9b2436fc52f037a6adb63de28c1ea0366e313caa92a1167d91f8bcd"
+tresc = "5)   kredytu (pożyczki) w walucie obcej w dniu jego otrzymania jest wyższa od wartości tego kredytu (pożyczki) w dniu\njego spłaty, przeliczonej według faktycznie zastosowanego kursu waluty z tych dni."
+
+[[jednostka]]
+jednostka = "art. 24c ust. 3"
+
+[[jednostka.wersja]]
+od = 2024-02-06
+do = 2025-01-08
+eli_tekstu = "DU/2024/226"
+stan_prawny = 2024-02-06
+sha256 = "becfdb37eaca45dd005dd8f52c77571b4f7d1fc5fed88ef36162c8411ea51bdc"
+tresc = "3. Ujemne różnice kursowe powstają, jeżeli wartość:\n1)   przychodu należnego wyrażonego w walucie obcej po przeliczeniu na złote według kursu średniego ogłaszanego przez\nNarodowy Bank Polski jest wyższa od wartości tego przychodu w dniu jego otrzymania, przeliczonej według faktycznie zastosowanego kursu waluty z tego dnia;\n2)   poniesionego kosztu wyrażonego w walucie obcej po przeliczeniu na złote według kursu średniego ogłaszanego przez\nNarodowy Bank Polski jest niższa od wartości tego kosztu w dniu zapłaty, przeliczonej według faktycznie zastosowanego kursu waluty z tego dnia;\n3)   otrzymanych lub nabytych środków lub wartości pieniężnych w walucie obcej w dniu ich wpływu jest wyższa od wartości\ntych środków lub wartości pieniężnych w dniu zapłaty lub innej formy wypływu tych środków lub wartości pieniężnych, według faktycznie zastosowanego kursu waluty z tych dni, z zastrzeżeniem pkt 4 i 5;\nDziennik Ustaw                                            – 113 –                                                  Poz. 226\n\n4)   kredytu (pożyczki) w walucie obcej w dniu jego udzielenia jest wyższa od wartości tego kredytu (pożyczki) w dniu\njego zwrotu, przeliczonej według faktycznie zastosowanego kursu waluty z tych dni;\n5)   kredytu (pożyczki) w walucie obcej w dniu jego otrzymania jest niższa od wartości tego kredytu (pożyczki) w dniu\njego spłaty, przeliczonej według faktycznie zastosowanego kursu waluty z tych dni."
+
+[[jednostka.wersja]]
+od = 2025-01-09
+eli_tekstu = "DU/2025/163"
+stan_prawny = 2025-01-09
+sha256 = "12b3fcc44dd3abfe8d28bbc6dcf1b22f23c5ed790a52ba8d79ab64bb6040ffab"
+tresc = "3. Ujemne różnice kursowe powstają, jeżeli wartość:\n1)   przychodu należnego wyrażonego w walucie obcej po przeliczeniu na złote według kursu średniego ogłaszanego przez\nNarodowy Bank Polski jest wyższa od wartości tego przychodu w dniu jego otrzymania, przeliczonej według faktycznie zastosowanego kursu waluty z tego dnia;\n2)   poniesionego kosztu wyrażonego w walucie obcej po przeliczeniu na złote według kursu średniego ogłaszanego przez\nNarodowy Bank Polski jest niższa od wartości tego kosztu w dniu zapłaty, przeliczonej według faktycznie zastosowanego kursu waluty z tego dnia;\n3)   otrzymanych lub nabytych środków lub wartości pieniężnych w walucie obcej w dniu ich wpływu jest wyższa od wartości\ntych środków lub wartości pieniężnych w dniu zapłaty lub innej formy wypływu tych środków lub wartości pieniężnych, według faktycznie zastosowanego kursu waluty z tych dni, z zastrzeżeniem pkt 4 i 5;\n4)   kredytu (pożyczki) w walucie obcej w dniu jego udzielenia jest wyższa od wartości tego kredytu (pożyczki) w dniu\njego zwrotu, przeliczonej według faktycznie zastosowanego kursu waluty z tych dni;\n5)   kredytu (pożyczki) w walucie obcej w dniu jego otrzymania jest niższa od wartości tego kredytu (pożyczki) w dniu\njego spłaty, przeliczonej według faktycznie zastosowanego kursu waluty z tych dni."
+
+[[jednostka]]
+jednostka = "art. 24c ust. 3 pkt 1"
+
+[[jednostka.wersja]]
+od = 2024-02-06
+eli_tekstu = "DU/2024/226"
+stan_prawny = 2024-02-06
+sha256 = "afc5d0438a9e6197aeeccc4a18da748f7b122aac0fac0c6bbb5256f2abdb8c50"
+tresc = "1)   przychodu należnego wyrażonego w walucie obcej po przeliczeniu na złote według kursu średniego ogłaszanego przez\nNarodowy Bank Polski jest wyższa od wartości tego przychodu w dniu jego otrzymania, przeliczonej według faktycznie zastosowanego kursu waluty z tego dnia;"
+
+[[jednostka]]
+jednostka = "art. 24c ust. 3 pkt 2"
+
+[[jednostka.wersja]]
+od = 2024-02-06
+eli_tekstu = "DU/2024/226"
+stan_prawny = 2024-02-06
+sha256 = "bdacb483ea76663971acb9b7aeb6e4dabd233ae803edf5b0ff133e52d9d51eda"
+tresc = "2)   poniesionego kosztu wyrażonego w walucie obcej po przeliczeniu na złote według kursu średniego ogłaszanego przez\nNarodowy Bank Polski jest niższa od wartości tego kosztu w dniu zapłaty, przeliczonej według faktycznie zastosowanego kursu waluty z tego dnia;"
+
+[[jednostka]]
+jednostka = "art. 24c ust. 3 pkt 3"
+
+[[jednostka.wersja]]
+od = 2024-02-06
+do = 2025-01-08
+eli_tekstu = "DU/2024/226"
+stan_prawny = 2024-02-06
+sha256 = "fc752fbe5befb5092ba71df0f7d35eed7868c0bed8253c9c4a23e580dfc63269"
+tresc = "3)   otrzymanych lub nabytych środków lub wartości pieniężnych w walucie obcej w dniu ich wpływu jest wyższa od wartości\ntych środków lub wartości pieniężnych w dniu zapłaty lub innej formy wypływu tych środków lub wartości pieniężnych, według faktycznie zastosowanego kursu waluty z tych dni, z zastrzeżeniem pkt 4 i 5;\nDziennik Ustaw                                            – 113 –                                                  Poz. 226"
+
+[[jednostka.wersja]]
+od = 2025-01-09
+eli_tekstu = "DU/2025/163"
+stan_prawny = 2025-01-09
+sha256 = "26a6b5ec251c0d439d7bcb0ef17c97e25d85532b29b4a4122c8f70a8b2117246"
+tresc = "3)   otrzymanych lub nabytych środków lub wartości pieniężnych w walucie obcej w dniu ich wpływu jest wyższa od wartości\ntych środków lub wartości pieniężnych w dniu zapłaty lub innej formy wypływu tych środków lub wartości pieniężnych, według faktycznie zastosowanego kursu waluty z tych dni, z zastrzeżeniem pkt 4 i 5;"
+
+[[jednostka]]
+jednostka = "art. 24c ust. 3 pkt 4"
+
+[[jednostka.wersja]]
+od = 2024-02-06
+eli_tekstu = "DU/2024/226"
+stan_prawny = 2024-02-06
+sha256 = "4548491a10472021f67c29fdbe6b9d0138581881c80fb3b45bbf2575f4740579"
+tresc = "4)   kredytu (pożyczki) w walucie obcej w dniu jego udzielenia jest wyższa od wartości tego kredytu (pożyczki) w dniu\njego zwrotu, przeliczonej według faktycznie zastosowanego kursu waluty z tych dni;"
+
+[[jednostka]]
+jednostka = "art. 24c ust. 3 pkt 5"
+
+[[jednostka.wersja]]
+od = 2024-02-06
+eli_tekstu = "DU/2024/226"
+stan_prawny = 2024-02-06
+sha256 = "549b2fcc1cc011161df74c41637072fdcab0b9e5844da44f36fc2d83a3ea9518"
+tresc = "5)   kredytu (pożyczki) w walucie obcej w dniu jego otrzymania jest niższa od wartości tego kredytu (pożyczki) w dniu\njego spłaty, przeliczonej według faktycznie zastosowanego kursu waluty z tych dni."
+
+[[jednostka]]
 jednostka = "art. 24c ust. 4"
 
 [[jednostka.wersja]]
@@ -2384,6 +2582,16 @@ eli_tekstu = "DU/2024/226"
 stan_prawny = 2024-02-06
 sha256 = "c119738c59751bc4ef35bcfc4d165acdcd58f343bed3f0f56cff503affcd048b"
 tresc = "6f. Odliczenia darowizn, o którym mowa w ust. 1 pkt 9, nie stosuje się w przypadku, gdy podatnik zaliczył wartość\nprzekazanej darowizny do kosztów uzyskania przychodów na podstawie art. 23 ust. 1 pkt 11."
+
+[[jednostka]]
+jednostka = "art. 26 ust. 6g"
+
+[[jednostka.wersja]]
+od = 2024-02-06
+eli_tekstu = "DU/2024/226"
+stan_prawny = 2024-02-06
+sha256 = "fc54151daf25e35e8add367359c10ecb8d453141e3e10c9b23de4a0d37abd972"
+tresc = "6g. Odliczenia, o którym mowa w ust. 1 pkt 2b i 2c, dokonuje się w zeznaniu podatkowym."
 
 [[jednostka]]
 jednostka = "art. 26 ust. 7a pkt 12"
@@ -2844,6 +3052,16 @@ sha256 = "c66350425c18be3d48859d32e87ebd2d199f65b13d98118487abcbcb19198add"
 tresc = "5a. W razie wystąpienia okoliczności, o których mowa w ust. 5, podatnik jest obowiązany w zeznaniu składanym za\nrok podatkowy, w którym wystąpiły te okoliczności, do zwiększenia podatku o kwotę zwrotu, a w razie wystąpienia nadpłaty – do jej zmniejszenia o tę kwotę."
 
 [[jednostka]]
+jednostka = "art. 26h ust. 6"
+
+[[jednostka.wersja]]
+od = 2024-02-06
+eli_tekstu = "DU/2024/226"
+stan_prawny = 2024-02-06
+sha256 = "ee76af740fe38924fe387d1d8714e25ff8915079143ca8d78cb137ccbff5da30"
+tresc = "6. Odliczenia dokonuje się w zeznaniu za rok podatkowy, w którym poniesiono wydatki."
+
+[[jednostka]]
 jednostka = "art. 26ga ust. 1"
 
 [[jednostka.wersja]]
@@ -3256,6 +3474,16 @@ eli_tekstu = "DU/2024/226"
 stan_prawny = 2024-02-06
 sha256 = "9e49238be917a870a9a3ec75dff5697684582e73924e7d8f4fc5f396af5da45e"
 tresc = "7. Odliczenia wydatków, o których mowa w:\n1)   ust. 1 pkt 1 – dokonuje się w zeznaniu składanym za rok podatkowy, w którym poniesiono te wydatki;\n2)   ust. 1 pkt 2 – dokonuje się w zeznaniu składanym po otrzymaniu zaświadczenia, o którym mowa w ust. 2 pkt 2."
+
+[[jednostka]]
+jednostka = "art. 26hd ust. 12"
+
+[[jednostka.wersja]]
+od = 2024-02-06
+eli_tekstu = "DU/2024/226"
+stan_prawny = 2024-02-06
+sha256 = "aad399e270e3b7f4b01cd5309871e434f2d073fcde502202cdb3c751fb666233"
+tresc = "12. Odliczenia dokonuje się w zeznaniu za rok podatkowy, w którym poniesiono wydatki."
 
 [[jednostka]]
 jednostka = "art. 26hb ust. 8"
@@ -3894,6 +4122,16 @@ eli_tekstu = "DU/2025/163"
 stan_prawny = 2025-01-09
 sha256 = "f3405e2612f86a84e1c1f651a0307a3aeb3797a575341482f6ec4d5fc686b5a3"
 tresc = "3)   trojga i więcej małoletnich dzieci – kwota:\na)   92,67 zł odpowiednio na pierwsze i drugie dziecko,\nb) 166,67 zł na trzecie dziecko,\nc)   225 zł na czwarte i każde kolejne dziecko."
+
+[[jednostka]]
+jednostka = "art. 27f ust. 2b"
+
+[[jednostka.wersja]]
+od = 2024-02-06
+eli_tekstu = "DU/2024/226"
+stan_prawny = 2024-02-06
+sha256 = "13477631a2974b8e4debb4ddcbb8cda906913d405a4b7194f3a4e2808bce16c3"
+tresc = "2b. Odliczenie, o którym mowa w ust. 2 pkt 2 lub 3, przysługuje podatnikowi określonemu w ust. 1, który co najmniej\nprzez jeden dzień roku podatkowego wykonywał władzę, pełnił funkcję lub sprawował opiekę, o których mowa w ust. 1,\nw stosunku do więcej niż jednego dziecka."
 
 [[jednostka]]
 jednostka = "art. 27f ust. 2e"
@@ -5386,6 +5624,16 @@ sha256 = "03ef7e962c30f695df18d1510ea640f7e2fc3d305577a10d4df664f976771619"
 tresc = "7. Podatnicy, o których mowa w art. 3 ust. 2a, jeżeli osiągnęli dochody ze źródeł przychodów położonych na terytorium\nRzeczypospolitej Polskiej bez pośrednictwa płatników lub za pośrednictwem płatników nieobowiązanych do dokonania\nrocznego obliczenia podatku lub osiągnęli dochody określone w art. 30b, i zamierzają opuścić terytorium Rzeczypospolitej\nPolskiej przed upływem terminu, o którym mowa w ust. 1, są obowiązani złożyć zeznania, o których mowa w ust. 1 i 1a, za\nrok podatkowy przed opuszczeniem terytorium Rzeczypospolitej Polskiej, z zastrzeżeniem ust. 7a."
 
 [[jednostka]]
+jednostka = "art. 45 ust. 7a"
+
+[[jednostka.wersja]]
+od = 2024-02-06
+eli_tekstu = "DU/2024/226"
+stan_prawny = 2024-02-06
+sha256 = "f805b57b18a6b9e5b5ddd6b6662f0cf641d5abac291baa8438820c1694cf4183"
+tresc = "7a. Podatnicy, o których mowa w art. 3 ust. 2a, którzy wybrali sposób opodatkowania określony w art. 6 ust. 3a albo 4g\nlub w art. 29 ust. 4, składają zeznanie podatkowe w terminie określonym w ust. 1. Do zeznania podatkowego podatnicy\ndołączają certyfikat rezydencji dokumentujący miejsce zamieszkania dla celów podatkowych."
+
+[[jednostka]]
 jednostka = "art. 45c ust. 1"
 
 [[jednostka.wersja]]
@@ -5746,6 +5994,16 @@ sha256 = "55ea1ba0da0923e516d73f26f18735a84538f4412e7a591334ad5cbdd0f40a4b"
 tresc = "3. Przepis ust. 2 nie ma zastosowania do małżonków, w stosunku do których orzeczono separację w rozumieniu odrębnych przepisów."
 
 [[jednostka]]
+jednostka = "art. 8 ust. 1a"
+
+[[jednostka.wersja]]
+od = 2024-02-06
+eli_tekstu = "DU/2024/226"
+stan_prawny = 2024-02-06
+sha256 = "e7eeaea30ad52c52c8bd183313dc47ff80275b5f32ca60de165b809f4729aa64"
+tresc = "1a. Przychodów z pozarolniczej działalności gospodarczej, o których mowa w art. 10 ust. 1 pkt 3, lub działów specjalnych\nprodukcji rolnej, o których mowa w art. 10 ust. 1 pkt 4, osiąganych przez podatników opodatkowanych na zasadach określonych w art. 30c, nie łączy się z pozostałymi przychodami ze źródeł, z których dochód podlega opodatkowaniu według\nskali, o której mowa w art. 27 ust. 1."
+
+[[jednostka]]
 jednostka = "art. 8 ust. 2"
 
 [[jednostka.wersja]]
@@ -5890,6 +6148,16 @@ eli_tekstu = "DU/2026/592"
 stan_prawny = 2026-04-01
 sha256 = "7098ff375638effaea79556cae2e13967f6a4fbaace15b3f14dd1c4082867797"
 tresc = "2. Podatnicy mogą wybrać sposób opodatkowania dochodów z pozarolniczej działalności gospodarczej na zasadach określonych w art. 30c. W tym przypadku są obowiązani do złożenia właściwemu naczelnikowi urzędu skarbowego sporządzonego na piśmie oświadczenia o wyborze tego sposobu opodatkowania do 20. dnia miesiąca następującego po miesiącu, w którym został osiągnięty pierwszy przychód z tego tytułu w roku podatkowym, albo do końca roku podatkowego, jeżeli pierwszy taki przychód został osiągnięty w grudniu tego roku podatkowego."
+
+[[jednostka]]
+jednostka = "art. 9a ust. 2a"
+
+[[jednostka.wersja]]
+od = 2024-02-06
+eli_tekstu = "DU/2024/226"
+stan_prawny = 2024-02-06
+sha256 = "9bf761e575fa9fe000a696bef704ec0ae0c61589ccedc0d65e9613f2dbc302a1"
+tresc = "2a. Podatnik może zawiadomić na piśmie o rezygnacji z opodatkowania dochodów z pozarolniczej działalności gospodarczej na zasadach określonych w art. 30c lub złożyć oświadczenie o wyborze opodatkowania w formie ryczałtu od przychodów\newidencjonowanych przed upływem terminu, o którym mowa w ust. 2."
 
 [[jednostka]]
 jednostka = "art. 9a ust. 3"

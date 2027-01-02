@@ -15,8 +15,10 @@ from eliczydlo.moduly.ryczalt.podstawy import (
     S21_6,
     S21_11_3_1,
     SPOLKA_ZOO,
+    U_6_1,
     U_6_1C,
     U_6_1E,
+    U_15_1,
 )
 from eliczydlo.silnik.firma import Ksiega, Opodatkowanie
 from eliczydlo.silnik.kwoty import Jednostka
@@ -25,7 +27,7 @@ from eliczydlo.silnik.okres import Okno
 from eliczydlo.silnik.podstawa import Podstawa
 from eliczydlo.silnik.rachunek import Rachunek, Relacja
 from eliczydlo.silnik.slad import Obliczenie
-from eliczydlo.silnik.wybor import Brak, Gdy, Stan, Wiersz, Wybor
+from eliczydlo.silnik.wybor import Brak, Gdy, Podmiot, Stan, Wiersz, Wybor
 
 # Od tej daty obowiązuje tekst ustawy o ryczałcie (DU/2024/776), na którym stoi reguła.
 OD = date(2024, 4, 11)
@@ -36,8 +38,8 @@ PODSTAWY: tuple[Podstawa, ...] = (U_6_1C, U_6_1E, PIT_14_1M)
 def zmniejszenie_przychodu(r: Rachunek, d: DaneZmniejszenia) -> Obliczenie:
     # Zerowe zmniejszenie nic nie zmienia, a ujemne dołożyłoby przychód zamiast go zmniejszyć.
     if d.zmniejszenie <= 0:
-        raise _kwota_niedodatnia("zmniejszenie")
-    _sprawdz_przychody(d)
+        raise _kwota_niedodatnia("zmniejszenie", PODSTAWY)
+    _sprawdz_przychody(d, PODSTAWY)
     zmniejszenie = r.dana("zmniejszenie", "Kwota zmniejszenia", d.zmniejszenie, Jednostka.ZL)
     przychod_punktu = r.dana("przychod_punktu", "Przychód z tej samej stawki", d.przychod_punktu, Jednostka.ZL)
     przychod_innych = r.dana(
@@ -68,6 +70,16 @@ def zmniejszenie_przychodu(r: Rachunek, d: DaneZmniejszenia) -> Obliczenie:
         )
         do_przeniesienia = r.suma("do_przeniesienia", "Przechodzi na następny okres", reszta, przepisy=PODSTAWY)
         return r.wynik(z_punktu, z_punktu_reszty, do_przeniesienia)
+    # Gdy reszta obejmuje cały przychód z innych stawek, każda z nich spada do zera i nie ma czego wybierać.
+    if r.porownaj(
+        "reszta_obejmuje_inne", "Reszta obejmuje cały przychód z innych stawek", reszta, Relacja.NIE_MNIEJSZE,
+        przychod_innych, PODSTAWY,
+    ):
+        z_punktu_reszty = r.suma("z_punktu_reszty", "Odjęte od innych stawek", przychod_innych, przepisy=PODSTAWY)
+        do_przeniesienia = r.roznica(
+            "do_przeniesienia", "Przechodzi na następny okres", reszta, z_punktu_reszty, przepisy=PODSTAWY
+        )
+        return r.wynik(z_punktu, z_punktu_reszty, do_przeniesienia)
     # Przepis nie mówi, od której stawki odjąć resztę, więc bez wskazanego punktu nie liczymy po cichu.
     if d.przychod_punktu_reszty is None:
         raise Odmowa(
@@ -75,20 +87,29 @@ def zmniejszenie_przychodu(r: Rachunek, d: DaneZmniejszenia) -> Obliczenie:
             "Zmniejszenie jest większe niż przychód z tej stawki, a przepis nie wskazuje, od której stawki odjąć resztę.",
             "Wycofaj zmniejszenie i zapisz je ze wskazaną stawką dla reszty.",
             pole="przychod_punktu_reszty",
+            przepisy=PODSTAWY,
         )
     przychod_reszty = r.dana(
         "przychod_punktu_reszty", "Przychód ze wskazanej stawki", d.przychod_punktu_reszty, Jednostka.ZL
     )
-    z_punktu_reszty = r.mniejsza(
-        "z_punktu_reszty", "Odjęte od wskazanej stawki", reszta, przychod_reszty, przepisy=PODSTAWY
-    )
-    do_przeniesienia = r.roznica(
-        "do_przeniesienia", "Przechodzi na następny okres", reszta, z_punktu_reszty, przepisy=PODSTAWY
-    )
+    # Reszta przechodzi na kolejny okres dopiero wtedy, gdy zabraknie przychodu ze wszystkich stawek (art. 6 ust. 1e).
+    if not r.porownaj(
+        "stawka_pokrywa_reszte", "Wskazana stawka pokrywa resztę", reszta, Relacja.NIE_WIEKSZE, przychod_reszty,
+        PODSTAWY,
+    ):
+        raise Odmowa(
+            "ryczalt.zmniejszenie_inna_stawka",
+            "Wskazana stawka nie ma dość przychodu na resztę, a inne stawki jeszcze go mają.",
+            "Wskaż stawkę z większym przychodem.",
+            pole="przychod_punktu_reszty",
+            przepisy=PODSTAWY,
+        )
+    z_punktu_reszty = r.suma("z_punktu_reszty", "Odjęte od innych stawek", reszta, przepisy=PODSTAWY)
+    do_przeniesienia = r.zero("do_przeniesienia", "Przechodzi na następny okres", "Nie ma reszty.", PODSTAWY)
     return r.wynik(z_punktu, z_punktu_reszty, do_przeniesienia)
 
 
-def _sprawdz_przychody(d: DaneZmniejszenia) -> None:
+def _sprawdz_przychody(d: DaneZmniejszenia, przepisy: tuple[Podstawa, ...]) -> None:
     # Ujemny przychód nie ma sensu jako miejsce zmniejszenia, a odjęcie od niego dałoby wynik bez znaczenia.
     pola: list[tuple[str, Decimal]] = [
         ("przychod_punktu", d.przychod_punktu),
@@ -98,45 +119,42 @@ def _sprawdz_przychody(d: DaneZmniejszenia) -> None:
         pola.append(("przychod_punktu_reszty", d.przychod_punktu_reszty))
     for pole, wartosc in pola:
         if wartosc < 0:
-            raise _kwota_ujemna(pole)
+            raise _kwota_ujemna(pole, przepisy)
 
 
-def _kwota_niedodatnia(pole: str) -> Odmowa:
+def _kwota_niedodatnia(pole: str, przepisy: tuple[Podstawa, ...] = ()) -> Odmowa:
     return Odmowa(
         "ryczalt.kwota_niedodatnia",
         "Kwota musi być większa od zera.",
         "Popraw kwotę. Zwrot lub rabat zapisz jako zmniejszenie przychodu.",
         pole=pole,
+        przepisy=przepisy,
     )
 
 
-def _kwota_ujemna(pole: str) -> Odmowa:
-    return Odmowa("ryczalt.kwota_ujemna", "Ta kwota nie może być ujemna.", "Popraw kwotę.", pole=pole)
+def _kwota_ujemna(pole: str, przepisy: tuple[Podstawa, ...] = ()) -> Odmowa:
+    return Odmowa(
+        "ryczalt.kwota_ujemna", "Ta kwota nie może być ujemna.", "Popraw kwotę.", pole=pole, przepisy=przepisy
+    )
 
 
 ZMNIEJSZENIE_PRZYCHODU = Wybor(
     klucz="ryczalt.zmniejszenie_przychodu",
     od=OD,
+    dotyczy=(Podmiot.FIRMA, Podmiot.WSPOLNIK),
     wiersze=(
         Wiersz(gdy=Gdy(ksiega=(Ksiega.EWIDENCJA_RYCZALTU,)), regula=zmniejszenie_przychodu, okno=Okno(OD, None)),
-        Wiersz(
-            gdy=Gdy(
-                ksiega=(Ksiega.KPIR, Ksiega.KSIEGI_RACHUNKOWE),
-                opodatkowanie=(Opodatkowanie.SKALA, Opodatkowanie.LINIOWY),
-            ),
-            regula=zmniejszenie_przychodu,
-            okno=Okno(OD, None),
-        ),
         Brak(
             gdy=Gdy(
                 ksiega=(Ksiega.KPIR, Ksiega.KSIEGI_RACHUNKOWE),
-                opodatkowanie=(Opodatkowanie.U_WSPOLNIKOW,),
+                opodatkowanie=(Opodatkowanie.SKALA, Opodatkowanie.LINIOWY, Opodatkowanie.U_WSPOLNIKOW),
             ),
             stan=Stan.NIE_DOTYCZY,
             kod=INNA_KSIEGA.kod,
             komunikat=INNA_KSIEGA.komunikat,
             co_dalej=INNA_KSIEGA.co_dalej,
             okno=Okno(OD, None),
+            przepisy=(U_15_1,),
         ),
         Brak(
             gdy=Gdy(opodatkowanie=(Opodatkowanie.CIT, Opodatkowanie.CIT_ESTONSKI)),
@@ -145,6 +163,7 @@ ZMNIEJSZENIE_PRZYCHODU = Wybor(
             komunikat=SPOLKA_ZOO.komunikat,
             co_dalej=SPOLKA_ZOO.co_dalej,
             okno=Okno(OD, None),
+            przepisy=(U_6_1,),
         ),
     ),
 )

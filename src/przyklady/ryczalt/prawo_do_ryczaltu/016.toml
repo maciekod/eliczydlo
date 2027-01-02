@@ -60,3 +60,7 @@ podstawy = [1]
 [autor]
 sesja = "208-R1-PrzykladyRyczalt"
 dzien = 2027-01-02
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 6 ust. 4 pkt 1."

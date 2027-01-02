@@ -20,7 +20,7 @@ from eliczydlo.silnik.firma import Forma, Ksiega
 from eliczydlo.silnik.kwoty import Jednostka
 from eliczydlo.silnik.odmowa import Odmowa
 from eliczydlo.silnik.okres import Okno
-from eliczydlo.silnik.podstawa import Podstawa, Termin
+from eliczydlo.silnik.podstawa import Podstawa
 from eliczydlo.silnik.rachunek import Rachunek, Relacja
 from eliczydlo.silnik.slad import Kwota, Obliczenie
 from eliczydlo.silnik.wybor import Brak, Gdy, Podmiot, Stan, Wiersz, Wybor
@@ -74,7 +74,7 @@ def metoda_kasowa(r: Rachunek, d: DaneMetodyKasowej) -> Obliczenie:
             "Oświadczenie złożone w terminie",
             d.data_oswiadczenia,
             Relacja.NIE_WIEKSZE,
-            termin.dzien,
+            termin,
             (PIT_14C_1_3,),
         )
     wybor_zlozony = oswiadczenie_w_terminie is True or d.wybor_z_lat
@@ -129,13 +129,14 @@ METODA_KASOWA = Wybor[DaneMetodyKasowej](
     dotyczy=(Podmiot.FIRMA,),
 )
 
-def _termin_wyboru(r: Rachunek, d: DaneMetodyKasowej) -> Termin:
+
+def _termin_wyboru(r: Rachunek, d: DaneMetodyKasowej) -> date:
     # Oświadczenie za rok z rozpoczęciem działalności liczy się od tego dnia, a w grudniu do końca roku.
     if d.rozpoczecie is None:
-        return r.termin("pit.kasowa_wybor", r.dzien)
+        return r.termin("pit.kasowa_wybor", r.dzien).dzien
     if d.rozpoczecie.month == 12:
-        return r.termin("pit.kasowa_wybor_grudzien", d.rozpoczecie)
-    return r.termin("pit.kasowa_wybor_start", d.rozpoczecie)
+        return r.termin("pit.kasowa_wybor_grudzien", d.rozpoczecie).dzien
+    return r.termin("pit.kasowa_wybor_start", d.rozpoczecie).dzien
 
 
 def _przychod(r: Rachunek, d: DaneMetodyKasowej) -> Kwota:

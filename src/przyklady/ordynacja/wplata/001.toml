@@ -1,0 +1,134 @@
+opis = "Grudzień 2026 r., zaliczka liniowa płacona 20.01.2027 r. przez JDG czynną w VAT: numer z NIP 1111111111 (test samego numeru)."
+na_dzien = 2027-01-20
+brak = ["pesel"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "LINIOWY"
+vat = "CZYNNY"
+
+[dane]
+tytul = "PIT_ZALICZKA_LINIOWY"
+zaplata = 2027-01-20
+osoba_fizyczna = true
+podatnik_vat = true
+nierejestrowana_z_kasa = false
+nip = "1111111111"
+
+[dane.okres]
+od = 2026-12-01
+do = 2026-12-31
+
+[[fakt]]
+id = "symbol"
+klucz = "ordynacja.symbol_platnosci"
+wartosc = "pit_zaliczka_liniowy"
+podstawy = [1]
+
+[[fakt]]
+id = "bank"
+klucz = "ordynacja.mikrorachunek_czesci"
+wartosc = "bank"
+podstawy = [3]
+
+[[fakt]]
+id = "uzupelnienie"
+klucz = "ordynacja.mikrorachunek_czesci"
+wartosc = "uzupelnienie"
+podstawy = [3]
+
+[[fakt]]
+id = "typ"
+klucz = "ordynacja.mikrorachunek_czesci"
+wartosc = "nip"
+podstawy = [5]
+
+[[podstawa]]
+eli = "DU/2026/1510"
+jednostka = "zał. 1"
+cytat = "wynikający z obowiązku zapłaty podatku dochodowego według stawki 19 %"
+
+[[podstawa]]
+eli = "DU/1997/926"
+jednostka = "art. 61b § 1"
+cytat = "Wpłata podatków, opłat oraz niepodatkowych należności budżetowych dokonywana na rachunek urzędu skarbowego jest realizowana przy użyciu rachunku bankowego urzędu skarbowego albo identyfikującego podatnika, płatnika lub urząd skarbowy indywidualnego rachunku podatkowego (mikrorachunek podatkowy)."
+
+[[podstawa]]
+eli = "DU/1997/926"
+jednostka = "art. 61b § 2"
+cytat = "Struktura mikrorachunku podatkowego jest zgodna z formatem Numeru Rachunku Bankowego i zawiera:"
+
+[[podstawa]]
+eli = "DU/1997/926"
+jednostka = "art. 61b § 2 pkt 3"
+cytat = "numer porządkowy rachunku bankowego, w skład którego wchodzi identyfikator podatkowy podatnika lub płatnika albo kod urzędu skarbowego"
+
+[[podstawa]]
+eli = "DU/2026/537"
+jednostka = "zał. 2"
+cytat = "numer PESEL, to należy wpisać P"
+
+[[rachunek]]
+krok = "symbol"
+dzialanie = "ustal"
+z = ["dane.tytul", "dane.zaplata", "fakt.symbol"]
+wynik = "PPL"
+podstawy = [1]
+
+[[rachunek]]
+krok = "okres"
+dzialanie = "ustal"
+z = ["dane.okres.od", "dane.okres.do"]
+wynik = "26M12"
+podstawy = [2]
+
+[[rachunek]]
+krok = "typ_identyfikatora"
+dzialanie = "ustal"
+z = ["dane.osoba_fizyczna", "dane.podatnik_vat", "dane.nierejestrowana_z_kasa", "dane.nip"]
+wynik = "N"
+podstawy = [5]
+
+[[rachunek]]
+krok = "identyfikator"
+dzialanie = "ustal"
+z = ["dane.nip"]
+wynik = "1111111111"
+podstawy = [5]
+
+[[rachunek]]
+krok = "numer"
+dzialanie = "ustal"
+z = ["fakt.bank", "fakt.uzupelnienie", "fakt.typ", "krok.identyfikator"]
+wynik = "74101000712222111111111100"
+podstawy = [3, 4]
+
+[ustalenia]
+symbol = "PPL"
+okres = "26M12"
+typ_identyfikatora = "N"
+identyfikator = "1111111111"
+numer = "74101000712222111111111100"
+
+[autor]
+sesja = "349-E49-Wplaty"
+dzien = 2027-01-02
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 61b § 1; DU/1997/926 art. 61b § 2; DU/1997/926 art. 61b § 2 pkt 3; DU/2026/1510 załącznik, część II lp. 22; DU/2026/537 objaśnienie pola 09. Tylko drugi rachunek podaje: DU/1997/926 art. 61b § 1–2; DU/2026/1510 § 1 i załącznik, II poz. 22; DU/2026/537 objaśnienia pola 09 (identyfikator), 10 (typ), 11 (okres)."
+
+[sprawdzenie]
+sesja = "B161"
+dzien = 2027-01-02
+skrot = "914c502e99ecb7f761fe341ae8a25727163bd291c60d6a1b2a362e2a394e7deb"
+podstawy = ["DU/1997/926 art. 61b § 1–2", "DU/2026/1510 § 1 i załącznik, II poz. 22", "DU/2026/537 objaśnienia pola 09 (identyfikator), 10 (typ), 11 (okres)"]
+rachunek = "Tytuł PIT_ZALICZKA_LINIOWY → symbol PPL (II poz. 22); okres 2026-12-01..2026-12-31 = 26M12 (objaśn. pola 11); identyfikator NIP 1111111111, kontrola poprawna."
+
+[sprawdzenie.ustalenia]
+"symbol" = "PPL"
+"okres" = "26M12"
+"typ_identyfikatora" = "N"
+"identyfikator" = "1111111111"
+"numer" = "74101000712222111111111100"

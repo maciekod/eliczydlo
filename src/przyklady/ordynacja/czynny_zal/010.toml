@@ -1,0 +1,126 @@
+opis = "8-07: zawiadomienie przez konto e-US do organu innego niż finansowy; odmowa wskazuje pole forma, bo użytkownik zmienia sposób złożenia, a nie rodzaj organu."
+na_dzien = 2026-03-10
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "LINIOWY"
+vat = "CZYNNY"
+
+[dane]
+dzien = 2026-03-10
+czyn = "INNY"
+zlozono_korekte = false
+korekta_prawnie_skuteczna = false
+wszczeto_postepowanie = false
+ujawniono_w_postepowaniu = false
+organ_wiedzial = false
+rozpoczeto_czynnosci = false
+czynnosci_bez_podstaw = false
+ujawnia_istotne_okolicznosci = true
+forma = "KONTO_E_US"
+organ_finansowy = false
+uszczuplenie = "0"
+zaplacono_w_terminie_organu = false
+termin_organu_minal = false
+wylaczony_sprawca = false
+
+[[podstawa]]
+eli = "DU/1999/930"
+jednostka = "art. 16 § 4a"
+cytat = "Zawiadomienie do finansowego organu postępowania przygotowawczego może być złożone także za pośrednictwem konta w e-Urzędzie Skarbowym"
+
+[[pominiete]]
+pole = "dzien"
+powod = "pole nie wchodzi do rachunku w tym stanie faktycznym"
+podstawy = []
+
+[[pominiete]]
+pole = "czyn"
+powod = "pole nie wchodzi do rachunku w tym stanie faktycznym"
+podstawy = []
+
+[[pominiete]]
+pole = "zlozono_korekte"
+powod = "pole nie wchodzi do rachunku w tym stanie faktycznym"
+podstawy = []
+
+[[pominiete]]
+pole = "korekta_prawnie_skuteczna"
+powod = "pole nie wchodzi do rachunku w tym stanie faktycznym"
+podstawy = []
+
+[[pominiete]]
+pole = "wszczeto_postepowanie"
+powod = "pole nie wchodzi do rachunku w tym stanie faktycznym"
+podstawy = []
+
+[[pominiete]]
+pole = "ujawniono_w_postepowaniu"
+powod = "pole nie wchodzi do rachunku w tym stanie faktycznym"
+podstawy = []
+
+[[pominiete]]
+pole = "organ_wiedzial"
+powod = "pole nie wchodzi do rachunku w tym stanie faktycznym"
+podstawy = []
+
+[[pominiete]]
+pole = "rozpoczeto_czynnosci"
+powod = "pole nie wchodzi do rachunku w tym stanie faktycznym"
+podstawy = []
+
+[[pominiete]]
+pole = "czynnosci_bez_podstaw"
+powod = "pole nie wchodzi do rachunku w tym stanie faktycznym"
+podstawy = []
+
+[[pominiete]]
+pole = "ujawnia_istotne_okolicznosci"
+powod = "pole nie wchodzi do rachunku w tym stanie faktycznym"
+podstawy = []
+
+[[pominiete]]
+pole = "uszczuplenie"
+powod = "pole nie wchodzi do rachunku w tym stanie faktycznym"
+podstawy = []
+
+[[pominiete]]
+pole = "termin_organu_minal"
+powod = "pole nie wchodzi do rachunku w tym stanie faktycznym"
+podstawy = []
+
+[[pominiete]]
+pole = "zaplacono_w_terminie_organu"
+powod = "pole nie wchodzi do rachunku w tym stanie faktycznym"
+podstawy = []
+
+[[pominiete]]
+pole = "wylaczony_sprawca"
+powod = "pole nie wchodzi do rachunku w tym stanie faktycznym"
+podstawy = []
+
+[odmowa]
+kod = "ordynacja.zal_e_us_organ"
+pole = "forma"
+z = ["dane.forma", "dane.organ_finansowy"]
+podstawy = [1]
+
+[autor]
+sesja = "606-R5-OrdPrzyklady"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B151"
+dzien = 2027-01-02
+skrot = "fa85bf3e141ac9971cfe18bcaca6c199bff8305a39358ccb71803c47aa0a0ab1"
+podstawy = []
+rachunek = "Zawiadomienie przez konto e-US przy organie niefinansowym."
+
+[sprawdzenie.odmowa]
+kod = "ordynacja.zal_e_us_organ"
+pole = "forma"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1999/930 art. 16 § 4a."

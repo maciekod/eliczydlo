@@ -1,6 +1,11 @@
 opis = "Lipiec: narastająco 14 000, wcześniej 6 000, zwolnione 8 000 z części 9 000."
 na_dzien = 2026-07-31
 
+[[pominiete]]
+pole = "okres"
+powod = "Okres wyznacza na_dzien, a nie wchodzi do kwoty."
+podstawy = []
+
 [cechy]
 forma = "JDG"
 ksiega = "EWIDENCJA_RYCZALTU"
@@ -28,16 +33,87 @@ jednostka = "art. 21 ust. 44"
 cytat = "nie może w roku podatkowym przekroczyć kwoty 85 528 zł"
 
 [[rachunek]]
+krok = "zero"
+dzialanie = "zero"
+z = ["dane.zwolnione_narastajaco"]
+wynik = "0.00"
+podstawy = [1]
+
+[[rachunek]]
 krok = "roznica_okresu"
 dzialanie = "roznica"
 z = ["dane.zwolnione_narastajaco", "dane.zwolnione_wczesniej"]
 wynik = "8000.00"
 podstawy = []
 
+[[rachunek]]
+krok = "kwota_okresu"
+dzialanie = "wieksza"
+z = ["krok.roznica_okresu", "krok.zero"]
+wynik = "8000.00"
+podstawy = []
+
+[[rachunek]]
+krok = "suma_wag"
+dzialanie = "suma"
+z = ["dane.wagi.0"]
+wynik = "9000.00"
+podstawy = []
+
+[[rachunek]]
+krok = "zwolnione"
+dzialanie = "mniejsza"
+z = ["krok.kwota_okresu", "krok.suma_wag"]
+wynik = "8000.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "zwolnione.wagi"
+dzialanie = "suma"
+z = ["dane.wagi.0"]
+wynik = "9000.00"
+podstawy = []
+
+[[rachunek]]
+krok = "zwolnione.D_85.przed_granica"
+dzialanie = "przyjmij"
+z = ["krok.zwolnione"]
+wynik = "8000.00"
+podstawy = []
+
+[[rachunek]]
+krok = "zwolnione.D_85"
+dzialanie = "mniejsza"
+z = ["krok.zwolnione.D_85.przed_granica", "dane.wagi.0"]
+wynik = "8000.00"
+podstawy = []
+
+[[rachunek]]
+krok = "po_zwolnieniu.D_85"
+dzialanie = "roznica"
+z = ["dane.czesci.0.przychod", "krok.zwolnione.D_85"]
+wynik = "1000.00"
+podstawy = []
+
 [wynik]
-"zwolnione" = "8000.00"
 "po_zwolnieniu.D_85" = "1000.00"
+"zwolnione" = "8000.00"
 
 [autor]
 sesja = "306-E26-RyczaltC"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B93"
+dzien = 2027-01-02
+skrot = "42d36a5c93bd84942184acc9866365fce2db554284b0e5baee7cb855c75041c9"
+podstawy = ["DU/1991/350 art. 21 ust. 1 pkt 152–154 i ust. 44 (tekst DU/2026/592)"]
+rachunek = "Zwolnienie narastajaco 14000.00 − wczesniej 6000.00 = 8000.00; ograniczone suma wag 9000.00 i limitem 85 528 − 6000.00: 8000.00 zl; podzial proporcjonalnie do wag czesci."
+
+[sprawdzenie.wynik]
+"po_zwolnieniu.D_85" = "1000.00"
+"zwolnione" = "8000.00"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 21 ust. 44. Tylko drugi rachunek podaje: DU/1991/350 art. 21 ust. 1 pkt 152–154 i ust. 44 (tekst DU/2026/592)."

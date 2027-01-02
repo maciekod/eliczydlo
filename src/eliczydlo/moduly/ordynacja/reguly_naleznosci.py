@@ -24,8 +24,9 @@ from eliczydlo.silnik.wybor import Gdy, Wiersz, Wybor
 
 # Stan prawny najstarszej wersji stopy z ELI: obwieszczenie MP/2023/1123 weszło w życie 5.10.2023.
 OD_ODSETEK = date(2023, 10, 5)
-# Ordynacja w części o egzekucji obowiązuje od 9.10.2026 (DU/2026/1311).
-OD_EGZEKUCJI = date(2026, 10, 9)
+# Najstarszy przeczytany tekst ustawy egzekucyjnej (DU/2026/1311): API podaje stan prawny 31.08.2026.
+# Obwieszczenie podaje stan na 30.08.2026; przyjęto 31.08.
+OD_EGZEKUCJI = date(2026, 8, 31)
 
 _STAWKA_USTAWOWA = "ordynacja.odsetki_ustawowe_opoznienie"
 _UWAGA_STOPA = "Nie sprawdzono, czy stopa mieści się w odsetkach maksymalnych."
@@ -71,9 +72,9 @@ def koszty_egzekucji_regula(r: Rachunek, d: DaneEgzekucji) -> Obliczenie:
         przepisy_stawki = (EGZ_64_4,)
     surowa = r.iloczyn("oplata_surowa", "Opłata przed limitem", podstawa, stawka, przepisy=przepisy_stawki)
     przed_limitem = r.mniejsza("oplata_przed_limitem", "Opłata według limitu", surowa, limit)
-    oplata_egzekucyjna = r.zaokraglij(
-        "oplata_egzekucyjna", "Opłata egzekucyjna", przed_limitem, Zaokraglenie.GROSZ_OD_POLOWY, ()
-    )
+    # Ustawa o postępowaniu egzekucyjnym nie podaje zasad zaokrąglania tej opłaty, a przepis Ordynacji o zaokrąglaniu jej nie wymienia,
+    # więc kwota zostaje dokładna, także gdy ma ułamek grosza.
+    oplata_egzekucyjna = r.suma("oplata_egzekucyjna", "Opłata egzekucyjna", przed_limitem)
     oplata_manipulacyjna = r.przepis("ordynacja.egzekucja_manipulacyjna", jako="oplata_manipulacyjna")
     razem = r.suma("razem", "Razem z opłatą manipulacyjną", oplata_manipulacyjna, oplata_egzekucyjna)
     r.ustal("uwaga.wydatki", "Wydatki egzekucyjne", _UWAGA_WYDATKI, _UWAGA_WYDATKI, (EGZ_64B_1, EGZ_64_10), (razem,))

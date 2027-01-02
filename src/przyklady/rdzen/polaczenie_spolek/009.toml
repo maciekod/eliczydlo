@@ -14,6 +14,26 @@ zgromadzenie = 2027-06-10
 sprzeciw_wspolnika = false
 plan_na_stronie = false
 
+[[pominiete]]
+pole = "tryb"
+powod = "tryb wybiera ścieżkę, do rachunku nie wchodzi"
+podstawy = []
+
+[[pominiete]]
+pole = "zgromadzenie"
+powod = "odmowa zapada przed liczeniem terminów, dzień zgromadzenia nie wchodzi do odmowy"
+podstawy = []
+
+[[pominiete]]
+pole = "sprzeciw_wspolnika"
+powod = "sprzeciw wchodzi tylko do małych spółek osób fizycznych"
+podstawy = []
+
+[[pominiete]]
+pole = "plan_na_stronie"
+powod = "sposób jawności planu nie wchodzi do odmowy"
+podstawy = []
+
 [odmowa]
 kod = "rdzen.polaczenie_tylko_spolka"
 z = []
@@ -22,3 +42,13 @@ podstawy = []
 [autor]
 sesja = "133-P5-PrzykladyRdzen"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B40"
+dzien = 2027-01-02
+skrot = "5a94bb4107bdeab9935fa3adc489752c0138efb6eeac1ab752ff3072a3f10297"
+podstawy = []
+rachunek = "forma JDG: program planuje połączenie tylko spółki z o.o.; przepis nie ma zastosowania"
+
+[sprawdzenie.odmowa]
+kod = "rdzen.polaczenie_tylko_spolka"

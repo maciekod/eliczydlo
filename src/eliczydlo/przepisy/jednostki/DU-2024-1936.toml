@@ -2,6 +2,16 @@
 # Suma sha256 jest z treści w UTF-8. Zmieniona treść zapisanej wersji wchodzi tylko z kluczem.
 
 [[jednostka]]
+jednostka = "§ 2 ust. 1"
+
+[[jednostka.wersja]]
+od = 2024-12-27
+eli_tekstu = "DU/2024/1936"
+stan_prawny = 2024-12-27
+sha256 = "c7b37bdbe189329f2fa13cf419c4df62abcf273c5bc4ef8be37d3fbe0dafdcde"
+tresc = "1.\n\nRównocześnie ze stosowaniem klasyfikacji PKD 2025 w statystyce, ewidencji i dokumentacji\noraz rachunkowości, a także w urzędowych rejestrach i systemach informacyjnych administracji\npublicznej można stosować klasyfikację PKD 2007 do działalności oznaczonej zgodnie\nz tą klasyfikacją przed dniem wejścia w życie niniejszego rozporządzenia, jednak nie\ndłużej niż do dnia 31 grudnia 2026 r."
+
+[[jednostka]]
 jednostka = "§ 2 ust. 2"
 
 [[jednostka.wersja]]

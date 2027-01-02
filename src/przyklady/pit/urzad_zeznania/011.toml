@@ -1,0 +1,46 @@
+opis = "Spółka z o.o.: płaci CIT, a nie PIT, więc program nie wybiera urzędu zeznania PIT i odmawia."
+na_dzien = 2027-04-30
+brak = ["urzad_ostatni", "urzad_zagraniczny"]
+
+[cechy]
+forma = "SPOLKA_ZOO"
+ksiega = "KSIEGI_RACHUNKOWE"
+opodatkowanie = "CIT"
+vat = "CZYNNY"
+
+[dane]
+rezydencja = "POLSKA"
+urzad_w_dniu = "A"
+
+[[pominiete]]
+pole = "rezydencja"
+powod = "odmowa na wejściu, pole nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "urzad_w_dniu"
+powod = "odmowa na wejściu, pole nie wchodzi do rachunku"
+podstawy = []
+
+[odmowa]
+kod = "pit.podatnik_nie_osoba"
+z = []
+podstawy = []
+
+[autor]
+sesja = "616-616-G10-PitZaliczki"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B143"
+dzien = 2027-01-02
+skrot = "ff61b3c586ea73a959769fdcc60d304cb7f40dca55941f37f4cab76fca1ad6a6"
+podstawy = ["DU/1991/350 art. 45 ust. 1"]
+rachunek = "Spółka z o.o. płaci CIT, nie składa zeznania PIT do urzędu (odmowa z wydruku)."
+
+[sprawdzenie.odmowa]
+kod = "pit.podatnik_nie_osoba"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 45 ust. 1."

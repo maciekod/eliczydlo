@@ -1,0 +1,54 @@
+opis = "Zmiana polityki od 1 listopada 2022, dzień przed początkiem reguły ksiąg (2.11.2022): przepisu nie ma, odmowa przepisy.brak_reguly."
+na_dzien = 2022-11-01
+
+[cechy]
+forma = "SPOLKA_ZOO"
+ksiega = "KSIEGI_RACHUNKOWE"
+opodatkowanie = "CIT"
+vat = "CZYNNY"
+
+[autor]
+sesja = "323-E34-Ksiegi"
+dzien = 2027-01-02
+
+[dane]
+od = 2022-11-01
+uchwala_data = 2022-11-01
+
+[dane.rok]
+od = 2022-01-01
+do = 2022-12-31
+
+[[pominiete]]
+pole = "od"
+powod = "Dzień jest przed początkiem reguły, więc pole nie wchodzi do odmowy."
+podstawy = []
+
+[[pominiete]]
+pole = "uchwala_data"
+powod = "Dzień jest przed początkiem reguły, więc pole nie wchodzi do odmowy."
+podstawy = []
+
+[[pominiete]]
+pole = "rok"
+powod = "Dzień jest przed początkiem reguły, więc pole nie wchodzi do odmowy."
+podstawy = []
+
+[odmowa]
+kod = "przepisy.brak_reguly"
+z = ["na_dzien"]
+podstawy = []
+
+[sprawdzenie]
+sesja = "B128"
+dzien = 2027-01-02
+skrot = "07ca17780c2fe1a05064f43577faef109f9b9bdf27435a0dfcdb334f2c0f670e"
+podstawy = ["DU/1994/591 art. 8 ust. 2 (brak tekstu na 2022-11-01)"]
+rachunek = "Dzien 2022-11-01 jest przed najstarszym tekstem UoR w pakiecie (stan 2022-11-02); reguly programu brak."
+
+[sprawdzenie.odmowa]
+kod = "przepisy.brak_reguly"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1994/591 art. 8 ust. 2 (brak tekstu na 2022-11-01)."

@@ -27,34 +27,8 @@ eli = "DU/2004/535"
 jednostka = "art. 31a ust. 2"
 cytat = "W przypadku gdy podatnik wystawia fakturę przed powstaniem obowiązku podatkowego, a kwoty stosowane do określenia podstawy opodatkowania są określone na tej fakturze w walucie obcej, przeliczenia na złote dokonuje się według kursu średniego danej waluty obcej ogłoszonego przez Narodowy Bank Polski na ostatni dzień roboczy poprzedzający dzień wystawienia faktury."
 
-[[podstawa]]
-eli = "DU/2004/535"
-jednostka = "art. 31a ust. 4"
-cytat = "kwoty stosowane do określenia podstawy opodatkowania wyrażone w walucie obcej mogą być przeliczane na złote zgodnie z przepisami celnymi stosowanymi na potrzeby obliczania wartości celnej importowanych towarów."
-
 [[rachunek]]
-krok = "dochodowa"
-dzialanie = "ustal"
-z = ["dane.zasada", "dane.transakcja_w_dochodowym"]
-wynik = false
-podstawy = [1]
-
-[[rachunek]]
-krok = "celny"
-dzialanie = "ustal"
-z = ["dane.kurs_celny_wybrany"]
-wynik = false
-podstawy = [3]
-
-[[rachunek]]
-krok = "zmiana"
-dzialanie = "ustal"
-z = ["dane.zmiana", "dane.kurs_z_korekty"]
-wynik = "BRAK"
-podstawy = [1]
-
-[[rachunek]]
-krok = "przed_obowiazkiem"
+krok = "faktura_przed_obowiazkiem"
 dzialanie = "porownaj_dni:MNIEJSZE"
 z = ["dane.faktura", "dane.obowiazek"]
 wynik = false
@@ -62,15 +36,15 @@ podstawy = [2]
 
 [[rachunek]]
 krok = "dzien_odniesienia"
-dzialanie = "przyjmij"
-z = ["dane.obowiazek"]
+dzialanie = "ustal"
+z = ["dane.zasada", "dane.obowiazek", "dane.faktura", "dane.transakcja_w_dochodowym", "dane.zmiana", "dane.kurs_z_korekty", "dane.kurs_celny_wybrany"]
 wynik = 2027-03-20
 podstawy = [1]
 
 [[rachunek]]
 krok = "zasada_kursu"
 dzialanie = "ustal"
-z = ["dane.zasada"]
+z = ["dane.zasada", "dane.obowiazek", "dane.faktura", "dane.transakcja_w_dochodowym", "dane.zmiana", "dane.kurs_z_korekty", "dane.kurs_celny_wybrany"]
 wynik = "NBP"
 podstawy = [1]
 
@@ -81,3 +55,14 @@ zasada_kursu = "NBP"
 [autor]
 sesja = "317-E29-VatA"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B96"
+dzien = 2027-01-02
+skrot = "7499edcfeb735462d5086b22df6c43b2dcf762050bb8f26aab2836d6c0360873"
+podstawy = ["DU/2004/535 art. 31a ust. 1", "DU/2004/535 art. 31a ust. 2"]
+rachunek = "Faktura z 2027-03-20 nie jest przed powstaniem obowiązku z 2027-03-20, więc ust. 2 nie wchodzi; ust. 1: NBP z ostatniego dnia roboczego przed obowiązkiem, czyli 2027-03-19."
+
+[sprawdzenie.ustalenia]
+"dzien_odniesienia" = 2027-03-20
+"zasada_kursu" = "NBP"

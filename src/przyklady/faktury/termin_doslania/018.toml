@@ -1,0 +1,44 @@
+opis = "Komunikat zamieszczony 5.02.2026 przed wystawieniem faktury 6.02.2026 jest odrzucany."
+na_dzien = 2026-02-06
+brak = ["koniec_przyczyny"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+tryb = "OFFLINE24"
+kolejne = [ { zamieszczono = 2026-02-05, srodki_przekazu = false } ]
+
+[[podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 106nha pkt 1"
+cytat = "przepisy art. 106nf ust. 4, 5, 7–11 i 13 stosuje się odpowiednio"
+
+
+[odmowa]
+kod = "faktury.komunikat_przed_wystawieniem"
+pole = "kolejne.0.zamieszczono"
+z = ["dane.tryb", "dane.kolejne.0.zamieszczono", "na_dzien"]
+podstawy = [1]
+
+[autor]
+sesja = "335-E44-Faktury"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B20"
+dzien = 2027-01-02
+skrot = "8064836ed518f223d0b51368931965b6f060b3a49f3a1c904628b91cdbbe81d8"
+podstawy = ["DU/2004/535 art. 106nha pkt 1", "DU/2004/535 art. 106nda ust. 1"]
+rachunek = "Komunikat o awarii zamieszczono 2026-02-05, a faktura wystawiona 2026-02-06; art. 106nha dotyczy komunikatu po wystawieniu faktury."
+
+[sprawdzenie.odmowa]
+kod = "faktury.komunikat_przed_wystawieniem"
+pole = "kolejne.0.zamieszczono"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2004/535 art. 106nda ust. 1."

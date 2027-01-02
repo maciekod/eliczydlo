@@ -1,0 +1,43 @@
+# plan N11-2-9, wiersz 9-11, KSIEGA prowadzona programem
+opis = "Księga prowadzona programem komputerowym może być zażądana w pliku JPK."
+na_dzien = 2027-02-15
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "LINIOWY"
+vat = "CZYNNY"
+
+[dane]
+dzien = 2027-02-15
+dokument = "KSIEGA"
+prowadzone_programem = true
+
+[[podstawa]]
+eli = "DU/1997/926"
+jednostka = "art. 193a § 1"
+cytat = "W przypadku prowadzenia ksiąg podatkowych przy użyciu programów komputerowych, organ podatkowy może żądać przekazania całości lub części tych ksiąg oraz dowodów księgowych"
+
+[[rachunek]]
+krok = "moze_zadac"
+dzialanie = "ustal"
+z = ["dane.dzien", "dane.dokument", "dane.prowadzone_programem"]
+wynik = true
+podstawy = [1]
+
+[ustalenia]
+moze_zadac = true
+
+[autor]
+sesja = "325-E36-OrdD"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B68"
+dzien = 2027-01-02
+skrot = "2738737dd6f6879c46e55b64911469f6912fb59c31a34e07c966bdb96bab8672"
+podstawy = ["DU/1997/926 art. 193a § 1"]
+rachunek = "Księgi podatkowe (KPiR) prowadzone programem; KSIEGA nie jest wyłączona przez § 1a; tekst DU/2026/622, stan 2026-04-21."
+
+[sprawdzenie.ustalenia]
+"moze_zadac" = true

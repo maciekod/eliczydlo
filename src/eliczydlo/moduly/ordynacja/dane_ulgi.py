@@ -30,7 +30,7 @@ class RodzajUlgi(Enum):
 
 @dataclass(frozen=True, slots=True)
 class DaneRodzajuStawki:
-    # True dla zaległości w VAT albo w akcyzie, bo tylko one wchodzą w art. 56b.
+    # True dla zaległości w podatku od towarów i usług; tylko dla niej działa art. 56ba.
     podatek_vat: bool
     ujawnienie: Ujawnienie
     termin_deklaracji: date | None
@@ -42,8 +42,14 @@ class DaneRodzajuStawki:
     nalezna: Decimal | None
     # Dzień po terminie płatności; na ten dzień czyta się płacę minimalną.
     dzien_po_terminie: date
-    # Dodatkowe zobowiązanie z art. 112b albo 112c ustawy o VAT wyłącza art. 56b (art. 56ba).
+    # Dodatkowe zobowiązanie z ustawy o VAT wyłącza art. 56b w VAT (art. 56ba).
     sankcja_vat: bool
+    # True dla zaległości w podatku akcyzowym, która wchodzi w art. 56b; art. 56ba jej nie wyłącza.
+    podatek_akcyzowy: bool = False
+    # Dla zaległości VAT: czy zachodzą warunki z art. 108c ust. 2–4 ustawy o VAT (co najmniej 95 % naliczonego z faktur
+    # zapłaconych mechanizmem podzielonej płatności, zaległość nie przekracza dwukrotności naliczonego, brak przesłanek
+    # z ust. 3). Bez tej informacji reguła nie wybiera stawki, gdy zaległość wchodzi w art. 56b.
+    podzielona_platnosc: bool | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -69,10 +75,10 @@ class DaneUmorzenia:
     # Suma wniosków podatnika do tego organu w tym podatku w roku, z tym wnioskiem.
     kwota_w_roku: Decimal
     wezwanie: bool
-    # Organ, którego zgoda jest wymagana do udzielenia ulgi (art. 67a § 3), odmówił wyrażenia zgody (§ 5 pkt 2).
+    # Organ, którego zgoda jest wymagana do udzielenia ulgi (art. 67a), odmówił wyrażenia zgody.
     odmowa_zgody: bool
     # Termin upływa w stanie klęski żywiołowej albo wyjątkowym, w stanie epidemii albo zagrożenia epidemicznego
-    # na obszarze organu albo w 60 dniach od ich zniesienia, odwołania lub zakończenia (§ 5 pkt 3).
+    # na obszarze organu albo w 60 dniach od ich zniesienia, odwołania lub zakończenia.
     stan_nadzwyczajny: bool
     dni_zawieszenia: int
     # None znaczy, że nie ma decyzji ani postanowienia.
@@ -93,6 +99,9 @@ class PoliczStawke:
     nalezna: Decimal | None
     dzien_po_terminie: date
     sankcja_vat: bool
+    podatek_akcyzowy: bool = False
+    # Patrz `DaneRodzajuStawki.podzielona_platnosc`.
+    podzielona_platnosc: bool | None = None
 
 
 @dataclass(frozen=True, slots=True)

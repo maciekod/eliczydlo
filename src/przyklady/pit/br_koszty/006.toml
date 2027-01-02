@@ -16,6 +16,21 @@ koszty = [
   { id = "1", rodzaj = "BUDYNKI_CBR", kwota = "1000.00", czesc_br = "1", calosc = "1", zwrocono = "0.00", w_zwolnieniu = false, odliczony_inaczej = false, badania_podstawowe = false, umowa_z_uczelnia = false, w_statusie_cbr = false, udzial_licznik = "1", udzial_mianownik = "1" },
 ]
 
+[[pominiete]]
+pole = "pomoc_wykluczona"
+powod = "Odmowa przychodzi przed liczeniem limitu, więc ta dana nie wchodzi do rachunku."
+podstawy = []
+
+[[pominiete]]
+pole = "przychod_dzialalnosci"
+powod = "Odmowa przychodzi przed liczeniem limitu, więc ta dana nie wchodzi do rachunku."
+podstawy = []
+
+[[pominiete]]
+pole = "limit_cbr_zuzyty"
+powod = "Odmowa przychodzi przed liczeniem limitu, więc ta dana nie wchodzi do rachunku."
+podstawy = []
+
 [[podstawa]]
 eli = "DU/1991/350"
 jednostka = "art. 26e ust. 3a"
@@ -30,3 +45,18 @@ podstawy = [1]
 [autor]
 sesja = "95-W6-PrzykladyB"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B68"
+dzien = 2027-01-02
+skrot = "157f84f908684b93dd60c49262ac25dcafe34e56a59503421f9a6516af345c22"
+podstawy = ["DU/1991/350 art. 26e ust. 3a pkt 1"]
+rachunek = "BUDYNKI_CBR 1000 poniesione poza statusem centrum (w_statusie_cbr = false); koszt z art. 26e ust. 3a nie przysługuje; odmowa."
+
+[sprawdzenie.odmowa]
+kod = "pit.br_koszt_tylko_cbr"
+pole = "koszty.0.rodzaj"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26e ust. 3a. Tylko drugi rachunek podaje: DU/1991/350 art. 26e ust. 3a pkt 1."

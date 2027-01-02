@@ -1,0 +1,47 @@
+# plan N11-2-9, wiersz 9-11, FAKTURA_POZA_KSEF prowadzona programem
+opis = "Faktura spoza KSeF prowadzona programem może być zażądana w pliku JPK."
+na_dzien = 2027-02-15
+
+[cechy]
+forma = "JDG"
+ksiega = "EWIDENCJA_RYCZALTU"
+opodatkowanie = "RYCZALT"
+vat = "CZYNNY"
+
+[dane]
+dzien = 2027-02-15
+dokument = "FAKTURA_POZA_KSEF"
+prowadzone_programem = true
+
+[[podstawa]]
+eli = "DU/1997/926"
+jednostka = "art. 193a § 1"
+cytat = "W przypadku prowadzenia ksiąg podatkowych przy użyciu programów komputerowych, organ podatkowy może żądać przekazania całości lub części tych ksiąg oraz dowodów księgowych"
+
+[[rachunek]]
+krok = "moze_zadac"
+dzialanie = "ustal"
+z = ["dane.dzien", "dane.dokument", "dane.prowadzone_programem"]
+wynik = true
+podstawy = [1]
+
+[ustalenia]
+moze_zadac = true
+
+[autor]
+sesja = "325-E36-OrdD"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B68"
+dzien = 2027-01-02
+skrot = "183c2ab3ea2ab990834e907904128f880d94c0d74783d84d2212ea4aa5b72910"
+podstawy = ["DU/1997/926 art. 193a § 1", "DU/1997/926 art. 193a § 1a"]
+rachunek = "Faktura poza KSeF jest dowodem księgowym prowadzonym programem; § 1a pkt 1–3 jej nie wyłącza."
+
+[sprawdzenie.ustalenia]
+"moze_zadac" = true
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1997/926 art. 193a § 1a."

@@ -85,3 +85,7 @@ sposob = "art_30e"
 [autor]
 sesja = "304-E24-RyczaltA"
 dzien = 2027-01-02
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 30e."

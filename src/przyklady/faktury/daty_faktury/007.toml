@@ -1,0 +1,72 @@
+opis = "Faktura wystawiona w niedostępności KSeF 4.01.2027 jest otrzymana w dniu nadania numeru 7.01.2027."
+na_dzien = 2027-01-04
+brak = ["przeslano", "otrzymano_poza_ksef"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+sposob = "NIEDOSTEPNOSC"
+numer_nadano = 2027-01-07
+nabywca_ust4 = false
+awaria_po_wystawieniu = false
+
+[[podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 106nh ust. 4"
+cytat = "Do faktur, o których mowa w ust. 1, przepisy art. 106nda ust. 4–15 stosuje się odpowiednio."
+
+
+[[rachunek]]
+krok = "data_wystawienia"
+dzialanie = "ustal"
+z = ["dane.sposob", "na_dzien"]
+wynik = 2027-01-04
+podstawy = [1]
+
+[[rachunek]]
+krok = "otrzymana"
+dzialanie = "ustal"
+z = ["dane.sposob", "dane.numer_nadano", "dane.nabywca_ust4"]
+wynik = true
+podstawy = [1]
+
+[[rachunek]]
+krok = "data_otrzymania"
+dzialanie = "ustal"
+z = ["dane.numer_nadano"]
+wynik = 2027-01-07
+podstawy = [1]
+
+[ustalenia]
+data_wystawienia = 2027-01-04
+otrzymana = true
+data_otrzymania = 2027-01-07
+
+[[pominiete]]
+pole = "awaria_po_wystawieniu"
+powod = "w tym stanie faktycznym pole nie wchodzi do wyniku"
+podstawy = []
+
+[autor]
+sesja = "335-E44-Faktury"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B18"
+dzien = 2027-01-02
+skrot = "dc7a8578b6aec8f68054e3542cd83b8c9783f789a1952c44c0dd640ee9efede2"
+podstawy = ["DU/2004/535 art. 106nh ust. 1", "DU/2004/535 art. 106nh ust. 2", "DU/2004/535 art. 106nh ust. 4", "DU/2004/535 art. 106nf ust. 9", "DU/2004/535 art. 106nf ust. 10"]
+rachunek = "niedostepnosc: wystawiona 2027-01-04 (art. 106nh ust. 4 w zw. z art. 106nf ust. 9); nabywca bez flagi odbiera przez KSeF -> 2027-01-07 (dzien nadania numeru)"
+
+[sprawdzenie.ustalenia]
+"data_wystawienia" = 2027-01-04
+"otrzymana" = true
+"data_otrzymania" = 2027-01-07
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2004/535 art. 106nf ust. 10; DU/2004/535 art. 106nf ust. 9; DU/2004/535 art. 106nh ust. 1; DU/2004/535 art. 106nh ust. 2."

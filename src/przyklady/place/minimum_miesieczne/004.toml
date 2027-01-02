@@ -1,0 +1,115 @@
+opis = "Pracownik na pół etatu, wynagrodzenie 2403 zł w styczniu 2027 roku przy minimum 4950 zł za pełny etat: brakuje 72 zł."
+na_dzien = 2027-01-31
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+wynagrodzenie = "2403"
+wymiar_licznik = "1"
+wymiar_mianownik = "2"
+
+[[fakt]]
+id = "minimum"
+klucz = "rdzen.minimalne_wynagrodzenie"
+wartosc = "4950"
+podstawy = [1]
+
+[[podstawa]]
+eli = "DU/2026/1213"
+jednostka = "§ 1"
+cytat = "Od dnia 1 stycznia 2027 r. ustala się minimalne wynagrodzenie za pracę w wysokości 4950 zł."
+
+[[podstawa]]
+eli = "DU/2002/1679"
+jednostka = "art. 8 ust. 1"
+cytat = "Jeżeli pracownik jest zatrudniony w niepełnym miesięcznym wymiarze czasu pracy, wysokość minimalnego wynagrodzenia ustala się w kwocie proporcjonalnej do liczby godzin pracy przypadającej do przepracowania przez pracownika w danym miesiącu"
+
+[[rachunek]]
+krok = "minimalne"
+dzialanie = "przyjmij"
+z = ["fakt.minimum"]
+wynik = "4950.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "licznik"
+dzialanie = "przyjmij"
+z = ["dane.wymiar_licznik"]
+wynik = "1"
+podstawy = []
+
+[[rachunek]]
+krok = "mianownik"
+dzialanie = "przyjmij"
+z = ["dane.wymiar_mianownik"]
+wynik = "2"
+podstawy = []
+
+[[rachunek]]
+krok = "iloczyn_minimum"
+dzialanie = "iloczyn"
+z = ["krok.minimalne", "krok.licznik"]
+wynik = "4950.00"
+podstawy = []
+
+[[rachunek]]
+krok = "naleznosc"
+dzialanie = "iloraz"
+z = ["krok.iloczyn_minimum", "krok.mianownik"]
+wynik = "2475.00"
+podstawy = [2]
+
+[[rachunek]]
+krok = "wynagrodzenie"
+dzialanie = "przyjmij"
+z = ["dane.wynagrodzenie"]
+wynik = "2403.00"
+podstawy = []
+
+[[rachunek]]
+krok = "surowy"
+dzialanie = "roznica"
+z = ["krok.naleznosc", "krok.wynagrodzenie"]
+wynik = "72.00"
+podstawy = []
+
+[[rachunek]]
+krok = "zero"
+dzialanie = "roznica"
+z = ["krok.surowy", "krok.surowy"]
+wynik = "0.00"
+podstawy = []
+
+[[rachunek]]
+krok = "brakuje"
+dzialanie = "wieksza"
+z = ["krok.surowy", "krok.zero"]
+wynik = "72.00"
+podstawy = []
+
+[wynik]
+brakuje = "72.00"
+
+[ustalenia]
+
+[autor]
+sesja = "348-E48-PlaceB"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B84"
+dzien = 2027-01-02
+skrot = "ae0915517ea0663b31de4dabf6fb01be590fcb0f98039fd9f5c48a119b54a74a"
+podstawy = ["DU/2026/1213 § 1", "DU/2002/1679 art. 6 ust. 1", "DU/2002/1679 art. 8 ust. 1"]
+rachunek = "4950.00 zł × 1/2 = 2475.00 zł; wynagrodzenie 2403.00 zł; brakuje 72.00 zł"
+
+[sprawdzenie.wynik]
+"brakuje" = "72.00"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2002/1679 art. 6 ust. 1."

@@ -1,0 +1,57 @@
+opis = "Spółka z o.o. na CIT: oświadczenia o ryczałcie nie składa się dla tej formy, więc program odmawia przed wyborem terminu."
+na_dzien = 2027-01-15
+
+[cechy]
+forma = "SPOLKA_ZOO"
+ksiega = "KSIEGI_RACHUNKOWE"
+opodatkowanie = "CIT"
+vat = "ZWOLNIONY"
+
+[dane]
+rodzaj = "RYCZALT"
+pierwszy_przychod = 2027-01-15
+rozpoczyna = true
+zlozono = 2027-02-21
+
+[[pominiete]]
+pole = "rodzaj"
+powod = "Odmowa przychodzi przed wyborem terminu, więc rodzaj oświadczenia nie wchodzi do rachunku."
+podstawy = []
+
+[[pominiete]]
+pole = "pierwszy_przychod"
+powod = "Odmowa przychodzi przed wyborem terminu, więc pierwszy przychód nie wchodzi do rachunku."
+podstawy = []
+
+[[pominiete]]
+pole = "rozpoczyna"
+powod = "Odmowa przychodzi przed wyborem terminu, więc rozpoczęcie działalności nie wchodzi do rachunku."
+podstawy = []
+
+[[pominiete]]
+pole = "zlozono"
+powod = "Odmowa przychodzi przed wyborem terminu, więc data złożenia nie wchodzi do rachunku."
+podstawy = []
+
+[odmowa]
+kod = "ryczalt.spolka_zoo"
+z = []
+podstawy = []
+
+[autor]
+sesja = "618-618-G11-RyczOpis"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B115"
+dzien = 2027-01-02
+skrot = "1aa93bd6b9068c38f704af796cfc68159fab81471003c8b43321d125ddd61847"
+podstawy = ["DU/1998/930 art. 1 pkt 1"]
+rachunek = "Spółka z o.o. na CIT: oświadczenia o ryczałcie nie składa się dla tej formy."
+
+[sprawdzenie.odmowa]
+kod = "ryczalt.spolka_zoo"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 1 pkt 1."

@@ -1,0 +1,69 @@
+opis = "Spółka z o.o.: płaci CIT, a nie PIT, więc program nie liczy dochodu z wierzytelności i odmawia."
+na_dzien = 2025-01-31
+
+[cechy]
+forma = "SPOLKA_ZOO"
+ksiega = "KSIEGI_RACHUNKOWE"
+opodatkowanie = "CIT"
+vat = "CZYNNY"
+
+[dane]
+nabycie = "POJEDYNCZA"
+liczba = "1"
+cena = "1000.00"
+przychod_okresu = "1200.00"
+oplaty_i_odsetki = "50.00"
+potracone_wczesniej = "0.00"
+
+[[pominiete]]
+pole = "nabycie"
+powod = "odmowa na wejściu, pole nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "liczba"
+powod = "odmowa na wejściu, pole nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "cena"
+powod = "odmowa na wejściu, pole nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "przychod_okresu"
+powod = "odmowa na wejściu, pole nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "oplaty_i_odsetki"
+powod = "odmowa na wejściu, pole nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "potracone_wczesniej"
+powod = "odmowa na wejściu, pole nie wchodzi do rachunku"
+podstawy = []
+
+[odmowa]
+kod = "pit.podatnik_nie_osoba"
+z = []
+podstawy = []
+
+[autor]
+sesja = "616-616-G10-PitZaliczki"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B144"
+dzien = 2027-01-02
+skrot = "758b4ba0252b6fecff5beea269c66ba3a2fe0a46c94baf080a56fbd9a1ca3f8f"
+podstawy = ["DU/1991/350 art. 24e ust. 1"]
+rachunek = "spółka z o.o. opodatkowana CIT: wierzytelności PIT się tu nie liczą; brak wyniku"
+
+[sprawdzenie.odmowa]
+kod = "pit.podatnik_nie_osoba"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 24e ust. 1."

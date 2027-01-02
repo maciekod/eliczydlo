@@ -154,10 +154,10 @@ def _ekran(request: Request, id: str) -> Response:
     config = _config(request, id)
     if (przekierowanie := _przekierowanie_zagubiona(config, id)) is not None:
         return przekierowanie
-    # Wynik i zlecenie leżą w katalogu stanu okna, więc pokazuje je tylko strona lokalna
+    # Wynik i zlecenie leżą w katalogu stanu okna, więc pokazuje je tylko strona lokalna, i tylko ich firmie
     ust = ustawienia_z_zadania(request)
     if ust.stan is not None:
-        po = stan_po_zleceniu(ust.stan)
+        po = stan_po_zleceniu(ust.stan, config)
         if po.wynik is not None:
             return _strona(request, 200, _ekran_wyniku(id, po.wynik))
         if po.zlecenie_czeka:
@@ -526,6 +526,8 @@ def _ekran_raportu(firma_id: str, raport: Raport) -> EkranNoweKsiegi:
             stan=STAN_ZGODNY,
             zdanie="Raport zgodny: sumy przed i po są takie same.",
             adres_zatwierdz=_adres(firma_id, "/zatwierdz"),
+            # Ponowne wysłanie zgody z tym samym id daje zapisany wynik, a nie drugie zatwierdzenie
+            id_polecenia=_nowy_id(),
             skrot=raport.skrot,
             sumy=sumy,
             zmiany=zmiany,

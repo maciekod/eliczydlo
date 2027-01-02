@@ -1,0 +1,54 @@
+opis = "3-05 zwrot od dochodu 1 200, od podatku 300"
+na_dzien = 2026-06-15
+brak = []
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+od_dochodu = "1200.00"
+od_podatku = "300.00"
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 45 ust. 3a"
+cytat = "w zeznaniu podatkowym składanym za rok podatkowy, w którym otrzymał ten zwrot, dolicza odpowiednio kwoty poprzednio odliczone"
+tekst = "DU-1991-350.tj-2026-592.txt:4087"
+
+[[rachunek]]
+krok = "do_dochodu"
+dzialanie = "przyjmij"
+z = ["dane.od_dochodu"]
+wynik = "1200.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "do_podatku"
+dzialanie = "przyjmij"
+z = ["dane.od_podatku"]
+wynik = "300.00"
+podstawy = [1]
+
+[wynik]
+do_dochodu = "1200.00"
+do_podatku = "300.00"
+
+[ustalenia]
+
+[autor]
+sesja = "333-E42-PitKwoty"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B30"
+dzien = 2027-01-02
+skrot = "49888c8ce3e6d884d6201d1889eeed2a70f14d1bb156f660fef804f3d6807242"
+podstawy = ["DU/1991/350 art. 45 ust. 3a"]
+rachunek = "zwrot od dochodu 1200.00 i od podatku 300.00 doliczone w zeznaniu za 2026 rok."
+
+[sprawdzenie.wynik]
+"do_dochodu" = "1200.00"
+"do_podatku" = "300.00"

@@ -1,0 +1,146 @@
+opis = "Faktura nieprzesłana w terminie: kara 230 zł. Zapłata 14 dni od doręczenia decyzji 8.01.2028 wypada w sobotę 22.01.2028, więc przechodzi na poniedziałek 24.01.2028 (art. 12 § 5 Ordynacji)."
+na_dzien = 2028-01-03
+brak = []
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+naruszenie = "NIE_PRZESLANO_W_TERMINIE"
+sposob = "OFFLINE24"
+podatek = "230.00"
+naleznosc = "1230.00"
+doreczono_decyzje = 2028-01-08
+
+[[podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 106ni ust. 1"
+cytat = "naczelnik urzędu skarbowego nakłada, w drodze decyzji, na podatnika karę pieniężną w wysokości do 100 % kwoty podatku wykazanego na tej fakturze wystawionej poza Krajowym Systemem e-Faktur"
+
+[[podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 106ni ust. 3"
+cytat = "Karę pieniężną uiszcza się, bez wezwania naczelnika urzędu skarbowego, na rachunek bankowy właściwego urzędu skarbowego w terminie 14 dni od dnia doręczenia decyzji o nałożeniu tej kary."
+
+[[podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 106ni ust. 4"
+cytat = "W przypadku niedopełnienia przez podatnika obowiązku, o którym mowa w art. 106ga ust. 1, art. 106nda ust. 2, art. 106nf ust. 4 lub art. 106nh ust. 2, nie wszczyna się postępowania w sprawach o przestępstwa skarbowe lub wykroczenia skarbowe."
+
+[[podstawa]]
+eli = "DU/1997/926"
+jednostka = "art. 12 § 5"
+cytat = "Jeżeli ostatni dzień terminu do wykonania czynności przypada na sobotę lub dzień ustawowo wolny od pracy, za ostatni dzień terminu uważa się następny dzień po dniu lub dniach wolnych od pracy, chyba że ustawy podatkowe stanowią inaczej."
+
+
+[[rachunek]]
+krok = "bez_postepowania_karnego"
+dzialanie = "ustal"
+z = ["dane.naruszenie", "dane.sposob"]
+wynik = true
+podstawy = [3]
+
+[[rachunek]]
+krok = "faktury.kary_ksef"
+dzialanie = "przyjmij"
+z = ["okres.kary"]
+wynik = true
+podstawy = []
+
+[[rachunek]]
+krok = "brak_podatku"
+dzialanie = "zero"
+z = ["dane.podatek"]
+wynik = "0"
+podstawy = [1]
+
+[[rachunek]]
+krok = "bez_podatku"
+dzialanie = "porownaj:ROWNE"
+z = ["dane.podatek", "krok.brak_podatku"]
+wynik = false
+podstawy = []
+
+[[rachunek]]
+krok = "gorna_granica"
+dzialanie = "iloczyn"
+z = ["dane.podatek", "fakt.kara_podatek"]
+wynik = "230.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "faktury.zaplata_kary.ustawowy"
+dzialanie = "przesun:DNI"
+z = ["dane.doreczono_decyzje", "fakt.zaplata"]
+wynik = 2028-01-22
+podstawy = [2]
+
+[[rachunek]]
+krok = "faktury.zaplata_kary"
+dzialanie = "nastepny_roboczy"
+z = ["krok.faktury.zaplata_kary.ustawowy"]
+wynik = 2028-01-24
+podstawy = [2, 4]
+
+[[fakt]]
+id = "kara_podatek"
+klucz = "faktury.kara_od_podatku"
+wartosc = "1"
+podstawy = [1]
+
+[[fakt]]
+id = "zaplata"
+klucz = "faktury.zaplata_kary"
+czesc = "liczba"
+dzien = 2028-01-08
+wartosc = "14"
+podstawy = [2]
+
+[[okres]]
+id = "kary"
+klucz = "faktury.kary_ksef"
+wartosc = true
+podstawy = [1]
+
+[[pominiete]]
+pole = "naleznosc"
+powod = "podatek jest większy od zera, więc granica liczy się od podatku"
+podstawy = []
+
+[ustalenia]
+bez_postepowania_karnego = true
+"faktury.kary_ksef" = true
+bez_podatku = false
+"faktury.zaplata_kary.ustawowy" = 2028-01-22
+"faktury.zaplata_kary" = 2028-01-24
+
+[wynik]
+gorna_granica = "230.00"
+
+[autor]
+sesja = "335-E44-Faktury"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B103"
+dzien = 2027-01-02
+skrot = "57aa1f12d60401f2fcb7c81ff2f214eccc4586917e5dbfc6155d54eba3d47860"
+podstawy = ["DU/2004/535 art. 106ni ust. 1 pkt 3", "DU/2004/535 art. 106ni ust. 3 i 4", "DU/2026/1745 art. 2 pkt 2 lit. b", "DU/1997/926 art. 12 § 5"]
+rachunek = "OFFLINE24 niedoslana w terminie (art. 106ni ust. 1 pkt 3): 100 % podatku 230.00; decyzja doreczona 2028-01-08, termin 14 dni (art. 106ni ust. 3)."
+
+[sprawdzenie.wynik]
+"gorna_granica" = "230.00"
+
+[sprawdzenie.ustalenia]
+"bez_postepowania_karnego" = true
+"faktury.kary_ksef" = true
+"bez_podatku" = false
+"faktury.zaplata_kary.ustawowy" = 2028-01-22
+"faktury.zaplata_kary" = 2028-01-24
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 106ni ust. 1; DU/2004/535 art. 106ni ust. 3; DU/2004/535 art. 106ni ust. 4. Tylko drugi rachunek podaje: DU/2004/535 art. 106ni ust. 1 pkt 3; DU/2004/535 art. 106ni ust. 3 i 4; DU/2026/1745 art. 2 pkt 2 lit. b."

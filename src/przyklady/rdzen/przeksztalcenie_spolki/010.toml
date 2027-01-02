@@ -1,4 +1,4 @@
-opis = "Spółka w upadłości nie może się przekształcić; uchwała i zawiadomienia nie mają znaczenia."
+opis = "Spółka w upadłości nie może się przekształcić."
 na_dzien = 2027-06-10
 brak = ["pierwsze", "drugie", "wszyscy_prowadza_sprawy"]
 
@@ -15,7 +15,7 @@ w_upadlosci = true
 
 [[pominiete]]
 pole = "uchwala"
-powod = "Dzień uchwały nie wpływa na odmowę z powodu upadłości."
+powod = "Dzień uchwały nie wpływa na wynik, bo spółka w upadłości nie może się przekształcić."
 podstawy = []
 
 [[podstawa]]
@@ -30,12 +30,23 @@ z = ["dane.dzieli_majatek_w_likwidacji", "dane.w_upadlosci"]
 wynik = false
 podstawy = [1]
 
-[odmowa]
-kod = "rdzen.przeksztalcenie_zakazane"
-pole = "w_upadlosci"
-z = ["dane.w_upadlosci"]
-podstawy = [1]
+[ustalenia]
+przeksztalcenie_dozwolone = false
 
 [autor]
-sesja = "270-E18-Rdzen"
+sesja = "630-R7-FirmaPrzyklady"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B112"
+dzien = 2027-01-02
+skrot = "6510fe987f5e1634597daa3c4075eebd4f3e8c7528e72fe6c058e67e4af86dcb"
+podstawy = ["DU/2000/1037 art. 551 § 1", "DU/2000/1037 art. 551 § 4"]
+rachunek = "Spolka w upadlosci -> art. 551 § 4 wyklucza przeksztalcenie: przeksztalcenie_dozwolone = false."
+
+[sprawdzenie.ustalenia]
+"przeksztalcenie_dozwolone" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2000/1037 art. 551 § 1."

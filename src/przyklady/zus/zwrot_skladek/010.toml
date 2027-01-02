@@ -1,0 +1,94 @@
+opis = "Zwrot składek z opłaceniem 10.03.2025, na 16.12.2027, przed wejściem w życie zmiany kolejności: zaległe i bieżące, potem przyszłe."
+na_dzien = 2027-12-16
+brak = ["zawiadomiono", "wniosek", "zwrocono"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+zawieszenia = []
+na_dzien = 2027-12-16
+oplacono = 2025-03-10
+
+[[pominiete]]
+pole = "zawieszenia"
+powod = "Bez okresów zawieszenia lista jest pusta, więc bieg nie ma dni do odjęcia."
+podstawy = []
+
+[[rachunek]]
+krok = "koniec_po_latach"
+dzialanie = "przesun:LATA"
+z = ["dane.oplacono", "fakt.piec"]
+wynik = 2030-03-10
+podstawy = [1]
+
+[[rachunek]]
+krok = "koniec"
+dzialanie = "przyjmij"
+z = ["krok.koniec_po_latach"]
+wynik = 2030-03-10
+podstawy = [1]
+
+[[rachunek]]
+krok = "przedawnione"
+dzialanie = "porownaj_dni:WIEKSZE"
+z = ["dane.na_dzien", "krok.koniec"]
+wynik = false
+podstawy = [1]
+
+[[rachunek]]
+krok = "kolejnosc_zaliczenia"
+dzialanie = "ustal"
+z = ["dane.na_dzien"]
+wynik = "zalegle_biezace, przyszle"
+podstawy = [2, 3]
+
+[[fakt]]
+id = "piec"
+klucz = "zus.zwrot_przedawnienie_lata"
+wartosc = "5"
+dzien = 2025-03-10
+podstawy = [1]
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 24 ust. 6g"
+cytat = "Nienależnie opłacone składki ulegają przedawnieniu po upływie 5 lat, licząc od dnia: 1) otrzymania zawiadomienia, o którym mowa w ust. 6b; 2) opłacenia składek, w przypadku braku zawiadomienia, o którym mowa w ust. 6b."
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 24 ust. 6a"
+cytat = "Nienależnie opłacone składki podlegają zaliczeniu przez Zakład z urzędu na poczet zaległych lub bieżących składek, a w razie ich braku – na poczet przyszłych składek"
+
+[[podstawa]]
+eli = "DU/2026/1713"
+jednostka = "art. 11 pkt 1"
+cytat = "art. 1 pkt 9 lit. e oraz g i pkt 13 oraz art. 2, które wchodzą w życie po upływie 12 miesięcy od dnia ogłoszenia"
+
+[ustalenia]
+koniec = 2030-03-10
+przedawnione = false
+kolejnosc_zaliczenia = "zalegle_biezace, przyszle"
+
+[autor]
+sesja = "336-E45-Zus"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B165"
+dzien = 2027-01-02
+skrot = "cc54679444dd9f785ccef0c8c0a87263ec5b7c4a58c46c4318439da2a088bdc1"
+podstawy = ["DU/1998/887 art. 24 ust. 6g", "DU/1998/887 art. 24 ust. 6d"]
+rachunek = "koniec = 2025-03-10 + 5 lat = 2030-03-10; odczyt 2027-12-16 przed końcem; brak wniosku -> zaliczenie z urzędu"
+
+[sprawdzenie.ustalenia]
+"koniec" = 2030-03-10
+"przedawnione" = false
+"kolejnosc_zaliczenia" = "zalegle_biezace, przyszle"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/887 art. 24 ust. 6a; DU/2026/1713 art. 11 pkt 1. Tylko drugi rachunek podaje: DU/1998/887 art. 24 ust. 6d."

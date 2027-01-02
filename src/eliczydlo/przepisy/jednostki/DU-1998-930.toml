@@ -520,6 +520,16 @@ sha256 = "1762e77f3ecdbdd74fb1a674214c2565398f82cda7eef0f0723fc091bdd9bf47"
 tresc = "8a. Wybór zasady opodatkowania całości przychodu przez jednego z\nmałżonków, wyrażony w oświadczeniu, o którym mowa w ust. 6, dotyczy również lat\nnastępnych, chyba że w terminie do 20. dnia miesiąca następującego po miesiącu,\nw którym został otrzymany pierwszy w roku podatkowym przychód, albo do końca\nroku podatkowego, jeżeli pierwszy taki przychód otrzymany został w grudniu roku\npodatkowego, małżonkowie zawiadomią na piśmie właściwego naczelnika urzędu\nskarbowego o rezygnacji z opodatkowania całości przychodu przez jednego z\nmałżonków."
 
 [[jednostka]]
+jednostka = "art. 15 ust. 1"
+
+[[jednostka.wersja]]
+od = 2024-04-11
+eli_tekstu = "DU/2024/776"
+stan_prawny = 2024-04-11
+sha256 = "82dcc0ae528ca4ff283a97973e7cd9944432e91e82e8796a6b441850fe432536"
+tresc = "1. Podatnicy oraz spółki, których wspólnicy są opodatkowani w formie\nryczałtu\n\nod\n\nprzychodów\n\newidencjonowanych,\n\nsą\n\nobowiązani\n\nposiadać\n\ni\n\nprzechowywać dowody zakupu towarów, prowadzić wykaz środków trwałych oraz\nwartości niematerialnych i prawnych oraz, odrębnie za każdy rok podatkowy,\newidencję przychodów, zwaną dalej „ewidencją”, z zastrzeżeniem ust. 3."
+
+[[jednostka]]
 jednostka = "art. 15 ust. 12"
 
 [[jednostka.wersja]]
@@ -834,6 +844,16 @@ eli_tekstu = "DU/2024/776"
 stan_prawny = 2024-04-11
 sha256 = "984d846faaeac3685387ca72a86fb9c259798afc8a5b4a4c5daaf381af5aa8cc"
 tresc = "2. Kwoty wyrażone w euro przelicza się na walutę polską według średniego\nkursu euro ogłaszanego przez Narodowy Bank Polski na pierwszy dzień roboczy\npaździernika roku poprzedzającego rok podatkowy."
+
+[[jednostka]]
+jednostka = "art. 6 ust. 1"
+
+[[jednostka.wersja]]
+od = 2024-04-11
+eli_tekstu = "DU/2024/776"
+stan_prawny = 2024-04-11
+sha256 = "092374d011ced4d207ad044976353b7e1ab2040dec445ea4dba8ab9aa841942a"
+tresc = "1. Opodatkowaniu ryczałtem od przychodów ewidencjonowanych\npodlegają przychody osób fizycznych lub przedsiębiorstw w spadku z pozarolniczej\ndziałalności gospodarczej, o których mowa w art. 7a ust. 4 lub art. 14 ustawy\no podatku dochodowym, z zastrzeżeniem ust. 1e–1g, w tym również gdy działalność\nta jest prowadzona w formie spółki cywilnej osób fizycznych, spółki cywilnej osób\nfizycznych i przedsiębiorstwa w spadku lub spółki jawnej osób fizycznych, zwanych\ndalej „spółką”. Do przychodów przedsiębiorstwa w spadku nie stosuje się przepisu\nart. 12 ust. 10a."
 
 [[jednostka]]
 jednostka = "art. 6 ust. 1c"

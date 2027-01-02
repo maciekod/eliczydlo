@@ -1,0 +1,57 @@
+opis = "Spółka cywilna: metoda kasowa dotyczy tylko działalności prowadzonej samodzielnie, więc program odmawia."
+na_dzien = 2026-01-01
+brak = ["data_rezygnacji", "rozpoczecie"]
+
+[cechy]
+forma = "SPOLKA_CYWILNA"
+ksiega = "KPIR"
+opodatkowanie = "U_WSPOLNIKOW"
+vat = "CZYNNY"
+
+[dane]
+wybor_z_lat = false
+przychod_poprzedni = "100000"
+data_oswiadczenia = 2026-02-20
+
+[[pominiete]]
+pole = "wybor_z_lat"
+powod = "odmowa na wejściu, pole nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "przychod_poprzedni"
+powod = "odmowa na wejściu, pole nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "data_oswiadczenia"
+powod = "odmowa na wejściu, pole nie wchodzi do rachunku"
+podstawy = []
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 14c ust. 1"
+cytat = "Podatnik, w tym podatnik rozpoczynający prowadzenie działalności gospodarczej, osiągający przychody z działalności gospodarczej prowadzonej samodzielnie stosuje metodę kasową rozliczania przychodów, jeżeli łącznie są spełnione następujące warunki:"
+
+[odmowa]
+kod = "pit.kasowa_tylko_samodzielna"
+z = []
+podstawy = [1]
+
+[autor]
+sesja = "557-G3-PitB"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B138"
+dzien = 2027-01-02
+skrot = "74bd0ece1a9fe8688cf2f9bd6a4fa565fe415f16fe6e346ca4e7df8d4e2ec563"
+podstawy = ["DU/1991/350 art. 14c ust. 1 pkt 1-3, ust. 11"]
+rachunek = "Spółka cywilna (U_WSPOLNIKOW): metoda kasowa dotyczy tylko działalności prowadzonej samodzielnie, art. 14c ust. 1."
+
+[sprawdzenie.odmowa]
+kod = "pit.kasowa_tylko_samodzielna"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 14c ust. 1. Tylko drugi rachunek podaje: DU/1991/350 art. 14c ust. 1 pkt 1-3, ust. 11."

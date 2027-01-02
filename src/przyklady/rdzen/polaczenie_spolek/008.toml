@@ -14,11 +14,38 @@ zgromadzenie = 2027-06-10
 sprzeciw_wspolnika = false
 plan_na_stronie = false
 
+[[pominiete]]
+pole = "zgromadzenie"
+powod = "odmowa zapada przed liczeniem terminów, dzień zgromadzenia nie wchodzi do odmowy"
+podstawy = []
+
+[[pominiete]]
+pole = "sprzeciw_wspolnika"
+powod = "sprzeciw wchodzi tylko do małych spółek osób fizycznych"
+podstawy = []
+
+[[pominiete]]
+pole = "plan_na_stronie"
+powod = "sposób jawności planu nie wchodzi do odmowy"
+podstawy = []
+
 [odmowa]
 kod = "rdzen.polaczenie_uproszczone"
+pole = "tryb"
 z = ["dane.tryb"]
 podstawy = []
 
 [autor]
 sesja = "133-P5-PrzykladyRdzen"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B40"
+dzien = 2027-01-02
+skrot = "69547cab2e69de39624618af130e3b5be2a4a8b3a62cfa784073a29c796a1987"
+podstawy = []
+rachunek = "tryb inny uproszczony: program nie obsługuje tego połączenia"
+
+[sprawdzenie.odmowa]
+kod = "rdzen.polaczenie_uproszczone"
+pole = "tryb"

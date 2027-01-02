@@ -63,3 +63,7 @@ sposob = "ryczalt"
 [autor]
 sesja = "304-E24-RyczaltA"
 dzien = 2027-01-02
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/930 art. 12 ust. 10. Tylko drugi rachunek podaje: DU/1998/930 art. 12 ust. 10 pkt 1."

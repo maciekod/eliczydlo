@@ -42,3 +42,7 @@ podstawy = [1]
 [autor]
 sesja = "304-E24-RyczaltA"
 dzien = 2027-01-02
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/930 art. 12 ust. 1 pkt 7 lit. f. Tylko drugi rachunek podaje: DU/1998/930 art. 12 ust. 1 pkt 7 lit. f, drugi tiret."

@@ -1,0 +1,57 @@
+opis = "Spółka cywilna z opodatkowaniem u wspólników: ryczałt od przychodu określonego przez organ liczy się u wspólnika, więc program odmawia przy spółce."
+na_dzien = 2026-12-31
+
+[cechy]
+forma = "SPOLKA_CYWILNA"
+ksiega = "EWIDENCJA_RYCZALTU"
+opodatkowanie = "U_WSPOLNIKOW"
+vat = "ZWOLNIONY"
+
+[dane]
+dzien = 2026-12-31
+przychod = "1000"
+stawka = "0.085"
+sprzedaz_rolna = false
+
+[[pominiete]]
+pole = "dzien"
+powod = "Odmowa przychodzi przed wyborem stawki, więc dzień nie wchodzi do rachunku."
+podstawy = []
+
+[[pominiete]]
+pole = "przychod"
+powod = "Odmowa przychodzi przed wyborem stawki, więc kwota nie wchodzi do rachunku."
+podstawy = []
+
+[[pominiete]]
+pole = "stawka"
+powod = "Odmowa przychodzi przed wyborem stawki, więc stawka nie wchodzi do rachunku."
+podstawy = []
+
+[[pominiete]]
+pole = "sprzedaz_rolna"
+powod = "Odmowa przychodzi przed wyborem stawki, więc sprzedaż rolna nie wchodzi do rachunku."
+podstawy = []
+
+[odmowa]
+kod = "ryczalt.u_wspolnika"
+z = []
+podstawy = []
+
+[autor]
+sesja = "618-618-G11-RyczOpis"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B114"
+dzien = 2027-01-02
+skrot = "1726c4d3c2e1508dfe5cc8d76de2c1d793c096c73012ce3e7bb82048924646f0"
+podstawy = ["DU/1998/930 art. 6 ust. 1", "DU/1998/930 art. 17 ust. 1–2"]
+rachunek = "SPOLKA_CYWILNA z U_WSPOLNIKOW: ryczałt liczy się u wspólnika; spółka nie jest podatnikiem."
+
+[sprawdzenie.odmowa]
+kod = "ryczalt.u_wspolnika"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 17 ust. 1–2; DU/1998/930 art. 6 ust. 1."

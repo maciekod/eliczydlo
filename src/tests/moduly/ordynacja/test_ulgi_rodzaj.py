@@ -30,6 +30,8 @@ def _dane(
     nalezna: str | None = None,
     dzien_po_terminie: date = DZIEN_PO_TERMINIE,
     sankcja_vat: bool = False,
+    podatek_akcyzowy: bool = False,
+    podzielona_platnosc: bool | None = False,
 ) -> DaneRodzajuStawki:
     return DaneRodzajuStawki(
         podatek_vat=podatek_vat,
@@ -41,6 +43,8 @@ def _dane(
         nalezna=None if nalezna is None else Decimal(nalezna),
         dzien_po_terminie=dzien_po_terminie,
         sankcja_vat=sankcja_vat,
+        podatek_akcyzowy=podatek_akcyzowy,
+        podzielona_platnosc=podzielona_platnosc,
     )
 
 
@@ -146,6 +150,36 @@ def test_rodzaj_stawki_ujawnione_w_kontroli_bez_nalezne_nie_blokuje() -> None:
     assert _rodzaj(_dane(ujawnienie=Ujawnienie.UJAWNIONE_W_KONTROLI, zanizenie="30000", nalezna=None)) == "PODWYZSZONA"
 
 
+def test_rodzaj_stawki_akcyza_ujawniona_w_kontroli_podwyzszona_bez_progu() -> None:
+    # Zaległość w akcyzie wchodzi w art. 56b, więc pkt 1 daje 150 % bez progu; podstawa jak przy VAT.
+    dane = _dane(podatek_vat=False, podatek_akcyzowy=True, ujawnienie=Ujawnienie.UJAWNIONE_W_KONTROLI, zanizenie="30000")
+    assert _rodzaj(dane) == "PODWYZSZONA"
+    assert _podstawy_rodzaju(dane) == (
+        ("DU/1997/926", "art. 56b"),
+        ("DU/1997/926", "art. 56b pkt 1"),
+    )
+
+
+def test_rodzaj_stawki_akcyza_sankcja_vat_nie_wylacza_56b() -> None:
+    # Art. 56ba dotyczy tylko VAT, więc dodatkowe zobowiązanie z art. 112b albo 112c nie zmienia stawki w akcyzie.
+    dane = _dane(podatek_vat=False, podatek_akcyzowy=True, ujawnienie=Ujawnienie.UJAWNIONE_W_KONTROLI, zanizenie="30000",
+                 sankcja_vat=True)
+    assert _rodzaj(dane) == "PODWYZSZONA"
+    assert (("DU/1997/926", "art. 56ba") not in _podstawy_rodzaju(dane))
+
+
+def test_rodzaj_stawki_akcyza_brak_deklaracji_podwyzszona() -> None:
+    assert _rodzaj(_dane(podatek_vat=False, podatek_akcyzowy=True, ujawnienie=Ujawnienie.BRAK_DEKLARACJI)) == "PODWYZSZONA"
+
+
+# Art. 56b pkt 2 dotyczy także akcyzy: próg z 24030 zł (5 płac minimalnych) jak przy VAT.
+@pytest.mark.parametrize(("zanizenie", "wynik"), [("24030", "PODSTAWOWA"), ("24030.01", "PODWYZSZONA")])
+def test_rodzaj_stawki_akcyza_korekta_po_zawiadomieniu_z_progiem(zanizenie: str, wynik: str) -> None:
+    dane = _dane(podatek_vat=False, podatek_akcyzowy=True, ujawnienie=Ujawnienie.KOREKTA_PO_ZAWIADOMIENIU,
+                 zanizenie=zanizenie, nalezna="50000")
+    assert _rodzaj(dane) == wynik
+
+
 def _podstawy_rodzaju(dane: DaneRodzajuStawki) -> tuple[tuple[str, str], ...]:
     o = policz(RODZAJ_STAWKI, dane, cechy=CECHY, na_dzien=dane.zaplata, przepisy=PRZEPISY)
     return tuple((p.eli, p.jednostka) for p in o.ustalenie("rodzaj").przepisy)
@@ -183,6 +217,36 @@ def test_rodzaj_stawki_2_15_korekta_wlasna_bez_korekty_to_brak_danych() -> None:
         _rodzaj(_dane(ujawnienie=Ujawnienie.KOREKTA_WLASNA, korekta=None))
     assert blad.value.kod == "ordynacja.brak_danych_stawki"
     assert blad.value.pole == "korekta"
+
+
+# Recenzja r028 nr 4: ujawnienie w kontroli, VAT, brak sankcji, 95 % naliczonego z faktur zapłaconych MPP i zaległość
+# nie więcej niż dwukrotność naliczonego. Art. 108c ust. 2 VAT wyłącza art. 56b, więc stawka podstawowa, nie 150 %.
+def test_rodzaj_stawki_mpp_przy_ujawnieniu_w_kontroli_podstawowa() -> None:
+    dane = _dane(ujawnienie=Ujawnienie.UJAWNIONE_W_KONTROLI, zanizenie="10000", nalezna=None,
+                 podzielona_platnosc=True)
+    assert _rodzaj(dane) == "PODSTAWOWA"
+    assert _podstawy_rodzaju(dane) == (
+        ("DU/1997/926", "art. 56 § 1"),
+        ("DU/2004/535", "art. 108c ust. 2"),
+    )
+
+
+def test_rodzaj_stawki_bez_mpp_przy_ujawnieniu_w_kontroli_podwyzszona() -> None:
+    dane = _dane(ujawnienie=Ujawnienie.UJAWNIONE_W_KONTROLI, zanizenie="10000", podzielona_platnosc=False)
+    assert _rodzaj(dane) == "PODWYZSZONA"
+
+
+def test_rodzaj_stawki_mpp_nie_zmienia_brak_deklaracji() -> None:
+    # Art. 108c ust. 2 wymaga złożonej deklaracji, więc przy braku deklaracji podzielona płatność nic nie zmienia.
+    assert _rodzaj(_dane(ujawnienie=Ujawnienie.BRAK_DEKLARACJI, podzielona_platnosc=True)) == "PODWYZSZONA"
+
+
+def test_rodzaj_stawki_vat_bez_informacji_o_mpp_to_brak_danych() -> None:
+    # Program nie zgaduje, czy 95 % naliczonego pochodzi z faktur MPP: bez odpowiedzi odmawia.
+    with pytest.raises(Odmowa) as blad:
+        _rodzaj(_dane(ujawnienie=Ujawnienie.UJAWNIONE_W_KONTROLI, zanizenie="10000", podzielona_platnosc=None))
+    assert blad.value.kod == "ordynacja.brak_danych_stawki"
+    assert blad.value.pole == "podzielona_platnosc"
 
 
 def test_rodzaj_stawki_dzien_przed_pierwsza_placa_to_brak_wartosci() -> None:

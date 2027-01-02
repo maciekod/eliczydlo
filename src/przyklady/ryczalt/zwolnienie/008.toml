@@ -1,6 +1,11 @@
 opis = "Senior w roku: zwolnienie 60 000 z 80 000 przychodu części, zostaje 20 000."
 na_dzien = 2026-12-31
 
+[[pominiete]]
+pole = "okres"
+powod = "Okres wyznacza na_dzien, a nie wchodzi do kwoty."
+podstawy = []
+
 [cechy]
 forma = "JDG"
 ksiega = "EWIDENCJA_RYCZALTU"
@@ -28,16 +33,73 @@ jednostka = "art. 21 ust. 44"
 cytat = "nie może w roku podatkowym przekroczyć kwoty 85 528 zł"
 
 [[rachunek]]
+krok = "zero"
+dzialanie = "zero"
+z = ["dane.zwolnione_narastajaco"]
+wynik = "0.00"
+podstawy = [1]
+
+[[rachunek]]
 krok = "roznica_okresu"
 dzialanie = "roznica"
 z = ["dane.zwolnione_narastajaco", "dane.zwolnione_wczesniej"]
 wynik = "60000.00"
 podstawy = []
 
+[[rachunek]]
+krok = "kwota_okresu"
+dzialanie = "wieksza"
+z = ["krok.roznica_okresu", "krok.zero"]
+wynik = "60000.00"
+podstawy = []
+
+[[rachunek]]
+krok = "suma_wag"
+dzialanie = "suma"
+z = ["dane.wagi.0"]
+wynik = "60000.00"
+podstawy = []
+
+[[rachunek]]
+krok = "zwolnione"
+dzialanie = "mniejsza"
+z = ["krok.kwota_okresu", "krok.suma_wag"]
+wynik = "60000.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "zwolnione.D_85"
+dzialanie = "suma"
+z = ["dane.wagi.0"]
+wynik = "60000.00"
+podstawy = []
+
+[[rachunek]]
+krok = "po_zwolnieniu.D_85"
+dzialanie = "roznica"
+z = ["dane.czesci.0.przychod", "krok.zwolnione.D_85"]
+wynik = "20000.00"
+podstawy = []
+
 [wynik]
-"zwolnione" = "60000.00"
 "po_zwolnieniu.D_85" = "20000.00"
+"zwolnione" = "60000.00"
 
 [autor]
 sesja = "306-E26-RyczaltC"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B93"
+dzien = 2027-01-02
+skrot = "706c805bac1c0b7c895bfcc8277351a7cbeedbbbe109129795fbde4f0c3ce0b4"
+podstawy = ["DU/1991/350 art. 21 ust. 1 pkt 152–154 i ust. 44 (tekst DU/2026/592)"]
+rachunek = "Zwolnienie narastajaco 60000.00 − wczesniej 0 = 60000.00; ograniczone suma wag 60000.00 i limitem 85 528 − 0: 60000.00 zl; podzial proporcjonalnie do wag czesci."
+
+[sprawdzenie.wynik]
+"po_zwolnieniu.D_85" = "20000.00"
+"zwolnione" = "60000.00"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 21 ust. 44. Tylko drugi rachunek podaje: DU/1991/350 art. 21 ust. 1 pkt 152–154 i ust. 44 (tekst DU/2026/592)."

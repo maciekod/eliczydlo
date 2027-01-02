@@ -11,6 +11,7 @@ from tests.moduly.ordynacja.przyklady_operacji_pelnomocnictwa import PRZYKLADY a
 from tests.moduly.ordynacja.przyklady_operacji_pisma import PRZYKLADY as PRZYKLADY_PISM
 from tests.moduly.ordynacja.przyklady_operacji_postepowania import PRZYKLADY as PRZYKLADY_POSTEPOWAN
 from tests.moduly.ordynacja.przyklady_operacji_terminy import PRZYKLADY as PRZYKLADY_TERMINOW
+from tests.moduly.ordynacja.przyklady_operacji_terminy_wplata import PRZYKLADY_TERMINY_WPLATA
 from tests.moduly.ordynacja.przyklady_operacji_wplaty import PRZYKLADY as PRZYKLADY_WPLAT
 from tests.operacje.przyklad import PrzykladOperacji
 
@@ -22,4 +23,5 @@ PRZYKLADY: tuple[PrzykladOperacji, ...] = (
     + PRZYKLADY_WPLAT
     + PRZYKLADY_INTERPRETACJI
     + PRZYKLADY_PELNOMOCNICTW
+    + PRZYKLADY_TERMINY_WPLATA
 )

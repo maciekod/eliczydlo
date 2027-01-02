@@ -12,7 +12,7 @@ vat = "CZYNNY"
 rodzaj = "SRODEK_RUCHOMY"
 kierunek = "UTRATA_PRAWA"
 podatek = "4600.00"
-odliczono_przy_zakupie = true
+odliczono_przed_zmiana = true
 wartosc_poczatkowa = "20000.00"
 rok_oddania = "2026"
 rok_pierwszej_korekty = "2028"
@@ -109,9 +109,16 @@ wynik = true
 podstawy = [1]
 
 [[rachunek]]
+krok = "poczatek_okresu_korekty"
+dzialanie = "wieksza"
+z = ["krok.rok_zmiany", "krok.rok_oddania"]
+wynik = "2028"
+podstawy = [1]
+
+[[rachunek]]
 krok = "lata_pozostale"
 dzialanie = "roznica"
-z = ["krok.rok_konca", "krok.rok_zmiany"]
+z = ["krok.rok_konca", "krok.poczatek_okresu_korekty"]
 wynik = "3"
 podstawy = [1]
 
@@ -139,7 +146,7 @@ podstawy = [1]
 [[rachunek]]
 krok = "korekta"
 dzialanie = "ustal"
-z = ["dane.odliczono_przy_zakupie", "dane.kierunek"]
+z = ["dane.odliczono_przed_zmiana", "dane.kierunek"]
 wynik = true
 podstawy = [1]
 

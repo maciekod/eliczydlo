@@ -500,6 +500,24 @@ sha256 = "36babc5c03e02807ac0532578741fbed0e860975076181096df6f45957b68f68"
 tresc = "1) miesięczna składka na ubezpieczenie zdrowotne jest opłacana w wysokości nieprzekraczającej kwoty zaliczki na podatek dochodowy od osób fizycznych należnej za miesiąc, za który opłacana jest składka, począwszy od miesiąca przypadającego po miesiącu, w którym ubezpieczony został zaliczony do umiarkowanego lub znacznego stopnia niepełnosprawności;"
 
 [[jednostka]]
+jednostka = "art. 82 ust. 8"
+
+[[jednostka.wersja]]
+od = 2022-11-24
+do = 2025-09-24
+eli_tekstu = "DU/2022/2561"
+stan_prawny = 2022-11-24
+sha256 = "111cf9d3fdbfe2609e0a0c55bf21a7af83ed93815422248d87ce81051e491327"
+tresc = "8.\nSkładka na ubezpieczenie zdrowotne nie jest opłacana przez osobę, której świadczenie\nemerytalne lub rentowe nie przekracza miesięcznie kwoty minimalnego wynagrodzenia,\nod tytułu do objęcia obowiązkiem ubezpieczenia zdrowotnego, o którym mowa w art. 66\nust. 1 pkt 1 lit. c, lub tytułu, o którym mowa w art. 66 ust. 1 pkt 1a, w przypadku\ngdy osoba ta:\n1)\nuzyskuje dodatkowe przychody z tego tytułu w wysokości nieprzekraczającej miesięcznie\n50% kwoty najniższej emerytury lub\n2)\nopłaca podatek dochodowy w formie karty podatkowej."
+
+[[jednostka.wersja]]
+od = 2025-09-25
+eli_tekstu = "DU/2025/1461"
+stan_prawny = 2025-09-25
+sha256 = "55886647398a04a1658b1c6aaddfb2ce72a41193567ec4da546c11e9c9d50f0a"
+tresc = "8. Składka na ubezpieczenie zdrowotne nie jest opłacana przez osobę, której świadczenie emerytalne lub rentowe nie przekracza miesięcznie kwoty minimalnego wynagrodzenia, od tytułu do objęcia obowiązkiem ubezpieczenia zdrowotnego, o którym mowa w art. 66 ust. 1 pkt 1 lit. c, lub tytułu, o którym mowa w art. 66 ust. 1 pkt 1a, w przypadku gdy osoba ta:\n1) uzyskuje dodatkowe przychody z tego tytułu w wysokości nieprzekraczającej miesięcznie 50 % kwoty najniższej emerytury lub\n2) opłaca podatek dochodowy w formie karty podatkowej."
+
+[[jednostka]]
 jednostka = "art. 82 ust. 10 pkt 2"
 
 [[jednostka.wersja]]

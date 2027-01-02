@@ -14,6 +14,7 @@ from eliczydlo.moduly.rdzen.podstawy import (
     ODPADY_60_1,
     ODPADY_66_1,
     ODPADY_66_4_1_A,
+    ODPADY_66_4_4,
     ODPADY_71_1_A,
     ODPADY_71_1_B,
     ODPADY_71_2,
@@ -25,7 +26,7 @@ from eliczydlo.silnik.kwoty import Jednostka
 from eliczydlo.silnik.okres import Okno
 from eliczydlo.silnik.rachunek import Rachunek, Relacja
 from eliczydlo.silnik.slad import Kwota, Obliczenie
-from eliczydlo.silnik.wybor import Gdy, Wiersz, Wybor
+from eliczydlo.silnik.wybor import Gdy, Podmiot, Wiersz, Wybor
 
 TABELA_ZWOLNIEN = "rdzen.odpady_bez_ewidencji"
 SYMBOL_BEZ_OGRANICZEN = "bez_ograniczen"
@@ -92,7 +93,7 @@ def obowiazki_bdo(r: Rachunek, d: DaneBdo) -> Obliczenie:
         "Ewidencja odpadów wytwórcy",
         ewidencja_wytworcy,
         "Ewidencję prowadzi się, gdy choćby jeden odpad nie jest zwolniony.",
-        (ODPADY_66_1, ODPADY_66_4_1_A),
+        (ODPADY_66_1, ODPADY_66_4_1_A, ODPADY_66_4_4),
     )
     r.ustal(
         "ewidencja_transportu",
@@ -111,11 +112,12 @@ def obowiazki_bdo(r: Rachunek, d: DaneBdo) -> Obliczenie:
             (ODPADY_71_1_A, ODPADY_71_1_B),
         )
     elif d.transport_cudzych:
+        # Uproszczona jest tylko dla podmiotu, który wykonuje wyłącznie usługę transportu, więc własne odpady ją wyłączają.
         r.ustal(
             "uproszczona",
-            "Uproszczona ewidencja wytwórcy",
-            True,
-            "Bez ewidencji wytwórcy, a z transportem cudzych odpadów, ewidencja jest uproszczona.",
+            "Uproszczona ewidencja transportu",
+            not odpady,
+            "Uproszczona ewidencja transportu, gdy podmiot wykonuje wyłącznie usługę transportu odpadów.",
             (ODPADY_71_2,),
         )
     wpis_transport = d.transport_cudzych
@@ -142,7 +144,8 @@ def obowiazki_bdo(r: Rachunek, d: DaneBdo) -> Obliczenie:
         "Wpis składa się na wniosek.",
         (ODPADY_50_1_5_B, ODPADY_50_1_5_E),
     )
-    wpis_z_urzedu = d.pozwolenie and ewidencja_wytworcy
+    # Pozwolenie zintegrowane albo na wytwarzanie odpadów daje wpis z urzędu bez względu na ewidencję.
+    wpis_z_urzedu = d.pozwolenie
     r.ustal(
         "wpis_z_urzedu",
         "Wpis z urzędu",
@@ -215,9 +218,11 @@ def _zwolniony(r: Rachunek, odpad: MasaOdpadu, masa: Kwota) -> bool:
     )
 
 
+# Przedsiębiorcami są wspólnicy spółki cywilnej (art. 4 ust. 2 ustawy Prawo przedsiębiorców, DU/2018/646), więc obowiązki BDO dotyczą wspólnika.
 OBOWIAZKI_BDO: Wybor[DaneBdo] = Wybor(
     klucz="rdzen.obowiazki_bdo",
     od=DZIEN_OBOWIAZKOW_OD,
+    dotyczy=(Podmiot.FIRMA, Podmiot.WSPOLNIK),
     wiersze=(Wiersz(Gdy(), obowiazki_bdo, Okno(DZIEN_OBOWIAZKOW_OD, None)),),
 )
 

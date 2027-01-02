@@ -6,7 +6,7 @@ Reguła podaje dzień, a miesiąc wybiera wołający. Każda odmowa ma kod z `KO
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 
 from eliczydlo.moduly.vat.dane import (
     DaneFaktur,
@@ -30,8 +30,10 @@ from eliczydlo.moduly.vat.podstawy import (
     VAT_86_10B_1,
     VAT_86_10E,
     VAT_86_19A,
+    VAT_86_19D,
     VAT_88_1,
     VAT_91_2,
+    VAT_91_3,
     VAT_91_7,
     VAT_91_7A,
     VAT_91_7C,
@@ -164,6 +166,14 @@ def _pelny_rok(r: Rachunek, nabycie: bool) -> bool:
     )
 
 
+def _dzien_zmiany(r: Rachunek, nabycie: bool) -> date:
+    # Przy nabyciu pierwszy dzień z prawem jest dniem zmiany, a przy utracie dniem zmiany jest pierwszy dzień bez prawa,
+    # bo na ten dzień przypada zmiana prawa (art. 91 ust. 7c i 7d). Dzień `na_dzien` przy utracie to ostatni dzień z prawem.
+    if nabycie:
+        return r.dzien
+    return r.dzien + timedelta(days=1)
+
+
 def _towar(r: Rachunek, d: DaneKorekty, podatek: Kwota, nabycie: bool) -> Obliczenie:
     if d.niewykorzystany is None:
         raise _odmowa(
@@ -176,7 +186,7 @@ def _towar(r: Rachunek, d: DaneKorekty, podatek: Kwota, nabycie: bool) -> Oblicz
     if not d.niewykorzystany:
         return _bez_korekty_zmiany(r, "Towar został wykorzystany przed zmianą, więc korekty nie ma.", (VAT_91_7D,))
     _ustal_korekte(r, nabycie, (VAT_91_7D,))
-    _ustal_pierwszy_dzien(r, r.dzien, (VAT_91_7D,))
+    _ustal_pierwszy_dzien(r, _dzien_zmiany(r, nabycie), (VAT_91_7D,))
     return r.wynik(r.suma("kwota_razem", "Korekta razem", podatek, przepisy=(VAT_91_7D,)))
 
 
@@ -207,7 +217,7 @@ def _bez_progu(r: Rachunek, d: DaneKorekty, podatek: Kwota, nabycie: bool) -> Ob
     if not w_terminie:
         return _bez_korekty_zmiany(r, "Od końca okresu oddania upłynęło 12 miesięcy, więc korekty nie ma.", (VAT_91_7C,))
     _ustal_korekte(r, nabycie, (VAT_91_7C,))
-    _ustal_pierwszy_dzien(r, r.dzien, (VAT_91_7C,))
+    _ustal_pierwszy_dzien(r, _dzien_zmiany(r, nabycie), (VAT_91_7C,))
     return r.wynik(r.suma("kwota_razem", "Korekta razem", podatek, przepisy=(VAT_91_7C,)))
 
 
@@ -225,11 +235,15 @@ def _ponad_prog(r: Rachunek, d: DaneKorekty, podatek: Kwota, nabycie: bool) -> O
     lata = r.przepis(_KLUCZE_LAT[d.rodzaj])
     rok_konca = r.suma("rok_konca", "Ostatni rok korekty", rok_oddania, lata, przepisy=(VAT_91_2,))
     rok_zmiany = r.dana("rok_pierwszej_korekty", "Rok zmiany prawa", d.rok_pierwszej_korekty, Jednostka.LATA)
+    # Okres korekty liczy się od roku oddania (art. 91 ust. 2), więc zmiana przed tym rokiem zaczyna korektę od roku oddania.
+    poczatek = r.wieksza(
+        "poczatek_okresu_korekty", "Pierwszy rok okresu korekty", rok_zmiany, rok_oddania, przepisy=(VAT_91_2,),
+    )
     if not r.porownaj(
         "okres_korekty_trwa", "Okres korekty jeszcze trwa", rok_zmiany, Relacja.MNIEJSZE, rok_konca, (VAT_91_2,)
     ):
         return _bez_korekty_zmiany(r, "Okres korekty już minął, więc korekty nie ma.", (VAT_91_2,))
-    lata_pozostale = r.roznica("lata_pozostale", "Pozostałe lata korekty", rok_konca, rok_zmiany, przepisy=(VAT_91_2,))
+    lata_pozostale = r.roznica("lata_pozostale", "Pozostałe lata korekty", rok_konca, poczatek, przepisy=(VAT_91_2,))
     dokladna = r.iloraz("kwota_roczna_dokladna", "Korekta za jeden rok, dokładnie", podatek, lata, przepisy=(VAT_91_2,))
     kwota_roczna = r.zaokraglij(
         "kwota_roczna", "Korekta za jeden pełny rok", dokladna, Zaokraglenie.GROSZ_OD_POLOWY, (VAT_91_2,)
@@ -237,15 +251,16 @@ def _ponad_prog(r: Rachunek, d: DaneKorekty, podatek: Kwota, nabycie: bool) -> O
     kwota_pelna = r.iloczyn(
         "kwota_pelna", "Korekta za cały pozostały okres", kwota_roczna, lata_pozostale, przepisy=(VAT_91_2,)
     )
-    _ustal_korekte(r, nabycie, (VAT_91_2,))
+    _ustal_korekte(r, nabycie, (VAT_91_7,))
     if d.jednorazowo:
         # Jednorazowa korekta idzie od razu za cały okres, więc nie czeka na proporcję roku zmiany.
         _ustal_pierwszy_dzien(r, r.dzien, (VAT_91_7E,))
         razem = r.suma("kwota_razem", "Korekta razem", kwota_pelna, przepisy=(VAT_91_7E,))
         return r.wynik(razem, kwota_roczna, lata_pozostale)
     # Korekty roku zmiany nie ujmuje się w roku zmiany, tylko od 1 stycznia następnego roku.
-    _ustal_pierwszy_dzien(r, date(int(d.rok_pierwszej_korekty) + 1, 1, 1), (VAT_91_2,))
-    if _pelny_rok(r, nabycie):
+    _ustal_pierwszy_dzien(r, date(int(poczatek.wartosc) + 1, 1, 1), (VAT_91_3,))
+    # Zmiana przed rokiem oddania przypada poza rokiem korekt, więc jej rok nie ma części za proporcją.
+    if _pelny_rok(r, nabycie) or poczatek.wartosc > rok_zmiany.wartosc:
         razem = r.suma("kwota_razem", "Korekta razem", kwota_pelna, przepisy=(VAT_91_2,))
         return r.wynik(razem, kwota_roczna, lata_pozostale)
     if d.proporcja_roku_zmiany is None:
@@ -285,15 +300,16 @@ def korekta_zmiany_prawa(r: Rachunek, d: DaneKorekty) -> Obliczenie:
             "jednorazowo",
             (VAT_91_7E,),
         )
-    if d.odliczono_przy_zakupie is None:
+    # Stan przed tą zmianą, czyli po wcześniejszych korektach, art. 91 ust. 7a. Przy pierwszej zmianie to stan z zakupu.
+    if d.odliczono_przed_zmiana is None:
         raise _odmowa(
             "vat.brak_odpowiedzi_o_odliczeniu",
-            "Nie wiadomo, czy VAT z tego zakupu był odliczony.",
-            "Zaznacz, czy VAT odliczono przy zakupie.",
-            "odliczono_przy_zakupie",
+            "Nie wiadomo, czy VAT z tego zakupu był odliczony przed tą zmianą.",
+            "Zaznacz, czy VAT był odliczony tuż przed tą zmianą.",
+            "odliczono_przed_zmiana",
             (VAT_91_7,),
         )
-    odliczono = d.odliczono_przy_zakupie
+    odliczono = d.odliczono_przed_zmiana
     if (nabycie and odliczono) or (not nabycie and not odliczono):
         return _bez_korekty_zmiany(r, "Zmiana prawa nie zmienia odliczonego VAT, więc korekty nie ma.", (VAT_91_7,))
     podatek = r.dana("podatek", "VAT z faktury zakupu", d.podatek, Jednostka.ZL)
@@ -407,6 +423,10 @@ def _zmniejszenie(r: Rachunek, d: DaneKorektyZakupu, *, uzgodnienie: bool) -> Ob
     )
     if not uzgodnienie:
         _ustal_dzien_ujecia(r, d.otrzymano, (VAT_86_19A,))
+        return r.wynik()
+    if d.ustrukturyzowana:
+        # Dawne brzmienie: przy fakturze korygującej ustrukturyzowanej liczy się dzień otrzymania w KSeF, bez warunków.
+        _ustal_dzien_ujecia(r, d.otrzymano, (VAT_86_19D, USTAWA_2023_1598_11))
         return r.wynik()
     dzien = _dzien_uzgodnienia(r, d)
     _ustal_dzien_ujecia(r, dzien, (USTAWA_2021_2076_1_4_A, USTAWA_2023_1598_11))

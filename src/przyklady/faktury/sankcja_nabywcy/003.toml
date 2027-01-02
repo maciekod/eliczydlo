@@ -1,0 +1,60 @@
+opis = "Osoba fizyczna odpowiada karnie za ten sam czyn: dodatkowe zobowiązanie nie powstaje."
+na_dzien = 2027-01-05
+brak = []
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+naruszenie = true
+podatek = "230.00"
+odpowiada_karnie = true
+
+[[podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 109a"
+cytat = "organ podatkowy ustala temu podatnikowi dodatkowe zobowiązanie podatkowe w wysokości odpowiadającej 100 % kwoty podatku wykazanego na tej fakturze."
+
+
+[[rachunek]]
+krok = "obowiazek"
+dzialanie = "ustal"
+z = ["dane.naruszenie", "dane.odpowiada_karnie"]
+wynik = false
+podstawy = [1]
+
+[[rachunek]]
+krok = "dodatkowe_zobowiazanie"
+dzialanie = "zero"
+z = ["dane.naruszenie", "dane.odpowiada_karnie"]
+wynik = "0"
+podstawy = [1]
+
+[[pominiete]]
+pole = "podatek"
+powod = "przy zerowym wyniku podatek nie wchodzi do rachunku"
+podstawy = []
+
+[wynik]
+dodatkowe_zobowiazanie = "0"
+
+[autor]
+sesja = "335-E44-Faktury"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B18"
+dzien = 2027-01-02
+skrot = "9a16cd885248c5ea319f0c1568f79fedc0f8098c581f28e2d738d6bee35080be"
+podstawy = ["DU/2004/535 art. 109a zd. 2"]
+rachunek = "osoba fizyczna (JDG) odpowiada karnie za ten sam czyn (odpowiada_karnie = true) -> dodatkowe zobowiazanie nie ustala sie (art. 109a zd. 2) -> 0.00"
+
+[sprawdzenie.wynik]
+"dodatkowe_zobowiazanie" = "0"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 109a. Tylko drugi rachunek podaje: DU/2004/535 art. 109a zd. 2."

@@ -1,6 +1,6 @@
 opis = "Środek bez odpowiedzi, czy VAT przy zakupie odliczono: program pyta zamiast liczyć."
 na_dzien = 2027-06-14
-brak = ["odliczono_przy_zakupie", "proporcja_roku_zmiany", "koniec_okresu_oddania", "niewykorzystany"]
+brak = ["odliczono_przed_zmiana", "proporcja_roku_zmiany", "koniec_okresu_oddania", "niewykorzystany"]
 
 [cechy]
 forma = "JDG"
@@ -24,10 +24,21 @@ cytat = "a następnie zmieniło się prawo do obniżenia kwoty podatku należneg
 
 [odmowa]
 kod = "vat.brak_odpowiedzi_o_odliczeniu"
-pole = "odliczono_przy_zakupie"
-z = ["dane.odliczono_przy_zakupie"]
+pole = "odliczono_przed_zmiana"
+z = ["dane.odliczono_przed_zmiana"]
 podstawy = [1]
 
 [autor]
 sesja = "207-V3-PrzykladyVat"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B177"
+dzien = 2027-01-02
+skrot = "b4b8b8d86f99a13e5e5e2fcc1336c006837b09d678663faddb9eb350df1ad50c"
+podstawy = ["DU/2004/535 art. 91 ust. 7"]
+rachunek = "Nie wiadomo, czy VAT przy zakupie (przed zmianą) odliczono; od tego zależy, czy jest przyrost."
+
+[sprawdzenie.odmowa]
+kod = "vat.brak_odpowiedzi_o_odliczeniu"
+pole = "odliczono_przed_zmiana"

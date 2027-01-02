@@ -1,0 +1,54 @@
+opis = "Spółka z o.o. opodatkowana CIT, styczeń 2027: składki zdrowotnej nie płaci spółka, więc program odmawia oceny zwolnienia."
+na_dzien = 2027-01-31
+brak = ["swiadczenie", "zasilek", "podstawa_etatu", "przychod"]
+
+[cechy]
+forma = "SPOLKA_ZOO"
+ksiega = "KSIEGI_RACHUNKOWE"
+opodatkowanie = "CIT"
+vat = "CZYNNY"
+
+[dane]
+stopien = "BRAK"
+
+[dane.miesiac]
+od = 2027-01-01
+do = 2027-01-31
+
+[[pominiete]]
+pole = "miesiac"
+powod = "Odmowa zapada przed czytaniem przepisów, więc miesiąc nie wchodzi do rachunku."
+podstawy = []
+
+[[pominiete]]
+pole = "stopien"
+powod = "Odmowa zapada przed oceną zwolnienia."
+podstawy = []
+
+[[podstawa]]
+eli = "DU/2004/2135"
+jednostka = "art. 66 ust. 1"
+cytat = "Obowiązkowi ubezpieczenia zdrowotnego podlegają:"
+
+[odmowa]
+kod = "zus.zdrowotna_nie_firma"
+z = []
+podstawy = [1]
+
+[autor]
+sesja = "573-G6-Zus"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B134"
+dzien = 2027-01-02
+skrot = "42d955aa237d627f8b98e55e097113745878f176f2cd2d4cd563b95493a4922a"
+podstawy = ["DU/2004/2135 art. 66 ust. 1 i art. 82"]
+rachunek = "Spolka z o.o. (CIT): nie liczy sie skladki zdrowotnej spolki, brak zwolnienia do oceny."
+
+[sprawdzenie.odmowa]
+kod = "zus.zdrowotna_nie_firma"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/2135 art. 66 ust. 1. Tylko drugi rachunek podaje: DU/2004/2135 art. 66 ust. 1 i art. 82."

@@ -15,9 +15,10 @@ niewyplacalny = "czy dłużnik jest niewypłacalny na dzień badania"
 opoznienie_koniec = "ostatni dzień opóźnienia przed domniemaniem, trzy miesiące od najstarszego terminu"
 przewaga_koniec = "ostatni dzień przewagi długów nad majątkiem, 24 miesiące od dnia przewagi"
 podstawa_od = "pierwszy dzień, od którego powstał obowiązek wniosku"
-"rdzen.termin_wniosku_o_upadlosc" = "ostatni dzień na złożenie wniosku, 30 dni od podstawy"
-dluznik_kazdy_wspolnik = "czy dłużnikiem jest każdy wspólnik spółki cywilnej"
-obowiazani_czlonkowie_zarzadu = "czy każdy członek zarządu spółki z o.o. ma złożyć wniosek"
+"rdzen.termin_wniosku_o_upadlosc" = "ostatni dzień na złożenie wniosku: 30 dni od podstawy, a gdy wypada w sobotę albo dzień wolny, następny dzień roboczy"
+"rdzen.termin_wniosku_o_upadlosc.ustawowy" = "dzień 30 dni od podstawy, przed przesunięciem na dzień roboczy"
+dluznik_kazdy_wspolnik = "tylko w spółce cywilnej; wartość to tekst „każdy wspólnik”, nie prawda albo fałsz"
+obowiazani_czlonkowie_zarzadu = "tylko w niewypłacalnej spółce z o.o.; wartość to tekst „każdy członek zarządu, samodzielnie lub łącznie”, nie prawda albo fałsz"
 
 [odmowy]
 "rdzen.brak_dnia_przewagi" = "długi większe od majątku, a nie wiadomo od kiedy"

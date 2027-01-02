@@ -161,14 +161,14 @@ wynik = "12"
 podstawy = [2]
 
 [[rachunek]]
-krok = "stawka.1"
+krok = "stawka_k1"
 dzialanie = "przyjmij"
 z = ["fakt.stawka1"]
 wynik = "92.67"
 podstawy = [2]
 
 [[rachunek]]
-krok = "stawka.2"
+krok = "stawka_k2"
 dzialanie = "przyjmij"
 z = ["fakt.stawka2"]
 wynik = "92.67"
@@ -182,51 +182,51 @@ wynik = "30"
 podstawy = [1]
 
 [[rachunek]]
-krok = "za_miesiace.0.1"
+krok = "za_miesiace_d0_k1"
 dzialanie = "iloczyn"
-z = ["krok.stawka.1", "krok.n12", "dane.dzieci.0.udzial"]
+z = ["krok.stawka_k1", "krok.n12", "dane.dzieci.0.udzial"]
 wynik = "1112.04"
 podstawy = [2, 3]
 
 [[rachunek]]
-krok = "suma_dziecka.0"
+krok = "suma_dziecka_d0"
 dzialanie = "suma"
-z = ["krok.za_miesiace.0.1"]
+z = ["krok.za_miesiace_d0_k1"]
 wynik = "1112.04"
 podstawy = [2]
 
 [[rachunek]]
-krok = "dziecko.0"
+krok = "dziecko_d0"
 dzialanie = "zaokraglij:GROSZ_OD_POLOWY"
-z = ["krok.suma_dziecka.0"]
+z = ["krok.suma_dziecka_d0"]
 wynik = "1112.04"
 podstawy = []
 
 [[rachunek]]
-krok = "za_miesiace.1.2"
+krok = "za_miesiace_d1_k2"
 dzialanie = "iloczyn"
-z = ["krok.stawka.2", "krok.n12", "dane.dzieci.1.udzial"]
+z = ["krok.stawka_k2", "krok.n12", "dane.dzieci.1.udzial"]
 wynik = "1112.04"
 podstawy = [2, 3]
 
 [[rachunek]]
-krok = "suma_dziecka.1"
+krok = "suma_dziecka_d1"
 dzialanie = "suma"
-z = ["krok.za_miesiace.1.2"]
+z = ["krok.za_miesiace_d1_k2"]
 wynik = "1112.04"
 podstawy = [2]
 
 [[rachunek]]
-krok = "dziecko.1"
+krok = "dziecko_d1"
 dzialanie = "zaokraglij:GROSZ_OD_POLOWY"
-z = ["krok.suma_dziecka.1"]
+z = ["krok.suma_dziecka_d1"]
 wynik = "1112.04"
 podstawy = []
 
 [[rachunek]]
 krok = "przysluguje"
 dzialanie = "suma"
-z = ["krok.dziecko.0", "krok.dziecko.1"]
+z = ["krok.dziecko_d0", "krok.dziecko_d1"]
 wynik = "2224.08"
 podstawy = [2]
 
@@ -259,3 +259,19 @@ zwrot = "0.00"
 [autor]
 sesja = "326-E37-PitUlgi"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B36"
+dzien = 2027-01-02
+skrot = "d0ef65821b994b72798dfd6311cd599528c0ce2d5913d1391e713d9ee88ec66a"
+podstawy = ["DU/1991/350 art. 27f ust. 2 pkt 2", "DU/1991/350 art. 27f ust. 2b"]
+rachunek = "przysługuje 2224.08; odliczenie min(2224.08; 10000.00) = 2224.08; zwrot min(0.00; składki 5000.00) = 0.00"
+
+[sprawdzenie.wynik]
+"przysluguje" = "2224.08"
+"odliczenie" = "2224.08"
+"zwrot" = "0.00"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 27f ust. 2; DU/1991/350 art. 27f ust. 3; DU/1991/350 art. 27f ust. 4; DU/1991/350 art. 27f ust. 8; DU/1991/350 art. 27f ust. 9. Tylko drugi rachunek podaje: DU/1991/350 art. 27f ust. 2 pkt 2; DU/1991/350 art. 27f ust. 2b."

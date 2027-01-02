@@ -102,13 +102,13 @@ def test_sse_zwalnia_miesiace_objete_decyzja(przepisy: Przepisy) -> None:
     assert wynik.kwota("dochod_zwolniony").wartosc == Decimal("12000")
 
 
-# Miesiąc, który spełnia warunki decyzji, musi mieć kwoty. Brak kwot to odmowa przy polu okres.
+# Miesiąc, który spełnia warunki decyzji, musi mieć kwoty. Brak kwot to odmowa przy polu miesiace.N.kwoty, gdzie N to miesiąc w decyzji.
 def test_brak_kwot_za_miesiac_objety_decyzja_odmawia(przepisy: Przepisy) -> None:
     dane = _dane(kwoty={2: _kwoty("10000", "4000")})
     with pytest.raises(Odmowa) as blad:
         _policz("sse", dane, przepisy)
     assert blad.value.kod == "pit.zwolnienie_brak_kwot"
-    assert blad.value.pole == "okres"
+    assert blad.value.pole == "miesiace.2.kwoty"
 
 
 # Pomoc pozostała na 1 stycznia musi być wpisana, gdy jakikolwiek miesiąc jest zwolniony.
@@ -130,7 +130,25 @@ def test_limit_pomocy_dla_calej_firmy(przepisy: Przepisy, pomoc: str, mieści: b
         with pytest.raises(Odmowa) as blad:
             _policz("sse", dane, przepisy)
         assert blad.value.kod == "pit.zwolnienie_ponad_pomoc"
-        assert blad.value.pole == "podatek_zwolniony"
+        assert blad.value.pole == "miesiace.2.kwoty.podatek_zwolniony"
+
+
+# Odmowa z limitu wskazuje miesiąc w decyzji, w którym narastający podatek przekracza pomoc, a nie pozycję na liście zwolnionych.
+@pytest.mark.parametrize(
+    ("podatek_lut", "podatek_mar", "pomoc", "pole"),
+    [
+        ("5000", "1000", "4999", "miesiace.1.kwoty.podatek_zwolniony"),
+        ("1000", "3000", "3999", "miesiace.2.kwoty.podatek_zwolniony"),
+    ],
+)
+def test_odmowa_ponad_pomoc_wskazuje_miesiac_przekroczenia(
+    przepisy: Przepisy, podatek_lut: str, podatek_mar: str, pomoc: str, pole: str
+) -> None:
+    kwoty = {2: _kwoty("10000", "4000", podatek_lut), 3: _kwoty("10000", "4000", podatek_mar)}
+    with pytest.raises(Odmowa) as blad:
+        _policz("sse", _dane(kwoty=kwoty, pomoc=Decimal(pomoc)), przepisy)
+    assert blad.value.kod == "pit.zwolnienie_ponad_pomoc"
+    assert blad.value.pole == pole
 
 
 # Miesiąc na innym terenie albo z obejściem prawa nie wchodzi do zwolnienia, także do przychodu i kosztów.
@@ -173,13 +191,14 @@ def test_udzial_wspolnika_przez_miesiac(przepisy: Przepisy) -> None:
     assert wynik.kwota("dochod_zwolniony").wartosc == Decimal("4000")
 
 
-# PSI po 2026 r. (nowe zasady) zwalnia od miesiąca startu pomocy, więc maj 2027 nie wchodzi, a czerwiec już tak.
+# PSI wszczęta od 2027 r. (nowe zasady) zwalnia od miesiąca startu pomocy, więc maj 2027 nie wchodzi, a czerwiec już tak.
+# Koniec 31.12.2045 mieści się w 15–20 latach od wydania (art. 1 pkt 5 lit. b DU/2026/1542).
 def test_psi_nowe_zasady_od_miesiaca_startu(przepisy: Przepisy) -> None:
     kwoty = {m: _kwoty("1000", "200") for m in range(6, 13)}
     dane = _dane(
-        wszczecie=date(2026, 11, 1),
+        wszczecie=date(2027, 1, 4),
         wydanie=date(2027, 3, 10),
-        koniec=date(2037, 12, 31),
+        koniec=date(2045, 12, 31),
         start=date(2027, 6, 15),
         kwoty=kwoty,
         rok=2027,
@@ -188,6 +207,35 @@ def test_psi_nowe_zasady_od_miesiaca_startu(przepisy: Przepisy) -> None:
     assert wynik.kwota("przychod").wartosc == Decimal("7000")
     assert wynik.kwota("koszty").wartosc == Decimal("1400")
     assert wynik.kwota("dochod_zwolniony").wartosc == Decimal("5600")
+
+
+# Przypadek z uwagi: start pomocy 1.01.2027 jest przed wydaniem 10.03.2027. Luty i wcześniejsze miesiące kończą się
+# przed wydaniem, więc nie wchodzą do zwolnienia. Od marca liczy się dziesięć miesięcy po 1000 i 200 zł: 10 000, 2 000 i 8 000.
+def test_psi_nowe_zasady_miesiac_przed_wydaniem_nie_wchodzi(przepisy: Przepisy) -> None:
+    kwoty = {m: _kwoty("1000", "200") for m in range(1, 13)}
+    dane = _dane(
+        wszczecie=date(2027, 1, 1),
+        wydanie=date(2027, 3, 10),
+        koniec=date(2045, 12, 31),
+        start=date(2027, 1, 1),
+        kwoty=kwoty,
+        rok=2027,
+    )
+    wynik = _policz("psi", dane, przepisy, rok=2027)
+    assert wynik.kwota("przychod").wartosc == Decimal("10000")
+    assert wynik.kwota("koszty").wartosc == Decimal("2000")
+    assert wynik.kwota("dochod_zwolniony").wartosc == Decimal("8000")
+
+
+# Wszczęcie w 2026 r. zostaje przy dawnym brzmieniu (art. 26 ust. 3 DU/2026/1542), nawet gdy decyzja wydana w 2027 r.
+# Zwolnienie liczy się wtedy od wydania, bez dnia startu: od marca (10.03) do grudnia, 10 miesięcy po 1000 i 200 zł.
+def test_psi_wszczete_w_2026_bez_startu_liczy_od_wydania(przepisy: Przepisy) -> None:
+    kwoty = {m: _kwoty("1000", "200") for m in range(1, 13)}
+    dane = _dane(wszczecie=date(2026, 11, 1), wydanie=date(2027, 3, 10), koniec=date(2037, 12, 31), start=None, kwoty=kwoty, rok=2027)
+    wynik = _policz("psi", dane, przepisy, rok=2027)
+    assert wynik.kwota("przychod").wartosc == Decimal("10000")
+    assert wynik.kwota("koszty").wartosc == Decimal("2000")
+    assert wynik.kwota("dochod_zwolniony").wartosc == Decimal("8000")
 
 
 # Czas decyzji PSI: wydanie 10.03.2027 plus 10 lat to 10.03.2037, więc koniec 31.12.2036 jest za krótki.
@@ -199,9 +247,9 @@ def test_psi_koniec_za_krotki_odmawia(przepisy: Przepisy) -> None:
     assert blad.value.pole == "dzien_konca"
 
 
-# Decyzja PSI wydana od 2027 r. bez dnia startu pomocy nie ma od czego liczyć zwolnienia.
+# Decyzja PSI wszczęta od 2027 r. bez dnia startu pomocy nie ma od czego liczyć zwolnienia.
 def test_psi_nowe_zasady_bez_startu_odmawia(przepisy: Przepisy) -> None:
-    dane = _dane(wszczecie=date(2026, 11, 1), wydanie=date(2027, 3, 10), koniec=date(2037, 12, 31), start=None, rok=2027)
+    dane = _dane(wszczecie=date(2027, 1, 4), wydanie=date(2027, 3, 10), koniec=date(2045, 12, 31), start=None, rok=2027)
     with pytest.raises(Odmowa) as blad:
         _policz("psi", dane, przepisy, rok=2027)
     assert blad.value.kod == "pit.psi_brak_startu"
@@ -222,8 +270,10 @@ def test_utrata_zwolnienia_konczy_miesiac(przepisy: Przepisy) -> None:
 
 
 # Ksiąg trzeba trzymać 10 lat po roku, w którym powstał dochód: rok 2026 daje 31.12.2036.
+# Decyzja trwa od lutego do 2036 r., więc kwoty są potrzebne za każdy miesiąc od lutego do grudnia 2026 r.
 def test_termin_przechowania_ksiag_psi(przepisy: Przepisy) -> None:
-    dane = _dane(wszczecie=date(2025, 12, 1), wydanie=date(2026, 2, 1), koniec=date(2036, 6, 30))
+    kwoty = {miesiac: _kwoty("10000", "4000") for miesiac in range(2, 13)}
+    dane = _dane(wszczecie=date(2025, 12, 1), wydanie=date(2026, 2, 1), koniec=date(2036, 6, 30), kwoty=kwoty)
     wynik = _policz("psi", dane, przepisy)
     termin = wynik.termin("rdzen.psi_przechowanie_ksiag")
     assert termin is not None

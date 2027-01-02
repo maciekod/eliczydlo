@@ -41,7 +41,7 @@ podstawy = [1, 2]
 krok = "termin_dzien"
 dzialanie = "dzien_miesiaca"
 z = ["dane.pierwszy_przychod", "fakt.miesiecy_po", "fakt.dzien"]
-wynik = 2027-02-22
+wynik = 2027-02-20
 podstawy = [1, 2]
 
 [[rachunek]]
@@ -56,6 +56,13 @@ krok = "w_terminie"
 dzialanie = "porownaj_dni:NIE_WIEKSZE"
 z = ["dane.zlozono", "krok.termin"]
 wynik = true
+podstawy = [1, 2]
+
+[[rachunek]]
+krok = "skutek"
+dzialanie = "ustal"
+z = ["krok.w_terminie"]
+wynik = "przyjete"
 podstawy = [1, 2]
 
 [[pominiete]]
@@ -74,3 +81,13 @@ skutek = "przyjete"
 [autor]
 sesja = "304-E24-RyczaltA"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B46"
+dzien = 2027-01-02
+skrot = "0a87b5f59c08b61d08b278e87bc743593c5ca831a90e1a83703ae88e1aa1efe2"
+podstawy = ["DU/1998/930 art. 9 ust. 1", "DU/1997/926 art. 12 § 5"]
+rachunek = "Pierwszy przychód 2027-01-15, termin 20.02.2027 (sobota) przechodzi na 22.02.2027 (poniedziałek); złożono 21.02, czyli w terminie, oświadczenie przyjęte."
+
+[sprawdzenie.ustalenia]
+"skutek" = "przyjete"

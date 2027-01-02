@@ -1,23 +1,29 @@
-pytanie = "Jaki udział VAT z wydatku na pojazd przysługuje do odliczenia w dniu wydatku: 50 % czy 100 %, i do kiedy trzeba złożyć VAT-26?"
+pytanie = "Jaki udział VAT z wydatku na pojazd przysługuje do odliczenia w dniu wydatku i do kiedy trzeba złożyć VAT-26? Pole odmowy podaje się nazwą z listy pól, bez przedrostka `vat.`."
 dzien = "dzien_zdarzenia"
 
 [pola]
 podstawa = "BRAK (50 % bez ewidencji), EWIDENCJA, KONSTRUKCJA, DZIESIEC_OSOB albo ODPRZEDAZ_NAJEM"
 dzien = "dzień wydatku, dla którego liczy się udział"
-ewidencja_od = "pierwszy dzień ewidencji przebiegu; brak, gdy nie ma ewidencji"
-ewidencja_do = "ostatni dzień ewidencji; brak, gdy trwa"
+ewidencja_od = "pierwszy dzień ewidencji przebiegu; reguła jej nie czyta, pokrycie sprawdza usługa"
+ewidencja_do = "ostatni dzień ewidencji; reguła jej nie czyta"
 pierwszy_wydatek = "dzień pierwszego wydatku na pojazd; brak, gdy nieznany"
-przeslanie_jpk = "dzień przesłania ewidencji w JPK; brak, gdy jeszcze nie przesłano"
-zlozenie_vat26 = "dzień złożenia VAT-26; brak, gdy nie złożono"
+przeslanie_jpk = "dzień przesłania ewidencji w JPK_V7M albo JPK_V7K za miesiąc pierwszego wydatku; brak, gdy jeszcze nie przesłano"
+zlozenie_vat26 = "dzień złożenia VAT-26; brak znaczy, że informacji nie złożono"
 
 [kwoty]
-udzial = "udział podatku naliczonego do odliczenia: 0.50 albo 1"
+udzial = "część podatku naliczonego do odliczenia: 1 albo 0.50"
 
 [ustalenia]
-"vat.pojazd_vat26" = "termin złożenia VAT-26, po przesunięciu na dzień roboczy"
-"vat.pojazd_vat26.ustawowy" = "termin złożenia VAT-26, przed przesunięciem"
+termin_vat26 = "termin złożenia VAT-26: dzień ustawowy po przesunięciu, nie później niż dzień przesłania JPK"
+pelne_od = "pierwszy dzień miesiąca złożenia VAT-26 po terminie"
+ewidencja_niewymagana = "pojazd bez podstawy ewidencji, VAT odlicza się cały"
+ewidencja_potwierdza = "ewidencja przebiegu potwierdza wyłączne używanie pojazdu w działalności (art. 86a ust. 4 pkt 1)"
 
 [odmowy]
 "vat.pierwszy_wydatek_nieznany" = "EWIDENCJA bez dnia pierwszego wydatku"
-"vat.pojazd_bez_ewidencji" = "EWIDENCJA bez ewidencji obejmującej dzień wydatku"
-"vat.tylko_czynny" = "podatnik jest zwolniony, więc nie odlicza VAT od pojazdu"
+"vat.tylko_czynny" = "podatnik zwolniony nie odlicza VAT od pojazdu"
+
+[[watpliwosc]]
+pole = "zlozenie_vat26"
+jednostka = "art. 86a ust. 13"
+opis = "Ustawa nie mówi, ile odliczać, gdy termin VAT-26 jeszcze biegnie, a informacji nie złożono. Przyjęto odczyt ostrożniejszy: do złożenia liczy się tak jak po terminie."

@@ -51,13 +51,14 @@ def _czy(w: Obliczenie, klucz: str) -> bool:
 
 
 def _zdanie_pisma(w: Obliczenie) -> str:
+    uwaga = _ustalenie(w, "uwaga")
+    tekst_uwagi = uwaga.wartosc if uwaga is not None and isinstance(uwaga.wartosc, str) else ""
     if not _czy(w, "zaakceptowane"):
-        uwaga = _ustalenie(w, "uwaga")
-        if uwaga is not None and isinstance(uwaga.wartosc, str):
-            return uwaga.wartosc
-        return "Pismo nie zostanie złożone automatycznie."
+        return tekst_uwagi or "Pismo nie zostanie złożone automatycznie."
     zlozone = _data_z(w, "zlozone_dnia")
-    return f"Pismo złożono {_data(zlozone)}." if zlozone is not None else "Pismo zaakceptowane."
+    zdanie = f"Pismo złożono {_data(zlozone)}." if zlozone is not None else "Pismo zaakceptowane."
+    # Uwaga przy zaakceptowanym piśmie dotyczy odrzucenia, które nie wstrzymało akceptacji.
+    return f"{zdanie} {tekst_uwagi}" if tekst_uwagi else zdanie
 
 
 def _zdanie_wplaty(w: Obliczenie) -> str:
@@ -123,12 +124,16 @@ OPERACJE_E_US: tuple[OperacjaEUs, ...] = (
     Operacja(
         klucz="ordynacja.wplata_po_akceptacji",
         nazwa="Wpłata po akceptacji pisma",
-        opis="Liczy termin informacji o wpłacie i czy wpłata po akceptacji pisma jest bez odsetek.",
+        opis="Liczy termin informacji o wpłacie i czy wpłata po automatycznej akceptacji pisma jest bez odsetek.",
         skutek=Skutek.ODCZYT,
         polecenie=DaneWplatyPoAkceptacji,
         wykonaj=usluga.wplata_po_akceptacji,
         pola=(
             PoleWejscia(nazwa="termin_platnosci", etykieta="Termin płatności podatku"),
+            PoleWejscia(
+                nazwa="zaakceptowane_automatycznie",
+                etykieta="Pismo zaakceptowane automatycznie, bez zatwierdzenia przez podatnika",
+            ),
             PoleWejscia(
                 nazwa="doreczono_informacje", etykieta="Dzień doręczenia informacji o wpłacie",
                 podpowiedz="Zostaw puste, jeżeli informacja jeszcze nie przyszła.", nieobowiazkowe=True,
@@ -156,6 +161,11 @@ OPERACJE_E_US: tuple[OperacjaEUs, ...] = (
             PoleWejscia(
                 nazwa="wlasna_korekta", etykieta="Dzień własnej korekty",
                 podpowiedz="Zostaw puste, jeżeli nie składano własnej korekty.", nieobowiazkowe=True,
+            ),
+            PoleWejscia(
+                nazwa="korekta_poprawia_blad_organu",
+                etykieta="Korekta poprawia błąd urzędu w piśmie z e-US",
+                podpowiedz="Nie, gdy podatnik sam poprawia własny błąd, np. pominięty przychód.",
             ),
         ),
         wynik=WynikKarta(zdanie=_zdanie_okresu),

@@ -14,6 +14,7 @@ oswiadczenie = false
 dokumenty_u_naczelnika = false
 przedstawiciel = true
 aeo_lub_uproszczenie = false
+przedstawiciel_uzupelnienie_lub_zamkniecie = false
 
 [[fakt]]
 id = "zaswiadczenie_miesiace"
@@ -33,7 +34,7 @@ podstawy = [3]
 id = "korekta_dzien"
 klucz = "vat.import_korekta"
 czesc = "dzien"
-wartosc = "ostatni"
+wartosc = "30"
 podstawy = [3]
 
 [[podstawa]]
@@ -66,6 +67,11 @@ eli = "DU/2004/535"
 jednostka = "art. 33a ust. 2 pkt 3"
 cytat = "przez przedstawiciela bezpośredniego lub pośredniego w rozumieniu przepisów celnych"
 
+[[podstawa]]
+eli = "DU/2026/1270"
+jednostka = "art. 1 pkt 11 lit. a"
+cytat = "lub zgłoszeń uzupełniających lub przedstawiania rozliczeń zamknięcia"
+
 [[rachunek]]
 krok = "zaswiadczenie_plus_6"
 dzialanie = "przesun:MIESIACE"
@@ -90,12 +96,12 @@ podstawy = [2, 4, 5]
 [[rachunek]]
 krok = "przedstawiciel_lub_aeo"
 dzialanie = "ustal"
-z = ["dane.przedstawiciel", "dane.aeo_lub_uproszczenie"]
+z = ["dane.przedstawiciel", "dane.przedstawiciel_uzupelnienie_lub_zamkniecie", "dane.aeo_lub_uproszczenie"]
 wynik = true
-podstawy = [6]
+podstawy = [6, 7]
 
 [[rachunek]]
-krok = "w_deklaracja"
+krok = "w_deklaracji"
 dzialanie = "ustal"
 z = ["krok.dokumenty", "krok.przedstawiciel_lub_aeo"]
 wynik = true
@@ -109,7 +115,7 @@ wynik = 2027-11-15
 podstawy = [3]
 
 [[rachunek]]
-krok = "termin_korekty"
+krok = "vat.import_korekta"
 dzialanie = "koniec_miesiaca"
 z = ["krok.po_czterech_miesiacach"]
 wynik = 2027-11-30
@@ -121,9 +127,24 @@ powod = "Dzień przykładu, czyli na_dzien, jest tym samym dniem długu celnego.
 podstawy = [1]
 
 [ustalenia]
-w_deklaracja = true
-termin_korekty = 2027-11-30
+w_deklaracji = true
+"vat.import_korekta" = 2027-11-30
 
 [autor]
 sesja = "320-E31-VatC"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B53"
+dzien = 2027-01-02
+skrot = "91dafd9c2165dd6c851116ccdd5e51d1aade6a84d94fc603481987c746f734ad"
+podstawy = ["DU/2004/535 art. 33a ust. 1", "DU/2004/535 art. 33a ust. 2 pkt 1 lit. a", "DU/2004/535 art. 33a ust. 2 pkt 3", "DU/2004/535 art. 33a ust. 6a pkt 1"]
+rachunek = "Zaświadczenie z 2027-01-15 jest nie wcześniej niż 6 miesięcy przed 2027-07-15 (pkt 1 spełniony); przedstawiciel = true (pkt 3 spełniony); korekta: 4 miesiące od sierpnia 2027, do 2027-11-30."
+
+[sprawdzenie.ustalenia]
+"w_deklaracji" = true
+"vat.import_korekta" = 2027-11-30
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 33a ust. 2 pkt 1; DU/2004/535 art. 33a ust. 2a; DU/2004/535 art. 33a ust. 3; DU/2026/1270 art. 1 pkt 11 lit. a. Tylko drugi rachunek podaje: DU/2004/535 art. 33a ust. 2 pkt 1 lit. a."

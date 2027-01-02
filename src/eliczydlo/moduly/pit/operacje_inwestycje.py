@@ -65,6 +65,10 @@ def _dzien_zwolnienia(p: PokazZwolnienie) -> date:
     return _dzien_roku(p.rok)
 
 
+def _dzien_lista_roku(p: PokazInwestycje) -> date:
+    return _dzien_roku(p.rok)
+
+
 def _bez_blokady(_: WierszInwestycji) -> str:
     return ""
 
@@ -138,10 +142,6 @@ def _lista(k: Kontekst, p: PokazInwestycje) -> ListaInwestycji:
     return usluga_inwestycje.lista_inwestycji(k, p.rok)
 
 
-def _dzien_listy(p: PokazInwestycje) -> date:
-    return _dzien_roku(p.rok)
-
-
 def _zwolnienie(k: Kontekst, p: PokazZwolnienie) -> ListaZwolnienia:
     return usluga_inwestycje.pokaz_zwolnienie(k, p.rok, p.wspolnik_id)
 
@@ -209,7 +209,7 @@ OPERACJE_INWESTYCJI: tuple[OperacjaInwestycji, ...] = (
             PoleWejscia(
                 nazwa="dzien_startu_pomocy",
                 etykieta="Dzień startu pomocy",
-                podpowiedz="Termin zakończenia inwestycji albo początek kosztów pracy. Puste przy decyzji przed 2027.",
+                podpowiedz="Termin zakończenia inwestycji albo początek kosztów pracy. Wymagany, gdy decyzja wszczęta od 2027; przy wcześniejszym wszczęciu puste.",
                 nieobowiazkowe=True,
             ),
             PoleWejscia(nazwa="max_pomoc", etykieta="Najwyższa pomoc w złotych z groszami"),
@@ -231,7 +231,10 @@ OPERACJE_INWESTYCJI: tuple[OperacjaInwestycji, ...] = (
     Operacja(
         klucz="pit.inwestycja_kwota_zapisz",
         nazwa="Zapisz kwoty firmy za miesiąc",
-        opis="Przychód, koszty i podatek zwolniony firmy za miesiąc z inwestycji. Kwoty są całej firmy, nie udziału",
+        opis=(
+            "Przychód, koszty i podatek zwolniony z działalności objętej decyzją za miesiąc. "
+            "Kwoty są tylko z tej działalności, nie z całej firmy i nie udziału wspólnika."
+        ),
         skutek=Skutek.ZAPIS,
         polecenie=ZapiszKwoty,
         wykonaj=_kwota_zapisz,
@@ -244,10 +247,14 @@ OPERACJE_INWESTYCJI: tuple[OperacjaInwestycji, ...] = (
             ),
             PoleWejscia(
                 nazwa="przychod",
-                etykieta="Przychód firmy w miesiącu, w złotych z groszami",
-                podpowiedz="Kwota całej firmy, która jest też w KPiR albo w księgach. Nie wpisuj udziału wspólnika.",
+                etykieta="Przychód z działalności objętej decyzją w miesiącu, w złotych z groszami",
+                podpowiedz="Tylko ta część kwot z KPiR albo ksiąg, która pochodzi z tej działalności na jej terenie. Bez dzielenia na wspólników.",
             ),
-            PoleWejscia(nazwa="koszty", etykieta="Koszty firmy w miesiącu, w złotych z groszami"),
+            PoleWejscia(
+                nazwa="koszty",
+                etykieta="Koszty z działalności objętej decyzją w miesiącu, w złotych z groszami",
+                podpowiedz="Tylko koszty tej samej działalności, która jest w przychodzie powyżej.",
+            ),
             PoleWejscia(
                 nazwa="podatek_zwolniony",
                 etykieta="Podatek, którego przez zwolnienie nie zapłacą wszyscy wspólnicy, w złotych z groszami",
@@ -319,7 +326,7 @@ OPERACJE_INWESTYCJI: tuple[OperacjaInwestycji, ...] = (
         skutek=Skutek.ODCZYT,
         polecenie=PokazInwestycje,
         wykonaj=_lista,
-        dzien=_dzien_listy,
+        dzien=_dzien_lista_roku,
         dostepnosc=usluga_inwestycje_utrata.dostepnosc_inwestycji,
         pola=(PoleWejscia(nazwa="rok", etykieta="Rok", podpowiedz="Program nie wybiera roku sam, wpisz go."),),
         wynik=WynikLista(
@@ -362,7 +369,7 @@ OPERACJE_INWESTYCJI: tuple[OperacjaInwestycji, ...] = (
             PoleWejscia(nazwa="rok", etykieta="Rok", podpowiedz="Program nie wybiera roku sam, wpisz go."),
             PoleWejscia(nazwa="wspolnik_id", etykieta="Wspólnik", nieobowiazkowe=True, gdy=_GDY_WSPOLNIK),
         ),
-        wynik=WynikLista(
+        wynik=WynikLista[WierszZwolnienia](
             kolumny=(
                 KolumnaWyniku(nazwa="inwestycja_id", naglowek="Numer"),
                 KolumnaWyniku(nazwa="podstawa", naglowek="Podstawa", nazwy=_NAZWY_PODSTAWY),

@@ -184,7 +184,11 @@ def _wartosc_pola(pole: str, wartosc: object, typ: object) -> object:
     if isinstance(typ, type) and issubclass(typ, Enum):
         if isinstance(wartosc, str) and wartosc in typ.__members__:
             return typ[wartosc]
-        raise ValueError(f"Pole {pole} ma wartość {wartosc!r}, a {typ.__name__} nie ma takiego członka.")
+        przyklad = next(iter(typ.__members__))
+        raise ValueError(
+            f"Pole {pole} ma wartość {wartosc!r}, a {typ.__name__} nie ma takiego członka. "
+            f"Wpisz nazwę członka, np. {przyklad}, a nie jego wartość."
+        )
     if isinstance(typ, type) and is_dataclass(typ):
         if not isinstance(wartosc, Mapping):
             raise ValueError(f"Pole {pole} ma być tabelą, a jest {wartosc!r}.")
@@ -283,6 +287,9 @@ def _porownaj_fakty(p: Przyklad, przepisy: Przepisy) -> list[str]:
         if fakt.czesc is not None or _jest_terminem(przepisy, fakt.klucz, dzien):
             bledy.extend(_porownaj_czesc_terminu(p, fakt, dzien, przepisy))
             continue
+        if not fakt.obecny and not _jest_tabela_bez_kolumn(przepisy, fakt.klucz, dzien):
+            bledy.append(f"{p.id}: fakt {fakt.klucz}: obecny = false dotyczy tylko tabeli bez kolumn")
+            continue
         if _jest_tabela_bez_kolumn(przepisy, fakt.klucz, dzien):
             bledy.extend(_porownaj_wiersz(p, fakt, dzien, przepisy))
             continue
@@ -358,7 +365,11 @@ def _jest_tabela_bez_kolumn(przepisy: Przepisy, klucz: str, dzien: date) -> bool
 
 
 def _porownaj_wiersz(p: Przyklad, fakt: FaktPrzykladu, dzien: date, przepisy: Przepisy) -> list[str]:
-    """Tabela bez kolumn: wartością faktu jest kod wiersza, który musi być w tabeli na dzień przykładu."""
+    """Tabela bez kolumn: wartością faktu jest kod wiersza.
+
+    Domyślnie wiersz musi być w tabeli na dzień przykładu. Z `obecny = false` fakt potwierdza brak: wiersz w tabeli to błąd,
+    a jego brak przechodzi. Przykład nie może więc przejść tylko dlatego, że nie zapisano wiersza.
+    """
     if not isinstance(fakt.wartosc, str | Decimal):
         return [f"{p.id}: fakt {fakt.klucz}: wartością tabeli bez kolumn jest kod wiersza, a jest {fakt.wartosc}"]
     try:
@@ -366,9 +377,12 @@ def _porownaj_wiersz(p: Przyklad, fakt: FaktPrzykladu, dzien: date, przepisy: Pr
     except (KeyError, ValueError, Odmowa) as blad:
         return [f"{p.id}: fakt {fakt.klucz}: {blad}"]
     kod = fakt.wartosc if isinstance(fakt.wartosc, str) else str(fakt.wartosc)
-    if any(wiersz.kod == kod for wiersz in tabela.wiersze):
+    jest = any(wiersz.kod == kod for wiersz in tabela.wiersze)
+    if jest == fakt.obecny:
         return []
-    return [f"{p.id}: fakt {fakt.klucz}: wiersza {kod} nie ma w tabeli na {dzien.isoformat()}"]
+    if fakt.obecny:
+        return [f"{p.id}: fakt {fakt.klucz}: wiersza {kod} nie ma w tabeli na {dzien.isoformat()}"]
+    return [f"{p.id}: fakt {fakt.klucz}: wiersz {kod} jest w tabeli na {dzien.isoformat()}, a fakt mówi, że go nie ma"]
 
 
 def _bledy_pola_odmowy_typu(p: Przyklad, typ: type) -> list[str]:
@@ -609,6 +623,23 @@ def _przesun_komorke(wiersz: WierszTabeli, kolumna: str, kierunek: int) -> Wiers
     return replace(wiersz, wartosci=wartosci)
 
 
+def _przesun_prog(
+    wiersze: tuple[WierszTabeli, ...], kod: str, granica: str, krok: Decimal
+) -> tuple[WierszTabeli, ...]:
+    # Górna granica wiersza jest dolną granicą następnego, więc obie przesuwają się razem i między wierszami
+    # nie powstaje luka.
+    numer = next((n for n, w in enumerate(wiersze) if w.kod == kod), None)
+    if numer is None:
+        return wiersze
+    dolny = numer - 1 if granica == "ponad" else numer
+    wynik = list(wiersze)
+    if dolny >= 0 and (do := wynik[dolny].do) is not None:
+        wynik[dolny] = replace(wynik[dolny], do=do + krok)
+    if dolny + 1 < len(wynik) and (ponad := wynik[dolny + 1].ponad) is not None:
+        wynik[dolny + 1] = replace(wynik[dolny + 1], ponad=ponad + krok)
+    return tuple(wynik)
+
+
 def krok_zmiany(jednostka: Jednostka) -> Decimal:
     # Ułamek zmienia się o setną, a każda inna wielkość o jeden.
     return Decimal("0.01") if jednostka is Jednostka.ULAMEK else Decimal(1)
@@ -618,7 +649,8 @@ class PrzepisyZmienione:
     """Odczyt przepisów, w którym jeden klucz przesunięto o krok w jedną stronę.
 
     Kwoty i liczby przesuwają się o krok jednostki, termin o dzień, a obowiązywanie zmienia na przeciwne.
-    Gdy klucz jest komórką `tabela/kod/kolumna`, przesuwa się tylko tę komórkę. Progi wiersza zostają bez zmian.
+    Gdy klucz jest komórką `tabela/kod/kolumna`, przesuwa się tylko tę komórkę, a progi zostają bez zmian.
+    Kolumny `ponad` i `do` tabeli progów to granica: przesuwa się ona w obu wierszach, które rozdziela.
     """
 
     def __init__(self, bazowe: Przepisy, klucz: str, kierunek: int) -> None:
@@ -647,6 +679,9 @@ class PrzepisyZmienione:
         if baza != klucz or not reszta:
             return tabela
         kod, _, kolumna = reszta.partition("/")
+        if kolumna in ("ponad", "do") and tabela.jednostka_progu is not None:
+            krok = self._kierunek * krok_zmiany(tabela.jednostka_progu)
+            return replace(tabela, wiersze=_przesun_prog(tabela.wiersze, kod, kolumna, krok))
         return replace(
             tabela,
             wiersze=tuple(

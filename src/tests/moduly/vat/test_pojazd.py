@@ -19,12 +19,14 @@ from eliczydlo.moduly.vat.dane_pojazd import (
     PodstawaPelnego,
     PytanieOPojazd,
     StatusPojazdu,
+    WycofajPojazd,
+    WycofajZmiane,
     ZapiszPojazd,
     ZapiszVat26,
     ZmienPrzeznaczenie,
     Zmiana,
 )
-from eliczydlo.moduly.vat.dane_wpis import NowyWpis, PrawoOdliczenia, RodzajWpisu
+from eliczydlo.moduly.vat.dane_wpis import KwotaPola, NowyWpis, PrawoOdliczenia, RodzajWpisu
 from eliczydlo.moduly.vat.podstawy import VAT_86A_5_1, VAT_86A_5_2A, VAT_86A_5_2B
 from eliczydlo.przepisy.zbior import wczytaj
 from eliczydlo.silnik.firma import Cechy, Firma, Forma, Ksiega, OkresCech, Opodatkowanie, StatusVat
@@ -33,6 +35,7 @@ from eliczydlo.silnik.odmowa import Odmowa
 from eliczydlo.silnik.okres import Okno, Okres
 from eliczydlo.silnik.transakcja import transakcja
 from tests.atrapy.kontekst import baza_testowa, kontekst_testowy
+from tests.moduly.faktury import fabryka_faktur as fab
 
 # Ewidencja przebiegu obejmuje cały rok 2026, więc każdy dzień testu ma ewidencję.
 EWIDENCJA_OD = date(2026, 1, 1)
@@ -92,11 +95,13 @@ def _odliczenie(k: Kontekst, pojazd_id: int, dzien: date) -> Decimal:
     return wynik.kwota("udzial").wartosc
 
 
-def _wyslij_jpk(k: Kontekst, okres: Okres, wyslano: date, *, srodowisko: str = "prod") -> None:
-    # Przyjęta wysyłka JPK_V7M za okres, zapisana tak jak robi to moduł wysyłek.
+def _wyslij_jpk(
+    k: Kontekst, okres: Okres, wyslano: date, *, srodowisko: str = "prod", rodzaj: str = "JPK_V7M"
+) -> None:
+    # Przyjęta wysyłka JPK za okres, zapisana tak jak robi to moduł wysyłek.
     k.conn.execute(
         'INSERT INTO deklaracja (rodzaj, od, "do", numer_korekty, utworzono) VALUES (?, ?, ?, 0, ?)',
-        ("JPK_V7M", okres.od.isoformat(), okres.do.isoformat(), "2026-10-01T00:00:00Z"),
+        (rodzaj, okres.od.isoformat(), okres.do.isoformat(), "2026-10-01T00:00:00Z"),
     )
     deklaracja_id: int = k.conn.execute("SELECT MAX(id) FROM deklaracja").fetchone()[0]
     k.conn.execute(
@@ -291,7 +296,8 @@ def test_p12_maly_pojazd_mieszane_i_firmowe(k: Kontekst) -> None:
     assert _korekta(
         k, Zmiana.NA_MIESZANE, Decimal("2300"), Decimal("10000"), nabycie, zmiana, udzial_przed=Decimal(1)
     ) == Decimal("-1035.00")
-    assert _korekta(k, Zmiana.NA_FIRMOWE, Decimal("2300"), Decimal("10000"), nabycie, zmiana) == Decimal("575.00")
+    # Art. 90b ust. 1 pkt 2 i ust. 4: różnica udziału 0,5 z podatku 2300 zł to 1150 zł, razy 54 z 60 miesięcy okresu korekty.
+    assert _korekta(k, Zmiana.NA_FIRMOWE, Decimal("2300"), Decimal("10000"), nabycie, zmiana) == Decimal("1035.00")
 
 
 def test_p13_proporcja_080(k: Kontekst) -> None:
@@ -424,13 +430,12 @@ def test_zapis_pojazdu_odmawia_pustego_numeru(k: Kontekst) -> None:
 
 
 def _zakup(k: Kontekst, pojazd: int, okres: Okres, podatek: Decimal, udzial: Decimal = Decimal("0.5")) -> None:
-    # Atrapa tabeli faktur zakupu: jej migracja jest w kroku faktury, a FK z `vat_wpis` wymaga, żeby tabela istniała.
-    k.conn.execute("CREATE TABLE IF NOT EXISTS faktura_zakupu (id INTEGER PRIMARY KEY)")
-    k.conn.execute("INSERT OR IGNORE INTO faktura_zakupu (id) VALUES (1)")
+    # Prawdziwa faktura zakupu z fabryki: FK z `vat_wpis` wymaga istniejącego wiersza z id zwróconym przez bazę.
+    faktura = fab.zakup(k.conn, numer="FV-1", data_wystawienia=okres.od)
     k.conn.execute(
         "INSERT INTO vat_pojazd_faktura (pojazd_id, faktura_zakupu_id, rodzaj_wiersza, udzial, utworzono) "
-        "VALUES (?, 1, 'nabycie', ?, ?)",
-        (pojazd, str(udzial), "2026-01-15T00:00:00Z"),
+        "VALUES (?, ?, 'nabycie', ?, ?)",
+        (pojazd, faktura, str(udzial), "2026-01-15T00:00:00Z"),
     )
     wpis = NowyWpis(
         rodzaj=RodzajWpisu.ZAKUP,
@@ -445,7 +450,7 @@ def _zakup(k: Kontekst, pojazd: int, okres: Okres, podatek: Decimal, udzial: Dec
         bfk=False,
         typ_dokumentu=None,
         faktura_sprzedazy_id=None,
-        faktura_zakupu_id=1,
+        faktura_zakupu_id=faktura,
         kraj=None,
         nr_kontrahenta=None,
         nazwa_kontrahenta=None,
@@ -469,7 +474,11 @@ def _zakup(k: Kontekst, pojazd: int, okres: Okres, podatek: Decimal, udzial: Dec
         data_powrotu=None,
         call_off_id=None,
         wylaczenie_id=None,
-        kwoty=(),
+        # Zakup środka trwałego: K_40 to netto, K_41 to podatek naliczony przysługujący do odliczenia (podatek * udział).
+        kwoty=(
+            KwotaPola("K_40", Decimal("80000.00")),
+            KwotaPola("K_41", (podatek * udzial).quantize(Decimal("0.01"))),
+        ),
         oznaczenia=(),
     )
     with transakcja(k.conn):
@@ -516,6 +525,131 @@ def test_zmiana_bez_zakupu_odmawia_i_nic_nie_zapisuje(k: Kontekst) -> None:
         )
     assert blad.value.kod == "vat.pojazd_bez_zakupu"
     assert _liczby_zmiany(k.conn) == przed
+
+
+def test_zmiana_przed_nabyciem_odmawia_a_po_nabyciu_liczy_korekte(k: Kontekst) -> None:
+    # Przykład z recenzji: zakup 05.2027. Zmiana z 30.09.2026 to odmowa z polem daty; 30.09.2027 daje 10 733,33 zł.
+    pojazd = _pojazd(k, podstawa=PodstawaPelnego.BRAK)
+    _zakup(k, pojazd, Okres.miesiac(2027, 5), Decimal("23000"))
+    with pytest.raises(Odmowa) as blad:
+        usluga.zmien_przeznaczenie(
+            k,
+            ZmienPrzeznaczenie(pojazd_id=pojazd, zmiana=Zmiana.NA_FIRMOWE, dzien=date(2026, 9, 30), wartosc_poczatkowa=Decimal("80000")),
+        )
+    assert blad.value.kod == "vat.zmiana_przed_nabyciem"
+    assert blad.value.pole == "dzien"
+    assert _k44(k.conn) == []
+    usluga.zmien_przeznaczenie(
+        k,
+        ZmienPrzeznaczenie(pojazd_id=pojazd, zmiana=Zmiana.NA_FIRMOWE, dzien=date(2027, 9, 30), wartosc_poczatkowa=Decimal("80000")),
+    )
+    assert _k44(k.conn) == [1073333]
+
+
+def test_zmiana_firmowe_potem_sprzedaz_liczy_udzial_po_pierwszej_zmianie(k: Kontekst) -> None:
+    # Przykład z recenzji (r098 W3): zakup 01.2027 za 27 600 zł, NA_FIRMOWE 10.07.2027 daje 12 420 zł,
+    # a sprzedaż 05.09.2027 ma dopisać 0, bo udział już wynosi 1.
+    pojazd = _pojazd(k, podstawa=PodstawaPelnego.BRAK)
+    _zakup(k, pojazd, Okres.miesiac(2027, 1), Decimal("27600"))
+    usluga.zmien_przeznaczenie(
+        k,
+        ZmienPrzeznaczenie(pojazd_id=pojazd, zmiana=Zmiana.NA_FIRMOWE, dzien=date(2027, 7, 10), wartosc_poczatkowa=Decimal("80000")),
+    )
+    usluga.zmien_przeznaczenie(
+        k,
+        ZmienPrzeznaczenie(pojazd_id=pojazd, zmiana=Zmiana.SPRZEDAZ, dzien=date(2027, 9, 5), wartosc_poczatkowa=Decimal("80000")),
+    )
+    assert _k44(k.conn) == [1242000]
+
+
+def test_starszy_samochod_bez_wersji_terminu_nie_blokuje_listy_ani_zapisu(k: Kontekst) -> None:
+    # Wydatek z 10.05.2023 jest sprzed wersji terminu VAT-26 (od 26.08.2026). Bez złożenia termin nie jest potrzebny.
+    stary = _pojazd(k, podstawa=PodstawaPelnego.EWIDENCJA, pierwszy=date(2023, 5, 10), nr="WA00001")
+    nowy = _pojazd(k, podstawa=PodstawaPelnego.BRAK, nr="WA00002")
+    udzialy = {pozycja.id: pozycja.udzial for pozycja in usluga.pojazdy(k, date(2027, 1, 2))}
+    assert udzialy == {stary: Decimal("0.5"), nowy: Decimal("0.5")}
+    # Zapis VAT-26 nie odmawia: termin dla tego wydatku nieznany, więc nie ma oceny spóźnienia.
+    assert usluga.zapisz_vat26(k, ZapiszVat26(pojazd_id=stary, dzien=date(2027, 1, 20))) is None
+    assert k.conn.execute("SELECT data_vat26 FROM vat_pojazd WHERE id = ?", (stary,)).fetchone()[0] == "2027-01-20"
+
+
+def _k44(conn: Connection) -> list[int]:
+    # Kwoty K_44 w groszach, w kolejności wpisów, tak jak je zapisała korekta i jej storno.
+    return [wiersz[0] for wiersz in conn.execute("SELECT kwota_gr FROM vat_wpis_kwota WHERE pole = 'K_44' ORDER BY wpis_id")]
+
+
+def test_druga_zmiana_liczy_sie_od_udzialu_po_pierwszej_firmowe_potem_sprzedaz(k: Kontekst) -> None:
+    # Przykład z recenzji: zakup 09.2026 za 23 000 zł z udziałem 0,5. Na firmowe 10.09.2027 daje +9 200 zł,
+    # a sprzedaż 10.09.2028 nie zmienia udziału (już 1), więc nic nie dopisuje.
+    pojazd = _pojazd(k, podstawa=PodstawaPelnego.BRAK)
+    _zakup(k, pojazd, Okres.miesiac(2026, 9), Decimal("23000"))
+    usluga.zmien_przeznaczenie(
+        k,
+        ZmienPrzeznaczenie(pojazd_id=pojazd, zmiana=Zmiana.NA_FIRMOWE, dzien=date(2027, 9, 10), wartosc_poczatkowa=Decimal("80000")),
+    )
+    usluga.zmien_przeznaczenie(
+        k,
+        ZmienPrzeznaczenie(pojazd_id=pojazd, zmiana=Zmiana.SPRZEDAZ, dzien=date(2028, 9, 10), wartosc_poczatkowa=Decimal("80000")),
+    )
+    assert _k44(k.conn) == [920000]
+
+
+def test_druga_zmiana_na_mieszane_po_firmowym_cofa_udzial_od_jedynki(k: Kontekst) -> None:
+    # Ta sama kolejność co w recenzji, odwrotnie: +9 200 zł na firmowe, potem na mieszane 10.09.2028 daje
+    # -6 900 zł: (0,50 - 1) * 23 000 zł * 36/60. Zero zamiast minus 6 900 zł było błędem.
+    pojazd = _pojazd(k, podstawa=PodstawaPelnego.BRAK)
+    _zakup(k, pojazd, Okres.miesiac(2026, 9), Decimal("23000"))
+    usluga.zmien_przeznaczenie(
+        k,
+        ZmienPrzeznaczenie(pojazd_id=pojazd, zmiana=Zmiana.NA_FIRMOWE, dzien=date(2027, 9, 10), wartosc_poczatkowa=Decimal("80000")),
+    )
+    usluga.zmien_przeznaczenie(
+        k,
+        ZmienPrzeznaczenie(pojazd_id=pojazd, zmiana=Zmiana.NA_MIESZANE, dzien=date(2028, 9, 10), wartosc_poczatkowa=Decimal("80000")),
+    )
+    assert _k44(k.conn) == [920000, -690000]
+
+
+def test_zmiana_na_mieszane_zmienia_udzial_pojazdu_na_liscie(k: Kontekst) -> None:
+    # Przykład z recenzji: ewidencja, pierwszy wydatek 10.09.2026, VAT-26 w terminie, zmiana na mieszane 15.03.2027.
+    pojazd = _pojazd(k, podstawa=PodstawaPelnego.EWIDENCJA, pierwszy=date(2026, 9, 10))
+    usluga.zapisz_vat26(k, ZapiszVat26(pojazd_id=pojazd, dzien=date(2026, 9, 20)))
+    _zakup(k, pojazd, Okres.miesiac(2026, 9), Decimal("23000"), udzial=Decimal(1))
+    usluga.zmien_przeznaczenie(
+        k,
+        ZmienPrzeznaczenie(pojazd_id=pojazd, zmiana=Zmiana.NA_MIESZANE, dzien=date(2027, 3, 15), wartosc_poczatkowa=Decimal("80000")),
+    )
+    udzialy = {pozycja.id: pozycja.udzial for pozycja in usluga.pojazdy(k, date(2027, 4, 1))}
+    assert udzialy[pojazd] == Decimal("0.5")
+
+
+def test_wycofany_pojazd_znika_z_listy_i_zwalnia_numer(k: Kontekst) -> None:
+    # Samochód wpisany omyłkowo jako konstrukcyjny zostaje w ewidencji, ale numer wraca do wolnych.
+    pomylka = _pojazd(k, podstawa=PodstawaPelnego.KONSTRUKCJA, nr="WA00001")
+    usluga.wycofaj_pojazd(k, WycofajPojazd(pojazd_id=pomylka))
+    assert [pozycja.id for pozycja in usluga.pojazdy(k, DZIEN_STATUSU)] == []
+    nowy = _pojazd(k, podstawa=PodstawaPelnego.BRAK, nr="WA00001")
+    assert nowy != pomylka
+
+
+def test_cofniecie_zmiany_zdejmuje_korekte_i_przywraca_udzial(k: Kontekst) -> None:
+    pojazd = _pojazd(k, podstawa=PodstawaPelnego.KONSTRUKCJA)
+    _zakup(k, pojazd, Okres.miesiac(2026, 1), Decimal("12000"), udzial=Decimal(1))
+    zmiana = usluga.zmien_przeznaczenie(
+        k,
+        ZmienPrzeznaczenie(pojazd_id=pojazd, zmiana=Zmiana.NA_MIESZANE, dzien=date(2026, 7, 15), wartosc_poczatkowa=Decimal("80000")),
+    )
+    usluga.cofnij_zmiane(k, WycofajZmiane(zmiana_id=zmiana, powod="Pomyłka w dacie"))
+    assert sum(_k44(k.conn)) == 0
+    assert {pozycja.id: pozycja.udzial for pozycja in usluga.pojazdy(k, DZIEN_STATUSU)}[pojazd] == Decimal(1)
+
+
+def test_jpk_v7k_za_miesiac_przesuwa_termin_vat26_jak_v7m(k: Kontekst) -> None:
+    # Pierwszy wydatek 08.01.2027, JPK_V7K za styczeń przyjęty 10.02.2027: termin 10.02, więc VAT-26 z 20.02 jest po terminie.
+    _wyslij_jpk(k, Okres.miesiac(2027, 1), date(2027, 2, 10), rodzaj="JPK_V7K")
+    pojazd = _pojazd(k, podstawa=PodstawaPelnego.EWIDENCJA, pierwszy=date(2027, 1, 8))
+    assert usluga.zapisz_vat26(k, ZapiszVat26(pojazd_id=pojazd, dzien=date(2027, 2, 20))) is True
+    assert _odliczenie(k, pojazd, date(2027, 1, 15)) == Decimal("0.5")
 
 
 def test_podstawy_pojazdu_maja_eli_dla_ustawy_o_vat() -> None:

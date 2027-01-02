@@ -132,6 +132,16 @@ sha256 = "a29b28f04b9033dcf295149dbc685050e8a98eb994a3bcd3fd825fafb2ddff05"
 tresc = "§ 1. Nie podlega karze za przestępstwo skarbowe lub wykroczenie skarbowe sprawca czynu zabronionego dotyczącego złożenia deklaracji lub przesłania księgi, jeżeli po jego popełnieniu została złożona organowi podatkowemu prawnie skuteczna korekta deklaracji lub księgi dotycząca obowiązku, którego nieprawidłowe wykonanie stanowi ten czyn zabroniony."
 
 [[jednostka]]
+jednostka = "art. 16a § 2"
+
+[[jednostka.wersja]]
+od = 2025-04-04
+eli_tekstu = "DU/2025/633"
+stan_prawny = 2025-04-04
+sha256 = "47365b5f77c2d8cdee7d482f9d79986f38eb3ad844b77393e5716c3ce6868bb9"
+tresc = "§ 2. Jeżeli w związku z czynem zabronionym określonym w § 1 nastąpiło uszczuplenie należności publicznoprawnej, przepis ten stosuje się tylko wtedy, gdy należność ta została uiszczona niezwłocznie, nie później jednak niż w terminie wyznaczonym przez finansowy organ postępowania przygotowawczego."
+
+[[jednostka]]
 jednostka = "art. 16a § 3"
 
 [[jednostka.wersja]]

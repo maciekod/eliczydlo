@@ -1,54 +1,91 @@
 opis = "Firma zwolniona z VAT: nie ma odliczenia pojazdu do korygowania, więc korekty nie liczy się."
 na_dzien = 2026-07-31
+
 [cechy]
 forma = "JDG"
 ksiega = "KPIR"
 opodatkowanie = "SKALA"
 vat = "ZWOLNIONY"
+
 [dane]
 zmiana = "NA_FIRMOWE"
 podatek = "12000"
 wartosc_poczatkowa = "80000"
-miesiac_nabycia = 2026-01-01
-miesiac_zmiany = 2026-07-01
 udzial_przed = "0.50"
 proporcja = "1"
+
+[dane.miesiac_nabycia]
+od = 2026-01-01
+do = 2026-01-31
+
+[dane.miesiac_zmiany]
+od = 2026-07-01
+do = 2026-07-31
+
+[[podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 88 ust. 4"
+cytat = "Obniżenia kwoty lub zwrotu różnicy podatku należnego nie stosuje się również do podatników, którzy nie są zarejestrowani jako podatnicy VAT czynni, zgodnie z art. 96"
+
 [[podstawa]]
 eli = "DU/2004/535"
 jednostka = "art. 113 ust. 1"
 cytat = "Zwalnia się od podatku sprzedaż dokonywaną przez podatnika posiadającego siedzibę działalności gospodarczej na terytorium kraju"
+
 [[pominiete]]
 pole = "zmiana"
 powod = "Zwolniony nie koryguje odliczenia; rodzaj zmiany nie wchodzi do rachunku."
-podstawy = [1]
+podstawy = [2]
+
 [[pominiete]]
 pole = "podatek"
 powod = "Zwolniony nie ma odliczenia, kwota podatku nie wchodzi do rachunku."
-podstawy = [1]
+podstawy = [2]
+
 [[pominiete]]
 pole = "wartosc_poczatkowa"
 powod = "Przy zwolnieniu próg wartości nie wchodzi do rachunku."
-podstawy = [1]
+podstawy = [2]
+
 [[pominiete]]
 pole = "miesiac_nabycia"
 powod = "Przy zwolnieniu okres korekty nie wchodzi do rachunku."
-podstawy = [1]
+podstawy = [2]
+
 [[pominiete]]
 pole = "miesiac_zmiany"
 powod = "Przy zwolnieniu termin zmiany nie wchodzi do rachunku."
-podstawy = [1]
+podstawy = [2]
+
 [[pominiete]]
 pole = "udzial_przed"
 powod = "Przy zwolnieniu udział nie wchodzi do rachunku."
-podstawy = [1]
+podstawy = [2]
+
 [[pominiete]]
 pole = "proporcja"
 powod = "Przy zwolnieniu proporcja nie wchodzi do rachunku."
-podstawy = [1]
+podstawy = [2]
+
 [odmowa]
 kod = "vat.tylko_czynny"
 z = []
 podstawy = [1]
+
 [autor]
 sesja = "320-E31-VatC"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B93"
+dzien = 2027-01-02
+skrot = "573231c4a1f3e63ce435b433bed3382fec782c00d0db0b694884b043942c98a4"
+podstawy = ["DU/2004/535 art. 90b ust. 1"]
+rachunek = "Firma zwolniona z VAT: nie ma pojazdu z odliczeniem do korygowania; odmowa."
+
+[sprawdzenie.odmowa]
+kod = "vat.tylko_czynny"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 113 ust. 1; DU/2004/535 art. 88 ust. 4. Tylko drugi rachunek podaje: DU/2004/535 art. 90b ust. 1."

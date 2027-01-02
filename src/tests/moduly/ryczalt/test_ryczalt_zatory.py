@@ -142,7 +142,14 @@ PRZYKLADY = [
                       stan=StanZatoru(Decimal("3000"), Decimal(0), (ResztaZatoru(2026, Decimal("3000")),),
                                       ZLOZENIE_2026)),
               okres=ROK_2029, zlozenie=date(2030, 4, 30), czesci=(_czesc(D_170, "2000"),)),
-        {"po_zatorach.D_170": "0", "reszty_uzyte": "2000", "nierozliczone": "1000"}, id="Z10"),
+        {"po_zatorach.D_170": "0", "reszty_uzyte": "2000", "nierozliczone": "0"}, id="Z10"),
+    # Reszta z 2026 roku w miesiącu 2029 r.: koniec odliczenia przypada 31.12.2029, czyli po końcu czerwca, więc zostaje.
+    pytest.param(
+        _dane(replace(BAZA_WIERZYTELNOSC, kwota=Decimal("3000"), brutto=Decimal("3000"),
+                      stan=StanZatoru(Decimal("3000"), Decimal(0), (ResztaZatoru(2026, Decimal("3000")),),
+                                      ZLOZENIE_2026)),
+              okres=Okres.miesiac(2029, 6), zlozenie=date(2030, 4, 30), czesci=(_czesc(D_170, "2000"),)),
+        {"po_zatorach.D_170": "0", "reszty_uzyte": "2000", "nierozliczone": "1000"}, id="Z10_miesiac"),
     pytest.param(
         _dane(replace(BAZA_WIERZYTELNOSC, kwota=Decimal("3000"), brutto=Decimal("3000"),
                       stan=StanZatoru(Decimal("3000"), Decimal(0), (ResztaZatoru(2026, Decimal("3000")),),
@@ -273,6 +280,24 @@ PRZYKLADY = [
         _dane(replace(BAZA_WIERZYTELNOSC, korzysta=False, dluznik_w_postepowaniu=None,
                       dzialalnosc_w_polsce=None, powiazani=None, w_kosztach_pit=None, przychod_kasowy=None)),
         {"po_zatorach.D_170": "5000"}, id="Z53"),
+    # R083 W2: wierzytelność odjęta w 2026, zapłata 15.03.2028 po likwidacji na koniec 2027. Zeznanie za 2027 r.
+    # złożone 20.04.2028 zawiera zapłatę, więc zwiększenie 10 000 zł i przychód 11 000 zł.
+    pytest.param(
+        _dane(replace(BAZA_WIERZYTELNOSC, kwota=Decimal("10000"), brutto=Decimal("10000"),
+                      stan=StanZatoru(Decimal("10000"), Decimal(0), (), ZLOZENIE_2026),
+                      zaplaty=(_zaplata(date(2028, 3, 15), "10000"),)),
+              okres=ROK_2027, zlozenie=date(2028, 4, 20), koniec=date(2027, 12, 31),
+              czesci=(_czesc(D_170, "1000"),)),
+        {"zwiekszenie.s1": "10000", "po_zatorach.D_170": "11000"}, id="R083_W2"),
+    # R083 W1: zobowiązanie z 2027 r. zapłacone 5.05.2027. W czerwcu przychód 3 000 zł zmniejsza się o resztę 3 000 zł,
+    # a 4 000 zł zostaje. Rok 2027 jest w stanie raz, więc klucz odliczenia nie powtarza się.
+    pytest.param(
+        _dane(replace(BAZA_ZOBOWIAZANIE, klucz="z1", kwota=Decimal("10000"), brutto=Decimal("10000"),
+                      stan=StanZatoru(Decimal("10000"), Decimal("10000"),
+                                      (ResztaZatoru(2027, Decimal("7000")),), ZLOZENIE_2026)),
+              okres=Okres.miesiac(2027, 6), zlozenie=date(2027, 7, 20),
+              czesci=(_czesc(D_170, "3000"),)),
+        {"po_zatorach.D_170": "0", "uzyte.z1.2027": "3000", "reszta.z1.2027": "4000"}, id="R083_W1"),
 ]
 
 
@@ -393,3 +418,33 @@ def test_czesciowa_zaplata_najpierw_oddaje_kwote_odliczona() -> None:
     ob = _licz(dane)
     assert ob.kwota("zwiekszenie.s1").wartosc == Decimal(2000)
     assert ob.kwota("po_zatorach.D_170").wartosc == Decimal(7000)
+
+
+# Art. 11 ust. 13: termin 31.01.2027 daje 90. dzień 1.05.2027, a koniec rozliczeń to 31.12.2026.
+# Prawo cofa się na koniec rozliczeń tylko wtedy, gdy 90. dzień nie jest późniejszy niż złożenie zeznania.
+# Zeznanie z 30.04.2027 go nie ujmuje, korekta z 4.05.2027 ujmuje.
+@pytest.mark.parametrize(
+    ("baza", "klucz", "zlozenie", "oczekiwane"),
+    [
+        pytest.param(BAZA_WIERZYTELNOSC, "po_zatorach.D_170", date(2027, 4, 30), "5000", id="wierzytelnosc-zeznanie"),
+        pytest.param(BAZA_WIERZYTELNOSC, "po_zatorach.D_170", date(2027, 5, 1), "4000", id="wierzytelnosc-90-dzien"),
+        pytest.param(BAZA_WIERZYTELNOSC, "po_zatorach.D_170", date(2027, 5, 4), "4000", id="wierzytelnosc-korekta"),
+        pytest.param(BAZA_ZOBOWIAZANIE, "zwiekszenie.s1", date(2027, 4, 30), "0", id="zobowiazanie-zeznanie"),
+        pytest.param(BAZA_ZOBOWIAZANIE, "zwiekszenie.s1", date(2027, 5, 4), "1000", id="zobowiazanie-korekta"),
+    ],
+)
+def test_koniec_rozliczen_90_dzien_po_zlozeniu(
+    baza: PozycjaZatoru, klucz: str, zlozenie: date, oczekiwane: str
+) -> None:
+    dane = _dane(
+        replace(baza, termin_zaplaty=date(2027, 1, 31)), zlozenie=zlozenie, koniec=date(2026, 12, 31),
+    )
+    assert _licz(dane).kwota(klucz).wartosc == Decimal(oczekiwane)
+
+
+# Dłużnik, którego pozycja nie wchodzi do zeznania przez art. 11 ust. 13, dostaje uwagę o korekcie w śladzie.
+def test_zobowiazanie_po_zlozeniu_ma_uwage_o_korekcie() -> None:
+    dane = _dane(replace(BAZA_ZOBOWIAZANIE, termin_zaplaty=date(2027, 1, 31)), koniec=date(2026, 12, 31))
+    ob = _licz(dane)
+    assert ob.ustalenie("uwaga.s1").opis == "W dniu zeznania nie minęło 90 dni. Gdy miną, popraw to zeznanie."
+    assert ob.kwota("zwiekszenie.s1").wartosc == Decimal(0)

@@ -1,0 +1,92 @@
+opis = "O-01: faktura sprzedaży z numerem KSeF w lutym 2026: znacznik NUMER_KSEF, typ BRAK."
+na_dzien = 2026-02-28
+brak = ["grupa_gtu"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+strona = "SPRZEDAZ"
+dowod = "FAKTURA"
+nr_ksef = "KSEF-2026-0001"
+poza_ksef = false
+offline = false
+offline_inny = false
+faktura_z_kasy = false
+powiazanie = false
+tylko_skarb_panstwa = false
+metoda_kasowa_sprzedawcy = false
+
+[[podstawa]]
+eli = "DU/2019/1988"
+jednostka = "§ 10 ust. 4 pkt 3"
+cytat = "o których mowa w art. 32 ust. 2 pkt 1 ustawy - oznaczenie „TP”"
+
+[[podstawa]]
+eli = "DU/2019/1988"
+jednostka = "§ 10 ust. 4b"
+cytat = "nie stosuje się w przypadku dostaw towarów oraz świadczenia usług, gdy powiązania między nabywcą a dokonującym dostawy towarów lub usługodawcą wynikają wyłącznie z powiązania ze Skarbem Państwa lub jednostkami samorządu terytorialnego, lub ich związkami"
+
+[[podstawa]]
+eli = "DU/2019/1988"
+jednostka = "§ 10 ust. 5"
+cytat = "Ewidencja zawiera następujące oznaczenia dowodów sprzedaży"
+
+[[podstawa]]
+eli = "DU/2019/1988"
+jednostka = "§ 11 ust. 2 pkt 1"
+cytat = "podatku naliczonego z tytułu importu towarów, w tym importu towarów rozliczanego zgodnie z art. 33a ustawy - oznaczenie „IMP”"
+
+[[podstawa]]
+eli = "DU/2019/1988"
+jednostka = "§ 11 ust. 8"
+cytat = "Ewidencja, o której mowa w ust. 1, zawiera następujące oznaczenia dowodów nabycia"
+
+[[rachunek]]
+krok = "znacznik"
+dzialanie = "ustal"
+z = ["dane.strona", "dane.dowod", "dane.nr_ksef", "dane.poza_ksef", "dane.offline", "dane.offline_inny", "dane.faktura_z_kasy"]
+wynik = "NUMER_KSEF"
+podstawy = [3]
+
+[[rachunek]]
+krok = "typ"
+dzialanie = "ustal"
+z = ["dane.strona", "dane.dowod", "dane.faktura_z_kasy"]
+wynik = "BRAK"
+podstawy = [3]
+
+[[rachunek]]
+krok = "imp"
+dzialanie = "ustal"
+z = ["dane.strona", "dane.dowod"]
+wynik = false
+podstawy = [4]
+
+[[rachunek]]
+krok = "mk"
+dzialanie = "ustal"
+z = ["dane.strona", "dane.metoda_kasowa_sprzedawcy"]
+wynik = false
+podstawy = [5]
+
+[[rachunek]]
+krok = "tp"
+dzialanie = "ustal"
+z = ["dane.strona", "dane.dowod", "dane.powiazanie", "dane.tylko_skarb_panstwa"]
+wynik = false
+podstawy = [1, 2]
+
+[ustalenia]
+znacznik = "NUMER_KSEF"
+typ = "BRAK"
+imp = false
+mk = false
+tp = false
+
+[autor]
+sesja = "317-E29-VatA"
+dzien = 2027-01-02

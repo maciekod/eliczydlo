@@ -34,7 +34,7 @@ class Wylaczenie(Enum):
     PROCEDURA_SZCZEGOLNA = auto()
     # Art. 106ga ust. 2 pkt 4: nabywca to osoba fizyczna nieprowadząca działalności.
     NABYWCA_OSOBA_PRYWATNA = auto()
-    # Art. 106ga ust. 2 pkt 6: zwolnienie z art. 113a ust. 1.
+    # Art. 106ga ust. 2 pkt 6: zwolnienie z VAT, które wyłącza fakturę ustrukturyzowaną.
     ZWOLNIENIE_113A = auto()
     AUTOSTRADA = auto()
     BILET = auto()
@@ -57,7 +57,7 @@ class DaneSposobuWystawienia:
     wdt_nabywca_z_vat_ue: bool
     dokument_kasowy: DokumentKasowy
     stan_ksef: StanKsef
-    # Komunikat kończy się tego dnia, więc w KSeF wolno wystawić, gdy awaria się kończy.
+    # Awaria albo niedostępność kończy się tego dnia, a komunikat o zakończeniu już jest, więc obowiązek KSeF wraca.
     ostatni_dzien: bool
     # Sprzedaż z podatkiem w 2024 r. z ustawienia firmy, None gdy użytkownik jej nie podał.
     sprzedaz_2024: Decimal | None

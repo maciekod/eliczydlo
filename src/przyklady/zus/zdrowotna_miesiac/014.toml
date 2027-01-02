@@ -106,6 +106,11 @@ eli = "DU/2026/1213"
 jednostka = "§ 1"
 cytat = "Od dnia 1 stycznia 2027 r. ustala się minimalne wynagrodzenie za pracę w wysokości 4950 zł."
 
+[[podstawa]]
+eli = "DU/2017/1831"
+jednostka = "§ 5 ust. 2"
+cytat = "Kwoty należnych składek na ubezpieczenia społeczne oraz na ubezpieczenie zdrowotne podlegają zaokrągleniu do pełnych groszy w górę, jeżeli końcówka jest równa lub wyższa od 0,50 grosza, lub w dół, jeżeli jest niższa od 0,50 grosza."
+
 [[rachunek]]
 krok = "przychody_po_bez_podatku"
 dzialanie = "roznica"
@@ -160,7 +165,7 @@ krok = "skladka_zdrowotna"
 dzialanie = "zaokraglij:GROSZ_OD_POLOWY"
 z = ["krok.skladka_surowa"]
 wynik = "1170.00"
-podstawy = [1]
+podstawy = [1, 7]
 
 [wynik]
 podstawa_zdrowotna = "13000.00"
@@ -169,3 +174,18 @@ skladka_zdrowotna = "1170.00"
 [autor]
 sesja = "269-E17-Zus-Zdrowotna"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B133"
+dzien = 2027-01-02
+skrot = "d0ade30f41187b032c4a46a9e92d0c47c1b3d310f13babe437976b962e5c0b66"
+podstawy = ["DU/2004/2135 art. 79 ust. 1", "DU/2004/2135 art. 81 ust. 2c pkt 3", "DU/2004/2135 art. 81 ust. 2d", "DU/2026/1213 § 1", "DU/2024/1915 art. 2", "DU/2004/2135 art. 81 ust. 2zd pkt 2"]
+rachunek = "2027-01: (30000.00 − 12000.00) − (10000.00 − 5000.00) + inne 0.00 − 0.00 − składki 0.00 − odpisy 0.00 + remanent 0.00 = 13000.00; podstawa = max(13000.00; 4950.00) = 13000.00; składka = 9% × 13000.00 = 1170.00."
+
+[sprawdzenie.wynik]
+"podstawa_zdrowotna" = "13000.00"
+"skladka_zdrowotna" = "1170.00"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/2135 art. 79a ust. 1; DU/2004/2135 art. 81 ust. 2c; DU/2004/2135 art. 81 ust. 2zd pkt 3; DU/2017/1831 § 5 ust. 2. Tylko drugi rachunek podaje: DU/2004/2135 art. 81 ust. 2c pkt 3; DU/2004/2135 art. 81 ust. 2zd pkt 2; DU/2024/1915 art. 2."

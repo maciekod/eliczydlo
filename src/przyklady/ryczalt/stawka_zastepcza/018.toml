@@ -1,5 +1,11 @@
-opis = "Punkty 1, 2, 2a, 2b i 3 od 1.01.2027: nadal 17 %."
+opis = "Punkty 1, 2, 2a, 2b i 3 od 1.01.2027: stawki od 10 % do 17 %, każdy rodzaj ma swoją stawkę, więc jednej kwoty nie ma."
+
 na_dzien = 2027-01-01
+
+[[pominiete]]
+pole = "punkty"
+powod = "Punkty wpływają na kilka_stawek, a rachunek czyta tylko gałąź ewidencji, więc punktów nie czyta."
+podstawy = [1]
 
 [cechy]
 forma = "JDG"
@@ -11,59 +17,44 @@ vat = "ZWOLNIONY"
 punkty = ["P1", "P2", "P2A", "P2B", "P3"]
 ewidencja_dla_kazdego_rodzaju = true
 
-[[fakt]]
-id = "k_1"
-klucz = "ryczalt.stawka_zastepcza/1/stawka"
-wartosc = "0.17"
-podstawy = [1, 2]
-
-[[fakt]]
-id = "k_2"
-klucz = "ryczalt.stawka_zastepcza/2/stawka"
-wartosc = "0.15"
-podstawy = [1, 2]
-
-[[fakt]]
-id = "k_2a"
-klucz = "ryczalt.stawka_zastepcza/2a/stawka"
-wartosc = "0.14"
-podstawy = [1, 2]
-
-[[fakt]]
-id = "k_2b"
-klucz = "ryczalt.stawka_zastepcza/2b/stawka"
-wartosc = "0.12"
-podstawy = [1, 2]
-
-[[fakt]]
-id = "k_3"
-klucz = "ryczalt.stawka_zastepcza/3/stawka"
-wartosc = "0.10"
-podstawy = [1, 2]
-
 [[podstawa]]
 eli = "DU/1998/930"
 jednostka = "art. 12 ust. 3"
-cytat = "wynosi 8,5 % przychodów, z tym że"
-
-[[podstawa]]
-eli = "DU/2026/1585"
-jednostka = "art. 3 pkt 3 lit. b"
-cytat = "ust. 1 pkt 4, ryczałt wynosi 15 %"
+cytat = "ryczałt od przychodów ewidencjonowanych ustala się według stawki właściwej dla przychodów z każdego rodzaju działalności"
 
 [[rachunek]]
-krok = "stawka"
-dzialanie = "wieksza"
-z = ["fakt.k_1", "fakt.k_2", "fakt.k_2a", "fakt.k_2b", "fakt.k_3"]
-wynik = "0.17"
+krok = "bez_ewidencji"
+dzialanie = "ustal"
+z = ["dane.ewidencja_dla_kazdego_rodzaju"]
+wynik = false
 podstawy = [1]
 
-[wynik]
-stawka = "0.17"
+[[rachunek]]
+krok = "kilka_stawek"
+dzialanie = "ustal"
+z = ["dane.ewidencja_dla_kazdego_rodzaju"]
+wynik = true
+podstawy = [1]
 
 [ustalenia]
 kilka_stawek = true
+bez_ewidencji = false
 
 [autor]
 sesja = "306-E26-RyczaltC"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B90"
+dzien = 2027-01-02
+skrot = "b157de7c66f71c51359f45afe094f6e5608dd77e7c3d2e3de800bc05417367a5"
+podstawy = ["DU/1998/930 art. 12 ust. 3 zd. 1", "DU/1998/930 art. 12 ust. 1 pkt 1", "DU/1998/930 art. 12 ust. 1 pkt 2", "DU/1998/930 art. 12 ust. 1 pkt 2a", "DU/1998/930 art. 12 ust. 1 pkt 2b", "DU/1998/930 art. 12 ust. 1 pkt 3", "DU/2026/1585 art. 3 pkt 3 lit. a; art. 4 ust. 1"]
+rachunek = "ewidencja pozwala ustalić przychody każdego rodzaju (P1 17 %, P2 15 %, P2A 14 %, P2B 12 %, P3 10 %): każdy rodzaj ma własną stawkę z art. 12 ust. 1; kwota stawki nie powstaje; kilka_stawek = true."
+
+[sprawdzenie.ustalenia]
+"kilka_stawek" = true
+"bez_ewidencji" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/930 art. 12 ust. 3. Tylko drugi rachunek podaje: DU/1998/930 art. 12 ust. 1 pkt 1; DU/1998/930 art. 12 ust. 1 pkt 2; DU/1998/930 art. 12 ust. 1 pkt 2a; DU/1998/930 art. 12 ust. 1 pkt 2b; DU/1998/930 art. 12 ust. 1 pkt 3; DU/1998/930 art. 12 ust. 3 zd. 1; DU/2026/1585 art. 3 pkt 3 lit. a; art. 4 ust. 1."

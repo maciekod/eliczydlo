@@ -20,14 +20,19 @@ podstawy = [1]
 [[podstawa]]
 eli = "DU/2000/1037"
 jednostka = "art. 574"
-cytat = "Wspólnicy przekształcanej spółki osobowej odpowiadają na dotychczasowych zasadach"
-tekst = "DU-2000-1037.tj-2024-18.txt:20084"
+cytat = "Wspólnicy przekształcanej spółki osobowej odpowiadają na dotychczasowych zasadach solidarnie ze spółką przekształconą za zobowiązania spółki powstałe przed dniem przekształcenia przez okres trzech lat, licząc od tego dnia."
+tekst = "DU-2000-1037.tj-2024-18.txt:20078"
 
 [[rachunek]]
 krok = "odpowiada_do"
-dzialanie = "przesunięcie dnia przekształcenia o lata"
+dzialanie = "przesun:LATA"
 z = ["dane.dzien_przeksztalcenia", "fakt.lata"]
 wynik = 2030-03-01
+podstawy = [1]
+
+[[pominiete]]
+pole = "docelowa"
+powod = "wskazuje przepis podstawy (art. 574 dla kapitałowej), sam nie zmienia terminu"
 podstawy = [1]
 
 [ustalenia]
@@ -36,3 +41,17 @@ odpowiada_do = 2030-03-01
 [autor]
 sesja = "133-P5-PrzykladyRdzen"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B39"
+dzien = 2027-01-02
+skrot = "744d9e4b250906bc5cc3d42f7de7c74da9863b35aeaca0f3dec0a0155c010a6a"
+podstawy = ["DU/2000/1037 art. 551 § 2-3", "DU/2000/1037 art. 574", "DU/2000/1037 art. 26 § 5", "DU/1964/93 art. 112"]
+rachunek = "cywilna -> kapitalowa (art. 551 § 3 = skutki jak jawna -> kapitalowa): art. 574, 3 lata od 2027-03-01 = 2030-03-01"
+
+[sprawdzenie.ustalenia]
+"odpowiada_do" = 2030-03-01
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1964/93 art. 112; DU/2000/1037 art. 26 § 5; DU/2000/1037 art. 551 § 2-3."

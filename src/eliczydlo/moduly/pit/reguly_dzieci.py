@@ -11,6 +11,7 @@ from eliczydlo.moduly.pit.dane_dzieci import DaneUlgiNaDzieci, DzieckoUlgi, Stan
 from eliczydlo.moduly.pit.podstawy import (
     PIT_27F_1,
     PIT_27F_2,
+    PIT_27F_2B,
     PIT_27F_2_1A,
     PIT_27F_2_1B,
     PIT_27F_2E,
@@ -21,7 +22,7 @@ from eliczydlo.moduly.pit.podstawy import (
 )
 from eliczydlo.moduly.pit.reguly_wspolne import brak_nie_osoba, brak_spolka
 from eliczydlo.silnik.firma import Opodatkowanie
-from eliczydlo.silnik.kwoty import Jednostka, Zaokraglenie
+from eliczydlo.silnik.kwoty import Jednostka
 from eliczydlo.silnik.odmowa import Odmowa
 from eliczydlo.silnik.okres import Okno
 from eliczydlo.silnik.rachunek import Rachunek, Relacja
@@ -37,6 +38,7 @@ KODY_ODMOW: tuple[str, ...] = (
     "pit.dzieci_brak_samotnosci",
     "pit.dzieci_brak_dochodu_malzonka",
     "pit.dzieci_brak_orzeczenia",
+    "pit.dzieci_brak_dnia_wspolnego",
 )
 
 MIESIACE: frozenset[int] = frozenset(range(1, 13))
@@ -53,16 +55,28 @@ def ulga_na_dzieci(r: Rachunek, d: DaneUlgiNaDzieci) -> Obliczenie:
     _sprawdz_okresy(d)
     kolejnosc = _od_najstarszego(d.dzieci)
     z_prawem = [indeks for indeks in kolejnosc if _ma_prawo(d.dzieci[indeks])]
-    # Próg dotyczy tylko jednego dziecka w roku. Przy dwojgu i więcej kwoty idą bez progu.
-    if len(z_prawem) == 1 and d.dzieci[z_prawem[0]].orzeczenie is not True:
-        if not _dochod_w_limicie(r, d, z_prawem[0]):
-            # Brak odpowiedzi o orzeczenie zmienia wynik, więc bez niej program nie zgaduje.
-            if d.dzieci[z_prawem[0]].orzeczenie is None:
+    wspolny = _wspolny_dzien(d)
+    # Próg dochodu dotyczy reżimu jednego dziecka (ust. 2 pkt 1). Dwoje dzieci wspólnie co najmniej jednego dnia
+    # daje kwoty bez progu (pkt 2 i 3), a orzeczenie przy jednym dziecku znosi próg (ust. 2e).
+    if z_prawem and wspolny is not True and not any(d.dzieci[indeks].orzeczenie is True for indeks in z_prawem):
+        if not _dochod_w_limicie(r, d):
+            # Brak odpowiedzi o orzeczenie albo o wspólny dzień zmienia wynik, więc bez niej program nie zgaduje.
+            if wspolny is None:
+                pierwsze_z_dniami = next(indeks for indeks in z_prawem if d.dzieci[indeks].dni)
+                raise Odmowa(
+                    "pit.dzieci_brak_dnia_wspolnego",
+                    "Dwoje dzieci ma dni pieczy w tym samym miesiącu, a nie wiadomo, czy wypadają tego samego dnia.",
+                    "Od tego zależy próg dochodu, więc program ulgi nie policzy.",
+                    pole=f"dzieci.{pierwsze_z_dniami}.dni",
+                    przepisy=(PIT_27F_2, PIT_27F_2B),
+                )
+            brak_orzeczenia = [indeks for indeks in z_prawem if d.dzieci[indeks].orzeczenie is None]
+            if brak_orzeczenia:
                 raise Odmowa(
                     "pit.dzieci_brak_orzeczenia",
                     "Dochód przekracza próg, a nie wiadomo, czy dziecko ma orzeczenie.",
                     "Zaznacz tak albo nie.",
-                    pole=f"dzieci.{z_prawem[0]}.orzeczenie",
+                    pole=f"dzieci.{brak_orzeczenia[0]}.orzeczenie",
                     przepisy=(PIT_27F_2E,),
                 )
             return _zero(r, ZERO_POWOD_PROG)
@@ -127,10 +141,8 @@ def ulga_na_dzieci(r: Rachunek, d: DaneUlgiNaDzieci) -> Obliczenie:
                         przepisy=(PIT_27F_3,),
                     )
                 )
-        suma = r.suma(f"suma_dziecka.{numer}", "Ulga dziecka przed zaokrągleniem", *skladniki, przepisy=(PIT_27F_2,))
-        dzieci_kwoty.append(
-            r.zaokraglij(f"dziecko.{numer}", "Ulga na dziecko", suma, Zaokraglenie.GROSZ_OD_POLOWY, ())
-        )
+        # Art. 27f ust. 3 nie przewiduje zaokrąglenia, więc kwota dziecka zostaje w pełnej precyzji.
+        dzieci_kwoty.append(r.suma(f"dziecko.{numer}", "Ulga na dziecko", *skladniki, przepisy=(PIT_27F_2,)))
 
     przysluguje = r.suma("przysluguje", "Ulga na dzieci przysługująca", *dzieci_kwoty, przepisy=(PIT_27F_2,))
     podatek = r.dana("podatek", "Podatek po wcześniejszych odliczeniach", d.podatek, Jednostka.ZL)
@@ -148,7 +160,7 @@ def _zero(r: Rachunek, powod: str) -> Obliczenie:
     return r.wynik(przysluguje, odliczenie, zwrot)
 
 
-def _dochod_w_limicie(r: Rachunek, d: DaneUlgiNaDzieci, indeks: int) -> bool:
+def _dochod_w_limicie(r: Rachunek, d: DaneUlgiNaDzieci) -> bool:
     stan = d.stan
     if stan is None:
         raise Odmowa(
@@ -207,8 +219,8 @@ def _dochod_w_limicie(r: Rachunek, d: DaneUlgiNaDzieci, indeks: int) -> bool:
                 raise Odmowa(
                     "pit.dzieci_brak_samotnosci",
                     "Nie wiadomo, czy samotnie wychowujesz dziecko, a od tego zależy ulga.",
-                    "Zaznacz tak albo nie przy dziecku.",
-                    pole=f"dzieci.{indeks}.samotnie_wychowuje",
+                    "Wskaż, czy wychowujesz dziecko samotnie.",
+                    pole="stan",
                     przepisy=(PIT_27F_2_1A, PIT_27F_2_1B),
                 )
             return samotny
@@ -243,6 +255,23 @@ def _ma_prawo(dziecko: DzieckoUlgi) -> bool:
 
 def _ma_prawo_w(dziecko: DzieckoUlgi, miesiac: int) -> bool:
     return miesiac in dziecko.miesiace or any(dzielony.miesiac == miesiac for dzielony in dziecko.dni)
+
+
+def _wspolny_dzien(d: DaneUlgiNaDzieci) -> bool | None:
+    """Czy dwoje dzieci z prawem było razem co najmniej jeden dzień roku (art. 27f ust. 2b).
+
+    Jeśli w miesiącu jedno dziecko ma cały miesiąc, każdy dzień drugiego dziecka z tego miesiąca jest wspólny.
+    Gdy oba mają tylko dni pieczy, dni nie mówią, czy się pokrywają, więc wynik to `None`.
+    """
+    nieznany = False
+    for miesiac in range(1, 13):
+        z_prawem_w = [dziecko for dziecko in d.dzieci if _ma_prawo_w(dziecko, miesiac)]
+        if len(z_prawem_w) < 2:
+            continue
+        if any(miesiac in dziecko.miesiace for dziecko in z_prawem_w):
+            return True
+        nieznany = True
+    return None if nieznany else False
 
 
 def _kody_miesiecy(d: DaneUlgiNaDzieci, kolejnosc: tuple[int, ...]) -> dict[int, dict[int, int]]:

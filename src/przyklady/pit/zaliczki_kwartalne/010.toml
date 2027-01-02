@@ -1,0 +1,52 @@
+opis = "Spółka z o.o.: płaci CIT, a nie PIT, więc zaliczek kwartalnych PIT program nie liczy i odmawia."
+na_dzien = 2026-12-31
+brak = ["sprzedaz_brutto_poprzedni_rok", "kurs_euro"]
+
+[cechy]
+forma = "SPOLKA_ZOO"
+ksiega = "KSIEGI_RACHUNKOWE"
+opodatkowanie = "CIT"
+vat = "CZYNNY"
+
+[dane]
+rok = "2026"
+rozpoczecie = 2015-03-01
+wczesniejsza_dzialalnosc = false
+
+[[pominiete]]
+pole = "rok"
+powod = "odmowa na wejściu, pole nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "rozpoczecie"
+powod = "odmowa na wejściu, pole nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "wczesniejsza_dzialalnosc"
+powod = "odmowa na wejściu, pole nie wchodzi do rachunku"
+podstawy = []
+
+[odmowa]
+kod = "pit.podatnik_nie_osoba"
+z = []
+podstawy = []
+
+[autor]
+sesja = "616-616-G10-PitZaliczki"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B144"
+dzien = 2027-01-02
+skrot = "713a35c66a246400547836d7a5f1325684fbe3c7663b95d5bc909cfc8138d856"
+podstawy = ["DU/1991/350 art. 44 ust. 1"]
+rachunek = "spółka z o.o. opodatkowana CIT, nie PIT: zaliczek kwartalnych PIT nie ma; brak wyniku"
+
+[sprawdzenie.odmowa]
+kod = "pit.podatnik_nie_osoba"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 44 ust. 1."

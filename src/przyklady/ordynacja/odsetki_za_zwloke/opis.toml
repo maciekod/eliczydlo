@@ -10,14 +10,15 @@ surowe_wczesniej = "odsetki z wcześniejszych wpłat przed zaokrągleniem, w zł
 odsetki_wczesniej = "odsetki pokryte wcześniejszymi wpłatami, w złotych"
 
 [kwoty]
-odsetki_surowe = "odsetki za dni przed zaokrągleniem i progiem"
+odsetki_surowe = "odsetki za dni oraz odsetki naliczone wcześniej (surowe_wczesniej) przed zaokrągleniem i progiem"
 odsetki_naliczone = "odsetki zaokrąglone do złotych od 50 groszy"
 odsetki = "odsetki do zapłaty, nie mniej niż zero"
 
 [ustalenia]
-w_progu = "czy odsetki nie przekraczają progu trzykrotności opłaty za polecenie"
+w_progu = "czy odsetki przed zaokrągleniem nie przekraczają trzykrotności opłaty za polecenie; równe progowi mieszczą się w nim, a do złotych zaokrągla się dopiero odsetki ponad progiem"
 
 [odmowy]
 "przepisy.brak_wartosci" = "dzień jest przed najstarszym przeczytanym tekstem, więc stawki na ten dzień nie ma"
-"przepisy.brak_reguly" = "dzień przed najstarszym przepisem reguly, stanu prawnego nie ma"
+"przepisy.brak_reguly" = "dzień przed 17.12.2024: program liczy od tego dnia, także gdy wcześniejszy tekst ustawy istnieje"
 "ordynacja.kwota_ujemna" = "kwota zaległości, surowe odsetki wcześniej albo odsetki wcześniej są ujemne"
+

@@ -46,7 +46,7 @@ _NAZWY_PRZYCZYNY = (
     (Przyczyna.AKCYZA, "Wyroby akcyzowe"),
     (Przyczyna.MALZONEK, "Małżonek na skali"),
     (Przyczyna.PRACODAWCA, "Czynności ze stosunku pracy"),
-    (Przyczyna.SPRZEDAZ_PRODUKTOW, "Sprzedaż produktów"),
+    (Przyczyna.NIESPELNIENIE_WARUNKOW_SPRZEDAZY, "Niespełnienie warunków sprzedaży"),
 )
 _NAZWY_RODZAJU_OSWIADCZENIA = (
     (RodzajOswiadczenia.RYCZALT, "Wybór ryczałtu"),

@@ -1,0 +1,78 @@
+opis = "przed 9.01.2025"
+na_dzien = 2025-01-08
+brak = []
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+naleznosc = "1230.00"
+zwroty = "0.00"
+bonifikaty = "0.00"
+skonta = "0.00"
+vat_nalezny = "230.00"
+podatek_innego_panstwa = "0.00"
+
+[[rachunek]]
+krok = "naleznosc"
+dzialanie = "przyjmij"
+z = ["dane.naleznosc"]
+wynik = "1230.00"
+podstawy = []
+
+[[rachunek]]
+krok = "zwroty"
+dzialanie = "przyjmij"
+z = ["dane.zwroty"]
+wynik = "0.00"
+podstawy = []
+
+[[rachunek]]
+krok = "bonifikaty"
+dzialanie = "przyjmij"
+z = ["dane.bonifikaty"]
+wynik = "0.00"
+podstawy = []
+
+[[rachunek]]
+krok = "skonta"
+dzialanie = "przyjmij"
+z = ["dane.skonta"]
+wynik = "0.00"
+podstawy = []
+
+[[rachunek]]
+krok = "vat_nalezny"
+dzialanie = "przyjmij"
+z = ["dane.vat_nalezny"]
+wynik = "230.00"
+podstawy = []
+
+[[rachunek]]
+krok = "podatek_innego_panstwa"
+dzialanie = "przyjmij"
+z = ["dane.podatek_innego_panstwa"]
+wynik = "0.00"
+podstawy = []
+
+[odmowa]
+kod = "przepisy.brak_reguly"
+z = []
+podstawy = []
+
+[autor]
+sesja = "333-E42-PitKwoty"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B32"
+dzien = 2027-01-02
+skrot = "b716d61786f2fb1d7dcd85cd9c25a3c122b00263042d36fa0c4e5e6299c4f8a9"
+podstawy = []
+rachunek = "Dzień przychodu 2025-01-08 jest przed 2025-01-09, od którego wydruk zna regułę."
+
+[sprawdzenie.odmowa]
+kod = "przepisy.brak_reguly"

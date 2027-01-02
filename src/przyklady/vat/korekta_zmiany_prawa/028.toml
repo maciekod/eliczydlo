@@ -1,6 +1,6 @@
-opis = "Pozostałe rzeczy używane z VAT 2 300 zł, koniec okresu oddania 31.12.2027, utrata 30.12.2028: korekta 2 300 zł."
+opis = "Pozostałe rzeczy używane z VAT 2 300 zł, koniec okresu oddania 31.12.2027, utrata 30.12.2028 (ostatni dzień z prawem): zmiana przypada na 31.12.2028, korekta 2 300 zł."
 na_dzien = 2028-12-30
-brak = ["wartosc_poczatkowa", "rok_oddania", "rok_pierwszej_korekty", "proporcja_roku_zmiany", "niewykorzystany"]
+brak = ["wartosc_poczatkowa", "rok_oddania", "proporcja_roku_zmiany", "niewykorzystany"]
 
 [cechy]
 forma = "JDG"
@@ -9,10 +9,11 @@ opodatkowanie = "SKALA"
 vat = "CZYNNY"
 
 [dane]
+rok_pierwszej_korekty = "2028"
 rodzaj = "POZOSTALE_UZYWANE"
 kierunek = "UTRATA_PRAWA"
 podatek = "2300.00"
-odliczono_przy_zakupie = true
+odliczono_przed_zmiana = true
 koniec_okresu_oddania = 2027-12-31
 jednorazowo = false
 
@@ -58,7 +59,7 @@ podstawy = [1]
 [[rachunek]]
 krok = "korekta"
 dzialanie = "ustal"
-z = ["dane.odliczono_przy_zakupie", "dane.kierunek"]
+z = ["dane.odliczono_przed_zmiana", "dane.kierunek"]
 wynik = true
 podstawy = [1]
 
@@ -73,7 +74,7 @@ podstawy = [1]
 krok = "pierwszy_dzien_ujecia"
 dzialanie = "ustal"
 z = ["na_dzien", "dane.jednorazowo"]
-wynik = 2028-12-30
+wynik = 2028-12-31
 podstawy = [1]
 
 [[pominiete]]
@@ -87,8 +88,32 @@ kwota_razem = "2300.00"
 [ustalenia]
 korekta = true
 kierunek = "zmniejsza"
-pierwszy_dzien_ujecia = 2028-12-30
+pierwszy_dzien_ujecia = 2028-12-31
 
 [autor]
 sesja = "207-V3-PrzykladyVat"
 dzien = 2027-01-02
+
+[[pominiete]]
+pole = "rok_pierwszej_korekty"
+powod = "rok zmiany to rok dnia zdarzenia, ta gałąź reguły go nie czyta, więc nie wchodzi do rachunku"
+podstawy = []
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2004/535 art. 91 ust. 7b."
+
+[sprawdzenie]
+sesja = "B177"
+dzien = 2027-01-02
+skrot = "72d37e4796ecdd1204c63a3a1880173dceef0945e35f2a5de717656ce40bb938"
+podstawy = ["DU/2004/535 art. 91 ust. 2 zdanie trzecie, ust. 7, ust. 7b, ust. 7c"]
+rachunek = "Rzecz używana, 7c: zmiana 2028-12-31 w ciągu 12 mies. od końca okresu 2027-12-31 (do 2028-12-31); całość podatku 2300.00"
+
+[sprawdzenie.wynik]
+"kwota_razem" = "2300.00"
+
+[sprawdzenie.ustalenia]
+"korekta" = true
+"kierunek" = "zmniejsza"
+"pierwszy_dzien_ujecia" = 2028-12-31

@@ -1,0 +1,102 @@
+opis = "O-06: faktura wystawiona przy użyciu kasy 31.01.2027: znacznik BFK, typ BRAK, bo § 11c wygasł 31.12.2026."
+na_dzien = 2027-01-31
+brak = ["nr_ksef", "grupa_gtu"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+strona = "SPRZEDAZ"
+dowod = "FAKTURA"
+poza_ksef = false
+offline = false
+offline_inny = false
+faktura_z_kasy = true
+powiazanie = false
+tylko_skarb_panstwa = false
+metoda_kasowa_sprzedawcy = false
+
+[[podstawa]]
+eli = "DU/2019/1988"
+jednostka = "§ 10 ust. 4 pkt 3"
+cytat = "o których mowa w art. 32 ust. 2 pkt 1 ustawy - oznaczenie „TP”"
+
+[[podstawa]]
+eli = "DU/2019/1988"
+jednostka = "§ 10 ust. 4b"
+cytat = "nie stosuje się w przypadku dostaw towarów oraz świadczenia usług, gdy powiązania między nabywcą a dokonującym dostawy towarów lub usługodawcą wynikają wyłącznie z powiązania ze Skarbem Państwa lub jednostkami samorządu terytorialnego, lub ich związkami"
+
+[[podstawa]]
+eli = "DU/2019/1988"
+jednostka = "§ 10 ust. 5"
+cytat = "Ewidencja zawiera następujące oznaczenia dowodów sprzedaży"
+
+[[podstawa]]
+eli = "DU/2019/1988"
+jednostka = "§ 11 ust. 2 pkt 1"
+cytat = "podatku naliczonego z tytułu importu towarów, w tym importu towarów rozliczanego zgodnie z art. 33a ustawy - oznaczenie „IMP”"
+
+[[podstawa]]
+eli = "DU/2019/1988"
+jednostka = "§ 11 ust. 8"
+cytat = "Ewidencja, o której mowa w ust. 1, zawiera następujące oznaczenia dowodów nabycia"
+
+[[podstawa]]
+eli = "DU/2025/1800"
+jednostka = "§ 1 pkt 1 lit. e"
+cytat = "§ 11c. W okresie od dnia 1 lutego 2026 r. do dnia 31 grudnia 2026 r. zawarte w ewidencji oznaczenie „FP” obejmuje fakturę, o której mowa w art. 106h ust. 1 ustawy"
+
+[[okres]]
+id = "fp_z_kasy"
+klucz = "vat.fp_z_kasy"
+wartosc = false
+podstawy = [6]
+
+[[rachunek]]
+krok = "znacznik"
+dzialanie = "ustal"
+z = ["dane.strona", "dane.dowod", "dane.poza_ksef", "dane.offline", "dane.offline_inny", "dane.faktura_z_kasy"]
+wynik = "BFK"
+podstawy = [3]
+
+[[rachunek]]
+krok = "typ"
+dzialanie = "ustal"
+z = ["dane.strona", "dane.dowod", "dane.faktura_z_kasy", "okres.fp_z_kasy"]
+wynik = "BRAK"
+podstawy = [3]
+
+[[rachunek]]
+krok = "imp"
+dzialanie = "ustal"
+z = ["dane.strona", "dane.dowod"]
+wynik = false
+podstawy = [4]
+
+[[rachunek]]
+krok = "mk"
+dzialanie = "ustal"
+z = ["dane.strona", "dane.metoda_kasowa_sprzedawcy"]
+wynik = false
+podstawy = [5]
+
+[[rachunek]]
+krok = "tp"
+dzialanie = "ustal"
+z = ["dane.strona", "dane.dowod", "dane.powiazanie", "dane.tylko_skarb_panstwa"]
+wynik = false
+podstawy = [1, 2]
+
+[ustalenia]
+znacznik = "BFK"
+typ = "BRAK"
+imp = false
+mk = false
+tp = false
+
+[autor]
+sesja = "317-E29-VatA"
+dzien = 2027-01-02

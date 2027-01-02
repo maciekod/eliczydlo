@@ -342,6 +342,24 @@ sha256 = "9d76c7d847836c77fddc717f2d1c315a98c19cae85c5d090135c0bbd4fc444af"
 tresc = "1)\n\nprowadzą lub w okresie ostatnich 60 miesięcy kalendarzowych przed dniem\nrozpoczęcia wykonywania działalności gospodarczej prowadziły pozarolniczą\ndziałalność;"
 
 [[jednostka]]
+jednostka = "art. 18aa ust. 2"
+
+[[jednostka.wersja]]
+od = 2020-02-06
+do = 2026-10-03
+eli_tekstu = "DU/2020/266"
+stan_prawny = 2020-02-06
+sha256 = "d013226f1198c207d137b1993e1145c0697a2aeecd6575a3554134d56d5d39b8"
+tresc = "2. W przypadku wskazanym w ust. 1 objęcie ubezpieczeniami następuje od dnia wskazanego we wniosku o objęcie\ntymi ubezpieczeniami, nie wcześniej jednak niż od dnia, w którym wniosek został zgłoszony."
+
+[[jednostka.wersja]]
+od = 2026-10-04
+eli_tekstu = "DU/2026/1474"
+stan_prawny = 2026-10-04
+sha256 = "1d388b05600731899800cdea284be3d963d8027c8eb8fa10272cb6e6c4100b9c"
+tresc = "2. W przypadku wskazanym w ust. 1 objęcie ubezpieczeniami następuje od dnia wskazanego we wniosku o objęcie tymi ubezpieczeniami, niewcześniej jednak niż od dnia, w którym wniosek został zgłoszony."
+
+[[jednostka]]
 jednostka = "art. 18a ust. 2 pkt 2"
 
 [[jednostka.wersja]]
@@ -1034,6 +1052,24 @@ sha256 = "a10ec8a1d23b0361d54997aa1276829dc7bef476a366a69d0fe7691b0a120998"
 tresc = "6h. Bieg terminu przedawnienia, o którym mowa w ust. 6g, ulega zawieszeniu:\n1) w przypadku wydania przez Zakład decyzji w sprawie nienależnie opłaconych składek – od dnia wszczęcia postępowania do dnia, w którym decyzja stała się prawomocna;\n2) jeżeli wydanie decyzji w sprawie nienależnie opłaconych składek jest uzależnione od rozstrzygnięcia zagadnienia wstępnego przez inny organ lub sąd – do dnia, w którym decyzja innego organu stała się ostateczna lub orzeczenie sądu uprawomocniło się, niedłużej jednak niż na okres 2 lat;\n3) od dnia śmierci spadkodawcy do dnia uprawomocnienia się postanowienia sądu o stwierdzeniu nabycia spadku albo zarejestrowania aktu poświadczenia dziedziczenia, niedłużej jednak niż do dnia, w którym upłynęły 2 lata od śmierci spadkodawcy;\n4) w przypadku wydania przez Zakład decyzji stwierdzającej brak obowiązku podlegania ubezpieczeniom społecznym lub obniżającej podstawę wymiaru składek na te ubezpieczenia – od dnia wszczęcia postępowania do dnia, w którym decyzja stała się prawomocna."
 
 [[jednostka]]
+jednostka = "art. 31"
+
+[[jednostka.wersja]]
+od = 2020-02-06
+do = 2024-04-02
+eli_tekstu = "DU/2020/266"
+stan_prawny = 2020-02-06
+sha256 = "1acedf3a8364f648dc2351445555fc14e90ef21a6c463687a4550dcec7331a2b"
+tresc = "Art. 31. Do należności z tytułu składek stosuje się odpowiednio: art. 7a, art. 12, art. 26, art. 29 § 1 i 2, art. 33–33b,\nart. 38a, art. 51 § 1, art. 55, art. 59 § 1 pkt 1, 3, 4, 8 i 9, art. 60 § 1, art. 61 § 1, art. 62 § 1, 3 i 5, art. 62b § 1 pkt 2 i § 3,\nart. 72 § 1 pkt 1 i 4 i § 2, art. 73 § 1 pkt 1 i 5, art. 77b § 1 i 2, art. 91, art. 93, art. 93a–93c, art. 93e, art. 94, art. 97 § 1 i 1a,\nart. 97a § 1–3, art. 98 § 1 i § 2 pkt 1, 2, 5 i 7, art. 100, art. 101, art. 105 § 1 i 2, art. 106 § 1–3, art. 107 § 1, 1a, § 2 pkt 2 i 4\ni § 3, art. 108 § 1, 3 i 4, art. 109 § 1 w zakresie art. 29, art. 109 § 2 pkt 1, art. 110 § 1, § 2 pkt 2 i § 3, art. 111 § 1–4 i § 5\npkt 1, art. 112 § 1–5, art. 112b–114, art. 115–117, art. 117d, art. 118 § 1 oraz art. 119 ustawy z dnia 29 sierpnia 1997 r. –\nOrdynacja podatkowa."
+
+[[jednostka.wersja]]
+od = 2024-04-03
+eli_tekstu = "DU/2024/497"
+stan_prawny = 2024-04-03
+sha256 = "decd6302e3e7380cfdf8b58b848cf64701ce83f59f79f4b981cf95e09f03cc02"
+tresc = "Art. 31. Do należności z tytułu składek stosuje się odpowiednio: art. 7a, art. 12,\nart. 26, art. 29 § 1 i 2, art. 33–33b, art. 38a, art. 51 § 1, art. 55, art. 59 § 1 pkt 1, 3, 4, 8\ni 9, art. 60 § 1, art. 61 § 1, art. 62 § 3 i 5, art. 62b § 1 pkt 2 i § 3, art. 72 § 1 pkt 1 i 4\ni § 2, art. 73 § 1 pkt 1 i 5, art. 77b § 1 i 2, art. 91, art. 93, art. 93a–93c, art. 93e, art. 94,\nart. 97 § 1 i 1a, art. 97a § 1–3, art. 98 § 1 i § 2 pkt 1, 2, 5 i 7, art. 100, art. 101,\nart. 105 § 1 i 2, art. 106 § 1–3, art. 107 § 1, 1a, § 2 pkt 2 i 4 i § 3, art. 108 § 1, 3 i 4,\nart. 109 § 1 w zakresie art. 29, art. 109 § 2 pkt 1, art. 110 § 1, § 2 pkt 2 i § 3,\nart. 111 § 1–4 i § 5 pkt 1, art. 112 § 1–5, art. 112b–114, art. 115–117, art. 117d, art.\n117e, art. 118 § 1 oraz art. 119 ustawy z dnia 29 sierpnia 1997 r. – Ordynacja\npodatkowa."
+
+[[jednostka]]
 jednostka = "art. 29 ust. 3"
 
 [[jednostka.wersja]]
@@ -1536,6 +1572,24 @@ eli_tekstu = "DU/2026/1474"
 stan_prawny = 2026-10-04
 sha256 = "a2a3c117aa5fdc6f1b06b058bcd5a753f90fb9d493d0d66b9466776d63b1c0ba"
 tresc = "4) do 20 dnia następnego miesiąca – dla pozostałych płatników składek."
+
+[[jednostka]]
+jednostka = "art. 47 ust. 3"
+
+[[jednostka.wersja]]
+od = 2020-02-06
+do = 2024-04-02
+eli_tekstu = "DU/2020/266"
+stan_prawny = 2020-02-06
+sha256 = "6a0950feb649fe41b3dc0686c8acf939499b5b729c4221e6f15ef419a57dda03"
+tresc = "3. Płatnik składek jest zobowiązany złożyć, z zastrzeżeniem ust. 3a, deklarację rozliczeniową korygującą w formie\nnowego dokumentu zawierającego wszystkie prawidłowe dane określone w art. 46 ust. 4 w każdym przypadku, o którym\nmowa w art. 41 ust. 6, łącznie z raportem miesięcznym korygującym."
+
+[[jednostka.wersja]]
+od = 2024-04-03
+eli_tekstu = "DU/2024/497"
+stan_prawny = 2024-04-03
+sha256 = "b01d815eb3fde716bbee6e710bdb365d121867d135ef27b1e3bf96f654eba16a"
+tresc = "3. Płatnik składek jest obowiązany złożyć, z zastrzeżeniem ust. 3a, deklarację\nrozliczeniową korygującą w formie nowego dokumentu zawierającego wszystkie\nprawidłowe dane określone w art. 46 ust. 4 w każdym przypadku, o którym mowa\nw art. 41 ust. 6, łącznie z raportem miesięcznym korygującym, z zastrzeżeniem\nart. 48d."
 
 [[jednostka]]
 jednostka = "art. 47 ust. 3a"

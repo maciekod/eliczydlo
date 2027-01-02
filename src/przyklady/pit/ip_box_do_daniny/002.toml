@@ -1,0 +1,45 @@
+opis = "Rok 2027: cały dochód z IP Box 39 000 zł wchodzi do podstawy daniny solidarnościowej, bo od 2027 roku art. 30h ust. 2 wymienia art. 30ca ust. 3."
+na_dzien = 2027-12-31
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "LINIOWY"
+vat = "CZYNNY"
+
+[dane]
+podstawa = "39000.00"
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 30h ust. 2"
+cytat = "4) art. 30ca ust. 3,"
+tekst = "DU/2026/1585 art. 1 pkt 14 lit. a (wchodzi w życie 2027-01-01), tekst.txt:91; tekst DU/1991/350 po zmianie nie jest w akty-eli"
+
+[[rachunek]]
+krok = "ip_box_danina"
+dzialanie = "suma"
+z = ["dane.podstawa"]
+wynik = "39000.00"
+podstawy = [1]
+
+[wynik]
+ip_box_danina = "39000.00"
+
+[autor]
+sesja = "330-E39-PitBR"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B73"
+dzien = 2027-01-02
+skrot = "eb3c618ab8b266e8375e7439288be90e44827c37f29ce3395894659cc3c802b9"
+podstawy = ["DU/1991/350 art. 30h ust. 2", "DU/2026/1585 art. 1 pkt 14 lit. a; art. 4 ust. 1 pkt 4"]
+rachunek = "podstawa z IP Box 39000 zl wchodzi do sumy dochodow daniny (art. 30h ust. 2 pkt 4)."
+
+[sprawdzenie.wynik]
+"ip_box_danina" = "39000.00"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2026/1585 art. 1 pkt 14 lit. a; art. 4 ust. 1 pkt 4."

@@ -1,0 +1,40 @@
+opis = "Ryczałt: daninę z IP Box program nie liczy przy ryczałcie, więc odmawia bez podstawy."
+na_dzien = 2026-12-31
+
+[cechy]
+forma = "JDG"
+ksiega = "EWIDENCJA_RYCZALTU"
+opodatkowanie = "RYCZALT"
+vat = "CZYNNY"
+
+[dane]
+podstawa = "39000.00"
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 30h ust. 2"
+cytat = "na zasadach określonych w art. 27 ust. 1, 9 i 9a, art. 30b, art. 30c oraz art. 30f"
+
+[[pominiete]]
+pole = "podstawa"
+powod = "Przy ryczałcie program odmawia przed rachunkiem, więc podstawa nie wchodzi do obliczeń."
+podstawy = [1]
+
+[odmowa]
+kod = "pit.ip_box_do_daniny_ryczalt"
+z = []
+podstawy = [1]
+
+[autor]
+sesja = "330-E39-PitBR"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B31"
+dzien = 2027-01-02
+skrot = "69d62d432cce3725bfd1be656faa6b6066f2df918d376fc55ac3a116c9a70e07"
+podstawy = ["DU/1991/350 art. 30h ust. 2"]
+rachunek = "Ryczałt: dochody z art. 27, 9 i 30c do podstawy daniny nie należą."
+
+[sprawdzenie.odmowa]
+kod = "pit.ip_box_do_daniny_ryczalt"

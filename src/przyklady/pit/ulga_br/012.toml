@@ -1,0 +1,99 @@
+opis = "Wspólnik 2/3 spółki cywilnej z dochodem 666,67 zł po udziale: limit w dół do grosza 666,66 zł, odliczenie 666,66 zł, nieodliczone 333,34 zł."
+na_dzien = 2026-12-31
+
+[cechy]
+forma = "SPOLKA_CYWILNA"
+ksiega = "KPIR"
+opodatkowanie = "LINIOWY"
+vat = "CZYNNY"
+
+[dane]
+dochod_dzialalnosci = "666.6666666666666666666666667"
+dochod_dostepny = "666.6666666666666666666666667"
+przyslugujace = "1000.00"
+reszty = []
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 26e ust. 1"
+cytat = "Kwota odliczenia nie może w roku podatkowym przekroczyć kwoty dochodu uzyskanego przez podatnika ze źródła określonego w art. 10 ust. 1 pkt 3"
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 26e ust. 8"
+cytat = "za kolejno następujące po sobie sześć lat podatkowych"
+
+[[rachunek]]
+krok = "mniejszy"
+dzialanie = "mniejsza"
+z = ["dane.dochod_dzialalnosci", "dane.dochod_dostepny"]
+wynik = "666.6666666666666666666666667"
+podstawy = [1]
+
+[[rachunek]]
+krok = "zero_limitu"
+dzialanie = "zero"
+z = ["krok.mniejszy"]
+wynik = "0.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "limit_surowy"
+dzialanie = "wieksza"
+z = ["krok.mniejszy", "krok.zero_limitu"]
+wynik = "666.6666666666666666666666667"
+podstawy = [1]
+
+[[rachunek]]
+krok = "limit"
+dzialanie = "zaokraglij:GROSZ_W_DOL"
+z = ["krok.limit_surowy"]
+wynik = "666.66"
+podstawy = [1]
+
+[[rachunek]]
+krok = "uzyto_biezace"
+dzialanie = "mniejsza"
+z = ["dane.przyslugujace", "krok.limit"]
+wynik = "666.66"
+podstawy = [1]
+
+[[rachunek]]
+krok = "nieodliczone"
+dzialanie = "roznica"
+z = ["dane.przyslugujace", "krok.uzyto_biezace"]
+wynik = "333.34"
+podstawy = [2]
+
+[[rachunek]]
+krok = "odliczenie"
+dzialanie = "suma"
+z = ["krok.uzyto_biezace"]
+wynik = "666.66"
+podstawy = [2]
+
+[[pominiete]]
+pole = "reszty"
+powod = "Pusta lista: bez reszt z lat poprzednich rachunek nie ma czego odliczać."
+podstawy = [2]
+
+[wynik]
+odliczenie = "666.66"
+uzyto_biezace = "666.66"
+nieodliczone = "333.34"
+
+[autor]
+sesja = "330-E39-PitBR"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B143"
+dzien = 2027-01-02
+skrot = "e9efa538c8a579100440026a26c8440735c52605254f0d752da24d6d018ea831"
+podstawy = ["DU/1991/350 art. 26e ust. 1", "DU/1991/350 art. 26e ust. 8"]
+rachunek = "limit = min(dochód ze źródła 666.6666666666666666666666667; dochód dostępny 666.6666666666666666666666667) = 666.6666666666666666666666667; przysługujące 1000.00 = 1000.00; do odliczenia = min(1000.00; 666.6666666666666666666666667) = 666.6666666666666666666666667, w dół do grosza = 666.66; nieodliczone = 1000.00 - 666.66 = 333.34."
+
+[sprawdzenie.wynik]
+"odliczenie" = "666.66"
+"uzyto_biezace" = "666.66"
+"nieodliczone" = "333.34"

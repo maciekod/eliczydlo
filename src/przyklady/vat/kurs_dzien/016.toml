@@ -22,70 +22,27 @@ pierwotna_zasada = "NBP"
 
 [[podstawa]]
 eli = "DU/2004/535"
-jednostka = "art. 31a ust. 2a"
-cytat = "Kwoty stosowane do określenia podstawy opodatkowania określone w walucie obcej mogą być przeliczane przez podatnika na złote zgodnie z zasadami przeliczania przychodu określonego w walucie obcej wynikającymi z przepisów o podatku dochodowym, obowiązującymi tego podatnika na potrzeby rozliczania danej transakcji."
+jednostka = "art. 31b ust. 1"
+cytat = "przeliczenia na złote dokonuje się według kursu danej waluty obcej przyjętego do przeliczenia kwot stosowanych do określenia podstawy opodatkowania przed jej zmianą."
 
 [[podstawa]]
 eli = "DU/2004/535"
 jednostka = "art. 31b ust. 4"
 cytat = "W przypadku gdy w okresie stosowania zasad przeliczania, o których mowa w art. 31a ust. 2a, podatnik dokona transakcji niepodlegającej przeliczeniu zgodnie z tymi zasadami, jest on obowiązany do zastosowania dla tej transakcji zasad przeliczania, o których mowa w ust. 1 lub 2."
 
-[[podstawa]]
-eli = "DU/2004/535"
-jednostka = "art. 31b ust. 1"
-cytat = "przeliczenia na złote dokonuje się według kursu danej waluty obcej przyjętego do przeliczenia kwot stosowanych do określenia podstawy opodatkowania przed jej zmianą."
-
-[[podstawa]]
-eli = "DU/2004/535"
-jednostka = "art. 31a ust. 4"
-cytat = "kwoty stosowane do określenia podstawy opodatkowania wyrażone w walucie obcej mogą być przeliczane na złote zgodnie z przepisami celnymi stosowanymi na potrzeby obliczania wartości celnej importowanych towarów."
-
-[[podstawa]]
-eli = "DU/2004/535"
-jednostka = "art. 31a ust. 2"
-cytat = "W przypadku gdy podatnik wystawia fakturę przed powstaniem obowiązku podatkowego, a kwoty stosowane do określenia podstawy opodatkowania są określone na tej fakturze w walucie obcej, przeliczenia na złote dokonuje się według kursu średniego danej waluty obcej ogłoszonego przez Narodowy Bank Polski na ostatni dzień roboczy poprzedzający dzień wystawienia faktury."
-
-[[rachunek]]
-krok = "dochodowa"
-dzialanie = "ustal"
-z = ["dane.zasada", "dane.transakcja_w_dochodowym", "dane.przychod"]
-wynik = false
-podstawy = [2]
-
-[[rachunek]]
-krok = "zmiana"
-dzialanie = "ustal"
-z = ["dane.zmiana", "dane.kurs_z_korekty"]
-wynik = "ZMIANA"
-podstawy = [3]
-
-[[rachunek]]
-krok = "celny"
-dzialanie = "ustal"
-z = ["dane.kurs_celny_wybrany"]
-wynik = false
-podstawy = [4]
-
-[[rachunek]]
-krok = "przed_obowiazkiem"
-dzialanie = "porownaj_dni:MNIEJSZE"
-z = ["dane.faktura", "dane.obowiazek"]
-wynik = false
-podstawy = [5]
-
 [[rachunek]]
 krok = "dzien_odniesienia"
-dzialanie = "przyjmij"
-z = ["dane.pierwotny_dzien"]
+dzialanie = "ustal"
+z = ["dane.zasada", "dane.obowiazek", "dane.faktura", "dane.przychod", "dane.transakcja_w_dochodowym", "dane.zmiana", "dane.kurs_z_korekty", "dane.kurs_celny_wybrany", "dane.pierwotny_dzien", "dane.pierwotna_zasada"]
 wynik = 2027-03-19
-podstawy = [3]
+podstawy = [1, 2]
 
 [[rachunek]]
 krok = "zasada_kursu"
-dzialanie = "przyjmij"
-z = ["dane.pierwotna_zasada"]
+dzialanie = "ustal"
+z = ["dane.zasada", "dane.obowiazek", "dane.faktura", "dane.przychod", "dane.transakcja_w_dochodowym", "dane.zmiana", "dane.kurs_z_korekty", "dane.kurs_celny_wybrany", "dane.pierwotny_dzien", "dane.pierwotna_zasada"]
 wynik = "NBP"
-podstawy = [3]
+podstawy = [1, 2]
 
 [ustalenia]
 dzien_odniesienia = 2027-03-19
@@ -94,3 +51,18 @@ zasada_kursu = "NBP"
 [autor]
 sesja = "317-E29-VatA"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B96"
+dzien = 2027-01-02
+skrot = "49b3d2f7ca3a2157a61cf5d07f0a568fa2be8890a3c72b1010e833d83fb180cd"
+podstawy = ["DU/2004/535 art. 31a ust. 2d", "DU/2004/535 art. 31b ust. 1"]
+rachunek = "Transakcja poza przeliczeniem wg PDOF (transakcja_w_dochodowym = false): ust. 2d wymaga zasad z ust. 1–2; zmiana bez korekty (kurs_z_korekty = false): ust. 31b ust. 1, kurs pierwotnego wpisu z 2027-03-19, NBP."
+
+[sprawdzenie.ustalenia]
+"dzien_odniesienia" = 2027-03-19
+"zasada_kursu" = "NBP"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 31b ust. 4. Tylko drugi rachunek podaje: DU/2004/535 art. 31a ust. 2d."

@@ -640,6 +640,24 @@ sha256 = "92be61e7aeb2bf3637ba469f4656ae1f2719e421a4208fa8cc87088f2c8ab599"
 tresc = "1. Jeżeli zapłata zobowiązania podatkowego z tytułu podatku następuje w całości z rachunku VAT w terminie wcześniejszym niż termin zapłaty podatku, kwotę zobowiązania podatkowego z tytułu podatku można obniżyć o kwotę wyliczoną według wzoru:\n\nn\n\nS = Z ×r×\n\n360\nw którym poszczególne symbole oznaczają: S – kwotę, o którą obniża się kwotę zobowiązania podatkowego\n\nz tytułu podatku,\nZ – kwotę zobowiązania podatkowego z tytułu podatku wynikającą\n\nz deklaracji podatkowej przed obniżeniem tego zobowiązania,\nr – stopę referencyjną Narodowego Banku Polskiego obowiązującą\n\nna dwa dni robocze przed dniem zapłaty podatku,\nn – liczbę dni od dnia, w którym obciążono rachunek bankowy albo\n\nrachunek w spółdzielczej kasie oszczędnościowo-kredytowej, dla\n\nktórych jest prowadzony rachunek VAT, z wyłączeniem tego dnia,\n\ndo dnia, w którym upływa termin zapłaty podatku, włącznie z tym\n\ndniem."
 
 [[jednostka]]
+jednostka = "art. 109 ust. 3"
+
+[[jednostka.wersja]]
+od = 2024-02-07
+do = 2025-05-15
+eli_tekstu = "DU/2024/361"
+stan_prawny = 2024-02-07
+sha256 = "7d8ee57d7ee9cdd056de7eb1cc629cc9cf732afbc7e8ae009130a7cc5d595652"
+tresc = "3. Podatnicy, z wyjątkiem podatników wykonujących wyłącznie czynności zwolnione od podatku na podstawie art. 43\nust. 1 lub przepisów wydanych na podstawie art. 82 ust. 3 oraz podatników, u których sprzedaż jest zwolniona od podatku\nna podstawie art. 113 ust. 1 lub 9, są obowiązani prowadzić ewidencję zawierającą dane pozwalające na prawidłowe rozliczenie\npodatku i sporządzenie informacji podsumowującej, w szczególności dane dotyczące:\n1)   rodzaju sprzedaży i podstawy opodatkowania, wysokości kwoty podatku należnego, w tym korekty podatku należnego,\nz podziałem na stawki podatku;\n2)   kwoty podatku naliczonego obniżającego kwotę podatku należnego, w tym korekty podatku naliczonego;\n3)   kontrahentów;\n4)   dowodów sprzedaży i zakupów."
+
+[[jednostka.wersja]]
+od = 2025-05-16
+eli_tekstu = "DU/2025/775"
+stan_prawny = 2025-05-16
+sha256 = "529530cf09db6987fd633ec23e13b23bff9cec90767eab9cbff2637b35d00899"
+tresc = "3. Podatnicy, z wyjątkiem podatników wykonujących wyłącznie czynności zwolnione od podatku na podstawie art. 43\nust. 1 lub przepisów wydanych na podstawie art. 82 ust. 3 oraz podatników, u których sprzedaż jest zwolniona od podatku\nna podstawie art. 113 ust. 1 i 9 albo art. 113a ust. 1, są obowiązani prowadzić ewidencję zawierającą dane pozwalające na\nprawidłowe rozliczenie podatku i sporządzenie informacji podsumowującej, w szczególności dane dotyczące:\n1)   rodzaju sprzedaży i podstawy opodatkowania, wysokości kwoty podatku należnego, w tym korekty podatku należnego,\nz podziałem na stawki podatku;\n2)   kwoty podatku naliczonego obniżającego kwotę podatku należnego, w tym korekty podatku naliczonego;\n3)   kontrahentów;\n4)   dowodów sprzedaży i zakupów."
+
+[[jednostka]]
 jednostka = "art. 108g ust. 1"
 
 [[jednostka.wersja]]
@@ -1554,6 +1572,16 @@ sha256 = "dfee47acdf6fd6c30fd75ca7699620b8d2282d1aaebb05cb57e35a98ddd97f53"
 tresc = "5a. Przepisu ust. 5 nie stosuje się do:\n1) dostaw towarów i świadczenia usług objętych procedurą szczególną, o której mowa w dziale XII w rozdziale 6a, dokonywanych przez podatnika zidentyfikowanego na potrzeby tej procedury;\n2) usług objętych procedurą szczególną, o której mowa w dziale XII w rozdziale 7, świadczonych przez podmiot zagraniczny zidentyfikowany na potrzeby tej procedury."
 
 [[jednostka]]
+jednostka = "art. 19a ust. 5a pkt 1"
+
+[[jednostka.wersja]]
+od = 2026-08-26
+eli_tekstu = "DU/2026/1263"
+stan_prawny = 2026-08-26
+sha256 = "6512a1d3fad62d9946f992aa304c7255e4413881f98a9383313f354c720dba46"
+tresc = "1) dostaw towarów i świadczenia usług objętych procedurą szczególną, o której mowa w dziale XII w rozdziale 6a, dokonywanych przez podatnika zidentyfikowanego na potrzeby tej procedury;"
+
+[[jednostka]]
 jednostka = "art. 19a ust. 7"
 
 [[jednostka.wersja]]
@@ -2448,6 +2476,36 @@ sha256 = "97c81fcb877aa9798a19b363b225370071f9c02dc46c55f5e81186606bd7af3d"
 tresc = "13. W przypadku niezłożenia w terminie informacji, o której mowa w ust. 12, uznaje się, że pojazd samochodowy jest\nwykorzystywany wyłącznie do działalności gospodarczej podatnika dopiero od pierwszego dnia miesiąca, w którym podatnik złoży tę informację."
 
 [[jednostka]]
+jednostka = "art. 86a ust. 3 pkt 1"
+
+[[jednostka.wersja]]
+od = 2024-02-07
+eli_tekstu = "DU/2024/361"
+stan_prawny = 2024-02-07
+sha256 = "4a028e7e9d8121328b1220e3aeaaba7e86938bd5a58fdfde332544b9fceed9f1"
+tresc = "1)     w przypadku gdy pojazdy samochodowe są:\na)   wykorzystywane wyłącznie do działalności gospodarczej podatnika lub\nb) konstrukcyjnie przeznaczone do przewozu co najmniej 10 osób łącznie z kierowcą, jeżeli z dokumentów wydanych na podstawie przepisów o ruchu drogowym wynika takie przeznaczenie;"
+
+[[jednostka]]
+jednostka = "art. 86a ust. 4 pkt 1"
+
+[[jednostka.wersja]]
+od = 2024-02-07
+eli_tekstu = "DU/2024/361"
+stan_prawny = 2024-02-07
+sha256 = "e9e20892eaa261e07b2f890ff6d5ce92211f0b040368e11b40e314414a2f7bbb"
+tresc = "1)     sposób wykorzystywania tych pojazdów przez podatnika, zwłaszcza określony w ustalonych przez niego zasadach ich\nużywania, dodatkowo potwierdzony prowadzoną przez podatnika dla tych pojazdów ewidencją przebiegu pojazdu,\nwyklucza ich użycie do celów niezwiązanych z działalnością gospodarczą lub"
+
+[[jednostka]]
+jednostka = "art. 86a ust. 4 pkt 2"
+
+[[jednostka.wersja]]
+od = 2024-02-07
+eli_tekstu = "DU/2024/361"
+stan_prawny = 2024-02-07
+sha256 = "7826de0df4da3de7fe68e64cd0200475dd3eee90d6e8c9d4e150520861de41b8"
+tresc = "2)     konstrukcja tych pojazdów wyklucza ich użycie do celów niezwiązanych z działalnością gospodarczą lub powoduje,\nże ich użycie do celów niezwiązanych z działalnością gospodarczą jest nieistotne."
+
+[[jednostka]]
 jednostka = "art. 86a ust. 5 pkt 1"
 
 [[jednostka.wersja]]
@@ -2608,6 +2666,36 @@ sha256 = "e32bca699c805721e02d17fd2397b5312048883b6772824353748dd8afa791f4"
 tresc = "1. W przypadku gdy w ciągu 60 miesięcy, licząc od miesiąca, w którym odpowiednio nabyto, dokonano importu lub oddano do używania pojazd samochodowy:\n1) o którym mowa w art. 86a ust. 3 pkt 1 lit. a, nastąpi zmiana jego wykorzystywania na wykorzystywanie do celów działalności gospodarczej i do celów innych niż działalność gospodarcza, podatnik jest obowiązany do dokonania korekty kwoty podatku naliczonego odliczonej przy nabyciu, imporcie lub wytworzeniu tego pojazdu;\n2) w odniesieniu do którego kwotę podatku naliczonego stanowiła kwota, o której mowa w art. 86a ust. 1, nastąpi zmiana jego wykorzystywania na wykorzystywanie wyłącznie do działalności gospodarczej, podatnik jest uprawniony do dokonania korekty kwoty podatku naliczonego odliczonej przy nabyciu, imporcie lub wytworzeniu tego pojazdu."
 
 [[jednostka]]
+jednostka = "art. 90b ust. 1 pkt 1"
+
+[[jednostka.wersja]]
+od = 2024-02-07
+eli_tekstu = "DU/2024/361"
+stan_prawny = 2024-02-07
+sha256 = "9d617a536f923672efd8f102a20545df23f8fe01c854ad9e669ae9953517cd2f"
+tresc = "1)   o którym mowa w art. 86a ust. 3 pkt 1 lit. a, nastąpi zmiana jego wykorzystywania na wykorzystywanie do celów działalności gospodarczej i do celów innych niż działalność gospodarcza, podatnik jest obowiązany do dokonania korekty\nkwoty podatku naliczonego odliczonej przy nabyciu, imporcie lub wytworzeniu tego pojazdu;"
+
+[[jednostka]]
+jednostka = "art. 90b ust. 1 pkt 2"
+
+[[jednostka.wersja]]
+od = 2024-02-07
+eli_tekstu = "DU/2024/361"
+stan_prawny = 2024-02-07
+sha256 = "3f041354342d89d46288226aefadd898c7ee2278961e5a8bfaf2650f81e8618b"
+tresc = "2)   w odniesieniu do którego kwotę podatku naliczonego stanowiła kwota, o której mowa w art. 86a ust. 1, nastąpi zmiana\njego wykorzystywania na wykorzystywanie wyłącznie do działalności gospodarczej, podatnik jest uprawniony do dokonania korekty kwoty podatku naliczonego odliczonej przy nabyciu, imporcie lub wytworzeniu tego pojazdu."
+
+[[jednostka]]
+jednostka = "art. 90b ust. 2"
+
+[[jednostka.wersja]]
+od = 2024-02-07
+eli_tekstu = "DU/2024/361"
+stan_prawny = 2024-02-07
+sha256 = "f3f3367ba3ab8b943a48e556c50547c01d761682d41dbcc16809a1c31d77a3bf"
+tresc = "2. W przypadku gdy w okresie korekty, o której mowa w ust. 1, nastąpi sprzedaż pojazdu samochodowego, uznaje się, że\nwykorzystanie tego pojazdu zostało zmienione na wykorzystanie wyłącznie do działalności gospodarczej, aż do końca\nokresu korekty."
+
+[[jednostka]]
 jednostka = "art. 90b ust. 4"
 
 [[jednostka.wersja]]
@@ -2616,6 +2704,32 @@ eli_tekstu = "DU/2026/1263"
 stan_prawny = 2026-08-26
 sha256 = "698702a8c61375dca8d1257da3ccf0f30ad22643823d4ac8875ae62a5b449f36"
 tresc = "4. Na potrzeby korekty, o której mowa w ust. 1, uznaje się, że pojazd samochodowy odpowiednio nie jest już wykorzystywany wyłącznie do działalności gospodarczej albo jest wykorzystywany wyłącznie do takiej działalności począwszy od miesiąca, w którym nastąpiła zmiana jego wykorzystywania. Korekty tej dokonuje się w deklaracji za okres rozliczeniowy, w którym nastąpiła zmiana, w kwocie proporcjonalnej do pozostałego okresu korekty."
+
+[[jednostka]]
+jednostka = "art. 90b ust. 5"
+
+[[jednostka.wersja]]
+od = 2024-02-07
+do = 2025-05-15
+eli_tekstu = "DU/2024/361"
+stan_prawny = 2024-02-07
+sha256 = "f6c8d64fa48ac1bb92d9a846389df38abb4651d505c759c159bbcc8ef0004c47"
+tresc = "5. W przypadku gdy podatnik wykorzystuje pojazd samochodowy w działalności gospodarczej również do czynności\nzwolnionych od podatku bez prawa do odliczeń, kwota korekty, o której mowa w ust. 1, powinna uwzględniać proporcję\nokreśloną w art. 90, zastosowaną przy odliczeniu."
+
+[[jednostka.wersja]]
+od = 2025-05-16
+do = 2026-08-25
+eli_tekstu = "DU/2025/775"
+stan_prawny = 2025-05-16
+sha256 = "b84e385b7fc8789a1ecf378e213987df3f2d82dad571d5a76cd13a48bcff1341"
+tresc = "5. W przypadku gdy podatnik wykorzystuje pojazd samochodowy w działalności gospodarczej również do czynności\nzwolnionych od podatku bez prawa do odliczeń, kwota korekty, o której mowa w ust. 1, powinna uwzględniać proporcję\nokreśloną w art. 90, zastosowaną przy odliczeniu.\nDziennik Ustaw                                            – 105 –                                                  Poz. 775"
+
+[[jednostka.wersja]]
+od = 2026-08-26
+eli_tekstu = "DU/2026/1263"
+stan_prawny = 2026-08-26
+sha256 = "a4d26942e2daee3d01c6849d010ff865ce7b2c0fd6fdcbf846cf7daeaa7034a2"
+tresc = "5. W przypadku gdy podatnik wykorzystuje pojazd samochodowy w działalności gospodarczej również do czynności zwolnionych od podatku bez prawa do odliczeń, kwota korekty, o której mowa w ust. 1, powinna uwzględniać proporcję określoną w art. 90, zastosowaną przy odliczeniu."
 
 [[jednostka]]
 jednostka = "art. 90b ust. 6"

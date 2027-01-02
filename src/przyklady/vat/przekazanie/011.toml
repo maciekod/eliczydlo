@@ -1,0 +1,99 @@
+opis = "Próbka 10 zł na cele firmowe, spełnione warunki art. 7 ust. 7: nie podlega opodatkowaniu."
+na_dzien = 2026-04-10
+brak = ["suma_roku_osoby", "cena_jednostkowa"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+rodzaj = "PROBKA"
+cel_firmowy = true
+prawo_do_odliczenia = true
+podstawa = "10.00"
+stawka = "PODSTAWOWA"
+w_ewidencji_osob = false
+probka_spelnia_warunki = true
+pojazd_50 = false
+
+[[podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 7 ust. 7"
+cytat = "Przez próbkę, o której mowa w ust. 3, rozumie się identyfikowalne jako próbka egzemplarz towaru lub jego"
+
+[[podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 29a ust. 2"
+cytat = "W przypadku dostawy towarów, o której mowa w art. 7 ust. 2, podstawą opodatkowania jest cena nabycia towarów lub towarów podobnych"
+
+[[rachunek]]
+krok = "opodatkowane"
+dzialanie = "ustal"
+z = ["dane.rodzaj", "dane.cel_firmowy", "dane.probka_spelnia_warunki", "dane.prawo_do_odliczenia"]
+wynik = false
+podstawy = [1, 2]
+
+[[rachunek]]
+krok = "podstawa"
+dzialanie = "zero"
+z = ["krok.opodatkowane"]
+wynik = "0.00"
+podstawy = [1, 2]
+
+[[rachunek]]
+krok = "podatek"
+dzialanie = "zero"
+z = ["krok.opodatkowane"]
+wynik = "0.00"
+podstawy = [1, 2]
+
+[[pominiete]]
+pole = "podstawa"
+powod = "Przy tym stanie faktycznym dana nie wchodzi do rachunku."
+podstawy = [1]
+
+[[pominiete]]
+pole = "stawka"
+powod = "Przy tym stanie faktycznym dana nie wchodzi do rachunku."
+podstawy = [1]
+
+[[pominiete]]
+pole = "w_ewidencji_osob"
+powod = "Przy tym stanie faktycznym dana nie wchodzi do rachunku."
+podstawy = [1]
+
+[[pominiete]]
+pole = "pojazd_50"
+powod = "Przy tym stanie faktycznym dana nie wchodzi do rachunku."
+podstawy = [1]
+
+[wynik]
+podstawa = "0.00"
+podatek = "0.00"
+
+[ustalenia]
+opodatkowane = false
+
+[autor]
+sesja = "352-E51-VatUe"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B179"
+dzien = 2027-01-02
+skrot = "08b61796c7350e1de13dd6a9274d6c458d5c7088ef7e767e0a3f75ae97b53767"
+podstawy = ["DU/2004/535 art. 7 ust. 3 i 7"]
+rachunek = "nie podlega: podstawa 0.00, podatek 0.00 (próbka spełnia warunki art. 7 ust. 7: zwolniona z art. 7 ust. 2)"
+
+[sprawdzenie.wynik]
+"podstawa" = "0.00"
+"podatek" = "0.00"
+
+[sprawdzenie.ustalenia]
+"opodatkowane" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 29a ust. 2; DU/2004/535 art. 7 ust. 7. Tylko drugi rachunek podaje: DU/2004/535 art. 7 ust. 3 i 7."

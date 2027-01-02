@@ -1,5 +1,11 @@
-opis = "Punkt 5 i zbycie praw mają stawkę 8,5 %, bez kodu w tabeli."
+opis = "Punkt 5 i zbycie praw: zbycie praw ma własne 10 % i do podziału się nie liczy, więc zostaje jeden punkt i program odmawia."
+
 na_dzien = 2026-12-31
+
+[[pominiete]]
+pole = "ewidencja_dla_kazdego_rodzaju"
+powod = "Odmowa przychodzi przed wyborem stawki, więc ewidencja nie wchodzi do rachunku."
+podstawy = []
 
 [cechy]
 forma = "JDG"
@@ -11,30 +17,27 @@ vat = "ZWOLNIONY"
 punkty = ["P5", "ZBYCIE_PRAW"]
 ewidencja_dla_kazdego_rodzaju = true
 
-[[fakt]]
-id = "k_inne"
-klucz = "ryczalt.stawka_zastepcza/inne/stawka"
-wartosc = "0.085"
-podstawy = [1]
-
-[[podstawa]]
-eli = "DU/1998/930"
-jednostka = "art. 12 ust. 3"
-cytat = "wynosi 8,5 % przychodów, z tym że"
-
-[[rachunek]]
-krok = "stawka"
-dzialanie = "wieksza"
-z = ["fakt.k_inne"]
-wynik = "0.085"
-podstawy = [1]
-
-[wynik]
-stawka = "0.085"
-
-[ustalenia]
-kilka_stawek = false
+[odmowa]
+kod = "ryczalt.jedna_stawka"
+pole = "punkty"
+z = []
+podstawy = []
 
 [autor]
 sesja = "306-E26-RyczaltC"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B115"
+dzien = 2027-01-02
+skrot = "8cc3c76d7a8b7c9bea63ab858d94373eceba8c85d3ed18ac177610900c06c107"
+podstawy = ["DU/1998/930 art. 12 ust. 3 zd. 1", "DU/1998/930 art. 12 ust. 10"]
+rachunek = "Zbycie praw ma własne 10 % (art. 12 ust. 10) i nie wchodzi do podziału; po pominięciu zostaje jeden punkt (P5), więc przepis o kilku punktach nie ma zastosowania."
+
+[sprawdzenie.odmowa]
+kod = "ryczalt.jedna_stawka"
+pole = "punkty"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 12 ust. 10; DU/1998/930 art. 12 ust. 3 zd. 1."

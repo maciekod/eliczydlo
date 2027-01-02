@@ -11,15 +11,20 @@ vat = "CZYNNY"
 zmiana = "NA_FIRMOWE"
 podatek = "3000"
 wartosc_poczatkowa = "15001"
-miesiac_nabycia = 2026-01-01
-miesiac_zmiany = 2027-01-01
 udzial_przed = "0.50"
 proporcja = "1"
+
+[dane.miesiac_nabycia]
+od = 2026-01-01
+do = 2026-01-31
+
+[dane.miesiac_zmiany]
+od = 2027-01-01
+do = 2027-01-31
 
 [[fakt]]
 id = "okres"
 klucz = "vat.pojazd_korekta_miesiace"
-czesc = "liczba"
 wartosc = "60"
 podstawy = [1]
 
@@ -28,13 +33,6 @@ id = "prog"
 klucz = "vat.korekta_prog_srodka"
 wartosc = "15000"
 podstawy = [5]
-
-[[fakt]]
-id = "pozostale"
-klucz = "vat.pojazd_korekta_miesiace"
-czesc = "miesiecy_po"
-wartosc = "47"
-podstawy = [3]
 
 [[podstawa]]
 eli = "DU/2004/535"
@@ -64,7 +62,7 @@ cytat = "W przypadku pojazdów samochodowych o wartości początkowej nieprzekra
 [[rachunek]]
 krok = "koniec_okna"
 dzialanie = "przesun:MIESIACE"
-z = ["dane.miesiac_nabycia", "fakt.okres"]
+z = ["dane.miesiac_nabycia.od", "fakt.okres"]
 wynik = 2031-01-01
 podstawy = [1]
 
@@ -97,13 +95,6 @@ wynik = "1"
 podstawy = [2]
 
 [[rachunek]]
-krok = "jeden"
-dzialanie = "jeden"
-z = []
-wynik = "1"
-podstawy = [3]
-
-[[rachunek]]
 krok = "udzial_roznica"
 dzialanie = "roznica"
 z = ["krok.udzial_po", "dane.udzial_przed"]
@@ -125,9 +116,16 @@ wynik = "1500.00"
 podstawy = [4]
 
 [[rachunek]]
+krok = "miesiace_przed_zmiana"
+dzialanie = "ustal"
+z = ["dane.miesiac_nabycia.od", "dane.miesiac_zmiany.od"]
+wynik = "12"
+podstawy = [1]
+
+[[rachunek]]
 krok = "pozostale"
-dzialanie = "suma"
-z = ["fakt.pozostale", "krok.jeden"]
+dzialanie = "roznica"
+z = ["fakt.okres", "krok.miesiace_przed_zmiana"]
 wynik = "48"
 podstawy = [3]
 
@@ -153,11 +151,6 @@ wynik = "1200.00"
 podstawy = [1]
 
 [[pominiete]]
-pole = "miesiac_zmiany"
-powod = "Dzień przykładu, czyli na_dzien, jest ostatnim dniem miesiąca zmiany."
-podstawy = [1]
-
-[[pominiete]]
 pole = "zmiana"
 powod = "Przy zmianie na firmowe stały wynik 1 nie zależy od źródła; rodzaj zmiany wybiera krok jeden."
 podstawy = [2]
@@ -168,3 +161,17 @@ korekta = "1200.00"
 [autor]
 sesja = "320-E31-VatC"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B93"
+dzien = 2027-01-02
+skrot = "71906d31eed217c1fa269ac95438d7c1b71a0f3b3c624c7b8a36c888e4dd5db9"
+podstawy = ["DU/2004/535 art. 90b ust. 1 pkt 1–2, ust. 4–6 (tekst DU/2026/1263)"]
+rachunek = "Podatek 3000, wartosc poczatkowa 15001 (okno 60 mies.), zmiana NA_FIRMOWE w 12. miesiacu od nabycia, odliczone 0.5, proporcja 1; pkt 2 (uprawnienie, odliczone 50 %, zmiana na wylacznie firmowe lub sprzedaz); korekta 1200.00."
+
+[sprawdzenie.wynik]
+"korekta" = "1200.00"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 90b ust. 1; DU/2004/535 art. 90b ust. 1 pkt 2; DU/2004/535 art. 90b ust. 4; DU/2004/535 art. 90b ust. 5; DU/2004/535 art. 90b ust. 6. Tylko drugi rachunek podaje: DU/2004/535 art. 90b ust. 1 pkt 1–2, ust. 4–6 (tekst DU/2026/1263)."

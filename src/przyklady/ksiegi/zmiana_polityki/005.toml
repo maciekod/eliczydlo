@@ -1,0 +1,54 @@
+opis = "Firma na KPiR nie prowadzi ksiąg rachunkowych, więc zmiana polityki rachunkowości się jej nie dotyczy: odmowa."
+na_dzien = 2027-01-01
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[autor]
+sesja = "323-E34-Ksiegi"
+dzien = 2027-01-02
+
+[dane]
+od = 2027-01-01
+uchwala_data = 2026-12-15
+
+[dane.rok]
+od = 2027-01-01
+do = 2027-12-31
+
+[[pominiete]]
+pole = "od"
+powod = "Dla KPiR zmiana polityki nie wchodzi do wyniku, bo księgi rachunkowe nie dotyczą firmy."
+podstawy = []
+
+[[pominiete]]
+pole = "uchwala_data"
+powod = "Dla KPiR zmiana polityki nie wchodzi do wyniku, bo księgi rachunkowe nie dotyczą firmy."
+podstawy = []
+
+[[pominiete]]
+pole = "rok"
+powod = "Dla KPiR zmiana polityki nie wchodzi do wyniku, bo księgi rachunkowe nie dotyczą firmy."
+podstawy = []
+
+[odmowa]
+kod = "ksiegi.nie_prowadzi_ksiag"
+z = []
+podstawy = []
+
+[sprawdzenie]
+sesja = "B22"
+dzien = 2027-01-02
+skrot = "913408b22cd28a495b2f3863d8f7698f94b41421fc5f485dbf48048d1d3ae97e"
+podstawy = ["DU/1994/591 art. 2 ust. 1 pkt 2"]
+rachunek = "KPiR: firma nie prowadzi ksiąg rachunkowych (art. 2 ust. 1 pkt 2)."
+
+[sprawdzenie.odmowa]
+kod = "ksiegi.nie_prowadzi_ksiag"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1994/591 art. 2 ust. 1 pkt 2."

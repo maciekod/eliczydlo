@@ -21,43 +21,17 @@ eli = "DU/2004/535"
 jednostka = "art. 31a ust. 1"
 cytat = "Podatnik może wybrać sposób przeliczania tych kwot na złote według ostatniego kursu wymiany opublikowanego przez Europejski Bank Centralny na ostatni dzień poprzedzający dzień powstania obowiązku podatkowego"
 
-[[podstawa]]
-eli = "DU/2004/535"
-jednostka = "art. 31a ust. 4"
-cytat = "kwoty stosowane do określenia podstawy opodatkowania wyrażone w walucie obcej mogą być przeliczane na złote zgodnie z przepisami celnymi stosowanymi na potrzeby obliczania wartości celnej importowanych towarów."
-
-[[rachunek]]
-krok = "dochodowa"
-dzialanie = "ustal"
-z = ["dane.zasada", "dane.transakcja_w_dochodowym"]
-wynik = false
-podstawy = [1]
-
-[[rachunek]]
-krok = "celny"
-dzialanie = "ustal"
-z = ["dane.kurs_celny_wybrany"]
-wynik = false
-podstawy = [2]
-
-[[rachunek]]
-krok = "zmiana"
-dzialanie = "ustal"
-z = ["dane.zmiana", "dane.kurs_z_korekty"]
-wynik = "BRAK"
-podstawy = [1]
-
 [[rachunek]]
 krok = "dzien_odniesienia"
-dzialanie = "przyjmij"
-z = ["dane.obowiazek"]
+dzialanie = "ustal"
+z = ["dane.zasada", "dane.obowiazek", "dane.transakcja_w_dochodowym", "dane.zmiana", "dane.kurs_z_korekty", "dane.kurs_celny_wybrany"]
 wynik = 2027-03-20
 podstawy = [1]
 
 [[rachunek]]
 krok = "zasada_kursu"
-dzialanie = "przyjmij"
-z = ["dane.zasada"]
+dzialanie = "ustal"
+z = ["dane.zasada", "dane.obowiazek", "dane.transakcja_w_dochodowym", "dane.zmiana", "dane.kurs_z_korekty", "dane.kurs_celny_wybrany"]
 wynik = "EBC"
 podstawy = [1]
 
@@ -68,3 +42,18 @@ zasada_kursu = "EBC"
 [autor]
 sesja = "317-E29-VatA"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B96"
+dzien = 2027-01-02
+skrot = "3590999193d0373ff143a23fb5a0ed6cf535abe201f1d52cf43f37c1c3c60d6d"
+podstawy = ["DU/2004/535 art. 31a ust. 1 zd. 2"]
+rachunek = "Wybrany kurs EBC: ostatni kurs wymiany na ostatni dzień poprzedzający 2027-03-20, czyli 2027-03-19; waluty inne niż euro przelicza się względem euro."
+
+[sprawdzenie.ustalenia]
+"dzien_odniesienia" = 2027-03-20
+"zasada_kursu" = "EBC"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 31a ust. 1. Tylko drugi rachunek podaje: DU/2004/535 art. 31a ust. 1 zd. 2."

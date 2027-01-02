@@ -11,11 +11,11 @@ from eliczydlo.silnik.baza.zapis import dodaj_zapis
 
 _KOLUMNY = (
     "z.id, z.umowa_id, z.przedmiot, z.czas_oznaczony, z.czas_trwania, z.zgloszono, z.podpisali_wszyscy, "
-    "z.odmowa_prawomocna, z.wklady_wniesione, z.oswiadczenie"
+    "z.odmowa_prawomocna, z.wklady_wniesione, z.oswiadczenie, z.oswiadczenie_dolaczono"
 )
 
 type _Wiersz = tuple[
-    int, int, str, int, str | None, str | None, int | None, str | None, str | None, str | None
+    int, int, str, int, str | None, str | None, int | None, str | None, str | None, str | None, int | None
 ]
 
 
@@ -26,7 +26,8 @@ def wstaw(conn: sqlite3.Connection, teraz: datetime, umowa_id: int, p: ZapiszZaw
 def zmien(conn: sqlite3.Connection, zawiazanie_id: int, p: ZapiszZawiazanie) -> None:
     conn.execute(
         "UPDATE zawiazanie_spolki SET przedmiot = ?, czas_oznaczony = ?, czas_trwania = ?, zgloszono = ?, "
-        "podpisali_wszyscy = ?, odmowa_prawomocna = ?, wklady_wniesione = ?, oswiadczenie = ? WHERE id = ?",
+        "podpisali_wszyscy = ?, odmowa_prawomocna = ?, wklady_wniesione = ?, oswiadczenie = ?, "
+        "oswiadczenie_dolaczono = ? WHERE id = ?",
         (*_zmienne(p), zawiazanie_id),
     )
 
@@ -54,12 +55,22 @@ def wczytaj_czynne(conn: sqlite3.Connection, zawiazanie_id: int) -> WierszZawiaz
     return None if wiersz is None else _wiersz(wiersz)
 
 
+def pierwsze_okno_dane_spolki_po(conn: sqlite3.Connection, dzien: date) -> date | None:
+    """Początek najbliższego okna danych spółki, które zaczyna się po `dzien`, albo None."""
+    wiersz: tuple[str | None] | None = conn.execute(
+        "SELECT MIN(od) FROM dane_spolki WHERE od > ?", (dzien.isoformat(),)
+    ).fetchone()
+    if wiersz is None or wiersz[0] is None:
+        return None
+    return date.fromisoformat(wiersz[0])
+
+
 def _wartosci(umowa_id: int, p: ZapiszZawiazanie) -> dict[str, str | int | None]:
     return {"umowa_id": umowa_id, **_nazwane(p)}
 
 
 def _nazwane(p: ZapiszZawiazanie) -> dict[str, str | int | None]:
-    przedmiot, czas_oznaczony, czas_trwania, zgloszono, podpisali, odmowa, wklady, oswiadczenie = _zmienne(p)
+    przedmiot, czas_oznaczony, czas_trwania, zgloszono, podpisali, odmowa, wklady, oswiadczenie, dolaczono = _zmienne(p)
     return {
         "przedmiot": przedmiot,
         "czas_oznaczony": czas_oznaczony,
@@ -69,10 +80,13 @@ def _nazwane(p: ZapiszZawiazanie) -> dict[str, str | int | None]:
         "odmowa_prawomocna": odmowa,
         "wklady_wniesione": wklady,
         "oswiadczenie": oswiadczenie,
+        "oswiadczenie_dolaczono": dolaczono,
     }
 
 
-def _zmienne(p: ZapiszZawiazanie) -> tuple[str, int, str | None, str | None, int | None, str | None, str | None, str | None]:
+def _zmienne(
+    p: ZapiszZawiazanie,
+) -> tuple[str, int, str | None, str | None, int | None, str | None, str | None, str | None, int | None]:
     return (
         p.przedmiot,
         int(p.czas_oznaczony),
@@ -82,6 +96,7 @@ def _zmienne(p: ZapiszZawiazanie) -> tuple[str, int, str | None, str | None, int
         _dzien(p.odmowa_prawomocna),
         _dzien(p.wklady_wniesione),
         _dzien(p.oswiadczenie),
+        None if p.oswiadczenie_dolaczono is None else int(p.oswiadczenie_dolaczono),
     )
 
 
@@ -105,6 +120,7 @@ def _wiersz(wiersz: _Wiersz) -> WierszZawiazania:
         odmowa,
         wklady,
         oswiadczenie,
+        dolaczono,
     ) = wiersz
     return WierszZawiazania(
         id=zawiazanie_id,
@@ -117,4 +133,5 @@ def _wiersz(wiersz: _Wiersz) -> WierszZawiazania:
         odmowa_prawomocna=_data(odmowa),
         wklady_wniesione=_data(wklady),
         oswiadczenie=_data(oswiadczenie),
+        oswiadczenie_dolaczono=None if dolaczono is None else bool(dolaczono),
     )

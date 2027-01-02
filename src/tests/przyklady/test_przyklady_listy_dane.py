@@ -17,7 +17,7 @@ from tests.przyklady.przyklad_tymczasowy import zapisz
 
 
 class _Tryb(Enum):
-    PELNY = "PELNY"
+    ZWYKLY = "ZWYKLY"
     SKROCONY = "SKROCONY"
 
 
@@ -79,14 +79,14 @@ def test_zbuduj_dane_zamienia_napisy_na_typy_pola() -> None:
             "miesiace": ("1", "2"),
             "dowody": ("R1",),
             "terminy": (date(2027, 1, 1),),
-            "tryb": ("PELNY",),
+            "tryb": ("ZWYKLY",),
         },
     )
     assert dane.miesiace == (1, 2)
     assert all(type(element) is int for element in dane.miesiace)
     assert dane.dowody == ("R1",)
     assert dane.terminy == (date(2027, 1, 1),)
-    assert dane.tryb == (_Tryb.PELNY,)
+    assert dane.tryb == (_Tryb.ZWYKLY,)
 
 
 def test_zbuduj_dane_napis_bez_liczby_w_polu_int_jest_bledem() -> None:
@@ -99,6 +99,12 @@ def test_zbuduj_dane_nieznany_czlon_enum_jest_bledem() -> None:
         zbuduj_dane(_Dane, {"miesiace": (), "dowody": (), "terminy": (), "tryb": ("NIEZNANY",)})
 
 
+def test_zly_czlon_enum_podaje_nazwe_czlonka() -> None:
+    # Enum wpisuje się nazwą członka, a wartość, np. liczba, nie wystarcza.
+    with pytest.raises(ValueError, match="Wpisz nazwę członka, np. ZWYKLY, a nie jego wartość"):
+        zbuduj_dane(_Dane, {"miesiace": (), "dowody": (), "terminy": (), "tryb": ("7",)})
+
+
 _RACHUNEK_Z_ELEMENTEM = (
     "[dane]\nmiesiace = [\"1\", \"2\"]\ndowody = [\"R1\"]\n"
     "[[pominiete]]\npole = \"dowody\"\npowod = \"Dowody nie wchodzą do rachunku.\"\npodstawy = []\n"
@@ -108,12 +114,12 @@ _RACHUNEK_Z_ELEMENTEM = (
 
 
 def test_kalkulator_czyta_element_listy_jako_kwote(tmp_path: Path) -> None:
-    p = _wczytaj(tmp_path, ("miesiace",), _RACHUNEK_Z_ELEMENTEM.format(wynik="2"))
+    p = _wczytaj(tmp_path, ("miesiace", "dowody"), _RACHUNEK_Z_ELEMENTEM.format(wynik="2"))
     assert sprawdz_rachunek(p) == ()
 
 
 def test_kalkulator_zly_element_listy_jest_bledem(tmp_path: Path) -> None:
-    p = _wczytaj(tmp_path, ("miesiace",), _RACHUNEK_Z_ELEMENTEM.format(wynik="3"))
+    p = _wczytaj(tmp_path, ("miesiace", "dowody"), _RACHUNEK_Z_ELEMENTEM.format(wynik="3"))
     bledy = sprawdz_rachunek(p)
     assert bledy and "wyliczono 2, zapisano 3" in bledy[0]
 

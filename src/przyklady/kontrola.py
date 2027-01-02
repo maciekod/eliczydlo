@@ -2,12 +2,14 @@
 
 import argparse
 import hashlib
+import re
 import sys
 import tomllib
 from collections.abc import Iterator, Mapping, Sequence
 from dataclasses import dataclass, fields
 from datetime import date, timedelta
 from decimal import ROUND_FLOOR, Decimal
+from functools import lru_cache
 from pathlib import Path
 from types import NoneType
 from typing import TYPE_CHECKING, Never, get_args, get_type_hints
@@ -129,16 +131,20 @@ def _wiersze_danych(dane: Mapping[str, WartoscDanej], prefiks: str = "") -> list
     # Wiersze tabeli wypisuje się z numerem, bo wykonawca sprawdza je po pozycji. Lista napisów idzie tak samo.
     wiersze: list[str] = []
     for klucz, wartosc in dane.items():
-        nazwa = f"{prefiks}{klucz}"
-        if isinstance(wartosc, tuple):
-            for numer, element in enumerate(wartosc):
-                if isinstance(element, Mapping):
-                    wiersze.extend(_wiersze_danych(element, f"{nazwa}.{numer}."))
-                else:
-                    wiersze.append(f"{nazwa}.{numer} = {_tekst(element)}")
-        else:
-            wiersze.append(f"{nazwa} = {_tekst(wartosc)}")
+        wiersze.extend(_wiersze_wartosci(f"{prefiks}{klucz}", wartosc))
     return wiersze
+
+
+def _wiersze_wartosci(nazwa: str, wartosc: WartoscDanej) -> list[str]:
+    # Tabela dostaje kropkę przed kluczami, a pozycja listy numer od zera, tak jak w `przyklady.format`.
+    if isinstance(wartosc, Mapping):
+        return _wiersze_danych(wartosc, f"{nazwa}.")
+    if isinstance(wartosc, tuple):
+        wiersze: list[str] = []
+        for numer, element in enumerate(wartosc):
+            wiersze.extend(_wiersze_wartosci(f"{nazwa}.{numer}", element))
+        return wiersze
+    return [f"{nazwa} = {_tekst(wartosc)}"]
 
 
 def _tekst(wartosc: Decimal | bool | date | str) -> str:
@@ -189,8 +195,13 @@ def bledy_cytatow(
     teksty: Path,
     wykaz: Mapping[str, tuple[tuple[date | None, str], ...]],
     przepisy: Przepisy,
+    zmiany: Mapping[str, tuple[tuple[date, str], ...]] = {},
 ) -> tuple[str, ...]:
     """Każdy cytat z podstawy ma być w tekście aktu, który obowiązywał w dniu przykładu.
+
+    Przepis zmieniony między dwoma tekstami jednolitymi ma nowe brzmienie tylko w ustawie zmieniającej. Cytat
+    może więc pochodzić z jej tekstu, gdy zmiana weszła w życie po stanie tekstu aktu i nie później niż w dniu
+    przykładu.
 
     Tekst bez `stan_prawny` bierze się tylko wtedy, gdy żaden tekst z datą nie obowiązuje tego dnia. Jego stan
     prawny jest nieznany, więc przykład na nim oparty dostaje komunikat o tym, nawet gdy cytat się zgadza.
@@ -216,8 +227,12 @@ def bledy_cytatow(
         if not (teksty / plik).is_file():
             bledy.append(f"{pod.eli}: brak pliku {plik} w {teksty}")
             continue
-        tekst = (teksty / plik).read_text(encoding="utf-8")
-        zgodny = _normalizuj(pod.cytat) in _normalizuj(tekst)
+        zgodny = _normalizuj(pod.cytat) in _tekst_aktu(teksty / plik)
+        if stan is not None and not zgodny:
+            zgodny = any(
+                stan < od <= p.na_dzien and _normalizuj(pod.cytat) in _tekst_aktu(teksty / zmieniajacy)
+                for od, zmieniajacy in zmiany.get(pod.eli, ())
+            )
         if stan is not None and not zgodny:
             bledy.append(f"{pod.eli} {pod.jednostka}: cytatu nie ma w {plik}")
         elif stan is None and not zgodny:
@@ -252,6 +267,29 @@ def czytaj_wykaz_aktow(plik: Path) -> Mapping[str, tuple[tuple[date | None, str]
     return wykaz
 
 
+def czytaj_zmiany_aktow(plik: Path) -> Mapping[str, tuple[tuple[date, str], ...]]:
+    """Czyta z `akty.toml` zmiany aktu: dzień wejścia zmiany w życie i plik tekstu ustawy zmieniającej.
+
+    `[[akt.zmiana]]` ma `eli` ustawy zmieniającej z tego samego wykazu i dzień `od`.
+    """
+    wykaz = czytaj_wykaz_aktow(plik)
+    with plik.open("rb") as f:
+        tab: Mapping[str, object] = tomllib.load(f)
+    zmiany: dict[str, tuple[tuple[date, str], ...]] = {}
+    for akt in _tabele(tab.get("akt", [])):
+        eli = _napis_wykazu(akt, "eli")
+        pozycje: list[tuple[date, str]] = []
+        for zmiana in _tabele(akt.get("zmiana", [])):
+            zmieniajacy = _napis_wykazu(zmiana, "eli")
+            od = _data_wykazu(zmiana, "od")
+            teksty = wykaz.get(zmieniajacy, ())
+            if od is None or not teksty:
+                raise ValueError(f"akty.toml: zmiana {eli} przez {zmieniajacy} nie ma dnia albo tekstu w wykazie")
+            pozycje.extend((od, plik_tekstu) for _, plik_tekstu in teksty)
+        zmiany[eli] = tuple(pozycje)
+    return zmiany
+
+
 def _przyklady(modul: str | None) -> tuple[Przyklad, ...]:
     return tuple(p for m in _moduly(modul) for p in wczytaj_modul(m))
 
@@ -277,6 +315,7 @@ def sprawdz_przyklady(modul: str | None, teksty: Path | None) -> tuple[str, ...]
     nie przerywa sprawdzania pozostałych. Wzorzec modułu bez kodu nie jest liczony, patrz `niesprawdzone_katalogi`.
     """
     wykaz = None if teksty is None else czytaj_wykaz_aktow(AKTY_TOML)
+    zmiany = {} if teksty is None else czytaj_zmiany_aktow(AKTY_TOML)
     przepisy = zbior.wczytaj()
     bledy: list[str] = []
     for m in _moduly(modul):
@@ -292,7 +331,7 @@ def sprawdz_przyklady(modul: str | None, teksty: Path | None) -> tuple[str, ...]
             _, regula, _ = rozbij_id(p.id)
             bledy.extend(f"{p.id}: {b}" for b in bledy_sprawdzenia(p, wczytaj_opis(m, regula)))
             if teksty is not None and wykaz is not None:
-                bledy.extend(f"{p.id}: {b}" for b in bledy_cytatow(p, teksty, wykaz, przepisy))
+                bledy.extend(f"{p.id}: {b}" for b in bledy_cytatow(p, teksty, wykaz, przepisy, zmiany))
     return tuple(bledy)
 
 
@@ -326,9 +365,23 @@ def _skrot_wydruku(p: Przyklad, opis: OpisReguly) -> str:
     return zaslon(p, opis).rpartition("skrot: ")[2].strip()
 
 
+_NAGLOWEK_STRONY = re.compile(
+    r"(?:\d{4}-\d{2}-\d{2}\s+)?©\s?Kancelaria Sejmu\s+s\.\s*\d+/\d+(?:\s+\d{4}-\d{2}-\d{2})?"
+)
+_LACZNIK = re.compile(r"[-\u00ad\u2010\u2011]")
+
+
 def _normalizuj(tekst: str) -> str:
-    # Cytat i tekst aktu różnią się łamaniem wierszy, więc porównuje się słowa, nie odstępy.
-    return " ".join(tekst.split())
+    # Teksty aktów pochodzą z PDF: wiersz dzieli słowo łącznikiem, nagłówek strony wchodzi w środek zdania, a odstęp
+    # bywa zgubiony („niepóźniej”). Porównuje się więc same znaki, bez odstępów, łączników i nagłówków stron.
+    bez_naglowkow = _NAGLOWEK_STRONY.sub(" ", tekst)
+    return "".join(_LACZNIK.sub("", bez_naglowkow).split())
+
+
+@lru_cache(maxsize=None)
+def _tekst_aktu(plik: Path) -> str:
+    # Ten sam akt powtarza się w setkach przykładów, a ustawa ma do kilku megabajtów.
+    return _normalizuj(plik.read_text(encoding="utf-8"))
 
 
 # Kody odmów, które znaczą, że na dzień przykładu nie ma przeczytanego tekstu.
@@ -371,9 +424,11 @@ def _podstawy_faktu(przepisy: Przepisy, fakt: FaktPrzykladu, dzien: date) -> tup
         try:
             return przepisy.wartosc(klucz, dzien).podstawy
         except KeyError:
-            # Tabela bez kolumn: fakt niesie kod wiersza, a podstawy bierze tabela na ten dzień.
+            # Tabela bez kolumn: fakt niesie kod wiersza, a podstawy bierze tabela na ten dzień. Brak wiersza
+            # (`obecny = false`) nie ma czego szukać, więc kod nie jest sprawdzany.
             tabela = przepisy.tabela(klucz, dzien)
-            tabela.dla_kodu(str(fakt.wartosc))
+            if fakt.obecny:
+                tabela.dla_kodu(str(fakt.wartosc))
             return tabela.podstawy
     kod, _, kolumna = reszta.partition("/")
     wiersz = przepisy.tabela(bazowy, dzien).dla_kodu(kod)
@@ -451,7 +506,7 @@ def _sprawdz_polecenie(modul: str | None, teksty: Path | None) -> int:
         print(blad, file=sys.stderr)
         return KOD_BLEDU_WEJSCIA
     if niesprawdzone:
-        print(f"niesprawdzone katalogi wzorców bez kodu modułu: {len(niesprawdzone)}: {', '.join(niesprawdzone)}")
+        print(f"niesprawdzone katalogi wzorców bez reguły w programie: {len(niesprawdzone)}: {', '.join(niesprawdzone)}")
     for wada in bledy:
         print(wada)
     return KOD_BLEDU_KONTROLI if bledy else 0
@@ -505,11 +560,20 @@ def braki_wrazliwosci[D](
 
     Zmiana idzie o jednostkę: setną dla ułamka, jeden dla reszty. Przykład liczy się tylko,
     gdy przechodzi przed zmianą, bo wtedy to zmiana go wywraca, a nie zły przykład.
+    Tabela bez kolumn nie ma wartości do przesunięcia, więc sprawdza ją `_brak_tabel_bez_kolumn`.
     """
-    sledzone = PrzepisySledzone(przepisy)
-    bazowe = {p.id: sprawdz_wynik(p, wybor, sledzone) for p in przyklady}
-    braki: list[str] = []
-    for klucz in _klucze_wrazliwosci(przyklady, sledzone):
+    bazowe: dict[str, tuple[str, ...]] = {}
+    czytane: dict[str, frozenset[str]] = {}
+    odczyty: list[tuple[str, date]] = []
+    for p in przyklady:
+        sledzone = PrzepisySledzone(przepisy)
+        bazowe[p.id] = sprawdz_wynik(p, wybor, sledzone)
+        czytane[p.id] = frozenset(klucz for klucz, _ in sledzone.odczyty)
+        odczyty.extend(sledzone.odczyty)
+    tabele = tuple(dict.fromkeys(klucz for klucz, dzien in odczyty if _bez_kolumn(przepisy, klucz, dzien)))
+    braki: list[str] = list(_brak_tabel_bez_kolumn(wybor, przyklady, czytane, bazowe, tabele))
+    klucze = tuple(dict.fromkeys(klucz for klucz, _ in odczyty))
+    for klucz in _klucze_wrazliwosci(przyklady, klucze, tabele):
         brak_kierunkow = [
             _KIERUNEK_NAZWA[kierunek]
             for kierunek in _KIERUNKI
@@ -523,15 +587,57 @@ def braki_wrazliwosci[D](
     return tuple(braki)
 
 
-def _klucze_wrazliwosci(przyklady: tuple[Przyklad, ...], sledzone: PrzepisySledzone) -> tuple[str, ...]:
+def _klucze_wrazliwosci(
+    przyklady: tuple[Przyklad, ...], klucze: tuple[str, ...], tabele: tuple[str, ...]
+) -> tuple[str, ...]:
     """Klucze, które zmienia się przy wrażliwości: zwykły klucz albo komórka tabeli, której używa przykład.
 
     Tabelę czytaną jako całość zmienia się przez jej komórki, więc sama nie jest kluczem zmiany.
+    Tabela bez kolumn nie ma komórek, więc też nie jest kluczem, a sprawdza ją `_brak_tabel_bez_kolumn`.
     Komórki są w faktach przykładów, bo fakty wymagają każdego klucza, który reguła czyta.
     """
     komorki = tuple(dict.fromkeys(f.klucz for p in przyklady for f in p.fakty if "/" in f.klucz))
-    zwykle = (k for k, _ in sledzone.odczyty if not any(c.startswith(f"{k}/") for c in komorki))
+    zwykle = (k for k in klucze if k not in tabele and not any(c.startswith(f"{k}/") for c in komorki))
     return (*dict.fromkeys(zwykle), *komorki)
+
+
+def _bez_kolumn(przepisy: Przepisy, klucz: str, dzien: date) -> bool:
+    # Klucz z ukośnikiem to komórka, a klucz bez tabeli to KeyError. Wiersz tabeli z kolumnami ma wartości.
+    if "/" in klucz:
+        return False
+    try:
+        tabela = przepisy.tabela(klucz, dzien)
+    except (KeyError, ValueError, Odmowa):
+        return False
+    return not any(wiersz.wartosci for wiersz in tabela.wiersze)
+
+
+# Tabele bez kolumn, których reguła nie odrzuca kodem spoza tabeli. Kod bierze z wyliczenia, które test zgodności
+# trzyma w tabeli, więc brak kodu kończy się wyjątkiem KeyError, a nie odmową przebiegu.
+TABELY_BEZ_KODU_SPOZA = frozenset({"vat.wylaczenia_zwolnienia"})
+
+
+def _brak_tabel_bez_kolumn[D](
+    wybor: Wybor[D],
+    przyklady: tuple[Przyklad, ...],
+    czytane: Mapping[str, frozenset[str]],
+    bazowe: Mapping[str, tuple[str, ...]],
+    tabele: tuple[str, ...],
+) -> list[str]:
+    """Wrażliwość tabeli bez kolumn z przebiegu: przykład z kodem w tabeli i przykład z kodem spoza niej.
+
+    Tabela bez kolumn nie ma wartości do przesunięcia. Przykład z kodem w tabeli czyta ją i przechodzi bez
+    odmowy. Przykład z kodem spoza tabeli czyta ją i kończy się odmową, bo reguła odrzuca nieznany kod. Liczy
+    się tylko przykład, który przechodzi przed zmianą kodu, czyli zgodny ze swoim zapisem.
+    """
+    braki: list[str] = []
+    for tabela in tabele:
+        zgodne = [p for p in przyklady if tabela in czytane[p.id] and bazowe[p.id] == ()]
+        if not any(p.oczekiwane.odmowa is None for p in zgodne):
+            braki.append(f"{wybor.klucz}: {tabela}: brak przykładu z kodem, który jest w tabeli")
+        if tabela not in TABELY_BEZ_KODU_SPOZA and not any(p.oczekiwane.odmowa is not None for p in zgodne):
+            braki.append(f"{wybor.klucz}: {tabela}: brak przykładu z kodem, którego nie ma w tabeli")
+    return braki
 
 
 def _wywraca[D](
@@ -688,18 +794,17 @@ def _rowne_poza_datami(a: Przyklad, b: Przyklad) -> bool:
 
 
 def _bez_dat(dane: Mapping[str, WartoscDanej]) -> dict[str, WartoscDanej]:
-    wynik: dict[str, WartoscDanej] = {}
-    for klucz, wartosc in dane.items():
-        if isinstance(wartosc, date):
-            continue
-        if isinstance(wartosc, tuple):
-            # Daty w liście to pola typu data, więc wypadają tak samo jak w polach bez listy.
-            wynik[klucz] = tuple(
-                _bez_dat(w) if isinstance(w, Mapping) else w for w in wartosc if not isinstance(w, date)
-            )
-        else:
-            wynik[klucz] = wartosc
-    return wynik
+    # Daty wypadają na każdym poziomie, także w tabeli zagnieżdżonej w polu (np. `miesiac`) i w liście tabel.
+    return {klucz: _bez_dat_wartosci(wartosc) for klucz, wartosc in dane.items() if not isinstance(wartosc, date)}
+
+
+def _bez_dat_wartosci(wartosc: WartoscDanej) -> WartoscDanej:
+    if isinstance(wartosc, Mapping):
+        return _bez_dat(wartosc)
+    if isinstance(wartosc, tuple):
+        # Daty w liście to pola typu data, więc wypadają tak samo jak w polach bez listy.
+        return tuple(_bez_dat_wartosci(w) for w in wartosc if not isinstance(w, date))
+    return wartosc
 
 
 def _brak_zaokraglen[D](
@@ -730,6 +835,19 @@ def _brak_zaokraglen[D](
     return braki
 
 
+# Wzorce, których reguła w programie jeszcze nie powstała, choć moduł ma już kod. Katalog z tej listy jest
+# wypisywany jako niesprawdzony. Gdy reguła powstanie, kontrola każe go stąd usunąć, więc nie zostanie pominięty.
+WZORCE_BEZ_REGULY = frozenset(
+    {
+        "pit/prog_zaliczki",
+        "pit/termin_zaliczki_miesiecznej",
+        "pit/zaliczka_skala",
+        "vat/zwolnienie_limit_wzorzec",
+        "zus/podstawa_preferencyjna",
+    }
+)
+
+
 @dataclass(frozen=True, slots=True)
 class _Podzial:
     """Katalogi jednego modułu: przypisane do wyborów, błędy i katalogi wzorców bez kodu."""
@@ -743,8 +861,8 @@ class _Podzial:
 def _podzial_modulu(modul: str) -> _Podzial:
     """Dzieli katalogi modułu na przypisane do wyborów, błędne i niesprawdzone.
 
-    Wzorzec modułu, którego kodu nie ma, nie jest błędem: jego regułą jest test, a nie program. Każdy inny
-    katalog bez reguły to błąd z jego nazwą, a nie wyjątek, żeby kontrola sprawdziła też pozostałe katalogi.
+    Wzorzec modułu, którego kodu nie ma, nie jest błędem: jego regułą jest test, a nie program. Tak samo
+    wzorzec z `WZORCE_BEZ_REGULY`. Każdy inny katalog bez reguły to błąd z jego nazwą, a nie wyjątek, żeby kontrola sprawdziła też pozostałe katalogi.
     """
     wybory_mod = tuple(w for w in wybory() if w.klucz.partition(".")[0] == modul)
     nazwy: dict[str, list[str]] = {w.klucz: [] for w in wybory_mod}
@@ -757,11 +875,17 @@ def _podzial_modulu(modul: str) -> _Podzial:
             else:
                 niesprawdzone.append(f"{modul}/{nazwa}")
             continue
+        czeka = f"{modul}/{nazwa}" in WZORCE_BEZ_REGULY
         try:
             wybor = wybor_katalogu(nazwa, wybory_mod)
         except ValueError as blad:
-            bledy.append(f"{modul}/{nazwa}: {blad}")
+            if czeka and KATALOG_MODULOW not in korzenie:
+                niesprawdzone.append(f"{modul}/{nazwa}")
+            else:
+                bledy.append(f"{modul}/{nazwa}: {blad}")
             continue
+        if czeka:
+            bledy.append(f"{modul}/{nazwa}: reguła już jest, usuń katalog z WZORCE_BEZ_REGULY")
         nazwy[wybor.klucz].append(nazwa)
     return _Podzial(
         przypisane=tuple((w, tuple(nazwy[w.klucz])) for w in wybory_mod),
@@ -771,7 +895,7 @@ def _podzial_modulu(modul: str) -> _Podzial:
 
 
 def niesprawdzone_katalogi(modul: str | None) -> tuple[str, ...]:
-    """Katalogi wzorców modułów bez kodu, których kontrola nie liczy. Wypisuje je polecenie, nie błąd."""
+    """Katalogi wzorców bez reguły w programie, których kontrola nie liczy. Wypisuje je polecenie, nie błąd."""
     return tuple(n for m in _moduly(modul) for n in _podzial_modulu(m).niesprawdzone)
 
 

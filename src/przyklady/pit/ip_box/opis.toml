@@ -1,0 +1,60 @@
+pytanie = "Ile dochodu z praw własności intelektualnej wchodzi do podstawy 5 % po stratach, B+R i wskaźniku nexus, ile zostaje na skali albo 19 %, i kiedy program odmawia? Stan liczy się na na_dzien z wydruku, czyli 31 grudnia roku podatkowego."
+dzien = "koniec_roku_podatkowego"
+
+[pola]
+prawa = "prawa własności intelektualnej w roku: udziały, przychody i koszty części, koszty nexus narastająco od początku prawa, B+R, straty i reszty B+R od najstarszej; utracone: zgłoszenie albo wniosek wycofany, odrzucony albo odmowa prawa"
+
+[kwoty]
+podstawa = "Podstawa podatku z IP Box"
+podatek = "Podatek z IP Box"
+dochod_wylaczony = "Suma wyników praw na stawce 5 % minus dochod_poza_5. Tę kwotę odejmuje się od dochodu z działalności, a dochod_poza_5 już w nim zostaje."
+dochod_poza_5 = "Część dochodu praw IP Box ponad wskaźnik, zostaje na skali albo 19 %. Nie obejmuje praw w całości poza IP Box, których dochodu nie da się ustalić (art. 30cb ust. 3 PIT)."
+przychod_razem = "Przychód praw na stawce 5 %"
+koszt_razem = "Koszt praw na stawce 5 %"
+dochod_razem = "Dochód dodatni praw na stawce 5 %"
+br_razem = "Koszty B+R odliczone w IP Box"
+strata_razem = "Strata tego roku z praw"
+
+[ustalenia]
+"poza.1" = "Prawo poza stawką 5 %"
+
+[odmowy]
+"pit.ip_box_bez_kosztow" = "prawo ma dochód do wskaźnika, a suma kosztów nexus jest zerowa"
+"pit.ip_box_ryczalt" = "ryczałt: IP Box nie działa przy ryczałcie"
+"pit.ip_box_spolka" = "spółka z o.o. rozlicza IP Box w module CIT"
+"pit.ip_box_u_wspolnika" = "spółka cywilna nie rozlicza IP Box sama, rozlicza go wspólnik według udziału"
+
+[[watpliwosc]]
+pole = "prawa"
+jednostka = "art. 30ca ust. 4"
+opis = "Przepis nie podaje okresu, za który liczy się koszty wskaźnika. Przyjęto narastająco od początku prawa."
+
+[[watpliwosc]]
+pole = "dochod_wylaczony"
+jednostka = "art. 63 § 1 Ordynacji"
+opis = "Ustawa nie mówi o groszach w kwotach pośrednich. Program zaokrągla każdą sumę poza podstawą i podatkiem do grosza, od połowy w górę."
+
+[[nieosiagalne]]
+klucz = "do_wskaznika_dodatni"
+strona = "ponizej"
+powod = "dochód do wskaźnika nie schodzi poniżej zera, bo wolny dochód zatrzymuje się na zerze (_wolne), więc lewa strona nie może być ujemna"
+
+[[nieosiagalne]]
+klucz = "strata_wazna"
+strona = "ponizej"
+powod = "koniec ważności reszty wypada zawsze 31 grudnia, a dzień z wydruku też 31 grudnia roku podatkowego, więc różnica to pełne lata, nie jeden dzień"
+
+[[nieosiagalne]]
+klucz = "strata_wazna"
+strona = "powyzej"
+powod = "koniec ważności reszty wypada zawsze 31 grudnia, a dzień z wydruku też 31 grudnia roku podatkowego, więc różnica to pełne lata, nie jeden dzień"
+
+[[nieosiagalne]]
+klucz = "br_wazna"
+strona = "ponizej"
+powod = "koniec ważności reszty B+R wypada zawsze 31 grudnia, a dzień z wydruku też 31 grudnia roku podatkowego, więc różnica to pełne lata, nie jeden dzień"
+
+[[nieosiagalne]]
+klucz = "br_wazna"
+strona = "powyzej"
+powod = "koniec ważności reszty B+R wypada zawsze 31 grudnia, a dzień z wydruku też 31 grudnia roku podatkowego, więc różnica to pełne lata, nie jeden dzień"

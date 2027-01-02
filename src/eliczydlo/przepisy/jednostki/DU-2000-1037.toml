@@ -102,6 +102,16 @@ sha256 = "b858a49641dbbcf5436e29899077a043566ebd922c6c9a379f64ffd713a84462"
 tresc = "5)\n\nwpisu do rejestru."
 
 [[jednostka]]
+jednostka = "art. 167 § 4"
+
+[[jednostka.wersja]]
+od = 2023-12-05
+eli_tekstu = "DU/2024/18"
+stan_prawny = 2023-12-05
+sha256 = "11aa5bdf13af1c48163d13534114c04affbf507d265a5dc3d8c150e4f4c08cff"
+tresc = "§ 4.\n\nPrzepisów § 13 nie stosuje się do zgłoszenia spółki, której umowę zawarto przy wykorzystaniu wzorca\numowy. Do zgłoszenia tej spółki należy dołączyć, sporządzone na formularzach udostępnianych\nw systemie teleinformatycznym:\n\n1)\n\numowę spółki opatrzoną kwalifikowanym podpisem elektronicznym, podpisem zaufanym albo\npodpisem osobistym;\n\n2)\n\nlistę wspólników z podaniem nazwiska i imienia lub firmy (nazwy) oraz liczby i wartości\nnominalnej udziałów każdego z nich, opatrzoną przez każdego z członków zarządu kwalifikowanym\npodpisem elektronicznym, podpisem zaufanym albo podpisem osobistym;\n\n3)\n\noświadczenie wszystkich członków zarządu opatrzone przez każdego z nich kwalifikowanym\npodpisem elektronicznym, podpisem zaufanym albo podpisem osobistym, że wkłady pieniężne\nna pokrycie kapitału zakładowego zostały przez wszystkich wspólników w całości wniesione,\njeżeli wkłady zostały wniesione najpóźniej w chwili zgłoszenia spółki."
+
+[[jednostka]]
 jednostka = "art. 167 § 4 pkt 3"
 
 [[jednostka.wersja]]
@@ -620,6 +630,16 @@ eli_tekstu = "DU/2024/18"
 stan_prawny = 2023-12-05
 sha256 = "a7a63289a1798da88b930f5824d61410be813e3d8410b0fa9884cceba5683adf"
 tresc = "2)\n\n\nuchwała wspólników o rozwiązaniu spółki albo o przeniesieniu siedziby spółki za granicę,\nstwierdzona protokołem sporządzonym przez notariusza, chyba że przeniesienie siedziby\nma nastąpić do innego państwa członkowskiego Unii Europejskiej lub państwa-strony\numowy o Europejskim Obszarze Gospodarczym, a prawo tego państwa to dopuszcza;\n\n2 1)\n\nw przypadku spółki, której umowa została zawarta przy wykorzystaniu wzorca umowy,\nrównież uchwała wspólników o rozwiązaniu spółki opatrzona przez wszystkich wspólników\nkwalifikowanym podpisem elektronicznym, podpisem zaufanym lub podpisem osobistym;"
+
+[[jednostka]]
+jednostka = "art. 270 pkt 3"
+
+[[jednostka.wersja]]
+od = 2023-12-05
+eli_tekstu = "DU/2024/18"
+stan_prawny = 2023-12-05
+sha256 = "5d680d4b866c3988fda130a06b2b6729f0598f5e236189ea193cf88e0f63df6b"
+tresc = "3)\n\nogłoszenie upadłości spółki;"
 
 [[jednostka]]
 jednostka = "art. 274 § 2"

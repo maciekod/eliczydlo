@@ -15,8 +15,8 @@ przychod = "20000.00"
 
 [[podstawa]]
 eli = "DU/1998/930"
-jednostka = "art. 12 ust. 10 pkt 4"
-cytat = "4) składnikami majątku stanowiącymi spółdzielcze prawo do lokalu użytkowego lub udział w takim prawie, które nie podlegają ujęciu w wykazie środków trwałych oraz wartości niematerialnych i prawnych"
+jednostka = "art. 12 ust. 10"
+cytat = "ryczałt od przychodów ewidencjonowanych wynosi 10 % uzyskanego przychodu, nawet jeżeli przed zbyciem zostały wycofane z pozarolniczej działalności gospodarczej, a pomiędzy pierwszym dniem miesiąca następującego po miesiącu, w którym składnik majątku został wycofany z działalności, i dniem jego zbycia nie upłynęło sześć lat"
 
 [[pominiete]]
 pole = "przychod"
@@ -32,3 +32,7 @@ podstawy = [1]
 [autor]
 sesja = "304-E24-RyczaltA"
 dzien = 2027-01-02
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/930 art. 12 ust. 10. Tylko drugi rachunek podaje: DU/1998/930 art. 12 ust. 1 pkt 7 lit. f."

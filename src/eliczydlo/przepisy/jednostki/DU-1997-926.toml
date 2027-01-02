@@ -334,6 +334,24 @@ sha256 = "4db7ed1903b6c9a63c31d78b1eb4f6d9cca7520d9e9b8c15714e755c7ca8a610"
 tresc = "§ 4. Do\n\nterminów\n\nokreślonych\n\nw § 1–3 nie\n\nwlicza\n\nsię\n\nterminów\n\nprzewidzianych w przepisach prawa podatkowego dla dokonania określonych\nczynności,\n\nokresów\n\nzawieszenia\n\npostępowania\n\noraz\n\nokresów\n\nopóźnień\n\nspowodowanych z winy strony albo z przyczyn niezależnych od organu."
 
 [[jednostka]]
+jednostka = "art. 148 § 1"
+
+[[jednostka.wersja]]
+od = 2023-11-06
+do = 2026-04-20
+eli_tekstu = "DU/2023/2383"
+stan_prawny = 2023-11-06
+sha256 = "79471ff550fd43df08c37f8e1be464e068f44ae24c363b2a8a482b05e2e21403"
+tresc = "§ 1. Pisma doręcza się osobom fizycznym pod adresem miejsca ich\nzamieszkania albo pod adresem do doręczeń w kraju."
+
+[[jednostka.wersja]]
+od = 2026-04-21
+eli_tekstu = "DU/2026/622"
+stan_prawny = 2026-04-21
+sha256 = "52ed7d37662675ce8eddfe0338f817d47e7e6eadd07af9017d4919d06b701fcd"
+tresc = "§ 1. W przypadku doręczania w sposób określony w art. 144 § 1b i 1c osobom fizycznym pisma doręcza się pod adresem miejsca ich zamieszkania albo pod adresem do doręczeń w kraju."
+
+[[jednostka]]
 jednostka = "art. 14d § 1"
 
 [[jednostka.wersja]]
@@ -480,6 +498,16 @@ sha256 = "cd2f485cb1f9115e26548980ea56822d8506e149561628db1dd1655379cbdc71"
 tresc = "§ 1. Organy podatkowe właściwe w dniu wszczęcia postępowania\npodatkowego lub kontroli podatkowej do określenia lub ustalenia wysokości\nzobowiązania podatkowego pozostają właściwe we wszystkich sprawach\nzwiązanych ze zobowiązaniem podatkowym, które jest przedmiotem postępowania\nlub kontroli, chociażby w trakcie postępowania lub kontroli nastąpiło zdarzenie\npowodujące zmianę właściwości."
 
 [[jednostka]]
+jednostka = "art. 193a § 1"
+
+[[jednostka.wersja]]
+od = 2023-11-06
+eli_tekstu = "DU/2023/2383"
+stan_prawny = 2023-11-06
+sha256 = "69270eb7a6ad59da50977ffa570442865891ce22610c0819d2cf7788ef4ff38a"
+tresc = "§ 1. W przypadku prowadzenia ksiąg podatkowych przy użyciu\nprogramów komputerowych, organ podatkowy może żądać przekazania całości lub\nczęści tych ksiąg oraz dowodów księgowych za pomocą środków komunikacji\nelektronicznej lub na informatycznych nośnikach danych, w postaci elektronicznej\nodpowiadającej strukturze logicznej, o której mowa w § 2, wskazując rodzaj ksiąg\npodatkowych oraz okres, którego dotyczą."
+
+[[jednostka]]
 jednostka = "art. 223 § 2"
 
 [[jednostka.wersja]]
@@ -498,6 +526,24 @@ eli_tekstu = "DU/2023/2383"
 stan_prawny = 2023-11-06
 sha256 = "b36d4eaa68cb554b377af749e9d7420b0ffa4039cc85d00563fa6ef5eaa39232"
 tresc = "§ 2. Zażalenie wnosi się w terminie 7 dni od dnia doręczenia:\n1)\n\npostanowienia stronie;\n\n2)\n\nzawiadomienia, o którym mowa w art. 103 § 1."
+
+[[jednostka]]
+jednostka = "art. 274 § 2"
+
+[[jednostka.wersja]]
+od = 2023-11-06
+do = 2026-04-20
+eli_tekstu = "DU/2023/2383"
+stan_prawny = 2023-11-06
+sha256 = "c8d990a348d9b184664c32be89e422d318449d0f6b2b32408d59a86d7f4b8ed2"
+tresc = "§ 2. Organ podatkowy:\n\n1)\n\nuwierzytelnia kopię skorygowanej deklaracji, o której mowa w § 1 pkt 1;\n\n2)\n\ndoręcza podatnikowi uwierzytelnioną kopię skorygowanej deklaracji wraz\nz informacją\n\no związanej\n\nz korektą\n\ndeklaracji\n\nzmianie\n\nwysokości\n\nzobowiązania podatkowego, kwoty nadpłaty lub zwrotu podatku albo kwoty\nnadwyżki podatku do przeniesienia lub wysokości straty, albo informacją\no braku takich zmian, oraz pouczeniem o prawie wniesienia sprzeciwu."
+
+[[jednostka.wersja]]
+od = 2026-04-21
+eli_tekstu = "DU/2026/622"
+stan_prawny = 2026-04-21
+sha256 = "682c20d794e49bdbbaf64889ba63c5c24af74d7435787f3ca581c922860c2154"
+tresc = "§ 2. W przypadku, o którym mowa w § 1 pkt 1, organ podatkowy doręcza podatnikowi informację o przyczynie korekty oraz związanej z korektą deklaracji zmianie wysokości zobowiązania podatkowego, nadpłaty, zwrotu podatku, podatku naliczonego albo nadwyżki podatku naliczonego nad należnym w rozumieniu przepisów o podatku od towarów i usług do odliczenia w następnych okresach rozliczeniowych, wysokości straty lub podatku do zapłaty, albo informację o braku takich zmian. Informacja ta zawiera pouczenie o prawie wniesienia sprzeciwu."
 
 [[jednostka]]
 jednostka = "art. 274 § 3"
@@ -892,6 +938,16 @@ sha256 = "befc6eef0f0b043dffd17e5c03fb5c6a11adc67ae30b99310270406590506cae"
 tresc = "§ 2. Struktura mikrorachunku podatkowego jest zgodna z formatem Numeru\nRachunku Bankowego i zawiera:\n1)\n\nliczbę kontrolną;\n\n2)\n\nnumer rozliczeniowy jednostki organizacyjnej banku;\n\n3)\n\nnumer porządkowy rachunku bankowego, w skład którego wchodzi\nidentyfikator podatkowy podatnika lub płatnika albo kod urzędu skarbowego."
 
 [[jednostka]]
+jednostka = "art. 61b § 2 pkt 3"
+
+[[jednostka.wersja]]
+od = 2023-11-06
+eli_tekstu = "DU/2023/2383"
+stan_prawny = 2023-11-06
+sha256 = "4a8ee1d5ee06383853913313f915a928eabeea4e209fb81e3430da808857d6af"
+tresc = "3)\n\nnumer porządkowy rachunku bankowego, w skład którego wchodzi\nidentyfikator podatkowy podatnika lub płatnika albo kod urzędu skarbowego."
+
+[[jednostka]]
 jednostka = "art. 62 § 1a"
 
 [[jednostka.wersja]]
@@ -1036,6 +1092,16 @@ sha256 = "b9dec88d33a1646e04a33dad0dbe965e64ee931150aafc8525f366c709ce7092"
 tresc = "§ 1. Zobowiązanie podatkowe przedawnia się z upływem 5 lat, licząc od końca roku kalendarzowego, w którym upłynął termin płatności podatku."
 
 [[jednostka]]
+jednostka = "art. 73 § 2 pkt 1"
+
+[[jednostka.wersja]]
+od = 2023-11-06
+eli_tekstu = "DU/2023/2383"
+stan_prawny = 2023-11-06
+sha256 = "dd749dbbd59c467a2951b122ec6c1c79568716b36f46d374cb07af7baaf4286c"
+tresc = "1)\n\nzeznania rocznego – dla podatników podatku dochodowego;"
+
+[[jednostka]]
 jednostka = "art. 76b § 1a pkt 2"
 
 [[jednostka.wersja]]
@@ -1054,6 +1120,16 @@ eli_tekstu = "DU/2026/622"
 stan_prawny = 2026-04-21
 sha256 = "2b91055d7478d85a579d7c39be7a6b171b82c3fcd0589caafe223bf5b46341f6"
 tresc = "2) deklaracji wykazującej zwrot podatku lub korekty takiej deklaracji, jeżeli podatek nie został zwrócony w terminie 30 dni od dnia jej złożenia;"
+
+[[jednostka]]
+jednostka = "art. 76b § 1d"
+
+[[jednostka.wersja]]
+od = 2026-04-21
+eli_tekstu = "DU/2026/622"
+stan_prawny = 2026-04-21
+sha256 = "b6ce436f5a1c9d24ad41f7edf9680acc3ddc0a05ac683f698ddeb85dc016a4a6"
+tresc = "§ 1d. Jeżeli odrębne przepisy nie stanowią inaczej, do oprocentowania zwrotu podatku stosuje się odpowiednio przepisy art. 78 § 1 i 2."
 
 [[jednostka]]
 jednostka = "art. 77 § 1"
@@ -1324,6 +1400,24 @@ eli_tekstu = "DU/2023/2383"
 stan_prawny = 2023-11-06
 sha256 = "57f0460ef47eacc735beec47aa17fccac3a399f4e27db2290a75e5a310bcd6dc"
 tresc = "4a) w przypadkach przewidzianych w art. 77 § 1 pkt 5a i § 2 pkt 1 – od dnia\npowstania nadpłaty, jeżeli nadpłata nie została zwrócona w terminie 45 dni od\ndnia złożenia zeznania, o którym mowa w art. 73 § 2 pkt 1, lub od dnia\nskorygowania zeznania w trybie art. 274 lub art. 274a;"
+
+[[jednostka]]
+jednostka = "art. 78 § 4"
+
+[[jednostka.wersja]]
+od = 2023-11-06
+do = 2024-12-16
+eli_tekstu = "DU/2023/2383"
+stan_prawny = 2023-11-06
+sha256 = "2b57c032fa0f41212476ef2ac72615547ec240886caa809dc5be3b4ef17535ca"
+tresc = "§ 4. Oprocentowanie z tytułu nadpłaty przysługuje do dnia zwrotu nadpłaty,\n\nzaliczenia jej na poczet zaległych lub bieżących zobowiązań podatkowych lub dnia\nzłożenia wniosku o zaliczenie nadpłaty na poczet przyszłych zobowiązań\npodatkowych, z zastrzeżeniem § 5 pkt 2."
+
+[[jednostka.wersja]]
+od = 2024-12-17
+eli_tekstu = "DU/2025/111"
+stan_prawny = 2024-12-17
+sha256 = "4beb3912e6de104c6829e60e8e302de1b156415b346809831da3af83f1d031d5"
+tresc = "§ 4. Oprocentowanie z tytułu nadpłaty przysługuje do dnia zwrotu nadpłaty,\n\nzaliczenia jej na poczet zaległych lub bieżących zobowiązań podatkowych lub dnia złożenia wniosku o zaliczenie nadpłaty na poczet przyszłych zobowiązań podatkowych."
 
 [[jednostka]]
 jednostka = "art. 80a § 1"

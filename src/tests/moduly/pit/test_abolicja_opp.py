@@ -6,19 +6,25 @@ Kwoty są fikcyjne. Oczekiwane wartości są przepisane z przykładów planu, a 
 from __future__ import annotations
 
 from collections.abc import Callable
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from pathlib import Path
 
 import pytest
 
-from eliczydlo.moduly.pit.dane_zagranica_opp import DaneAbolicji, DaneOpp
+from eliczydlo.moduly.pit import usluga_zagranica_opp
+from eliczydlo.moduly.pit.dane_zagranica_opp import DaneAbolicji, DaneOpp, PytanieOpp
+from eliczydlo.moduly.pit.dostepnosc import dostepnosc_osoby
 from eliczydlo.moduly.pit.reguly_zagranica_opp import PRZEKAZANIE_OPP, ULGA_ABOLICYJNA
 from eliczydlo.przepisy.zbior import wczytaj
-from eliczydlo.silnik.firma import Cechy, Forma, Ksiega, Opodatkowanie, StatusVat
+from eliczydlo.silnik.firma import Cechy, Firma, Forma, Ksiega, OkresCech, Opodatkowanie, StatusVat, Wspolnik
 from eliczydlo.silnik.licz import policz
 from eliczydlo.silnik.odmowa import Odmowa
+from eliczydlo.silnik.okres import Okno
 from eliczydlo.silnik.podstawa import Przepisy
 from eliczydlo.silnik.wybor import Stan
+from tests.atrapy.kontekst import baza_testowa, kontekst_testowy
 
 DZIEN = date(2026, 12, 31)
 
@@ -98,6 +104,48 @@ def test_a04_praca_poza_ladem_bez_limitu(przepisy: Przepisy) -> None:
     assert _ulga(przepisy, podatek="10000", wylaczenie="5000", praca=True) == Decimal("5000.00")
 
 
+# Dochód z działalności nie ma wyjątku z art. 27g ust. 5, więc limit 1360 zł zostaje (r042 W4).
+def test_a04b_dzialalnosc_bez_pracy_poza_ladem_ma_limit_1360(przepisy: Przepisy) -> None:
+    assert _ulga(przepisy, podatek="19000", wylaczenie="9000", praca=False) == Decimal("1360.00")
+
+
+# Spółka cywilna: bramka liczy przez wspólnika, a jego cechy sprawdza reguła, więc bramka nie blokuje (r041, r042 W1).
+def test_bramka_spolki_cywilnej_liczy_dla_wspolnika() -> None:
+    assert dostepnosc_osoby(ULGA_ABOLICYJNA, SPOLKA_CYWILNA, DZIEN).stan is Stan.LICZY
+    assert dostepnosc_osoby(PRZEKAZANIE_OPP, SPOLKA_CYWILNA, DZIEN).stan is Stan.LICZY
+
+
+# R042 W3: wspólnik, który odszedł w ciągu roku, liczy OPP za ten rok, bo cechy bierze się z dnia jego okna, a nie z 31.12.
+def test_r042_w3_wspolnik_odchodzacy_w_roku_liczy_opp(tmp_path: Path, przepisy: Przepisy) -> None:
+    conn = baza_testowa(tmp_path / "opp_wspolnik.sqlite")
+    try:
+        wspolnik = Wspolnik(
+            id="1",
+            nazwa="Anna",
+            udzial_licznik=1,
+            udzial_mianownik=2,
+            opodatkowanie=Opodatkowanie.SKALA,
+            okno=Okno(od=date(2026, 1, 1), do=date(2026, 6, 30)),
+        )
+        firma = Firma(
+            id="firma-testowa",
+            nazwa="Firma testowa",
+            okresy=(OkresCech(okno=Okno(od=date(2000, 1, 1), do=None), cechy=SPOLKA_CYWILNA),),
+            wspolnicy=(wspolnik,),
+        )
+        k = replace(kontekst_testowy(conn), przepisy=przepisy, firma=firma)
+        pytanie = PytanieOpp(
+            rok=2026,
+            wspolnik_id="1",
+            krs="0000123456",
+            podatek_nalezny=Decimal("10000"),
+            wskazana_kwota=None,
+        )
+        assert usluga_zagranica_opp.kwota_opp(k, pytanie).kwota("kwota").wartosc == Decimal("150")
+    finally:
+        conn.close()
+
+
 def test_a05_kraj_wylaczony_daje_zero(przepisy: Przepisy) -> None:
     assert _ulga(przepisy, podatek="10000", wylaczenie="5000", kraj=True) == Decimal("0")
 
@@ -120,19 +168,24 @@ def test_a09_brak_odpowiedzi_o_kraju_to_odmowa(przepisy: Przepisy) -> None:
     assert wyjatek.pole == "kraj_wylaczony"
 
 
-# A10 i A11: zaokrąglenie różnicy do groszy w górę od połowy.
-def test_a10_zaokraglenie_w_dol_do_1000_00(przepisy: Przepisy) -> None:
-    assert _ulga(przepisy, podatek="10000.004", wylaczenie="9000") == Decimal("1000.00")
+# A10 i A11: odliczenie nie jest zaokrąglane do groszy, art. 27g ust. 2 tego nie każe.
+def test_a10_bez_zaokraglenia_1000_004(przepisy: Przepisy) -> None:
+    assert _ulga(przepisy, podatek="10000.004", wylaczenie="9000") == Decimal("1000.004")
 
 
-def test_a11_zaokraglenie_od_polowy_do_1000_01(przepisy: Przepisy) -> None:
-    assert _ulga(przepisy, podatek="10000.005", wylaczenie="9000") == Decimal("1000.01")
+def test_a11_bez_zaokraglenia_1000_005(przepisy: Przepisy) -> None:
+    assert _ulga(przepisy, podatek="10000.005", wylaczenie="9000") == Decimal("1000.005")
 
 
 def test_a12_ryczalt_to_odmowa_i_dostepnosc_nieobslugiwana(przepisy: Przepisy) -> None:
     wyjatek = _odmowa(lambda: _ulga(przepisy, podatek="10000", wylaczenie="9000", cechy=RYCZALT))
     assert wyjatek.kod == "pit.abolicja_ryczalt"
     assert ULGA_ABOLICYJNA.dostepnosc(RYCZALT, DZIEN).stan is Stan.NIEOBSLUGIWANE
+
+
+# Dodatkowy przypadek poza planem: ułamkowa różnica ponad limit daje dokładnie limit, bez zaokrąglania.
+def test_ulga_limit_obcina_ulamkowa_roznice_do_1360(przepisy: Przepisy) -> None:
+    assert _ulga(przepisy, podatek="10000.005", wylaczenie="8639.01") == Decimal("1360")
 
 
 def test_spolka_cywilna_bez_wspolnika_to_odmowa(przepisy: Przepisy) -> None:

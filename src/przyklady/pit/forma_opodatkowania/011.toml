@@ -1,0 +1,156 @@
+opis = "Przychód 15 stycznia, oświadczenie o ryczałcie 20 lutego, w terminie: ryczałt."
+na_dzien = 2026-12-31
+brak = ["forma_poprzedniego_roku", "usluga_dla_pracodawcy"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+rok = "2026"
+zrodlo = "DZIALALNOSC"
+pierwszy_przychod = 2026-01-15
+[[dane.oswiadczenia]]
+rodzaj = "RYCZALT"
+zlozono = 2026-02-20
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 9a ust. 2"
+cytat = "Podatnicy mogą wybrać sposób opodatkowania dochodów z pozarolniczej działalności gospodarczej na zasadach określonych w art. 30c. W tym przypadku są obowiązani do złożenia właściwemu naczelnikowi urzędu skarbowego sporządzonego na piśmie oświadczenia o wyborze tego sposobu opodatkowania do 20. dnia miesiąca następującego po miesiącu, w którym został osiągnięty pierwszy przychód z tego tytułu w roku podatkowym, albo do końca roku podatkowego, jeżeli pierwszy taki przychód został osiągnięty w grudniu tego roku podatkowego."
+
+[[podstawa]]
+eli = "DU/1997/926"
+jednostka = "art. 12 § 5"
+cytat = "za ostatni dzień terminu uważa się następny dzień po dniu lub dniach wolnych od pracy"
+
+[[podstawa]]
+eli = "DU/1998/930"
+jednostka = "art. 9 ust. 1"
+cytat = "do 20. dnia miesiąca następującego po miesiącu, w którym osiągnął pierwszy przychód z tego tytułu w roku podatkowym, albo do końca roku podatkowego, jeżeli pierwszy taki przychód osiągnął w grudniu roku podatkowego."
+
+[[podstawa]]
+eli = "DU/1998/930"
+jednostka = "art. 9 ust. 1a"
+cytat = "Podatnik może złożyć oświadczenie, na piśmie, właściwemu naczelnikowi urzędu skarbowego o rezygnacji z opodatkowania ryczałtem od przychodów ewidencjonowanych lub złożyć oświadczenie o wyborze opodatkowania na zasadach określonych w art. 30c ustawy o podatku dochodowym, przed upływem terminu, o którym mowa w ust. 1."
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 9a ust. 3"
+cytat = "Jeżeli podatnik, który wybrał sposób opodatkowania, o którym mowa w ust. 2, uzyska z działalności gospodarczej prowadzonej samodzielnie lub z tytułu prawa do udziału w zysku spółki niebędącej osobą prawną przychody ze świadczenia usług na rzecz byłego lub obecnego pracodawcy, odpowiadających czynnościom, które podatnik lub co najmniej jeden ze wspólników:"
+
+[[fakt]]
+id = "lin_miesiecy_po"
+klucz = "pit.wybor_formy"
+wartosc = "1"
+czesc = "miesiecy_po"
+podstawy = [1, 2]
+
+[[fakt]]
+id = "lin_dzien"
+klucz = "pit.wybor_formy"
+wartosc = "20"
+czesc = "dzien"
+podstawy = [1, 2]
+
+[[fakt]]
+id = "ryc_miesiecy_po"
+klucz = "ryczalt.oswiadczenie"
+wartosc = "1"
+czesc = "miesiecy_po"
+podstawy = [3, 4, 2]
+
+[[fakt]]
+id = "ryc_dzien"
+klucz = "ryczalt.oswiadczenie"
+wartosc = "20"
+czesc = "dzien"
+podstawy = [3, 4, 2]
+
+[[pominiete]]
+pole = "rok"
+powod = "rok wyboru jest w dacie zdarzeń; do wyniku nie wchodzi osobno"
+podstawy = []
+
+[[rachunek]]
+krok = "termin_dzien"
+dzialanie = "dzien_miesiaca"
+z = ["dane.pierwszy_przychod", "fakt.lin_miesiecy_po", "fakt.lin_dzien"]
+wynik = 2026-02-20
+podstawy = [1, 2]
+
+[[rachunek]]
+krok = "termin"
+dzialanie = "nastepny_roboczy"
+z = ["krok.termin_dzien"]
+wynik = 2026-02-20
+podstawy = [1, 2]
+
+[[rachunek]]
+krok = "termin.0_dzien"
+dzialanie = "dzien_miesiaca"
+z = ["dane.pierwszy_przychod", "fakt.ryc_miesiecy_po", "fakt.ryc_dzien"]
+wynik = 2026-02-20
+podstawy = [3, 4, 2]
+
+[[rachunek]]
+krok = "termin.0"
+dzialanie = "nastepny_roboczy"
+z = ["krok.termin.0_dzien"]
+wynik = 2026-02-20
+podstawy = [3, 4, 2]
+
+[[rachunek]]
+krok = "w_terminie.0"
+dzialanie = "porownaj_dni:NIE_WIEKSZE"
+z = ["dane.oswiadczenia.0.zlozono", "krok.termin.0"]
+wynik = true
+podstawy = [3, 4, 2]
+
+[[rachunek]]
+krok = "spoznione"
+dzialanie = "ustal"
+z = ["krok.w_terminie.0"]
+wynik = false
+podstawy = [1]
+
+[[rachunek]]
+krok = "utrata_liniowego"
+dzialanie = "ustal"
+z = ["dane.zrodlo"]
+wynik = false
+podstawy = [5]
+
+[[rachunek]]
+krok = "forma"
+dzialanie = "ustal"
+z = ["dane.zrodlo", "dane.oswiadczenia.0.rodzaj"]
+wynik = "RYCZALT"
+podstawy = [1]
+
+[ustalenia]
+spoznione = false
+utrata_liniowego = false
+forma = "RYCZALT"
+
+[autor]
+sesja = "331-E40-PitWaluty"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B72"
+dzien = 2027-01-02
+skrot = "fbad5b3dd9ee49881f7046f4f5277be69a6186b9c0dc5a7fce63afcff1e9bd4b"
+podstawy = ["DU/1998/930 art. 9 ust. 1", "DU/1991/350 art. 9a ust. 1"]
+rachunek = "Pierwszy przychód 2026-01-15, termin 2026-02-20; oświadczenie o ryczałcie 2026-02-20 w terminie: RYCZALT w 2026."
+
+[sprawdzenie.ustalenia]
+"spoznione" = false
+"utrata_liniowego" = false
+"forma" = "RYCZALT"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 9a ust. 2; DU/1991/350 art. 9a ust. 3; DU/1997/926 art. 12 § 5; DU/1998/930 art. 9 ust. 1a. Tylko drugi rachunek podaje: DU/1991/350 art. 9a ust. 1."

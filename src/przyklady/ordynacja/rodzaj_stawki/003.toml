@@ -1,6 +1,6 @@
 opis = "Korekta własna VAT 27.07.2026, zapłata 4.08.2026: korekta w terminie, ale zapłata po 7 dniach, więc stawka podstawowa."
 na_dzien = 2026-08-04
-brak = ["zanizenie", "nalezna"]
+brak = ["zanizenie", "nalezna", "podzielona_platnosc"]
 
 [cechy]
 forma = "JDG"
@@ -10,6 +10,7 @@ vat = "CZYNNY"
 
 [dane]
 podatek_vat = true
+podatek_akcyzowy = false
 ujawnienie = "KOREKTA_WLASNA"
 termin_deklaracji = 2026-01-26
 korekta = 2026-07-27
@@ -44,7 +45,7 @@ cytat = "zapłaty zaległości podatkowej w ciągu 7 dni od dnia złożenia kore
 [[podstawa]]
 eli = "DU/1997/926"
 jednostka = "art. 12 § 5"
-cytat = "Jeżeli ostatni dzień terminu do wykonania czynności przypada na sobotę lub dzień ustawowo wolny od pracy, za ostatni dzień terminu uważa się następny dzień po dniu lub dniach wolnych od pracy"
+cytat = "Jeżeli ostatni dzień terminu przypada na sobotę lub dzień ustawowo wolny od pracy, za ostatni dzień terminu uważa się następny dzień po dniu lub dniach wolnych od pracy"
 
 [[rachunek]]
 krok = "ordynacja.obnizona_korekta.ustawowy"
@@ -100,9 +101,28 @@ pole = "dzien_po_terminie"
 powod = "w tej gałęzi płaca minimalna nie jest czytana"
 podstawy = []
 
+[[pominiete]]
+pole = "podatek_akcyzowy"
+powod = "zaleglosc dotyczy VAT, wiec regula nie czyta pola akcyzy"
+podstawy = []
+
 [autor]
 sesja = "266-E14-Ord-Ulgi"
 dzien = 2027-01-02
 
 [ustalenia]
 rodzaj = "PODSTAWOWA"
+
+[sprawdzenie]
+sesja = "B159"
+dzien = 2027-01-02
+skrot = "b0071d9b97cff89acd65a482f49345b6a9e8c870fc82c60df3a123bc7b883413"
+podstawy = ["DU/1997/926 art. 56 § 1"]
+rachunek = "korekta 2026-07-27 <= koniec 6 mies. od upływu terminu 2026-01-26 (2026-07-27): True; zapłata 2026-08-04 <= korekta + 7 dni (2026-08-03): False -> warunek z art. 56a § 1 niespełniony -> stawka podstawowa."
+
+[sprawdzenie.ustalenia]
+"rodzaj" = "PODSTAWOWA"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 12 § 5; DU/1997/926 art. 56a § 1 pkt 1; DU/1997/926 art. 56a § 1 pkt 2. Tylko drugi rachunek podaje: DU/1997/926 art. 56 § 1."

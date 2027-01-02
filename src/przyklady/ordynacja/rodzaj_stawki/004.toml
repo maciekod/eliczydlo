@@ -1,6 +1,6 @@
 opis = "Korekta po zawiadomieniu o kontroli w podatku dochodowym z zapłatą tego samego dnia: bez VAT stawka podstawowa."
 na_dzien = 2026-04-01
-brak = ["termin_deklaracji", "zanizenie", "nalezna"]
+brak = ["termin_deklaracji", "zanizenie", "nalezna", "podzielona_platnosc"]
 
 [cechy]
 forma = "JDG"
@@ -10,6 +10,7 @@ vat = "CZYNNY"
 
 [dane]
 podatek_vat = false
+podatek_akcyzowy = false
 ujawnienie = "KOREKTA_PO_ZAWIADOMIENIU"
 korekta = 2026-04-01
 zaplata = 2026-04-01
@@ -24,7 +25,7 @@ cytat = "Stawka odsetek za zwłokę jest równa sumie 200 % podstawowej stopy op
 [[rachunek]]
 krok = "rodzaj"
 dzialanie = "ustal"
-z = ["dane.ujawnienie", "dane.podatek_vat", "dane.sankcja_vat"]
+z = ["dane.ujawnienie", "dane.podatek_vat", "dane.podatek_akcyzowy", "dane.sankcja_vat"]
 wynik = "PODSTAWOWA"
 podstawy = [1]
 
@@ -49,3 +50,13 @@ dzien = 2027-01-02
 
 [ustalenia]
 rodzaj = "PODSTAWOWA"
+
+[sprawdzenie]
+sesja = "B159"
+dzien = 2027-01-02
+skrot = "78840b987616f21cba1242269cd927b4ee9a11169df5df8207bdd28aa3f8a338"
+podstawy = ["DU/1997/926 art. 56 § 1"]
+rachunek = "KOREKTA_PO_ZAWIADOMIENIU: brak podstaw do 56a i 56b -> stawka podstawowa."
+
+[sprawdzenie.ustalenia]
+"rodzaj" = "PODSTAWOWA"

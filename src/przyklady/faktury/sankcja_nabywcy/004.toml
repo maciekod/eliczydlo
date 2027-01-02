@@ -1,0 +1,56 @@
+opis = "Brak naruszenia: faktura ujęta prawidłowo, więc dodatkowe zobowiązanie wynosi zero."
+na_dzien = 2027-01-05
+brak = []
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+naruszenie = false
+podatek = "230.00"
+odpowiada_karnie = false
+
+[[podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 109a"
+cytat = "organ podatkowy ustala temu podatnikowi dodatkowe zobowiązanie podatkowe w wysokości odpowiadającej 100 % kwoty podatku wykazanego na tej fakturze."
+
+
+[[rachunek]]
+krok = "obowiazek"
+dzialanie = "ustal"
+z = ["dane.naruszenie", "dane.odpowiada_karnie"]
+wynik = false
+podstawy = [1]
+
+[[rachunek]]
+krok = "dodatkowe_zobowiazanie"
+dzialanie = "zero"
+z = ["dane.naruszenie", "dane.odpowiada_karnie"]
+wynik = "0"
+podstawy = [1]
+
+[[pominiete]]
+pole = "podatek"
+powod = "przy braku naruszenia podatek nie wchodzi do rachunku"
+podstawy = []
+
+[wynik]
+dodatkowe_zobowiazanie = "0"
+
+[autor]
+sesja = "335-E44-Faktury"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B18"
+dzien = 2027-01-02
+skrot = "d4e5f7ce9a5caac1b5e31595e32ddd6429e9d3453e182cf90ef13f0ccd4d3b24"
+podstawy = ["DU/2004/535 art. 109a"]
+rachunek = "naruszenie = false: faktura nie zostala ujeta w ewidencji VAT -> art. 109a nie ma zastosowania -> 0.00"
+
+[sprawdzenie.wynik]
+"dodatkowe_zobowiazanie" = "0"

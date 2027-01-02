@@ -1,5 +1,11 @@
-opis = "Punkty 2 i 5: wyższa stawka to 15 % punktu 2."
+opis = "Punkty 2 i 5: stawki 15 % i 8,5 %, każdy rodzaj ma swoją stawkę, więc jednej kwoty nie ma."
+
 na_dzien = 2026-12-31
+
+[[pominiete]]
+pole = "punkty"
+powod = "Punkty wpływają na kilka_stawek, a rachunek czyta tylko gałąź ewidencji, więc punktów nie czyta."
+podstawy = [1]
 
 [cechy]
 forma = "JDG"
@@ -11,36 +17,44 @@ vat = "ZWOLNIONY"
 punkty = ["P2", "P5"]
 ewidencja_dla_kazdego_rodzaju = true
 
-[[fakt]]
-id = "k_2"
-klucz = "ryczalt.stawka_zastepcza/2/stawka"
-wartosc = "0.15"
-podstawy = [1]
-
-[[fakt]]
-id = "k_inne"
-klucz = "ryczalt.stawka_zastepcza/inne/stawka"
-wartosc = "0.085"
-podstawy = [1]
-
 [[podstawa]]
 eli = "DU/1998/930"
 jednostka = "art. 12 ust. 3"
-cytat = "wynosi 8,5 % przychodów, z tym że"
+cytat = "ryczałt od przychodów ewidencjonowanych ustala się według stawki właściwej dla przychodów z każdego rodzaju działalności"
 
 [[rachunek]]
-krok = "stawka"
-dzialanie = "wieksza"
-z = ["fakt.k_2", "fakt.k_inne"]
-wynik = "0.15"
+krok = "bez_ewidencji"
+dzialanie = "ustal"
+z = ["dane.ewidencja_dla_kazdego_rodzaju"]
+wynik = false
 podstawy = [1]
 
-[wynik]
-stawka = "0.15"
+[[rachunek]]
+krok = "kilka_stawek"
+dzialanie = "ustal"
+z = ["dane.ewidencja_dla_kazdego_rodzaju"]
+wynik = true
+podstawy = [1]
 
 [ustalenia]
 kilka_stawek = true
+bez_ewidencji = false
 
 [autor]
 sesja = "306-E26-RyczaltC"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B90"
+dzien = 2027-01-02
+skrot = "343bf43f20433df0dcb5d0f30c5ad30dce03ac850e633778203c23cf0f1a8e28"
+podstawy = ["DU/1998/930 art. 12 ust. 3 zd. 1", "DU/1998/930 art. 12 ust. 1 pkt 2", "DU/1998/930 art. 12 ust. 1 pkt 5"]
+rachunek = "ewidencja pozwala ustalić przychody każdego rodzaju (P2 15 %, P5 8,5 %): każdy rodzaj ma własną stawkę z art. 12 ust. 1; kwota stawki nie powstaje; kilka_stawek = true."
+
+[sprawdzenie.ustalenia]
+"kilka_stawek" = true
+"bez_ewidencji" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/930 art. 12 ust. 3. Tylko drugi rachunek podaje: DU/1998/930 art. 12 ust. 1 pkt 2; DU/1998/930 art. 12 ust. 1 pkt 5; DU/1998/930 art. 12 ust. 3 zd. 1."

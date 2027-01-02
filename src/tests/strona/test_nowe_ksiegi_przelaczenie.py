@@ -7,6 +7,7 @@ straż sesji, pliki stanu i szablony działają naprawdę. Pliki stanu powstają
 from __future__ import annotations
 
 import json
+import re
 import stat
 from pathlib import Path
 from types import SimpleNamespace
@@ -18,12 +19,15 @@ from fastapi.testclient import TestClient
 
 from eliczydlo.okno.wybor import NAZWA_WYNIKU_KSIEG, NAZWA_ZLECENIA_KSIEG
 from eliczydlo.operacje.deklaracja import StanWykonania
-from eliczydlo.operacje.wykonanie import Przygotowane, Wykonanie
+from eliczydlo.operacje.wykonanie import Przygotowane, Wykonanie, Zlecenie
+from eliczydlo.przeniesienie.dowod import DowodTabeli, Suma
+from eliczydlo.przeniesienie.operacje import ZATWIERDZ
+from eliczydlo.przeniesienie.raport import Raport
 from eliczydlo.przeniesienie.zlecenie import ZlecenieKsiag
 from eliczydlo.silnik.odmowa import Odmowa
 from eliczydlo.silnik.rejestr_firm import WpisFirmy, dopisz_firme
 from eliczydlo.silnik.zegar import Zegar
-from eliczydlo.strona import nowe_ksiegi, nowe_ksiegi_przelaczenie as przelaczenie
+from eliczydlo.strona import aplikacja, nowe_ksiegi, nowe_ksiegi_przelaczenie as przelaczenie
 from eliczydlo.strona.aplikacja import utworz
 from eliczydlo.strona.straze import Tozsamosc, nazwa_ciastka
 from eliczydlo.strona.ustawienia import Tryb, UstawieniaStrony
@@ -41,6 +45,7 @@ ADRES_ZATWIERDZ = f"/firmy/{NIP}/nowe-ksiegi/zatwierdz"
 ADRES_COFNIJ = f"/firmy/{NIP}/nowe-ksiegi/cofnij"
 ADRES_AKTUALIZUJ = f"/firmy/{NIP}/nowe-ksiegi/aktualizuj"
 ADRES_DALEJ = f"/firmy/{NIP}/nowe-ksiegi/dalej"
+ADRES_RAPORT = f"/firmy/{NIP}/nowe-ksiegi/raport"
 ADRES_SPRAWDZ = f"/firmy/{NIP}/nowe-ksiegi/sprawdz"
 SKROT_RAPORTU = "raport-fikcyjny"
 SKROT_PODGLADU = "podglad-fikcyjny"
@@ -358,6 +363,27 @@ def test_serwer_ma_aktualizacje_i_nie_ma_zgody_ani_przelaczenia(tmp_path: Path) 
     assert "/firmy/{id}/nowe-ksiegi/dalej" not in sciezki
 
 
+def test_fabryka_serwera_sklada_trase_aktualizacji_bazy(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    # Przycisk „Zrób kopię i zaktualizuj” na serwerze idzie przez fabrykę dla uvicorn, więc trasa musi być też tam
+    sr = srodowisko_bez_operacji(tmp_path)
+    prawdziwa = aplikacja.utworz
+    monkeypatch.setattr(aplikacja, "zabezpiecz_dziennik", lambda: None)
+    monkeypatch.setattr(aplikacja, "srodowisko_programu", lambda: sr)
+    monkeypatch.setattr(
+        aplikacja, "czytaj_sekcje_strona", lambda _config: SimpleNamespace(origin="https://ksiegi.example")
+    )
+    # Ekrany programowe czytają rejestr z modułami, a ten test sprawdza tylko trasy, więc ekranów nie ma
+    monkeypatch.setattr(aplikacja, "utworz", lambda ust, srodowisko: prawdziwa(ust, srodowisko, ekrany=()))
+    monkeypatch.setenv("ELICZYDLO_REJESTR", str(tmp_path / "podmioty.toml"))
+    monkeypatch.setenv("ELICZYDLO_CONFIG", str(tmp_path / "config.toml"))
+
+    app = aplikacja.utworz_serwerowa()
+
+    sciezki = {getattr(trasa, "path", "") for trasa in app.routes}
+    assert "/firmy/{id}/nowe-ksiegi/aktualizuj" in sciezki
+    assert "/firmy/{id}/nowe-ksiegi/zatwierdz" not in sciezki
+
+
 def test_polecenia_administratora_niosa_skrot_i_id(tmp_path: Path) -> None:
     polecenia = nowe_ksiegi._polecenia_administratora(tmp_path / "config.toml", "a" * 16)
 
@@ -368,3 +394,71 @@ def test_polecenia_administratora_niosa_skrot_i_id(tmp_path: Path) -> None:
     assert "--skrot-raportu " + "a" * 16 in polecenia[1]
     for polecenie in polecenia:
         assert len(polecenie.rsplit(" ", 1)[1]) == 32
+
+
+def _raport_zgodny() -> Raport:
+    # Raport z fikcyjnymi sumami, taki jak zapisuje sprawdzenie bez różnic
+    return Raport(
+        skrot=SKROT_RAPORTU,
+        zgodny=True,
+        pelny=True,
+        brakujace_moduly=(),
+        tabele=(DowodTabeli(tabela="faktura", wierszy_przed=3, wierszy_po=3, sumy=(), roznice=()),),
+        kontrole=(Suma(nazwa="przychod", przed="1500.00", po="1500.00"),),
+        sprawy=(),
+        przyjete=(),
+        pominiete=(),
+        zmiany=(),
+        ostrzezenia=(),
+        odmowy=(),
+        niesprawdzone=(),
+    )
+
+
+def test_raport_zgodny_niesie_id_polecenia_do_zgody(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    ust = _ustawienia(tmp_path)
+    _firma(ust, tmp_path)
+    klient = _klient(ust, [])
+    monkeypatch.setattr(nowe_ksiegi, "_raport_zapisany", lambda _config: _raport_zgodny())
+
+    tekst = klient.get(ADRES_RAPORT).text
+
+    # Zgoda z tego formularza dostaje id, a ponowne wysłanie z tym samym id nie tworzy drugiego zatwierdzenia
+    assert re.search(r'name="id_polecenia" value="[0-9a-f]{32}"', tekst) is not None
+    assert f'name="skrot_raportu" value="{SKROT_RAPORTU}"' in tekst
+
+
+def test_zgoda_z_tym_samym_id_idzie_do_operacji_dwa_razy_z_ta_sama_wartoscia(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    ust = _ustawienia(tmp_path)
+    _firma(ust, tmp_path)
+    klient = _klient(ust, [])
+    wywolania: list[tuple[str, str]] = []
+
+    def wykonaj_stub(*argumenty: object) -> Wykonanie[object]:
+        # Operacja po pierwszym wywołaniu zna id i odpowiada tak samo, więc druga zgoda nie jest nowym zatwierdzeniem
+        zlecenie = argumenty[1]
+        assert isinstance(zlecenie, Zlecenie)
+        wywolania.append((zlecenie.op.klucz, zlecenie.id_polecenia))
+        return Wykonanie(
+            id_polecenia=zlecenie.id_polecenia,
+            operacja=zlecenie.op.klucz,
+            stan=StanWykonania.WYKONANE,
+            wynik=None,
+            odmowa=None,
+            powtorka=len(wywolania) > 1,
+        )
+
+    monkeypatch.setattr(przelaczenie, "wykonaj", wykonaj_stub)
+    monkeypatch.setattr(przelaczenie, "przygotuj", lambda *_a: _podglad(SKROT_PODGLADU))
+    dane = {"csrf": CSRF, "skrot_raportu": SKROT_RAPORTU, "id_polecenia": ID}
+
+    pierwsza = klient.post(ADRES_ZATWIERDZ, data=dane, headers=NAGLOWEK_ZRODLA)
+    druga = klient.post(ADRES_ZATWIERDZ, data=dane, headers=NAGLOWEK_ZRODLA)
+
+    assert pierwsza.status_code == 200
+    assert druga.status_code == 200
+    assert "Przełącz" in pierwsza.text
+    assert "Przełącz" in druga.text
+    assert wywolania == [(ZATWIERDZ.klucz, ID), (ZATWIERDZ.klucz, ID)]

@@ -17,6 +17,7 @@ from pathlib import Path
 import pytest
 
 from eliczydlo.moduly.rdzen import usluga_niewyplacalnosc
+from eliczydlo.moduly.rdzen.dane_likwidacja import DaneUpadlosci, StanUpadlosci
 from eliczydlo.moduly.rdzen.dane_niewyplacalnosc import (
     KoniecOstrzezenia,
     RodzajDlugu,
@@ -25,9 +26,12 @@ from eliczydlo.moduly.rdzen.dane_niewyplacalnosc import (
     SprawdzTerminDecyzji,
     ZamknijOstrzezenie,
 )
+from eliczydlo.moduly.rdzen.podstawy import KC_864, KSH_270_3, OP_116_2, PU_21_2
+from eliczydlo.moduly.rdzen.reguly_likwidacja import UPADLOSC
 from eliczydlo.przepisy.zbior import wczytaj
 from eliczydlo.silnik.firma import Cechy, Firma, Forma, Ksiega, Opodatkowanie, OkresCech, StatusVat
 from eliczydlo.silnik.kontekst import Kontekst
+from eliczydlo.silnik.licz import policz
 from eliczydlo.silnik.odmowa import Odmowa
 from eliczydlo.silnik.okres import Okno, Okres
 from eliczydlo.silnik.slad import Obliczenie
@@ -124,7 +128,7 @@ def _termin_wniosku(o: Obliczenie) -> date:
 
 
 def _odpowiedzialnosc(rodzaj: RodzajDlugu, **zmiany: bool | str) -> SprawdzOdpowiedzialnosc:
-    # Domyślnie: bezskuteczna egzekucja w kadencji, bez żadnego zwolnienia. Kwota 50 000 zł.
+    # Domyślnie: dług przypada na czas pełnienia funkcji, bez żadnego zwolnienia. Kwota 50 000 zł.
     pola: dict[str, bool | str] = {
         "egzekucja_bezskuteczna": True,
         "w_kadencji": True,
@@ -189,7 +193,8 @@ def test_niewyplacalnosc_003_zoo_przewaga_od_1_01_2025_podstawa_2_01_2027(zoo: K
     assert _niewyplacalny(o)
     assert o.ustalenie("podstawa_od").wartosc == date(2027, 1, 2)
     assert _termin_wniosku(o) == date(2027, 2, 1)
-    assert o.ustalenie("obowiazani").wartosc == "każdy członek zarządu, samodzielnie lub łącznie"
+    assert o.ustalenie("obowiazani_czlonkowie_zarzadu").wartosc == "każdy członek zarządu, samodzielnie lub łącznie"
+    assert PU_21_2 in o.ustalenie("obowiazani_czlonkowie_zarzadu").przepisy
 
 
 def test_niewyplacalnosc_004_majatek_rowny_lub_wiekszy_od_dlugow_nie_daje_podstawy(zoo: Kontekst) -> None:
@@ -198,7 +203,7 @@ def test_niewyplacalnosc_004_majatek_rowny_lub_wiekszy_od_dlugow_nie_daje_podsta
         assert not _niewyplacalny(o)
 
 
-def test_niewyplacalnosc_005_utrata_zdolnosci_10_12_2026_wniosek_do_9_01_2027(zoo: Kontekst) -> None:
+def test_niewyplacalnosc_005_utrata_zdolnosci_10_12_2026_wniosek_do_11_01_2027(zoo: Kontekst) -> None:
     o = usluga_niewyplacalnosc.sprawdz_niewyplacalnosc(
         zoo,
         _sprawdz(
@@ -210,7 +215,9 @@ def test_niewyplacalnosc_005_utrata_zdolnosci_10_12_2026_wniosek_do_9_01_2027(zo
         ),
     )
     assert o.ustalenie("podstawa_od").wartosc == date(2026, 12, 10)
-    assert _termin_wniosku(o) == date(2027, 1, 9)
+    # 30 dni wypada w sobotę 9.01.2027, więc wniosek przechodzi na poniedziałek (art. 115 k.c.).
+    assert _termin_wniosku(o) == date(2027, 1, 11)
+    assert o.termin("rdzen.termin_wniosku_o_upadlosc").dzien_ustawowy == date(2027, 1, 9)
 
 
 def test_niewyplacalnosc_006_dlugi_wieksze_bez_dnia_przewagi_odmawia(zoo: Kontekst) -> None:
@@ -239,7 +246,10 @@ def test_niewyplacalnosc_008_spolka_cywilna_jak_002_dluznik_kazdy_wspolnik(cywil
     assert _niewyplacalny(o)
     assert o.ustalenie("podstawa_od").wartosc == date(2027, 1, 2)
     assert _termin_wniosku(o) == date(2027, 2, 1)
-    assert o.ustalenie("dluznik").wartosc == "każdy wspólnik"
+    assert o.ustalenie("dluznik_kazdy_wspolnik").wartosc == "każdy wspólnik"
+    # Spółka cywilna nie jest osobą prawną, więc art. 21 ust. 2 PU nie ma tu zastosowania; podstawa to art. 864 KC.
+    assert KC_864 in o.ustalenie("dluznik_kazdy_wspolnik").przepisy
+    assert PU_21_2 not in o.ustalenie("dluznik_kazdy_wspolnik").przepisy
 
 
 def test_niewyplacalnosc_009_przed_wersja_przepisu_odmawia_odstepstwo_od_planu(jdg: Kontekst) -> None:
@@ -248,6 +258,46 @@ def test_niewyplacalnosc_009_przed_wersja_przepisu_odmawia_odstepstwo_od_planu(j
     with pytest.raises(Odmowa) as blad:
         usluga_niewyplacalnosc.sprawdz_niewyplacalnosc(jdg, _sprawdz(date(2025, 1, 15), termin=date(2024, 10, 1)))
     assert blad.value.kod == "przepisy.brak_reguly"
+
+
+def test_niewyplacalnosc_010_podstawa_przed_znanym_brzmieniem_odmawia_terminem(jdg: Kontekst) -> None:
+    # Najstarszy termin 15.01.2026 daje podstawę 16.04.2026. Termin liczy się z dnia podstawy, a znane brzmienie
+    # art. 21 ust. 1 zaczyna się 10.06.2026. Dzień badania tego nie zmienia, więc odmowa jest zamierzona.
+    with pytest.raises(Odmowa) as blad:
+        usluga_niewyplacalnosc.sprawdz_niewyplacalnosc(jdg, _sprawdz(date(2027, 1, 2), termin=date(2026, 1, 15)))
+    assert blad.value.kod == "przepisy.brak_wartosci"
+
+
+# upadlosc: ogłoszenie rozwiązuje spółkę, a zakończenie z art. 289 § 2 KSH to jedyny wyjątek.
+
+
+def _upadlosc(stan: StanUpadlosci) -> Obliczenie:
+    dane = DaneUpadlosci(ogloszenie=date(2027, 3, 1), stan=stan)
+    return policz(UPADLOSC, dane, cechy=ZOO, na_dzien=date(2027, 3, 1), przepisy=wczytaj())
+
+
+def test_upadlosc_001_trwa_rozwiazuje_spolke_a_wniosek_sklada_syndyk() -> None:
+    o = _upadlosc(StanUpadlosci.TRWA)
+    assert o.ustalenie("rozwiazanie").wartosc is True
+    assert KSH_270_3 in o.ustalenie("rozwiazanie").przepisy
+    assert o.ustalenie("wniosek_sklada").wartosc == "syndyk"
+
+
+def test_upadlosc_002_zakonczona_bez_wyjatku_jak_trwa() -> None:
+    o = _upadlosc(StanUpadlosci.ZAKONCZONA)
+    assert o.ustalenie("rozwiazanie").wartosc is True
+    assert o.ustalenie("wniosek_sklada").wartosc == "syndyk"
+
+
+@pytest.mark.parametrize(
+    "stan",
+    [StanUpadlosci.ZASPOKOJENIE_WSZYSTKICH, StanUpadlosci.UKLAD, StanUpadlosci.UCHYLONA_ALBO_UMORZONA],
+    ids=["zaspokojenie", "uklad", "uchylona_albo_umorzona"],
+)
+def test_upadlosc_003_wyjatek_289_2_nie_rozwiazuje_i_wniosku_nikt(stan: StanUpadlosci) -> None:
+    o = _upadlosc(stan)
+    assert o.ustalenie("rozwiazanie").wartosc is False
+    assert o.ustalenie("wniosek_sklada").wartosc == "nikt"
 
 
 # odpowiedzialnosc/001 do 007: spółka z o.o., zaległość 50 000 zł.
@@ -333,6 +383,41 @@ def test_odpowiedzialnosc_007_restrukturyzacja_w_czasie_zwalnia_cywilny_i_podatk
     )
     assert _do_zaplaty(cywilny) == Decimal("0")
     assert _do_zaplaty(podatkowy) == Decimal("0")
+
+
+def test_odpowiedzialnosc_008_podatkowy_termin_w_kadencji_odpowiada_mimo_egzekucji_po_odejsciu(zoo: Kontekst) -> None:
+    # Termin płatności 25.03.2024 przypada na kadencję od 2020 do 2025, egzekucja jest po odejściu. Art. 116 § 2 i § 4 OP.
+    o = usluga_niewyplacalnosc.sprawdz_odpowiedzialnosc(
+        zoo, _odpowiedzialnosc(RodzajDlugu.PODATKOWY, w_kadencji=True, byly_czlonek=True)
+    )
+    assert _do_zaplaty(o) == Decimal("50000")
+    assert OP_116_2 in o.ustalenie("w_kadencji").przepisy
+
+
+def test_odpowiedzialnosc_009_podatkowy_termin_przed_kadencja_nie_odpowiada_mimo_egzekucji_w_kadencji(
+    zoo: Kontekst,
+) -> None:
+    # Członek od 1.01.2026, dług z terminem płatności 25.03.2024, egzekucja w 2026.
+    # Sama egzekucja w kadencji nie wystarcza, bo art. 116 § 2 OP patrzy na termin płatności.
+    o = usluga_niewyplacalnosc.sprawdz_odpowiedzialnosc(
+        zoo, _odpowiedzialnosc(RodzajDlugu.PODATKOWY, w_kadencji=False)
+    )
+    assert o.ustalenie("bezskutecznosc").wartosc is True
+    assert _do_zaplaty(o) == Decimal("0")
+
+
+def test_odpowiedzialnosc_slad_pokazuje_bezskutecznosc_i_kadencje(zoo: Kontekst) -> None:
+    # Oba warunki wejścia są w śladzie zawsze, także gdy zaległość wychodzi zerem.
+    poza_kadencja = usluga_niewyplacalnosc.sprawdz_odpowiedzialnosc(
+        zoo, _odpowiedzialnosc(RodzajDlugu.CYWILNY, w_kadencji=False)
+    )
+    assert poza_kadencja.ustalenie("bezskutecznosc").wartosc is True
+    assert poza_kadencja.ustalenie("w_kadencji").wartosc is False
+    skuteczna = usluga_niewyplacalnosc.sprawdz_odpowiedzialnosc(
+        zoo, _odpowiedzialnosc(RodzajDlugu.PODATKOWY, egzekucja_bezskuteczna=False)
+    )
+    assert skuteczna.ustalenie("bezskutecznosc").wartosc is False
+    assert skuteczna.ustalenie("w_kadencji").wartosc is True
 
 
 def test_odpowiedzialnosc_jdg_odmawia_brakiem_zoo(jdg: Kontekst) -> None:

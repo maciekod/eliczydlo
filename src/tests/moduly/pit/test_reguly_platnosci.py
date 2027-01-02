@@ -9,7 +9,7 @@ from decimal import Decimal
 import pytest
 
 from eliczydlo.moduly.pit.dane_platnosci import DanePlatnosci, PoPlatnosci
-from eliczydlo.moduly.pit.podstawy import PIT_22P_4_2, PIT_22P_4_3, PIT_22P_4_4
+from eliczydlo.moduly.pit.podstawy import PIT_22P_1, PIT_22P_4_2, PIT_22P_4_3, PIT_22P_4_4, PIT_22P_DAWNE_BRZMIENIE
 from eliczydlo.moduly.pit.reguly_platnosci import KODY_ODMOW, PLATNOSC_POZA_RACHUNKIEM
 from eliczydlo.przepisy.zbior import wczytaj
 from eliczydlo.silnik.firma import DOPUSZCZALNE, Cechy, Forma, Ksiega, Opodatkowanie, StatusVat
@@ -130,14 +130,14 @@ PRZYPADKI: list[tuple[str, dict[str, object], date, str, str]] = [
     ("P19 rachunek banku", {"przez_rachunek": True, "rachunek_banku": True}, DZIEN_GOTOWKI, "BRAK", "0"),
     ("P20 import usług, bez wyniku wykazu", {"przez_rachunek": True, "rozlicza_nabywca": True}, DZIEN_GOTOWKI, "BRAK", "0"),
     (
-        "P23 zaokrąglenie w dół",
+        "P23 część kosztu bez zaokrąglenia",
         {"wartosc_transakcji": Decimal("20000"), "platnosc": Decimal("8000"), "koszt_transakcji": Decimal("16000.01")},
-        DZIEN_GOTOWKI, "BEZ_RACHUNKU", "6400.00",
+        DZIEN_GOTOWKI, "BEZ_RACHUNKU", "6400.004",
     ),
     (
-        "P24 zaokrąglenie od połowy",
+        "P24 część kosztu bez zaokrąglenia, połowa",
         {"wartosc_transakcji": Decimal("20000"), "platnosc": Decimal("10000"), "koszt_transakcji": Decimal("16000.01")},
-        DZIEN_GOTOWKI, "BEZ_RACHUNKU", "8000.01",
+        DZIEN_GOTOWKI, "BEZ_RACHUNKU", "8000.005",
     ),
     (
         "P25 sprzedawca nie jest VAT czynny",
@@ -240,6 +240,42 @@ def test_brakujaca_dana_jest_odmowa(
     assert blad.value.kod == kod
     assert blad.value.pole == pole
     assert kod in KODY_ODMOW
+
+
+# Brzmienie bierze wcześniejszą z dat: płatności i faktury (DU/2026/1371 art. 3 ust. 2), a bez faktury dzień płatności.
+@pytest.mark.parametrize(
+    ("dzien", "data_faktury", "nowe"),
+    [
+        (date(2026, 12, 30), date(2027, 1, 4), False),
+        (date(2027, 1, 5), date(2026, 12, 31), False),
+        (date(2027, 1, 5), date(2027, 1, 4), True),
+        (date(2026, 12, 30), None, False),
+        (date(2027, 1, 5), None, True),
+    ],
+)
+def test_brzmienie_wedlug_wczesniejszej_z_dat_platnosci_i_faktury(
+    przepisy: Przepisy, dzien: date, data_faktury: date | None, nowe: bool,
+) -> None:
+    obliczenie = _licz(przepisy, _dane(**{**PRZELEW_BEZ_ZAWIADOMIENIA, "data_faktury": data_faktury}), dzien)
+    assert obliczenie.ustalenie("pit.platnosci_brzmienie_2027").wartosc is nowe
+    assert any(ustalenie.klucz == "dawne_brzmienie" for ustalenie in obliczenie.ustalenia) is not nowe
+
+
+# Przed 1.01.2027 r. podstawą jest sam art. 22p ust. 1; art. 3 ust. 2 ustawy zmieniającej dotyczy dopiero płatności z 2027 r.
+@pytest.mark.parametrize(
+    ("dzien", "data_faktury", "podstawa"),
+    [
+        (date(2026, 3, 2), None, PIT_22P_1),
+        (date(2026, 12, 30), date(2027, 1, 4), PIT_22P_1),
+        (date(2027, 1, 5), date(2026, 12, 31), PIT_22P_DAWNE_BRZMIENIE),
+    ],
+)
+def test_dawne_brzmienie_cytuje_podstawe_wedlug_roku_platnosci(
+    przepisy: Przepisy, dzien: date, data_faktury: date | None, podstawa: Podstawa,
+) -> None:
+    obliczenie = _licz(przepisy, _dane(**{**PRZELEW_BEZ_ZAWIADOMIENIA, "data_faktury": data_faktury}), dzien)
+    ustalenie = next(u for u in obliczenie.ustalenia if u.klucz == "dawne_brzmienie")
+    assert ustalenie.przepisy == (podstawa,)
 
 
 def test_p01_zmiana_daty_na_2025_korekta_za_miesiac_platnosci(przepisy: Przepisy) -> None:

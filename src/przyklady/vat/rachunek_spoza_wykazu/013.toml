@@ -21,7 +21,7 @@ pierwsza_zaplata = 2027-03-01
 
 [[pominiete]]
 pole = "wartosc_transakcji"
-powod = "Art. 117ba § 1 Ordynacji nie ma progu kwotowego; kwota nie zmienia skutku."
+powod = "Dostawca nie jest czynnym podatnikiem VAT, więc próg kwotowy nie jest sprawdzany."
 podstawy = [1]
 
 [[podstawa]]
@@ -32,7 +32,7 @@ cytat = "zarejestrowanym na potrzeby podatku od towarów i usług jako podatnik 
 [[rachunek]]
 krok = "ryzyko"
 dzialanie = "ustal"
-z = ["dane.dostawca_czynny"]
+z = ["dane.dostawca_czynny", "dane.kontrahent_przedsiebiorca", "dane.wartosc_transakcji", "dane.wykaz", "dane.mpp", "dane.rozlicza_nabywca", "dane.rachunek_banku_z_informacja", "dane.zlecenie", "dane.pierwsza_zaplata"]
 wynik = false
 podstawy = [1]
 
@@ -42,3 +42,13 @@ ryzyko = false
 [autor]
 sesja = "318-E30-VatB"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B98"
+dzien = 2027-01-02
+skrot = "b52a4ba09380523ba15ec3fe4f4b4fda7dfd9bddacb84bc2d37468ef92847121"
+podstawy = ["DU/1997/926 art. 117ba § 1"]
+rachunek = "Dostawca nie jest podatnikiem VAT czynnym -> przesłanka art. 117ba § 1 niespełniona; brak odpowiedzialności, termin nie istnieje."
+
+[sprawdzenie.ustalenia]
+"ryzyko" = false

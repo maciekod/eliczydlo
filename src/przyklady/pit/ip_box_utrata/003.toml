@@ -1,0 +1,47 @@
+opis = "Ryczałt: trzeba rozliczyć podatek 5 % z wcześniejszych lat, a program tego przy ryczałcie nie liczy, więc odmawia."
+na_dzien = 2026-12-31
+
+[cechy]
+forma = "JDG"
+ksiega = "EWIDENCJA_RYCZALTU"
+opodatkowanie = "RYCZALT"
+vat = "CZYNNY"
+
+[dane]
+lata = [
+  { rok = "2024", kwalifikowany = "20000.00", podstawa_surowa = "50000.00", podatek = "2500.00" },
+  { rok = "2025", kwalifikowany = "10000.00", podstawa_surowa = "10000.00", podatek = "500.00" },
+]
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 30ca ust. 13"
+cytat = "W tym przypadku od podatku obliczonego od łącznej sumy dochodów odlicza się podatek zapłacony na podstawie ust. 1"
+
+[[pominiete]]
+pole = "lata"
+powod = "Przy ryczałcie program odmawia przed rachunkiem, więc lata nie wchodzą do obliczeń."
+podstawy = [1]
+
+[odmowa]
+kod = "pit.ip_box_utrata_ryczalt"
+z = []
+podstawy = [1]
+
+[autor]
+sesja = "602-R3-PitPrzyklady"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B109"
+dzien = 2027-01-02
+skrot = "c6250ad95350304b9d3e127673106b553ffc7d69457a554a53129370a18a6159"
+podstawy = ["DU/1991/350 art. 9a ust. 1", "DU/1991/350 art. 30ca ust. 13"]
+rachunek = "Ryczałt od przychodów ewidencjonowanych (art. 9a ust. 1) nie jest opodatkowaniem według art. 27 ani art. 30c, a ust. 13 wymaga tych zasad, żeby odjąć podatek od łącznej sumy dochodów; brak podstawy do liczenia."
+
+[sprawdzenie.odmowa]
+kod = "pit.ip_box_utrata_ryczalt"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 9a ust. 1."

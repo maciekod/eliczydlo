@@ -1,0 +1,69 @@
+opis = "Utrata prawa, a w roku z podstawą 0 zł nie ma podatku do odliczenia: dochód 0 zł i podatek 0 zł."
+na_dzien = 2026-12-31
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "LINIOWY"
+vat = "CZYNNY"
+
+[dane]
+lata = [
+  { rok = "2025", kwalifikowany = "0.00", podstawa_surowa = "0.00", podatek = "0.00" },
+]
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 30ca ust. 13"
+cytat = "W tym przypadku od podatku obliczonego od łącznej sumy dochodów odlicza się podatek zapłacony na podstawie ust. 1"
+
+[[rachunek]]
+krok = "kwalifikowane"
+dzialanie = "suma"
+z = ["dane.lata.0.kwalifikowany"]
+wynik = "0.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "dochod_do_doliczenia"
+dzialanie = "suma"
+z = ["krok.kwalifikowane"]
+wynik = "0.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "podatki_lat"
+dzialanie = "zero"
+z = ["krok.kwalifikowane"]
+wynik = "0.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "podatek_do_odliczenia"
+dzialanie = "suma"
+z = ["krok.podatki_lat"]
+wynik = "0.00"
+podstawy = [1]
+
+[wynik]
+dochod_do_doliczenia = "0.00"
+podatek_do_odliczenia = "0.00"
+
+[autor]
+sesja = "330-E39-PitBR"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B31"
+dzien = 2027-01-02
+skrot = "9f5aa6ad181612d3f3a068d6c404072fae48d80c9e7e605140b4f00fd65b6e0d"
+podstawy = ["DU/1991/350 art. 30ca ust. 13 (w zw. z ust. 12)"]
+rachunek = "Lata od zgłoszenia: 2025: kwalifikowany 0.00, podatek 0.00. Do doliczenia w roku utraty = suma kwalifikowanych 0.00; odlicza się podatek zapłacony 0.00."
+
+[sprawdzenie.wynik]
+"dochod_do_doliczenia" = "0.00"
+"podatek_do_odliczenia" = "0.00"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 30ca ust. 13. Tylko drugi rachunek podaje: DU/1991/350 art. 30ca ust. 13 (w zw. z ust. 12)."

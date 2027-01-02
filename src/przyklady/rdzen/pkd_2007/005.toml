@@ -1,0 +1,53 @@
+opis = "Spółka cywilna bez wniosku, pierwszy dzień okresu przejściowego: PKD 2007 wolno, najstarszy okres."
+na_dzien = 2025-01-01
+brak = ["zmiana_wpisu"]
+
+[cechy]
+forma = "SPOLKA_CYWILNA"
+ksiega = "KPIR"
+opodatkowanie = "U_WSPOLNIKOW"
+vat = "CZYNNY"
+
+[[okres]]
+id = "przejsciowo"
+klucz = "rdzen.pkd_2007_przejsciowo"
+wartosc = true
+podstawy = [1]
+
+[[podstawa]]
+eli = "DU/2024/1936"
+jednostka = "§ 2 ust. 1"
+cytat = "można stosować klasyfikację PKD 2007 do działalności oznaczonej zgodnie z tą klasyfikacją przed dniem wejścia w życie niniejszego rozporządzenia, jednak nie dłużej niż do dnia 31 grudnia 2026 r."
+
+[[podstawa]]
+eli = "DU/2024/1936"
+jednostka = "§ 6"
+cytat = "Rozporządzenie wchodzi w życie z dniem 1 stycznia 2025 r."
+
+[[rachunek]]
+krok = "wolno"
+dzialanie = "ustal"
+z = ["okres.przejsciowo"]
+wynik = true
+podstawy = [1, 2]
+
+[ustalenia]
+wolno = true
+
+[autor]
+sesja = "348-E48-PlaceB"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B87"
+dzien = 2027-01-02
+skrot = "f0b8f584f91ee0ae56ca4f167b567a9d10acbf5f201ef461dcb5108c803c9ccf"
+podstawy = ["DU/2024/1936 § 2 ust. 1"]
+rachunek = "2025-01-01 <= 2026-12-31 (PKD 2007 do 31.12.2026 wlacznie, bez zmiany wpisu) -> true"
+
+[sprawdzenie.ustalenia]
+"wolno" = true
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2024/1936 § 6."

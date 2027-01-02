@@ -34,7 +34,7 @@ podstawy = [1]
 [[podstawa]]
 eli = "DU/1997/769"
 jednostka = "art. 22"
-cytat = "Wniosek o wpis do Rejestru powinien być złożony niepóźniej niż w terminie 7 dni od dnia zdarzenia uzasadniającego dokonanie wpisu"
+cytat = "Wniosek o wpis do Rejestru powinien być złożony nie później niż w terminie 7 dni od dnia zdarzenia"
 
 [ustalenia]
 "gdzie" = "KRS"
@@ -43,3 +43,14 @@ cytat = "Wniosek o wpis do Rejestru powinien być złożony niepóźniej niż w 
 [autor]
 sesja = "308-E28-RdzenB"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B88"
+dzien = 2027-01-02
+skrot = "cb7fde15db7353fc14d6550e11017895e2a7755d685af991919a56c579af011e"
+podstawy = ["DU/1997/769 art. 22"]
+rachunek = "Wniosek do KRS w 7 dni od zdarzenia 2025-01-02 → 2025-01-09."
+
+[sprawdzenie.ustalenia]
+"gdzie" = "KRS"
+"ksiegi.termin_wniosku_krs" = 2025-01-09

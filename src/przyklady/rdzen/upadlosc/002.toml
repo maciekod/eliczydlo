@@ -14,12 +14,31 @@ stan = "ZAKONCZONA"
 [[podstawa]]
 eli = "DU/2000/1037"
 jednostka = "art. 289 § 1"
-cytat = "W przypadku upadłości spółki jej rozwiązanie następuje po zakończeniu postępowania upadłościowego, z chwilą wykreślenia z rejestru."
+cytat = "W przypadku upadłości spółki jej rozwiązanie następuje po zakończeniu postępowania upadłościowego, z chwilą wykreślenia z rejestru. Wniosek o wykreślenie z rejestru składa syndyk."
 
 [[podstawa]]
 eli = "DU/2000/1037"
 jednostka = "art. 289 § 2"
-cytat = "Spółka nie ulega rozwiązaniu, w przypadku gdy postępowanie upadłościowe zostało zakończone w wyniku zaspokojenia wszystkich wierzycieli"
+cytat = "Spółka nie ulega rozwiązaniu, w przypadku gdy postępowanie upadłościowe zostało zakończone w wyniku zaspokojenia wszystkich wierzycieli w całości lub zatwierdzenia układu albo gdy postępowanie upadłościowe zostało uchylone lub umorzone."
+
+[[rachunek]]
+krok = "rozwiazanie"
+dzialanie = "ustal"
+z = ["dane.stan"]
+wynik = true
+podstawy = [1]
+
+[[rachunek]]
+krok = "wniosek_sklada"
+dzialanie = "ustal"
+z = ["dane.stan"]
+wynik = "syndyk"
+podstawy = [1, 2]
+
+[[pominiete]]
+pole = "ogloszenie"
+powod = "dzień ogłoszenia jest dniem zdarzenia, rozwiązanie od niego nie zależy"
+podstawy = []
 
 [ustalenia]
 rozwiazanie = true
@@ -28,3 +47,14 @@ wniosek_sklada = "syndyk"
 [autor]
 sesja = "67-K1-N10-4-2"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B41"
+dzien = 2027-01-02
+skrot = "affc45e987b51cd9d8673ac6dce75da10a80e0c9265208a6524ac5a69c331eae"
+podstawy = ["DU/2000/1037 art. 289 § 1", "DU/2000/1037 art. 289 § 2"]
+rachunek = "art. 289 § 1: rozwiązanie z chwilą wykreślenia po zakończeniu postępowania; zakończenie bez zaspokojenia wszystkich w całości, bez układu i bez uchylenia lub umorzenia nie jest wyjątkiem z § 2; wniosek składa syndyk."
+
+[sprawdzenie.ustalenia]
+"rozwiazanie" = true
+"wniosek_sklada" = "syndyk"

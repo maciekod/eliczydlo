@@ -89,7 +89,7 @@ def test_7_5_zoo_rezygnuje_z_ostroznosci_odmawia() -> None:
     with pytest.raises(Odmowa) as blad:
         _ostroznosc(rezygnuje=True)
     assert blad.value.kod == "ksiegi.ostroznosc_wymagana"
-    assert blad.value.pole == "rezygnacja_z_ostroznosci"
+    assert blad.value.pole == "rezygnuje"
 
 
 def test_7_6_jdg_rezygnuje_bez_kategorii_jest_warunkowo() -> None:
@@ -123,3 +123,13 @@ def test_ostroznosc_dla_firmy_z_kpir_nie_prowadzi_ksiag() -> None:
     with pytest.raises(Odmowa) as blad:
         _ostroznosc(rezygnuje=False, cechy=JDG_KPIR)
     assert blad.value.kod == "ksiegi.nie_prowadzi_ksiag"
+
+
+def test_zmiana_od_1_01_2026_dla_roku_przed_26_03_2026_przechodzi() -> None:
+    # Przypadek z recenzji: rok 2026 zaczyna się przed 26.03.2026, więc reguła musi go znać od 2.11.2022.
+    dane = DaneZmianyPolityki(
+        od=date(2026, 1, 1), rok=Okres(date(2026, 1, 1), date(2026, 12, 31)), uchwala_data=date(2025, 12, 15),
+    )
+    wynik = policz(WYBOR_ZMIANA_POLITYKI, dane, cechy=SPOLKA_ZOO, na_dzien=date(2026, 1, 1), przepisy=PRZEPISY)
+    assert wynik.ustalenie("od_poczatku_roku").wartosc is True
+    assert wynik.ustalenie("decyzja_po_poczatku").wartosc is False

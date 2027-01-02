@@ -1,0 +1,185 @@
+opis = "Podatek od początku roku 2 001 zł, wpłacono 1 000 zł: różnica przekracza 1 000 zł, wpłata obowiązkowa 1 001 zł."
+na_dzien = 2026-05-31
+brak = ["zaliczka"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+tryb = "MIESIECZNE"
+podatek_od_poczatku_roku = "2001"
+wymagane_wczesniej = "1000"
+wplacone_do_terminu = "1000"
+wplacone_razem = "1000"
+bez_zaliczki = false
+
+[[fakt]]
+id = "prog"
+klucz = "pit.prog_niewplacania"
+wartosc = "1000"
+podstawy = [2]
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 44 ust. 15"
+cytat = "mogą nie wpłacać zaliczki obliczonej według zasad określonych w ust. 3 i ust. 3f–3h"
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 44 ust. 15"
+cytat = "nie przekracza 1000 zł"
+
+[[fakt]]
+id = "termin_miesiecy"
+klucz = "pit.zaliczka_miesieczna"
+czesc = "miesiecy_po"
+wartosc = "1"
+podstawy = [3]
+
+[[fakt]]
+id = "termin_dzien"
+klucz = "pit.zaliczka_miesieczna"
+czesc = "dzien"
+wartosc = "20"
+podstawy = [3]
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 44 ust. 6"
+cytat = "Zaliczki miesięczne od dochodów wymienionych w ust. 1, wpłaca się w terminie do 20 dnia każdego miesiąca za miesiąc poprzedni."
+
+[[rachunek]]
+krok = "zero"
+dzialanie = "zero"
+z = ["na_dzien"]
+wynik = "0"
+podstawy = [1]
+
+[[rachunek]]
+krok = "roznica_podatku"
+dzialanie = "roznica"
+z = ["dane.podatek_od_poczatku_roku", "dane.wplacone_do_terminu"]
+wynik = "1001"
+podstawy = []
+
+[[rachunek]]
+krok = "roznica_do_progu"
+dzialanie = "wieksza"
+z = ["krok.roznica_podatku", "krok.zero"]
+wynik = "1001"
+podstawy = []
+
+[[rachunek]]
+krok = "mozna_nie_wplacac"
+dzialanie = "porownaj:NIE_WIEKSZE"
+z = ["krok.roznica_do_progu", "fakt.prog"]
+wynik = false
+podstawy = [2]
+
+[[rachunek]]
+krok = "max_podatek_wymagane"
+dzialanie = "wieksza"
+z = ["dane.podatek_od_poczatku_roku", "dane.wymagane_wczesniej"]
+wynik = "2001"
+podstawy = []
+
+[[rachunek]]
+krok = "wymagane"
+dzialanie = "ustal"
+z = ["krok.mozna_nie_wplacac", "krok.max_podatek_wymagane", "dane.wymagane_wczesniej", "dane.bez_zaliczki", "dane.tryb"]
+wynik = "2001"
+podstawy = [1]
+
+[[rachunek]]
+krok = "nalezna_za_okres"
+dzialanie = "roznica"
+z = ["krok.wymagane", "dane.wymagane_wczesniej"]
+wynik = "1001"
+podstawy = []
+
+[[rachunek]]
+krok = "zalegla_raw"
+dzialanie = "roznica"
+z = ["dane.wymagane_wczesniej", "dane.wplacone_razem"]
+wynik = "0"
+podstawy = []
+
+[[rachunek]]
+krok = "zalegla_wczesniejsza"
+dzialanie = "wieksza"
+z = ["krok.zalegla_raw", "krok.zero"]
+wynik = "0"
+podstawy = []
+
+[[rachunek]]
+krok = "do_zaplaty_raw"
+dzialanie = "roznica"
+z = ["krok.wymagane", "dane.wplacone_razem"]
+wynik = "1001"
+podstawy = []
+
+[[rachunek]]
+krok = "do_zaplaty"
+dzialanie = "wieksza"
+z = ["krok.do_zaplaty_raw", "krok.zero"]
+wynik = "1001"
+podstawy = []
+
+[[rachunek]]
+krok = "dobrowolna_raw"
+dzialanie = "roznica"
+z = ["dane.podatek_od_poczatku_roku", "dane.wplacone_razem"]
+wynik = "1001"
+podstawy = []
+
+[[rachunek]]
+krok = "dobrowolna_po_zaplacie"
+dzialanie = "roznica"
+z = ["krok.dobrowolna_raw", "krok.do_zaplaty"]
+wynik = "0"
+podstawy = []
+
+[[rachunek]]
+krok = "dobrowolna"
+dzialanie = "wieksza"
+z = ["krok.dobrowolna_po_zaplacie", "krok.zero"]
+wynik = "0"
+podstawy = []
+
+[wynik]
+wymagane = "2001"
+nalezna_za_okres = "1001"
+zalegla_wczesniejsza = "0"
+do_zaplaty = "1001"
+dobrowolna = "0"
+
+[ustalenia]
+mozna_nie_wplacac = false
+
+[autor]
+sesja = "334-E43-PitZaliczki"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B80"
+dzien = 2027-01-02
+skrot = "eec38c0a76f796a80dd43dd532e4d2bac29826ea46373c62112d4bbce1941ac0"
+podstawy = ["DU/1991/350 art. 44 ust. 3 pkt 3, ust. 6, ust. 15"]
+rachunek = "P - R = 2001.00 - 1000.00 = 1001.00 > 1000: wymagane = P = 2001.00; nalezna = P - W = 1001.00; zalegla = max(0, W - D) = max(0, 1000.00 - 1000.00) = 0.00; do_zaplaty = max(0, wymagane - R) = 1001.00; dobrowolna = max(0, P - max(wymagane, R)) = 0.00"
+
+[sprawdzenie.wynik]
+"wymagane" = "2001"
+"nalezna_za_okres" = "1001"
+"zalegla_wczesniejsza" = "0"
+"do_zaplaty" = "1001"
+"dobrowolna" = "0"
+
+[sprawdzenie.ustalenia]
+"mozna_nie_wplacac" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 44 ust. 15; DU/1991/350 art. 44 ust. 6. Tylko drugi rachunek podaje: DU/1991/350 art. 44 ust. 3 pkt 3, ust. 6, ust. 15."

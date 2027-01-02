@@ -1,0 +1,106 @@
+opis = "Składki za styczeń 2021 r.; zawieszenie od 1.02.2026 zaczyna się po końcu 21.01.2026, więc nie wydłuża terminu; na 22.01.2026 należność jest przedawniona."
+na_dzien = 2026-01-22
+brak = ["bieg_na_nowo"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+na_dzien = 2026-01-22
+rodzaj = "SKLADKI"
+dzien_odniesienia = 2021-01-20
+zabezpieczona = false
+
+[[dane.zawieszenia]]
+od = 2026-02-01
+do = 2026-03-31
+
+[[pominiete]]
+pole = "zabezpieczona"
+powod = "Bez hipoteki i zastawu należność przedawnia się zwykłym biegiem; ustalenie o braku przedawnienia się nie pojawia."
+podstawy = []
+
+[[rachunek]]
+krok = "skladki"
+dzialanie = "ustal"
+z = ["dane.rodzaj"]
+wynik = true
+podstawy = [1]
+
+[[rachunek]]
+krok = "poczatek"
+dzialanie = "ustal"
+z = ["dane.dzien_odniesienia"]
+wynik = 2021-01-21
+podstawy = [1]
+
+[[rachunek]]
+krok = "koniec_po_latach"
+dzialanie = "przesun:LATA"
+z = ["krok.poczatek", "fakt.piec"]
+wynik = 2026-01-21
+podstawy = [1]
+
+[[rachunek]]
+krok = "zawieszenie_przed_koncem_0"
+dzialanie = "ustal"
+z = ["dane.zawieszenia.0.od", "krok.koniec_po_latach"]
+wynik = false
+podstawy = [2]
+
+[[rachunek]]
+krok = "koniec"
+dzialanie = "przyjmij"
+z = ["krok.koniec_po_latach"]
+wynik = 2026-01-21
+podstawy = [1]
+
+[[rachunek]]
+krok = "przedawnione"
+dzialanie = "porownaj_dni:WIEKSZE"
+z = ["dane.na_dzien", "krok.koniec"]
+wynik = true
+podstawy = [1]
+
+[[fakt]]
+id = "piec"
+klucz = "zus.przedawnienie_lata"
+wartosc = "5"
+dzien = 2021-01-20
+podstawy = [1]
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 24 ust. 4"
+cytat = "Należności z tytułu składek ulegają przedawnieniu po upływie 5 lat, licząc od dnia, w którym stały się wymagalne"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 24 ust. 5b"
+cytat = "Bieg terminu przedawnienia zostaje zawieszony od pierwszego dnia miesiąca"
+
+[ustalenia]
+koniec = 2026-01-21
+przedawnione = true
+
+[autor]
+sesja = "336-E45-Zus"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B131"
+dzien = 2027-01-02
+skrot = "b91a9142c7c1e4d14cc1b0c1643710071fb2a510534c937a26685f9d11953720"
+podstawy = ["DU/1998/887 art. 24 ust. 4", "DU/1960/168 art. 57 § 3a", "DU/1998/887 art. 123", "DU/1998/887 art. 24 ust. 5b-5h"]
+rachunek = "Start: dzień po terminie płatności 2021-01-20; 5 lat = 2026-01-21. Dzień odczytu 2026-01-22 jest późniejszy niż koniec 2026-01-21: przedawnione."
+
+[sprawdzenie.ustalenia]
+"koniec" = 2026-01-21
+"przedawnione" = true
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/887 art. 24 ust. 5b. Tylko drugi rachunek podaje: DU/1960/168 art. 57 § 3a; DU/1998/887 art. 123; DU/1998/887 art. 24 ust. 5b-5h."

@@ -3,7 +3,7 @@ dzien = "koniec_okresu"
 
 [pola]
 poczatek_roku = "pierwszy dzień roku podatkowego, od którego sprawdza się obowiązek stopy zmiennej"
-dzien_umowy = "dzień zawarcia pożyczki, od którego liczy się okres i limit"
+dzien_umowy = "dzień zawarcia pożyczki, od którego liczy się pięcioletni okres. Limit poziomu liczy się w roku, więc na koniec roku niezależnie od dnia umowy"
 dzien_splaty = "dzień, w którym pożyczka ma być spłacona"
 oprocentowanie_z_obwieszczenia = "czy oprocentowanie ustalono z obwieszczenia ministra finansów"
 stopa_zmienna_co_3_miesiace = "czy stopa jest aktualizowana co najmniej co 3 miesiące, brak gdy nie wiadomo"
@@ -23,5 +23,11 @@ pozyczkodawca_spoza_raju = "czy pożyczkodawca nie jest z kraju stosującego szk
 stopa_zmienna = "czy stopa jest zmienna, gdy rok zaczyna się od 2027"
 
 [odmowy]
+"cit.nie_podatnik" = "firma nie jest spółką kapitałową, tylko JDG albo spółką cywilną, CIT się nie płaci"
 "cit.tp_brak_kraju" = "nie wiadomo, czy pożyczkodawca jest z kraju stosującego szkodliwą konkurencję podatkową"
 "cit.tp_pozyczka_brak_stopy" = "od roku 2027 nie wiadomo, czy stopa jest zmienna"
+
+[[watpliwosc]]
+pole = "poczatek_roku"
+jednostka = "art. 4 ust. 2 pkt 1 ustawy z 5.11.2026 r. (DU/2026/1585)"
+opis = "Cytat: „art. 11g ust. 1 pkt 1 ustawy zmienianej w art. 2, w brzmieniu nadanym niniejszą ustawą, który stosuje się do transakcji kontrolowanych dokonywanych w roku podatkowym rozpoczynającym się po dniu 31 grudnia 2026 r.”. Odczyt A (przyjęty w regule): transakcję dokonuje się w roku podatkowym, więc pożyczka z 1.06.2026 trwająca w 2027 podlega stopie zmiennej od 1.01.2027; reguła czyta poczatek_roku. Odczyt B (drugi rachunek): transakcja jest dokonana w dniu zawarcia umowy, więc pożyczka z 1.06.2026 nie podlega stopie zmiennej i nie wymaga odpowiedzi w stopa_zmienna_co_3_miesiace. Przykłady mają umowy, dla których oba odczyty dają ten sam wynik."

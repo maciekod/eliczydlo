@@ -1,0 +1,52 @@
+opis = "Zeznanie za 2024 złożone 29.04.2025; na dzień 30.04.2025 termin wypada przed 1.04.2026, więc odmowa przepisy.brak_reguly."
+na_dzien = 2025-04-30
+brak = ["wyjazd"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+rok = "2024"
+zlozono = 2025-04-29
+rezydencja = "POLSKA"
+
+[odmowa]
+kod = "przepisy.brak_reguly"
+z = ["na_dzien"]
+podstawy = []
+
+[[pominiete]]
+pole = "rok"
+powod = "odmowa zapada przed czytaniem danych, pole nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "zlozono"
+powod = "odmowa zapada przed czytaniem danych, pole nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "rezydencja"
+powod = "odmowa zapada przed czytaniem danych, pole nie wchodzi do rachunku"
+podstawy = []
+
+[autor]
+sesja = "602-R3-PitPrzyklady"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B111"
+dzien = 2027-01-02
+skrot = "c2fdf7b1f3c211ec4eff4ef4584e97aef567e3a316dc3f8e3dad04256eee0edf"
+podstawy = ["DU/1991/350 art. 45 ust. 1"]
+rachunek = "Termin 30.04.2025 wypada przed 1.04.2026: granica zakresu programu, bez wyniku."
+
+[sprawdzenie.odmowa]
+kod = "przepisy.brak_reguly"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 45 ust. 1."

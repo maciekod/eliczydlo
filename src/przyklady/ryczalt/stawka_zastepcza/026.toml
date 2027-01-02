@@ -1,0 +1,70 @@
+opis = "Bez ewidencji każdego rodzaju przychodu: punkty 5 i 7 nie podwyższają 8,5 %, więc stawka to 8,5 %."
+
+na_dzien = 2026-12-31
+
+[[pominiete]]
+pole = "punkty"
+powod = "Punkty 5 i 7 nie mają wiersza w tabeli, więc rachunek czyta tylko stawkę podstawową z faktu."
+podstawy = [1]
+
+[cechy]
+forma = "JDG"
+ksiega = "EWIDENCJA_RYCZALTU"
+opodatkowanie = "RYCZALT"
+vat = "ZWOLNIONY"
+
+[dane]
+punkty = ["P5", "P7"]
+ewidencja_dla_kazdego_rodzaju = false
+
+[[podstawa]]
+eli = "DU/1998/930"
+jednostka = "art. 12 ust. 3"
+cytat = "wynosi 8,5 % przychodów, z tym że"
+
+[[fakt]]
+id = "bez"
+klucz = "ryczalt.stawka_zastepcza/bez_ewidencji/stawka"
+wartosc = "0.085"
+podstawy = [1]
+
+[[rachunek]]
+krok = "bez_ewidencji"
+dzialanie = "ustal"
+z = ["dane.ewidencja_dla_kazdego_rodzaju"]
+wynik = true
+podstawy = [1]
+
+[[rachunek]]
+krok = "stawka"
+dzialanie = "przyjmij"
+z = ["fakt.bez"]
+wynik = "0.085"
+podstawy = [1]
+
+[wynik]
+stawka = "0.085"
+
+[ustalenia]
+bez_ewidencji = true
+
+[autor]
+sesja = "487-P37-StawkaZastepcza"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B115"
+dzien = 2027-01-02
+skrot = "c17979df74a51c026ebc239057f5fa7307ae526870a0b35b1a8a135b9e5090fe"
+podstawy = ["DU/1998/930 art. 12 ust. 3 zd. 2"]
+rachunek = "Ewidencja = nie: brak pkt 1, 2, 2a, 2b, 3 i 4, więc ryczałt 8,5 % całego przychodu."
+
+[sprawdzenie.wynik]
+"stawka" = "0.085"
+
+[sprawdzenie.ustalenia]
+"bez_ewidencji" = true
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/930 art. 12 ust. 3. Tylko drugi rachunek podaje: DU/1998/930 art. 12 ust. 3 zd. 2."

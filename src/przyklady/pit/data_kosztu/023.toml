@@ -1,5 +1,5 @@
-opis = "Koszt pośredni 3650 zł za okres 1.07.2026–30.06.2027, dowód 10.01.2027, rok pytany 2027: pierwszy rok okresu to rok 2027, więc koszt idzie w całości."
-na_dzien = 2027-01-10
+opis = "Koszt pośredni 7310 zł za okres 1.07.2026–30.06.2028, poniesiony 10.12.2026, rok pytany 2026: w 2026 przypada 184 dni z 731, czyli 7310 × 184 ÷ 731 = 1840,00 zł."
+na_dzien = 2026-12-10
 brak = ["rok_przychodu", "data_zamkniecia", "data_zbycia_inwestycji"]
 
 [cechy]
@@ -10,21 +10,16 @@ vat = "CZYNNY"
 
 [dane]
 rodzaj = "POSREDNI"
-kwota = "3650.00"
+kwota = "7310.00"
 w_celu_przychodu = true
-rok = "2027"
+rok = "2026"
 rozliczenie_memorialowe = true
-okres = { od = 2026-07-01, do = 2027-06-30 }
+okres = { od = 2026-07-01, do = 2028-06-30 }
 
 [[pominiete]]
 pole = "rodzaj"
-powod = "rodzaj wybiera gałąź okresu; okres kończy się w roku poniesienia, więc koszt idzie w całości"
+powod = "rodzaj wybiera gałąź okresu, której kroki zapisano niżej"
 podstawy = []
-
-[[pominiete]]
-pole = "okres"
-powod = "okres kończy się w roku poniesienia, więc koszt potrąca się w tym roku w całości"
-podstawy = [1]
 
 [[pominiete]]
 pole = "rok"
@@ -35,6 +30,11 @@ podstawy = [1]
 eli = "DU/1991/350"
 jednostka = "art. 22 ust. 5c"
 cytat = "są potrącalne w dacie ich poniesienia."
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 22 ust. 5c"
+cytat = "w takim przypadku stanowią koszty uzyskania przychodów proporcjonalnie do długości okresu, którego dotyczą."
 
 [[rachunek]]
 krok = "w_celu"
@@ -54,7 +54,7 @@ podstawy = [1]
 krok = "kwota"
 dzialanie = "przyjmij"
 z = ["dane.kwota"]
-wynik = "3650.00"
+wynik = "7310.00"
 podstawy = []
 
 [[rachunek]]
@@ -68,23 +68,83 @@ podstawy = [1]
 krok = "data_poniesienia"
 dzialanie = "ustal"
 z = ["na_dzien"]
-wynik = 2027-01-10
+wynik = 2026-12-10
 podstawy = [1]
+
+[[rachunek]]
+krok = "dni_okresu"
+dzialanie = "dni"
+z = ["dane.okres.od", "dane.okres.do"]
+wynik = "731"
+podstawy = [2]
+
+[[rachunek]]
+krok = "koniec_roku_2026"
+dzialanie = "koniec_roku"
+z = ["na_dzien"]
+wynik = 2026-12-31
+podstawy = [1]
+
+[[rachunek]]
+krok = "dni_roku_2026"
+dzialanie = "dni"
+z = ["dane.okres.od", "krok.koniec_roku_2026"]
+wynik = "184"
+podstawy = [2]
+
+[[rachunek]]
+krok = "iloczyn_2026"
+dzialanie = "iloczyn"
+z = ["krok.kwota", "krok.dni_roku_2026"]
+wynik = "1345040.00"
+podstawy = [2]
+
+[[rachunek]]
+krok = "iloraz_2026"
+dzialanie = "iloraz"
+z = ["krok.iloczyn_2026", "krok.dni_okresu"]
+wynik = "1840.00"
+podstawy = [2]
+
+[[rachunek]]
+krok = "czesc_2026"
+dzialanie = "zaokraglij:GROSZ_OD_POLOWY"
+z = ["krok.iloraz_2026"]
+wynik = "1840.00"
+podstawy = [2]
 
 [[rachunek]]
 krok = "koszt_roku"
 dzialanie = "suma"
-z = ["krok.kwota"]
-wynik = "3650.00"
+z = ["krok.czesc_2026"]
+wynik = "1840.00"
 podstawy = [1]
 
 [wynik]
-koszt_roku = "3650.00"
+koszt_roku = "1840.00"
 
 [ustalenia]
 jest_kosztem = true
-data_poniesienia = 2027-01-10
+data_poniesienia = 2026-12-10
 
 [autor]
-sesja = "262-E10-Pit-Daty"
+sesja = "602-R3-PitPrzyklady"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B107"
+dzien = 2027-01-02
+skrot = "0e65bc7729ac34e357664bda28119df29419c6b325207f95da9f9e6610932711"
+podstawy = ["DU/1991/350 art. 22 ust. 5c zd. 2"]
+rachunek = "Okres 2026-07-01..2028-06-30 (731 dni): 2026: 184/731 dni = 1840.00; 2027: 365/731 dni = 3650.00; 2028: 182/731 dni = 1820.00; pytany rok 2026: 1840.00."
+
+[sprawdzenie.wynik]
+"koszt_roku" = "1840.00"
+
+[sprawdzenie.ustalenia]
+"jest_kosztem" = true
+"data_poniesienia" = 2026-12-10
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 22 ust. 5c. Tylko drugi rachunek podaje: DU/1991/350 art. 22 ust. 5c zd. 2."

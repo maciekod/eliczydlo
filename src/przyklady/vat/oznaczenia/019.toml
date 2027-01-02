@@ -1,0 +1,99 @@
+opis = "O-19: podatnik zwolniony z VAT w lutym 2026: odmowa, ewidencja oznaczeń tylko dla czynnego."
+na_dzien = 2026-02-28
+brak = ["grupa_gtu"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "ZWOLNIONY"
+
+[dane]
+strona = "SPRZEDAZ"
+dowod = "FAKTURA"
+nr_ksef = "KSEF-2026-0019"
+poza_ksef = false
+offline = false
+offline_inny = false
+faktura_z_kasy = false
+powiazanie = false
+tylko_skarb_panstwa = false
+metoda_kasowa_sprzedawcy = false
+
+[[pominiete]]
+pole = "strona"
+powod = "nie wchodzi do rachunku przy tym rodzaju dowodu"
+podstawy = []
+
+[[pominiete]]
+pole = "dowod"
+powod = "nie wchodzi do rachunku przy tym rodzaju dowodu"
+podstawy = []
+
+[[pominiete]]
+pole = "nr_ksef"
+powod = "nie wchodzi do rachunku przy tym rodzaju dowodu"
+podstawy = []
+
+[[pominiete]]
+pole = "poza_ksef"
+powod = "nie wchodzi do rachunku przy tym rodzaju dowodu"
+podstawy = []
+
+[[pominiete]]
+pole = "offline"
+powod = "nie wchodzi do rachunku przy tym rodzaju dowodu"
+podstawy = []
+
+[[pominiete]]
+pole = "offline_inny"
+powod = "nie wchodzi do rachunku przy tym rodzaju dowodu"
+podstawy = []
+
+[[pominiete]]
+pole = "faktura_z_kasy"
+powod = "nie wchodzi do rachunku przy tym rodzaju dowodu"
+podstawy = []
+
+[[pominiete]]
+pole = "powiazanie"
+powod = "nie wchodzi do rachunku przy tym rodzaju dowodu"
+podstawy = []
+
+[[pominiete]]
+pole = "tylko_skarb_panstwa"
+powod = "nie wchodzi do rachunku przy tym rodzaju dowodu"
+podstawy = []
+
+[[pominiete]]
+pole = "metoda_kasowa_sprzedawcy"
+powod = "nie wchodzi do rachunku przy tym rodzaju dowodu"
+podstawy = []
+
+[[podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 109 ust. 3"
+cytat = "Podatnicy, z wyjątkiem podatników wykonujących wyłącznie czynności zwolnione od podatku"
+
+[odmowa]
+kod = "vat.tylko_czynny"
+z = []
+podstawy = [1]
+
+[autor]
+sesja = "317-E29-VatA"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B123"
+dzien = 2027-01-02
+skrot = "ae13522a669107c341e478b395a520695e03014465d1f38c420a78da72d4d832"
+podstawy = ["DU/2004/535 art. 109 ust. 3", "DU/2004/535 art. 113 ust. 1"]
+rachunek = "vat = ZWOLNIONY → sprzedaż zwolniona z art. 113 ust. 1 poza obowiązkiem ewidencji z art. 109 ust. 3 → odmowa vat.tylko_czynny"
+
+[sprawdzenie.odmowa]
+kod = "vat.tylko_czynny"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2004/535 art. 113 ust. 1."

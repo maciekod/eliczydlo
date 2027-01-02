@@ -34,6 +34,8 @@ def _termin(dane: DaneTerminu, cechy: Cechy = SPOLKA_ESTONSKA) -> date:
 
 
 # Identyfikator to numer przykładu, a oczekiwany dzień jest wpisany na stałe, żeby test nie liczył sam siebie.
+# Granica art. 28t ust. 3 dla rozdysponowania z 31.12.2027 (termin 31.03.2028): 012 dzień przed terminem skraca termin,
+# 013 w dniu terminu go nie skraca, 014 dzień po terminie też nie.
 @pytest.mark.parametrize(
     ("dane", "oczekiwany"),
     [
@@ -71,6 +73,9 @@ def _termin(dane: DaneTerminu, cechy: Cechy = SPOLKA_ESTONSKA) -> date:
             DaneTerminu(RodzajTerminu.INFORMACJA_O_WSPOLNIKU, date(2027, 1, 31), None), date(2027, 3, 2), id="017"
         ),
         pytest.param(DaneTerminu(RodzajTerminu.MIESIECZNY, date(2026, 3, 18), None), date(2026, 4, 20), id="018"),
+        pytest.param(
+            DaneTerminu(RodzajTerminu.ZMIANA_OSWIADCZENIA, date(2027, 5, 15), None), date(2027, 5, 31), id="020"
+        ),
     ],
 )
 def test_termin_z_przykladu(dane: DaneTerminu, oczekiwany: date) -> None:
@@ -102,9 +107,11 @@ def test_wynagrodzenie_sektora_w_trzecim_kwartale_2026_i_2027() -> None:
     assert przepisy.wartosc(klucz, date(2027, 6, 1)).wartosc == Decimal("9386.28")
 
 
-def test_sprawozdanie_przejsciowe_na_31_stycznia_2027_bez_przesuniecia() -> None:
+def test_sprawozdanie_przejsciowe_z_niedzieli_przechodzi_na_nastepny_dzien_roboczy() -> None:
+    # 31.01.2027 to niedziela, więc termin upływa 1.02.2027. Dzień ustawowy zostaje widoczny obok.
     termin = wczytaj_przepisy().termin("cit.estonski_sprawozdanie_przejsciowe", date(2026, 12, 31))
-    assert termin.dzien == date(2027, 1, 31)
+    assert termin.dzien_ustawowy == date(2027, 1, 31)
+    assert termin.dzien == date(2027, 2, 1)
 
 
 def test_dzien_kursu_przy_wkladzie_to_pierwszy_dzien_roboczy_poprzedniego_miesiaca() -> None:

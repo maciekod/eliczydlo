@@ -107,11 +107,11 @@ def test_wydatek_bez_zwiazku_nie_jest_kosztem(przepisy: Przepisy) -> None:
     assert wynik.kwota("koszt_roku").wartosc == 0
 
 
-# Punkt 4a.2: koszt zaniechanej inwestycji przed zbyciem nie jest jeszcze kosztem.
-def test_zaniechana_inwestycja_przed_zbyciem_nie_jest_kosztem(przepisy: Przepisy) -> None:
+# Punkt 4a.2 i art. 22 ust. 5e: koszt zaniechanej inwestycji przed zbyciem jest kosztem, ale jeszcze nie w roku.
+def test_zaniechana_inwestycja_przed_zbyciem_jest_kosztem_bez_roku(przepisy: Przepisy) -> None:
     dane = _dane(RodzajKosztu.ZANIECHANA_INWESTYCJA, zbycie=None)
     wynik = _licz(przepisy, dane, DZIEN)
-    assert wynik.ustalenie("jest_kosztem").wartosc is False
+    assert wynik.ustalenie("jest_kosztem").wartosc is True
     assert wynik.kwota("koszt_roku").wartosc == 0
 
 
@@ -223,6 +223,10 @@ def test_czesci_kosztu_zaniechanej_data_zbycia(k: Kontekst) -> None:
     assert czesci == (CzescKosztu(czesc=1, data=date(2028, 3, 15), kwota=Decimal("1000")),)
 
 
+def test_czesci_kosztu_zaniechanej_bez_zbycia_puste(k: Kontekst) -> None:
+    assert usluga_koszt.czesci_kosztu(k, _dane(RodzajKosztu.ZANIECHANA_INWESTYCJA), DZIEN) == ()
+
+
 # Punkt 9: koszt bezpośredni memoriałowo bez roku przychodu to odmowa z polem rok_przychodu.
 def test_bezposredni_memorialowy_bez_roku_przychodu_odmawia(przepisy: Przepisy) -> None:
     with pytest.raises(Odmowa) as blad:
@@ -274,6 +278,18 @@ def test_zapis_zastepuje_odpowiedz_za_rok(k: Kontekst) -> None:
 def test_odpowiedz_z_poprzedniego_roku_obowiazuje_w_nastepnym(k: Kontekst) -> None:
     usluga_koszt.zapisz_rozliczenie_kosztow(k, ZapiszRozliczenieKosztow(rok=2026, memorialowe=False))
     assert usluga_koszt.rozliczenie_memorialowe(k, 2027) is False
+
+
+# Przypadek z uwagi: koszt 3650 z 1.07.2026, okres do 30.06.2027. Odpowiedź za rok poniesienia (uproszczone) obowiązuje
+# dla całego kosztu, więc odpowiedź za 2027 (memorialowe) nie tworzy drugiej części ani nie zmienia pierwszej.
+# Podstawa: art. 22 ust. 4 PIT, koszt potrąca się tylko w roku poniesienia. Ust. 5c dzieli go proporcjonalnie do długości okresu
+# tylko przy rozliczeniu memoriałowym, gdy nie da się ustalić, która część dotyczy którego roku.
+def test_koszt_okresu_uzywa_odpowiedzi_z_roku_poniesienia(k: Kontekst) -> None:
+    usluga_koszt.zapisz_rozliczenie_kosztow(k, ZapiszRozliczenieKosztow(rok=2026, memorialowe=False))
+    usluga_koszt.zapisz_rozliczenie_kosztow(k, ZapiszRozliczenieKosztow(rok=2027, memorialowe=True))
+    dane = _dane(RodzajKosztu.POSREDNI, kwota="3650", okres=OKRES_2026_2027, memorialowe=None)
+    czesci = usluga_koszt.czesci_kosztu(k, dane, date(2026, 7, 1))
+    assert czesci == (CzescKosztu(czesc=1, data=date(2026, 7, 1), kwota=Decimal("3650")),)
 
 
 # Dostępność operacji: w KPiR liczy się, w księgach rachunkowych nie dotyczy.

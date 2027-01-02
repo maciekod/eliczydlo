@@ -18,6 +18,7 @@ from eliczydlo.moduly.bank import reguly as bank_reguly
 from eliczydlo.moduly.bank import usluga as bank_usluga
 from eliczydlo.moduly.cit import operacje as cit_operacje
 from eliczydlo.moduly.cit import reguly as cit_reguly
+from eliczydlo.moduly.cit import reguly_estonski_dochod as cit_reguly_estonski_dochod
 from eliczydlo.moduly.cit import usluga as cit_usluga
 from eliczydlo.moduly.doradca import operacje as doradca_operacje
 from eliczydlo.moduly.doradca import reguly as doradca_reguly
@@ -83,6 +84,7 @@ from eliczydlo.moduly.rdzen import usluga_uchwaly as rdzen_usluga_uchwaly
 from eliczydlo.moduly.vat import operacje as vat_operacje
 from eliczydlo.moduly.vat import reguly as vat_reguly
 from eliczydlo.moduly.vat import reguly_odliczenie as vat_reguly_odliczenie
+from eliczydlo.moduly.vat import usluga as vat_usluga
 from eliczydlo.moduly.vat import usluga_proporcja as vat_usluga_proporcja
 from eliczydlo.moduly.vat import usluga_rejestracja as vat_usluga_rejestracja
 from eliczydlo.moduly.vat import usluga_stan_ue as vat_usluga_stan_ue
@@ -149,6 +151,7 @@ KODY_MODULOW: tuple[tuple[str, ...], ...] = (
     vat_usluga_procedury.KODY_ODMOW,
     vat_usluga_oss_kwoty.KODY_ODMOW,
     vat_usluga_proporcja.KODY_ODMOW,
+    vat_usluga.KODY_ODMOW,
     ksiegi_reguly.KODY_ODMOW,
     ksiegi_usluga.KODY_ODMOW,
     ordynacja_reguly.KODY_ODMOW,
@@ -175,6 +178,7 @@ KODY_MODULOW: tuple[tuple[str, ...], ...] = (
     rdzen_usluga_deklaracje_odczyt.KODY_ODMOW,
     rdzen_reguly.KODY_ODMOW,
     cit_reguly.KODY_ODMOW,
+    cit_reguly_estonski_dochod.KODY_ODMOW,
     cit_usluga.KODY_ODMOW,
     bank_reguly.KODY_ODMOW,
     bank_usluga.KODY_ODMOW,

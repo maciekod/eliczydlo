@@ -1,0 +1,119 @@
+opis = "O-08: raport kasy z powiązaniem i grupą GTU_02 w lutym 2026: znacznik DI, typ RO, bez GTU i TP."
+na_dzien = 2026-02-28
+brak = ["nr_ksef"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+strona = "SPRZEDAZ"
+dowod = "ZBIORCZY_KASA"
+poza_ksef = false
+offline = false
+offline_inny = false
+faktura_z_kasy = false
+grupa_gtu = "GTU_02"
+powiazanie = true
+tylko_skarb_panstwa = false
+metoda_kasowa_sprzedawcy = false
+
+[[podstawa]]
+eli = "DU/2019/1988"
+jednostka = "§ 10 ust. 3a"
+cytat = "Oznaczeń, o których mowa w ust. 3, nie stosuje się do czynności wykazanych w ewidencji na podstawie dowodów sprzedaży"
+
+[[podstawa]]
+eli = "DU/2019/1988"
+jednostka = "§ 10 ust. 4a"
+cytat = "Oznaczeń, o których mowa w ust. 4, nie stosuje się do czynności wykazanych w ewidencji na podstawie dowodu sprzedaży"
+
+[[podstawa]]
+eli = "DU/2019/1988"
+jednostka = "§ 10 ust. 5"
+cytat = "Ewidencja zawiera następujące oznaczenia dowodów sprzedaży"
+
+[[podstawa]]
+eli = "DU/2019/1988"
+jednostka = "§ 11 ust. 2 pkt 1"
+cytat = "podatku naliczonego z tytułu importu towarów, w tym importu towarów rozliczanego zgodnie z art. 33a ustawy - oznaczenie „IMP”"
+
+[[podstawa]]
+eli = "DU/2019/1988"
+jednostka = "§ 11 ust. 8"
+cytat = "Ewidencja, o której mowa w ust. 1, zawiera następujące oznaczenia dowodów nabycia"
+
+[[rachunek]]
+krok = "znacznik"
+dzialanie = "ustal"
+z = ["dane.strona", "dane.dowod"]
+wynik = "DI"
+podstawy = [3]
+
+[[rachunek]]
+krok = "typ"
+dzialanie = "ustal"
+z = ["dane.strona", "dane.dowod"]
+wynik = "RO"
+podstawy = [3]
+
+[[rachunek]]
+krok = "imp"
+dzialanie = "ustal"
+z = ["dane.strona", "dane.dowod"]
+wynik = false
+podstawy = [4]
+
+[[rachunek]]
+krok = "mk"
+dzialanie = "ustal"
+z = ["dane.strona", "dane.metoda_kasowa_sprzedawcy"]
+wynik = false
+podstawy = [5]
+
+[[pominiete]]
+pole = "grupa_gtu"
+powod = "§ 10 ust. 3a: oznaczenia GTU nie stosuje się do raportu kasy"
+podstawy = [1]
+
+[[pominiete]]
+pole = "powiazanie"
+powod = "§ 10 ust. 4a: raport kasy nie wchodzi do powiązań"
+podstawy = [2]
+
+[[pominiete]]
+pole = "poza_ksef"
+powod = "nie wchodzi do rachunku przy tym rodzaju dowodu"
+podstawy = []
+
+[[pominiete]]
+pole = "offline"
+powod = "nie wchodzi do rachunku przy tym rodzaju dowodu"
+podstawy = []
+
+[[pominiete]]
+pole = "offline_inny"
+powod = "nie wchodzi do rachunku przy tym rodzaju dowodu"
+podstawy = []
+
+[[pominiete]]
+pole = "faktura_z_kasy"
+powod = "nie wchodzi do rachunku przy tym rodzaju dowodu"
+podstawy = []
+
+[[pominiete]]
+pole = "tylko_skarb_panstwa"
+powod = "nie wchodzi do rachunku przy tym rodzaju dowodu"
+podstawy = []
+
+[ustalenia]
+znacznik = "DI"
+typ = "RO"
+imp = false
+mk = false
+
+[autor]
+sesja = "317-E29-VatA"
+dzien = 2027-01-02

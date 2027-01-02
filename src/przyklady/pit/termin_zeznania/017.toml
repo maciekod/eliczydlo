@@ -1,0 +1,52 @@
+opis = "JDG na ryczałcie za 2026: podatek od dochodu się tu nie liczy, termin zeznania program odmawia."
+na_dzien = 2026-12-31
+brak = ["wyjazd"]
+
+[cechy]
+forma = "JDG"
+ksiega = "EWIDENCJA_RYCZALTU"
+opodatkowanie = "RYCZALT"
+vat = "CZYNNY"
+
+[dane]
+rok = "2026"
+zlozono = 2027-04-20
+rezydencja = "POLSKA"
+
+[[pominiete]]
+pole = "rok"
+powod = "odmowa zapada przed rachunkiem, pole nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "zlozono"
+powod = "odmowa zapada przed rachunkiem, pole nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "rezydencja"
+powod = "odmowa zapada przed rachunkiem, pole nie wchodzi do rachunku"
+podstawy = []
+
+[odmowa]
+kod = "pit.przy_ryczalcie"
+z = []
+podstawy = []
+
+[autor]
+sesja = "628-G14-PitReszta"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B111"
+dzien = 2027-01-02
+skrot = "f615a97bd70f3904c3c02454cdd1b38fb912c14a78262a0c8a3445b9907f85d7"
+podstawy = ["DU/1991/350 art. 30c"]
+rachunek = "Ryczalt od przychodow ewidencjonowanych: termin nie wynika z zestawu ustaw (art. 30c dotyczy 19 %)."
+
+[sprawdzenie.odmowa]
+kod = "pit.przy_ryczalcie"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 30c."

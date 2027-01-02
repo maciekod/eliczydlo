@@ -1,0 +1,46 @@
+opis = "F3 JDG, ewidencja, ryczałt"
+na_dzien = 2026-06-15
+brak = []
+
+[cechy]
+forma = "JDG"
+ksiega = "EWIDENCJA_RYCZALTU"
+opodatkowanie = "RYCZALT"
+vat = "CZYNNY"
+
+[dane]
+od_dochodu = "200.00"
+od_podatku = "40.00"
+
+[[pominiete]]
+pole = "od_dochodu"
+powod = "odmowa zapada przed rachunkiem, więc pole nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "od_podatku"
+powod = "odmowa zapada przed rachunkiem, więc pole nie wchodzi do rachunku"
+podstawy = []
+
+[odmowa]
+kod = "pit.przy_ryczalcie"
+z = []
+podstawy = []
+
+[autor]
+sesja = "333-E42-PitKwoty"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B30"
+dzien = 2027-01-02
+skrot = "43fa8eb18b539925e977ffb158bb67f0e2cae3cfe4691c8961aeee5fd2b0c222"
+podstawy = ["DU/1991/350 art. 45 ust. 3a"]
+rachunek = "ryczałt ewidencjonowany: poza PIT, brak odliczeń od podatku PIT do dolicznia."
+
+[sprawdzenie.odmowa]
+kod = "pit.przy_ryczalcie"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 45 ust. 3a."

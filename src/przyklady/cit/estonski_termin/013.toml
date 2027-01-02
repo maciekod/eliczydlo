@@ -1,4 +1,4 @@
-opis = "Rozdysponowanie z 31.12.2027 i zdarzenie przyspieszające 31.03.2028 w dniu terminu: zdarzenie nie jest przed terminem, termin zostaje 31.03.2028."
+opis = "Rozdysponowanie z 31.12.2027 i zdarzenie przyspieszające 31.03.2028, czyli w dniu terminu 31.03.2028: zdarzenie nie jest przed terminem, więc termin zostaje 31.03.2028 (odczyt zgodny z brzmieniem, patrz wątpliwość w opis.toml)."
 na_dzien = 2027-12-31
 
 [cechy]
@@ -22,13 +22,13 @@ tekst = "DU-1992-86.tj-2026-554.txt:3932"
 eli = "DU/1997/926"
 jednostka = "art. 12 § 5"
 cytat = "za ostatni dzień terminu uważa się następny dzień po dniu lub dniach wolnych od pracy"
-tekst = "DU-1997-926.tj-2026-622.txt:154"
+tekst = "DU-1997-926.tj-2026-622.txt:150"
 
 [[podstawa]]
 eli = "DU/1992/86"
 jednostka = "art. 28t ust. 3"
-cytat = "termin zapłaty tego ryczałtu upływa z dniem poprzedzającym dzień zaistnienia jednego z tych zdarzeń"
-tekst = "DU-1992-86.tj-2026-554.txt:3937"
+cytat = "Jeżeli przed terminem zapłaty ryczałtu, o którym mowa w ust. 1 pkt 2"
+tekst = "DU-1992-86.tj-2026-554.txt:3933"
 
 [[fakt]]
 id = "miesiecy"
@@ -68,7 +68,7 @@ podstawy = [2]
 [[rachunek]]
 krok = "przed_terminem"
 dzialanie = "porownaj_dni:MNIEJSZE"
-z = ["dane.zdarzenie_przyspieszajace", "krok.termin_ustawowy"]
+z = ["dane.zdarzenie_przyspieszajace", "krok.termin_nastepny"]
 wynik = false
 podstawy = [3]
 
@@ -83,5 +83,19 @@ podstawy = [1, 2]
 termin = 2028-03-31
 
 [autor]
-sesja = "300-E20-CitEst1"
+sesja = "560-R1-Cit"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B102"
+dzien = 2027-01-02
+skrot = "f8cfb6a44e13b5250ee54f82651dc1c38234e31bc396c83c07fd7cf61e02dc73"
+podstawy = ["DU/1992/86 art. 28t ust. 1 pkt 2", "DU/1992/86 art. 28t ust. 3", "DU/1997/926 art. 12 § 3", "DU/1997/926 art. 12 § 5"]
+rachunek = "Zdarzenie 31.03.2028 wypada w dniu terminu, a nie przed nim: termin zostaje 31.03.2028 (art. 28t ust. 3)."
+
+[sprawdzenie.ustalenia]
+"termin" = 2028-03-31
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1997/926 art. 12 § 3."

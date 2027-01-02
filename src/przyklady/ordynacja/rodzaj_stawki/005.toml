@@ -1,6 +1,6 @@
 opis = "VAT bez korekty (ujawnienie BEZ_KOREKTY) z zapłatą 10.03.2026: brak korekty, więc stawka podstawowa."
 na_dzien = 2026-03-10
-brak = ["termin_deklaracji", "korekta", "zanizenie", "nalezna"]
+brak = ["termin_deklaracji", "korekta", "zanizenie", "nalezna", "podzielona_platnosc"]
 
 [cechy]
 forma = "JDG"
@@ -10,6 +10,7 @@ vat = "CZYNNY"
 
 [dane]
 podatek_vat = true
+podatek_akcyzowy = false
 ujawnienie = "BEZ_KOREKTY"
 zaplata = 2026-03-10
 dzien_po_terminie = 2026-03-11
@@ -37,9 +38,24 @@ pole = "dzien_po_terminie"
 powod = "bez korekty płaca minimalna nie jest czytana"
 podstawy = []
 
+[[pominiete]]
+pole = "podatek_akcyzowy"
+powod = "zaleglosc dotyczy VAT, wiec regula nie czyta pola akcyzy"
+podstawy = []
+
 [autor]
 sesja = "266-E14-Ord-Ulgi"
 dzien = 2027-01-02
 
 [ustalenia]
 rodzaj = "PODSTAWOWA"
+
+[sprawdzenie]
+sesja = "B159"
+dzien = 2027-01-02
+skrot = "1ed44c7e085f4c4f4b733574ce88a7d5b0515d2772a2ffcfb1cf88ed39a87a6f"
+podstawy = ["DU/1997/926 art. 56 § 1"]
+rachunek = "ujawnienie = BEZ_KOREKTY: brak korekty i brak ujawnienia przez organ -> art. 56a i 56b nie mają zastosowania -> stawka podstawowa."
+
+[sprawdzenie.ustalenia]
+"rodzaj" = "PODSTAWOWA"

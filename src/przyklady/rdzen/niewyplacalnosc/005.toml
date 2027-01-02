@@ -1,4 +1,4 @@
-opis = "Spółka z o.o., utrata zdolności 10.12.2026, badanie 2.01.2027: wcześniejsza podstawa 10.12.2026, wniosek do 9.01.2027."
+opis = "Spółka z o.o., utrata zdolności 10.12.2026, badanie 2.01.2027: wcześniejsza podstawa 10.12.2026, 30 dni wypada 9.01.2027 w sobotę, więc wniosek do 11.01.2027."
 na_dzien = 2027-01-02
 brak = ["najstarszy_termin"]
 
@@ -18,7 +18,6 @@ przewaga_od = 2025-01-01
 id = "majatek"
 klucz = "rdzen.niewyplacalnosc_majatek"
 wartosc = "24"
-czesc = "liczba"
 podstawy = [3]
 
 [[fakt]]
@@ -53,6 +52,11 @@ eli = "DU/2003/535"
 jednostka = "art. 21 ust. 2"
 cytat = "obowiązek, o którym mowa w ust. 1, spoczywa na każdym, kto na podstawie ustawy, umowy spółki lub statutu ma prawo do prowadzenia spraw dłużnika i do jego reprezentowania, samodzielnie lub łącznie z innymi osobami."
 
+[[podstawa]]
+eli = "DU/1964/93"
+jednostka = "art. 115"
+cytat = "Jeżeli koniec terminu do wykonania czynności przypada na dzień uznany ustawowo za wolny od pracy lub na sobotę, termin upływa następnego dnia, który nie jest dniem wolnym od pracy ani sobotą."
+
 [[rachunek]]
 krok = "przewaga_koniec"
 dzialanie = "przesun:MIESIACE"
@@ -82,11 +86,18 @@ wynik = 2026-12-10
 podstawy = [1]
 
 [[rachunek]]
-krok = "rdzen.termin_wniosku_o_upadlosc"
+krok = "rdzen.termin_wniosku_o_upadlosc.ustawowy"
 dzialanie = "przesun:DNI"
 z = ["krok.podstawa_od", "fakt.termin"]
 wynik = 2027-01-09
 podstawy = [4]
+
+[[rachunek]]
+krok = "rdzen.termin_wniosku_o_upadlosc"
+dzialanie = "nastepny_roboczy"
+z = ["krok.rdzen.termin_wniosku_o_upadlosc.ustawowy"]
+wynik = 2027-01-11
+podstawy = [6]
 
 [[rachunek]]
 krok = "niewyplacalny"
@@ -99,16 +110,36 @@ podstawy = [1, 3]
 krok = "obowiazani_czlonkowie_zarzadu"
 dzialanie = "ustal"
 z = ["krok.niewyplacalny"]
-wynik = true
+wynik = "każdy członek zarządu, samodzielnie lub łącznie"
 podstawy = [5]
 
 [ustalenia]
 niewyplacalny = true
 przewaga_koniec = 2027-01-01
 podstawa_od = 2026-12-10
-"rdzen.termin_wniosku_o_upadlosc" = 2027-01-09
-obowiazani_czlonkowie_zarzadu = true
+"rdzen.termin_wniosku_o_upadlosc" = 2027-01-11
+"rdzen.termin_wniosku_o_upadlosc.ustawowy" = 2027-01-09
+obowiazani_czlonkowie_zarzadu = "każdy członek zarządu, samodzielnie lub łącznie"
 
 [autor]
 sesja = "307-E27-RdzenA"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B111"
+dzien = 2027-01-02
+skrot = "dd9cd00e2432890ef804dda42ae219f7d67b7351db74deec6672fc625d23a724"
+podstawy = ["DU/2003/535 art. 11 ust. 1", "DU/2003/535 art. 11 ust. 2", "DU/2003/535 art. 21 ust. 1", "DU/2003/535 art. 21 ust. 2", "DU/1964/93 art. 111 par. 2", "DU/1964/93 art. 115"]
+rachunek = "dlugi 100001 i majatek 100000 (art. 11 ust. 2); utrata zdolnosci 2026-12-10 (art. 11 ust. 1) wczesniej niz przewaga; termin 2027-01-09 (sb) -> 2027-01-11 (pn)"
+
+[sprawdzenie.ustalenia]
+"niewyplacalny" = true
+"przewaga_koniec" = 2027-01-01
+"podstawa_od" = 2026-12-10
+"rdzen.termin_wniosku_o_upadlosc" = 2027-01-11
+"rdzen.termin_wniosku_o_upadlosc.ustawowy" = 2027-01-09
+"obowiazani_czlonkowie_zarzadu" = "każdy członek zarządu, samodzielnie lub łącznie"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2003/535 art. 11 ust. 1a. Tylko drugi rachunek podaje: DU/1964/93 art. 111 par. 2."

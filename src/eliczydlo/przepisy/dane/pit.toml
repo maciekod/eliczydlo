@@ -1,4 +1,4 @@
-# Stawka 19 % obowiązuje od 1.01.2004 z ustawy z 2003 r. (art. 24 i 25 tej ustawy), a nie od stanu późniejszego tekstu.
+# Stawka 19 % obowiązuje od 1.01.2004 z ustawy z 2003 r. (art. 24 tej ustawy, dzień stosowania od dochodów z 2004 r.), a nie od stanu późniejszego tekstu. Art. 25 to wejście w życie, nie podstawa stawki.
 [[fakt]]
 klucz = "pit.liniowy_stawka"
 nazwa = "Stawka podatku liniowego od dochodu z działalności"
@@ -11,7 +11,7 @@ od = 2004-01-01
 od_rodzaj = "przepis"
 od_podstawa = { eli = "DU/2003/1956", jednostka = "art. 24" }
 wartosc = "0.19"
-podstawy = [{ eli = "DU/1991/350", jednostka = "art. 30c ust. 1" }, { eli = "DU/2003/1956", jednostka = "art. 25" }]
+podstawy = [{ eli = "DU/1991/350", jednostka = "art. 30c ust. 1" }, { eli = "DU/2003/1956", jednostka = "art. 24" }]
 zbior = ["R1-002"]
 
 # Drugi przedział nie ma kwoty zmniejszającej, więc w wierszu 2 wpisano 0, żeby kolumna była w każdym wierszu.
@@ -1050,6 +1050,22 @@ wartosc = "10000"
 podstawy = [{ eli = "DU/1991/350", jednostka = "art. 22k ust. 9" }]
 
 [[fakt]]
+klucz = "pit.amort_niskocenny_prog_zl"
+nazwa = "Próg wartości początkowej składnika niskocennego, do którego nie dokonuje się odpisów"
+jednostka = "ZL"
+czytaj_na = "dzien_zdarzenia"
+odnawiane = "nie"
+gdzie_szukac = "art. 22d ust. 1 ustawy o PIT: składnik o wartości początkowej nieprzekraczającej progu, bez odpisów amortyzacyjnych"
+
+# Najwcześniejszy tekst w `akty`: DU/2024/226 (stan 2024-02-06). Starszych wersji nie ma, więc wcześniejsze daty odmawiają.
+[[fakt.wersja]]
+od = 2024-02-06
+od_rodzaj = "znany_od"
+odczytano_z = "DU/2024/226"
+wartosc = "10000"
+podstawy = [{ eli = "DU/1991/350", jednostka = "art. 22d ust. 1" }]
+
+[[fakt]]
 klucz = "pit.amort_zmiana_stawki_od_roku"
 nazwa = "Rok, od którego zmienia się stawki amortyzacyjne"
 jednostka = "SZTUKI"
@@ -2044,10 +2060,10 @@ koniec = "nastepna_wartosc"
 
 [[fakt.wersja]]
 od = 2026-01-01
-od_rodzaj = "znany_od"
-odczytano_z = "DU/2026/592"
+od_rodzaj = "przepis"
+od_podstawa = { eli = "DU/2025/1858", jednostka = "art. 2" }
 wartosc = "2000000"
-podstawy = [{ eli = "DU/1991/350", jednostka = "art. 14c ust. 1 pkt 1" }]
+podstawy = [{ eli = "DU/1991/350", jednostka = "art. 14c ust. 1 pkt 1" }, { eli = "DU/2025/1858", jednostka = "art. 1" }]
 
 # Fragment dla src/eliczydlo/przepisy/dane/pit.toml, krok N01-3-3.
 # Wstawić po bloku [[fakt]] pit.kasowa_limit_przychodu, przed [[termin]] pit.kasowa_wybor.
@@ -2114,15 +2130,15 @@ podstawy = [{ eli = "DU/1991/350", jednostka = "art. 14c ust. 1 pkt 3" }, { eli 
 [[termin]]
 klucz = "pit.kasowa_wybor_grudzien"
 nazwa = "Oświadczenie o wyborze metody kasowej przy rozpoczęciu działalności w grudniu"
-gdzie_szukac = "art. 14c ust. 1 pkt 3 ustawy o PIT (DU/1991/350): w grudniu do końca roku podatkowego"
+gdzie_szukac = "art. 14c ust. 1 pkt 3 ustawy o PIT (DU/1991/350): w grudniu do końca roku podatkowego, oraz art. 12 § 5 Ordynacji podatkowej (DU/1997/926)"
 
 [[termin.wersja]]
 od = 2025-01-01
 od_rodzaj = "znany_od"
 odczytano_z = "DU/2025/163"
 wzor = { typ = "data_roku", lat_po = 0, miesiac = 12, dzien = 31 }
-przesuniecie = "BRAK"
-podstawy = [{ eli = "DU/1991/350", jednostka = "art. 14c ust. 1 pkt 3" }]
+przesuniecie = "NASTEPNY_ROBOCZY"
+podstawy = [{ eli = "DU/1991/350", jednostka = "art. 14c ust. 1 pkt 3" }, { eli = "DU/1997/926", jednostka = "art. 12 § 5" }]
 
 [[termin]]
 klucz = "pit.kasowa_rezygnacja"
@@ -2331,17 +2347,17 @@ wiersze = [
   { kod = "143", nazwa = "Wyposażenie cyrkowe", stawka = "0.25", symbol = "804" },
 ]
 
-# Od 2027 decyzja wydana po 31.12.2026 zwalnia dochód od miesiąca startu pomocy, a nie od dnia wydania.
+# Decyzja wszczęta od 1.01.2027 zwalnia dochód od miesiąca startu pomocy, a nie od dnia wydania. Wcześniej wszczęta zostaje przy dawnym brzmieniu: od wydania (art. 26 ust. 3 DU/2026/1542).
 [[okres]]
 klucz = "pit.psi_nowe_zasady"
-nazwa = "Zwolnienie z decyzji o wsparciu liczy się od miesiąca startu pomocy"
-gdzie_szukac = "art. 21 ust. 5aa ustawy o PIT w brzmieniu z DU/2026/1542 art. 4 pkt 5 lit. c; art. 26 ust. 1 DU/2026/1542"
+nazwa = "Zwolnienie z decyzji PSI wszczętej od 2027 r. liczy się od miesiąca startu pomocy"
+gdzie_szukac = "art. 21 ust. 5aa ustawy o PIT w brzmieniu z DU/2026/1542 art. 4 pkt 1 lit. c; art. 26 ust. 1 i 3 DU/2026/1542"
 
 [[okres.wersja]]
 od = 2027-01-01
 od_rodzaj = "wprowadzony"
 od_podstawa = { eli = "DU/2026/1542", jednostka = "art. 26 ust. 1" }
-podstawy = [{ eli = "DU/1991/350", jednostka = "art. 21 ust. 5aa" }, { eli = "DU/2026/1542", jednostka = "art. 26 ust. 1" }]
+podstawy = [{ eli = "DU/1991/350", jednostka = "art. 21 ust. 5aa" }, { eli = "DU/2026/1542", jednostka = "art. 26 ust. 1" }, { eli = "DU/2026/1542", jednostka = "art. 26 ust. 3" }]
 
 # Zwolnienie SSE w PIT uchylono od 1.01.2027. Przepisu przejściowego dla pkt 63a nie ma.
 [[okres]]
