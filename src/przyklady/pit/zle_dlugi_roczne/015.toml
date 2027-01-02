@@ -62,11 +62,11 @@ sesja = "263-E11-Pit-ZleDlugi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B13"
+sesja = "B211"
 dzien = 2027-01-02
-skrot = "e08df92ceaf2497e0c74627e7bf8f0e6c53b5951ee454889a7c1e6f60f316dc0"
+skrot = "6a8b98d8b3c7ab157b82ad3d23ef6f22c44192df71206ee054ef4e3cf3b24580"
 podstawy = ["DU/1991/350 art. 26i ust. 1 pkt 1"]
-rachunek = "odmowa: ujemna kwota w wydruku"
+rachunek = "odmowa: wierzytelnosci = -1.00 (kwota ujemna)"
 
 [sprawdzenie.odmowa]
 kod = "pit.kwota_ujemna"

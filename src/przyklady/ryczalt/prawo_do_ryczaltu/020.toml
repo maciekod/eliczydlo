@@ -68,11 +68,11 @@ sesja = "574-G7-RyczPlace"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B166"
+sesja = "B215"
 dzien = 2027-01-02
-skrot = "4cd3175651eef38e1442a23e9b239c18c98e3228a7b7becb6a3706364954db8d"
+skrot = "f0c4a886955a7ebbf49b993f7be999abe3f9ccb0a4d7bec76e1b513623fc3fad"
 podstawy = ["DU/1998/930 art. 6 ust. 1"]
-rachunek = "SPOLKA_CYWILNA z opodatkowaniem U_WSPOLNIKOW: podatnikiem jest wspólnik, program wymaga jego wskazania."
+rachunek = "cechy: spolka cywilna z opodatkowaniem U_WSPOLNIKOW; podatnikiem jest wspolnik"
 
 [sprawdzenie.odmowa]
 kod = "ryczalt.u_wspolnika"

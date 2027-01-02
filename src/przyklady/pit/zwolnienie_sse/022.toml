@@ -48,11 +48,11 @@ sesja = "332-E41-PitZwolnienia"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B82"
+sesja = "B212"
 dzien = 2027-01-02
-skrot = "4d67cc38809685c8f9a72eda6be8d596d86521c81795c75d2e97d2ff77f14d43"
-podstawy = ["DU/1991/350 art. 21 ust. 1 pkt 63a"]
-rachunek = "miesiac 2026-12 w okresie zezwolenia bez kwot; kwoty nie liczone."
+skrot = "9d4f572c8851bcd9f04f5987b120c3742acc33196799a6d990c977832448de73"
+podstawy = ["DU/1991/350 art. 21 ust. 1 pkt 63b"]
+rachunek = "Odmowa bez wyniku: pit.zwolnienie_brak_kwot."
 
 [sprawdzenie.odmowa]
 kod = "pit.zwolnienie_brak_kwot"
@@ -60,4 +60,4 @@ pole = "miesiace.0.kwoty"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 21 ust. 5a."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 21 ust. 1 pkt 63a; DU/1991/350 art. 21 ust. 5a. Tylko drugi rachunek podaje: DU/1991/350 art. 21 ust. 1 pkt 63b."

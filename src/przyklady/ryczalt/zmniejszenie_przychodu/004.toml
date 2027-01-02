@@ -80,3 +80,15 @@ cytat = "Jeżeli korekta przychodu nie jest spowodowana błędem rachunkowym lub
 eli = "DU/1998/930"
 jednostka = "art. 6 ust. 1e"
 cytat = "Jeżeli w okresie rozliczeniowym, w którym podatnik ma obowiązek dokonać zmniejszenia przychodów na podstawie art. 14 ust. 1m ustawy o podatku dochodowym, podatnik nie osiągnął przychodów lub osiągnięte przychody są niższe od kwoty zmniejszenia, podatnik dokonuje zmniejszenia w kolejnych okresach rozliczeniowych."
+
+[sprawdzenie]
+sesja = "B194"
+dzien = 2027-01-02
+skrot = "fdf746c59ce5d0dc3b7a397fb317b05a5d065f892569a8ba7faf1105a3095b7b"
+podstawy = ["DU/1998/930 art. 6 ust. 1e", "DU/1991/350 art. 14 ust. 1m"]
+rachunek = "Przychod tej stawki 0 i innych 0: cale zmniejszenie 300 przechodzi na kolejny okres."
+
+[sprawdzenie.wynik]
+"z_punktu" = "0"
+"z_punktu_reszty" = "0"
+"do_przeniesienia" = "300"

@@ -91,11 +91,11 @@ sesja = "636-636-R11-VatPrzyklady"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B179"
+sesja = "B221"
 dzien = 2027-01-02
-skrot = "a0449ab8de33d8c41ef8488cec29d00311f32be19212c90eb38f1c848845f1e5"
-podstawy = ["DU/2004/535 art. 86 ust. 19a-19ad"]
-rachunek = "Ujęcie w okresie otrzymania faktury korygującej: 2026-03-03"
+skrot = "616b0ffc2282986a03beaea70fefc1dac29c734214067e988a6fdfd4da0370da"
+podstawy = ["DU/2004/535 art. 86 ust. 19a (brzmienie od 1.02.2026, DU/2023/1598 art. 1 pkt 6)"]
+rachunek = "zmniejszenie podatku naliczonego; dzień ujęcia 2026-03-03"
 
 [sprawdzenie.ustalenia]
 "korekta" = true
@@ -105,4 +105,4 @@ rachunek = "Ujęcie w okresie otrzymania faktury korygującej: 2026-03-03"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 86 ust. 19a. Tylko drugi rachunek podaje: DU/2004/535 art. 86 ust. 19a-19ad."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 86 ust. 19a. Tylko drugi rachunek podaje: DU/2004/535 art. 86 ust. 19a (brzmienie od 1.02.2026, DU/2023/1598 art. 1 pkt 6)."

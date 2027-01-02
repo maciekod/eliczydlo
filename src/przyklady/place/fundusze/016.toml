@@ -130,11 +130,11 @@ sesja = "619-619-G12-PlacePrzyklady"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B129"
+sesja = "B213"
 dzien = 2027-01-02
-skrot = "87eaf90b51ebfabff25fd2fab513c24d7f29f89a2f46d67ef390fbba341f06dd"
-podstawy = ["DU/2025/620 art. 2 pkt 28", "DU/2025/620 art. 259 ust. 1", "DU/2006/1121 art. 9 i art. 10", "DU/2025/1242 par. 1"]
-rachunek = "FP i FS = 0 (brak obowiazkowych ER/R, podstawa do progu 0); FGS = 0 (brak obowiazkowych ER/R, podstawa 0)."
+skrot = "5caa1ac1674783182ecfe46d27547258fef31ba8bdbbcd22f7708f995aaac1e5"
+podstawy = ["DU/2025/620 art. 259 ust. 1", "DU/2006/1121 art. 29 ust. 1", "DU/2026/62 art. 25 i 26"]
+rachunek = "brak obowiazkowych skladek emerytalnych i rentowych: podstawa do progu 0; FP/FS 0,00; FGSP od podstawy emerytalnej i rentowej 0,00"
 
 [sprawdzenie.wynik]
 "fp_fs" = "0.00"
@@ -146,4 +146,4 @@ rachunek = "FP i FS = 0 (brak obowiazkowych ER/R, podstawa do progu 0); FGS = 0 
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2006/1121 art. 10; DU/2025/620 art. 265 ust. 1. Tylko drugi rachunek podaje: DU/2006/1121 art. 9 i art. 10; DU/2025/1242 par. 1; DU/2025/620 art. 259 ust. 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2006/1121 art. 10; DU/2025/620 art. 2 pkt 28; DU/2025/620 art. 265 ust. 1. Tylko drugi rachunek podaje: DU/2006/1121 art. 29 ust. 1; DU/2025/620 art. 259 ust. 1; DU/2026/62 art. 25 i 26."

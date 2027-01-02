@@ -145,11 +145,11 @@ sesja = "94-W5-PrzykladyA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B28"
+sesja = "B231"
 dzien = 2027-01-02
-skrot = "e51fda6e4bbd3eee412b1d695d43638d82141ac57051aa0cd0c24c14ab97a6d8"
+skrot = "145d86a7a3e9106ae3c1e5a2c2be9fff1b133d14a28f20a49d931f0779fc557d"
 podstawy = ["DU/2013/403 art. 7 ust. 2", "DU/2013/403 art. 7 ust. 3"]
-rachunek = "Początek 2027-03-11; T − początek = 61 dni; limit 60 dni; przekracza=true, ponad 120=false, można odstąpić=false."
+rachunek = "Termin 2027-05-11 = 61 dni od 2027-03-11 > 60; dluzszy_uzgodniony false: termin ustawowy, odsetki po 60 dniach (art. 7 ust. 3)."
 
 [sprawdzenie.ustalenia]
 "faktura_przed_dostawa" = false

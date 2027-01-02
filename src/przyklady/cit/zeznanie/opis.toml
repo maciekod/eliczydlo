@@ -12,4 +12,4 @@ termin_zeznania = "dzień złożenia zeznania po przesunięciu na dzień roboczy
 [odmowy]
 "cit.nie_podatnik" = "JDG albo spółka cywilna: CIT się nie płaci, nie ma pola"
 "cit.podatnik_na_ryczalcie" = "spółka na ryczałcie od dochodów spółek: ten podatek się nie liczy, nie ma pola"
-"przepisy.brak_reguly" = "dzień przed najstarszym przeczytanym tekstem aktu, więc stanu prawnego nie ma"
+"przepisy.brak_reguly" = "dzień przed 18.03.2026, od którego program ma przeczytany tekst ustawy o CIT (DU/2026/554, art. 8 i art. 28h); wcześniejsza data dostaje tę odmowę, stanu prawnego nie ma"

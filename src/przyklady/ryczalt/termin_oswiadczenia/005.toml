@@ -76,11 +76,11 @@ sesja = "304-E24-RyczaltA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B46"
+sesja = "B217"
 dzien = 2027-01-02
-skrot = "24581533f888143db8a74b96fafb3d611229e3357c743760704da0a77cd73471"
+skrot = "edca8b06f897e0534cf9e9f7c7af4d21892547bdd9f4698784333878e4d4215f"
 podstawy = ["DU/1998/930 art. 9 ust. 1"]
-rachunek = "Pierwszy przychód 2027-12-01 w grudniu: termin do końca roku 2027-12-31; brak daty złożenia, więc skutek nieustalony."
+rachunek = "pierwszy przychod w grudniu 2027-12-01 -> do konca roku 2027-12-31"
 
 [sprawdzenie.ustalenia]
 "termin" = 2027-12-31

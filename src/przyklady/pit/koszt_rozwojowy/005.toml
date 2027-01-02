@@ -68,12 +68,16 @@ sesja = "333-E42-PitKwoty"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B32"
+sesja = "B207"
 dzien = 2027-01-02
-skrot = "6369e0dfd8a710f4d461590a7ae929ab9847d45861db9d23aced3ffd6b32dae4"
-podstawy = ["DU/1991/350 art. 22 ust. 7b pkt 1"]
-rachunek = "Rozłożenie na 13 miesięcy; dozwolone jest najwyżej 12 miesięcy."
+skrot = "1ff80d8c4314adbebf6eeb625a36b5c2e07c7553c70995370dada1406acf8c77"
+podstawy = ["DU/1991/350 art. 22 ust. 7b pkt 1 (w miesiącu poniesienia albo w równych częściach do 12 miesięcy)"]
+rachunek = "ROWNE_CZESCI na 13 miesięcy (liczba_miesiecy = 13); art. 22 ust. 7b pkt 1 dopuszcza okres niedłuższy niż 12 miesięcy."
 
 [sprawdzenie.odmowa]
 kod = "pit.rozwojowe_za_dlugo"
 pole = "liczba_miesiecy"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 22 ust. 7b pkt 1. Tylko drugi rachunek podaje: DU/1991/350 art. 22 ust. 7b pkt 1 (w miesiącu poniesienia albo w równych częściach do 12 miesięcy)."

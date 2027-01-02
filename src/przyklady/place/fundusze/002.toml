@@ -280,11 +280,11 @@ sesja = "619-619-G12-PlacePrzyklady"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B129"
+sesja = "B213"
 dzien = 2027-01-02
-skrot = "b3be6b93ae9ea7231073755363ca5f00f21184fee809bae30e650fac1d4aff7b"
-podstawy = ["DU/2025/620 art. 2 pkt 28", "DU/2025/620 art. 259 ust. 1", "DU/2006/1121 art. 9 i art. 10", "DU/2006/1121 art. 29 ust. 1", "DU/2025/1242 par. 1", "DU/2026/62 art. 27"]
-rachunek = "prog: 0.00 + 4805.00 + 0.00 = 4805.00 wobec minimalnego wynagrodzenia 4806.00 (2026): FP i FS nie powstaja; FP i FS = 0; FGS: 4805.00 x 0.001 = 4.805 -> 4.81 minus wczesniej 0.00 = 4.81."
+skrot = "752a20721c0bff2beee7ddbbb11eee558484e5ab7c2caa2ce4bc06c34ac48d87"
+podstawy = ["DU/2025/620 art. 259 ust. 1 pkt 4", "DU/2025/1242 § 1", "DU/2026/62 art. 25 i 26", "DU/2006/1121 art. 29 ust. 1", "DU/2026/62 art. 27"]
+rachunek = "4805 < 4806, brak progu FP/FS -> 0,00; FGSP 4805 x 0,10 % = 4,805 -> 4,81"
 
 [sprawdzenie.wynik]
 "fp_fs" = "0.00"
@@ -296,4 +296,4 @@ rachunek = "prog: 0.00 + 4805.00 + 0.00 = 4805.00 wobec minimalnego wynagrodzeni
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2006/1121 art. 10; DU/2006/1121 art. 9; DU/2006/1121 art. 9b ust. 2; DU/2025/1242 § 1; DU/2025/620 art. 259 ust. 2; DU/2025/620 art. 261. Tylko drugi rachunek podaje: DU/2006/1121 art. 29 ust. 1; DU/2006/1121 art. 9 i art. 10; DU/2025/1242 par. 1; DU/2025/620 art. 259 ust. 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2006/1121 art. 10; DU/2006/1121 art. 9; DU/2006/1121 art. 9b ust. 2; DU/2025/620 art. 2 pkt 28; DU/2025/620 art. 259 ust. 2; DU/2025/620 art. 261. Tylko drugi rachunek podaje: DU/2006/1121 art. 29 ust. 1; DU/2025/620 art. 259 ust. 1 pkt 4; DU/2026/62 art. 25 i 26."

@@ -65,3 +65,15 @@ cytat = "Jeżeli w okresie rozliczeniowym, w którym podatnik ma obowiązek doko
 [uzgodnienie]
 sesja = "0-Main"
 powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 14 ust. 1m."
+
+[sprawdzenie]
+sesja = "B194"
+dzien = 2027-01-02
+skrot = "38d492ce843e619e0d068f2b226424ed5cce0569f8a12ca55d26bed6268e6ef0"
+podstawy = ["DU/1998/930 art. 6 ust. 1e", "DU/1991/350 art. 14 ust. 1m"]
+rachunek = "Zmniejszenie 300 w calosci z tej samej stawki (przychod 500); reszty 0."
+
+[sprawdzenie.wynik]
+"z_punktu" = "300"
+"z_punktu_reszty" = "0"
+"do_przeniesienia" = "0"

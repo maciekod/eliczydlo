@@ -45,11 +45,11 @@ sesja = "308-E28-RdzenB"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B88"
+sesja = "B214"
 dzien = 2027-01-02
-skrot = "0dcc4f4160a9ba8fc5f98ea7a86371b9787ada82adcf005c4f50f64232596920"
+skrot = "b63ff50bbd26d7f1bcdc0f946fc95376403f07cbade8673b78b1556c42815d04"
 podstawy = ["DU/1995/702 art. 9 ust. 1"]
-rachunek = "Zmiana idzie do urzędu skarbowego (NIP-2); 7 dni od 2025-01-02 → 2025-01-09."
+rachunek = "Adres spółki cywilnej: aktualizacja NIP w 7 dni od 2025-01-02, czyli 2025-01-09 (czwartek)."
 
 [sprawdzenie.ustalenia]
 "gdzie" = "urząd skarbowy, NIP-2"

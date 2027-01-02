@@ -340,11 +340,11 @@ sesja = "619-619-G12-PlacePrzyklady"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B129"
+sesja = "B213"
 dzien = 2027-01-02
-skrot = "f08369a3b2afcc38c7cfd6959753baf7bc2f291ae80032bd4b93bf9530300f71"
-podstawy = ["DU/2025/620 art. 2 pkt 28", "DU/2025/620 art. 259 ust. 1", "DU/2006/1121 art. 9 i art. 10", "DU/2006/1121 art. 29 ust. 1", "DU/2025/1242 par. 1", "DU/2026/62 art. 25", "DU/2018/2192 art. 4 ust. 1", "DU/2026/62 art. 26", "DU/2026/62 art. 27"]
-rachunek = "prog: 0.00 + 4806.00 + 0.00 = 4806.00 wobec minimalnego wynagrodzenia 4806.00 (2026): FP i FS powstaja; FP+FS: 4806.00 x 0.0245 = 117.747 -> 117.75 minus wczesniej 0.00 = 117.75; FGS: 4806.00 x 0.001 = 4.806 -> 4.81 minus wczesniej 0.00 = 4.81."
+skrot = "596583b6b0a93f85bafcfe621e8dc99c60251810cb876d0354654ed7cd8db280"
+podstawy = ["DU/2025/620 art. 259 ust. 1 pkt 4", "DU/2018/2192 art. 4 ust. 1", "DU/2026/62 art. 25 i 26", "DU/2006/1121 art. 29 ust. 1", "DU/2026/62 art. 27", "DU/2025/1242 § 1"]
+rachunek = "4806 >= 4806; FP+FS 4806 x 2,45 % = 117,747 -> 117,75; FGSP 4806 x 0,10 % = 4,806 -> 4,81"
 
 [sprawdzenie.wynik]
 "fp_fs" = "117.75"
@@ -356,4 +356,4 @@ rachunek = "prog: 0.00 + 4806.00 + 0.00 = 4806.00 wobec minimalnego wynagrodzeni
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2006/1121 art. 10; DU/2006/1121 art. 9; DU/2006/1121 art. 9b ust. 2; DU/2018/2192 art. 5 ust. 2; DU/2025/1242 § 1; DU/2025/620 art. 259 ust. 2; DU/2025/620 art. 261; DU/2025/620 art. 265 ust. 1. Tylko drugi rachunek podaje: DU/2006/1121 art. 29 ust. 1; DU/2006/1121 art. 9 i art. 10; DU/2018/2192 art. 4 ust. 1; DU/2025/1242 par. 1; DU/2025/620 art. 259 ust. 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2006/1121 art. 10; DU/2006/1121 art. 9; DU/2006/1121 art. 9b ust. 2; DU/2018/2192 art. 5 ust. 2; DU/2025/620 art. 2 pkt 28; DU/2025/620 art. 259 ust. 2; DU/2025/620 art. 261; DU/2025/620 art. 265 ust. 1; DU/2026/62 art. 25; DU/2026/62 art. 26. Tylko drugi rachunek podaje: DU/2006/1121 art. 29 ust. 1; DU/2018/2192 art. 4 ust. 1; DU/2025/620 art. 259 ust. 1 pkt 4; DU/2026/62 art. 25 i 26."

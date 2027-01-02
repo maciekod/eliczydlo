@@ -47,3 +47,17 @@ podstawy = []
 [autor]
 sesja = "270-E18-Rdzen"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B191"
+dzien = 2027-01-02
+skrot = "63172a3ad9288c6e5b1e90d383ec9fa625f74b8d625972153478a9de555756d8"
+podstawy = ["DU/1991/350 art. 8 ust. 1"]
+rachunek = "SPOLKA_CYWILNA na RYCZALCIE: wspolnik na ryczalcie, program nie liczy wystapienia, odmowa wg kodu wydruku."
+
+[sprawdzenie.odmowa]
+kod = "rdzen.wystapienie_ryczalt"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 8 ust. 1."

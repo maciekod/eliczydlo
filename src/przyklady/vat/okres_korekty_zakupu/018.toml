@@ -86,11 +86,11 @@ sesja = "636-636-R11-VatPrzyklady"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B179"
+sesja = "B221"
 dzien = 2027-01-02
-skrot = "016f61db50091811a64d5084126a851f913548d595d5fdc821151cdf054b1a69"
-podstawy = ["DU/2004/535 art. 86 ust. 19a-19ad"]
-rachunek = "Przyczyna 2027-04-10, faktura otrzymana 2027-04-11: ujęcie nie wcześniej niż okres otrzymania (art. 86 ust. 10b pkt 1): 2027-04-11"
+skrot = "8028c3ad6085bc0591646145d8c4c69322fe1275b8f8be1dd572c7b6db35559d"
+podstawy = ["DU/2004/535 art. 86 ust. 10b pkt 1"]
+rachunek = "zwiększenie: przyczyna 2027-04-10, otrzymanie 2027-04-11; ujęcie 2027-04-11"
 
 [sprawdzenie.ustalenia]
 "korekta" = true
@@ -99,4 +99,4 @@ rachunek = "Przyczyna 2027-04-10, faktura otrzymana 2027-04-11: ujęcie nie wcze
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 29a ust. 17; DU/2004/535 art. 86 ust. 10; DU/2004/535 art. 86 ust. 10b pkt 1. Tylko drugi rachunek podaje: DU/2004/535 art. 86 ust. 19a-19ad."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 29a ust. 17; DU/2004/535 art. 86 ust. 10."

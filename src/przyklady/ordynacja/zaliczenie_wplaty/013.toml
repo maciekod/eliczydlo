@@ -40,11 +40,11 @@ sesja = "174-E6-PrzykladyOrdKsiegi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B07"
+sesja = "B205"
 dzien = 2027-01-02
-skrot = "936d55c3f43fa51c7f385aed678d99f7597d787ef91971f8e028463dc847ba28"
+skrot = "7710505440b5ea7f2424b6f08e936422499c1f6755c971e68169bcb8e427ed99"
 podstawy = []
-rachunek = "Wpłata wynosi 0; brak zaliczenia."
+rachunek = "Wpłata wynosi 0,00 zł (pole wplata), nie jest dodatnia, więc nie ma czego zaliczyć; odmowa ordynacja.wplata_niedodatnia (art. 62 § 1 Ordynacji)."
 
 [sprawdzenie.odmowa]
 kod = "ordynacja.wplata_niedodatnia"

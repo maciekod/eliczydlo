@@ -114,15 +114,15 @@ dzien = 2027-01-02
 rodzaj = "OBNIZONA"
 
 [sprawdzenie]
-sesja = "B159"
+sesja = "B204"
 dzien = 2027-01-02
-skrot = "dbd39a562d0839a51fd8fddc9d3880b43be3b2911534eded605c253cde9badd6"
-podstawy = ["DU/1997/926 art. 56 § 1", "DU/1997/926 art. 56a § 1 pkt 1", "DU/1997/926 art. 56a § 1 pkt 2"]
-rachunek = "korekta 2026-07-27 <= koniec 6 mies. od upływu terminu 2026-01-26 (2026-07-27): True; zapłata 2026-08-03 <= korekta + 7 dni (2026-08-03): True -> 50 % stawki."
+skrot = "b0c622a35cf2081d3c33f2619a8f243b050ab2f8a5a925b47162d92baa7c3c54"
+podstawy = ["DU/1997/926 art. 56a § 1 pkt 1 i 2, § 3", "DU/1997/926 art. 12 § 3 i § 5"]
+rachunek = "Termin 6 miesięcy od 2026-01-26 kończy się 2026-07-26 (niedziela), art. 12 § 5 przesuwa na 2026-07-27; korekta 2026-07-27 mieści się. Zapłata 2026-08-03 = 7. dzień od korekty (art. 12 § 1), mieści się. Brak kontroli (§ 3). Wynik: OBNIZONA."
 
 [sprawdzenie.ustalenia]
 "rodzaj" = "OBNIZONA"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 12 § 5. Tylko drugi rachunek podaje: DU/1997/926 art. 56 § 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 12 § 5; DU/1997/926 art. 56a § 1 pkt 1; DU/1997/926 art. 56a § 1 pkt 2. Tylko drugi rachunek podaje: DU/1997/926 art. 12 § 3 i § 5; DU/1997/926 art. 56a § 1 pkt 1 i 2, § 3."

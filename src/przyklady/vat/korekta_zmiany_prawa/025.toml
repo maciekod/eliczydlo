@@ -33,17 +33,17 @@ podstawy = [1]
 sesja = "207-V3-PrzykladyVat"
 dzien = 2027-01-02
 
-[uzgodnienie]
-sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 91 ust. 2. Tylko drugi rachunek podaje: DU/2004/535 art. 91 ust. 1."
-
 [sprawdzenie]
-sesja = "B177"
+sesja = "B220"
 dzien = 2027-01-02
-skrot = "2d2946ac077404ac4544b302c99642276a45fa7f626bff9c12b6c9cd7dc1fc31"
-podstawy = ["DU/2004/535 art. 91 ust. 7"]
-rachunek = "Zmiana 2027-06-14 nie przypada na cały rok, brak proporcji sprzedaży za rok zmiany; korekta nie jest jednorazowa."
+skrot = "66b8bdc703e0438ac2b7082a96e15156eb113e5579885f585ade51e768d60b71"
+podstawy = []
+rachunek = "odmowa: vat.brak_proporcji_roku"
 
 [sprawdzenie.odmowa]
 kod = "vat.brak_proporcji_roku"
 pole = "proporcja_roku_zmiany"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 91 ust. 2."

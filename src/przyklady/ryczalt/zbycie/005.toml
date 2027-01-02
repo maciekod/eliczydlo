@@ -106,3 +106,19 @@ dzien = 2027-01-02
 [uzgodnienie]
 sesja = "0-Main"
 powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/930 art. 12 ust. 1 pkt 7."
+
+[sprawdzenie]
+sesja = "B193"
+dzien = 2027-01-02
+skrot = "2982ca68a8e5e2fba709e5ae26ddc04bcdb8d5d093eaf67cce56e8618de9de77"
+podstawy = ["DU/1998/930 art. 12 ust. 1 pkt 7 lit. f"]
+rachunek = "wycofano 2021-01-15: okres od 2021-02-01; zbycie 2027-01-31 przed uplywem szesciu lat; 1000 x 3 % = 30"
+
+[sprawdzenie.wynik]
+"przychod_zbycia" = "1000.00"
+"stawka" = "0.03"
+
+[sprawdzenie.ustalenia]
+"punkt" = "P7"
+"sposob" = "ryczalt"
+"szesc_lat_trwa" = true

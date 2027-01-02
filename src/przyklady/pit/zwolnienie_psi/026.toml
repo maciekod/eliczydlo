@@ -58,11 +58,11 @@ sesja = "615-615-G9-PitInwestycje"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B149"
+sesja = "B212"
 dzien = 2027-01-02
-skrot = "29c3913b9a5d1cb5717619dfd8a8548f24a5d518df50b0bfab8a8fcd6f5d14ab"
-podstawy = ["DU/1991/350 art. 21 ust. 1 pkt 63b", "DU/2018/1162 art. 13 ust. 3"]
-rachunek = "odmowa pit.zwolnienie_ponad_pomoc: brak obliczenia zwolnienia"
+skrot = "ba31ae7ba22f1ab58141d0a0fef8193fcd92e92f4c65c1d8b0506845b14020ca"
+podstawy = ["DU/1991/350 art. 21 ust. 1 pkt 63b"]
+rachunek = "Odmowa bez wyniku: pit.zwolnienie_ponad_pomoc."
 
 [sprawdzenie.odmowa]
 kod = "pit.zwolnienie_ponad_pomoc"
@@ -70,4 +70,4 @@ pole = "miesiace.0.kwoty.podatek_zwolniony"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2025/469 art. 19; DU/2026/1542 art. 26 ust. 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2018/1162 art. 13 ust. 3; DU/2025/469 art. 19; DU/2026/1542 art. 26 ust. 1."

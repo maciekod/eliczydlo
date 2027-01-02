@@ -1,4 +1,4 @@
-opis = "Uchylenie 1.06.2026, nowa decyzja 3.08.2026, zwrot 20.08.2026 w terminie do 2.09.2026: zero (plan 4-20)."
+opis = "Uchylenie 1.06.2026, nowa decyzja 3.08.2026, zwrot 20.08.2026 w terminie do 2.09.2026: oprocentowanie nie przysługuje, bo zwrot 20.08 był w terminie do 2.09 (art. 78 § 3 pkt 1; plan 4-20)."
 na_dzien = 2026-08-20
 brak = ["wniosek", "zeznanie", "decyzja", "publikacja_orzeczenia", "rok_zeznania"]
 
@@ -146,3 +146,22 @@ termin_zwrotu = 2026-09-02
 [autor]
 sesja = "645-645-R13-OrdPitPrzyklady"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B226"
+dzien = 2027-01-02
+skrot = "c99b9d7c93cf534f6d29f1f2e541f8ab0dfd511be445923c9ea73bc71c5cb936"
+podstawy = ["DU/1997/926 art. 77 § 1 pkt 3", "DU/1997/926 art. 78 § 3 pkt 1", "DU/2026/846 art. 35 pkt 1 (wejście 1.10.2026) i art. 22", "DU/1997/926 art. 78 § 1, art. 56 § 1, art. 56c"]
+rachunek = "kwota 10000 zł, źródło UCHYLENIE_DECYZJI: termin 2026-09-02, koniec naliczania 2026-08-20 (zwrot); przysługuje false; surowe 0.000000 zł, próg nie."
+
+[sprawdzenie.wynik]
+"oprocentowanie_surowe" = "0"
+"oprocentowanie" = "0"
+
+[sprawdzenie.ustalenia]
+"przysluguje" = false
+"termin_zwrotu" = 2026-09-02
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 12 § 1; DU/1997/926 art. 12 § 5; DU/1997/926 art. 77 § 1 pkt 1. Tylko drugi rachunek podaje: DU/1997/926 art. 78 § 1, art. 56 § 1, art. 56c; DU/2026/846 art. 35 pkt 1 (wejście 1.10.2026) i art. 22."

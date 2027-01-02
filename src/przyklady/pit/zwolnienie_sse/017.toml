@@ -165,11 +165,11 @@ sesja = "332-E41-PitZwolnienia"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B82"
+sesja = "B212"
 dzien = 2027-01-02
-skrot = "0c64464c26462b50fbde2b8e376b935716200bbc8a7781379a3e99a59cf66b6d"
-podstawy = ["DU/1991/350 art. 21 ust. 1 pkt 63a", "DU/1991/350 art. 21 ust. 5a", "DU/1991/350 art. 21 ust. 5b-5c"]
-rachunek = "przychod 0.00 - koszty 0.00 = dochod 0.00; dochod zwolniony 0.00 (max 0); podatek zwolniony z wydruku 0.00 <= pomoc 50000.00; miesiecy w okresie: 0"
+skrot = "40eeeff8d71f2f32a82ef351dd7a269f54a5ad1bcf3508a7e25fca94d4d4a6f1"
+podstawy = ["DU/1991/350 art. 21 ust. 1 pkt 63a", "DU/1991/350 art. 21 ust. 5a", "DU/1991/350 art. 21 ust. 5b"]
+rachunek = "Żaden miesiąc nie wchodzi do zwolnienia w tym stanie faktycznym: przychód, koszty i dochód zwolnione 0.00."
 
 [sprawdzenie.wynik]
 "przychod" = "0.00"
@@ -178,4 +178,4 @@ rachunek = "przychod 0.00 - koszty 0.00 = dochod 0.00; dochod zwolniony 0.00 (ma
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 21 ust. 5b-5c."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 21 ust. 5b."

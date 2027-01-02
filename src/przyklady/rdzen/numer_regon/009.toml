@@ -42,11 +42,11 @@ sesja = "270-E18-Rdzen"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B86"
+sesja = "B214"
 dzien = 2027-01-02
-skrot = "04346c91289a2cee476a9b9c8c470582659b0389d9c7bf4c9d514776717702c8"
+skrot = "326db9ed95bd5d46cc465122d6c603755cdbd24208049ed21806c8cc61ec54c4"
 podstawy = ["DU/2015/2009 § 12 ust. 3"]
-rachunek = "w numerze są znaki inne niż cyfry (§ 12 ust. 3)"
+rachunek = "Numer 12345678A zawiera literę A (nie-cyfra); długość 9 zgodna z § 12 ust. 3; odmowa z powodu znaków."
 
 [sprawdzenie.odmowa]
 kod = "rdzen.regon_znaki"

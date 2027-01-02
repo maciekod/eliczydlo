@@ -38,11 +38,11 @@ sesja = "602-R3-PitPrzyklady"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B111"
+sesja = "B209"
 dzien = 2027-01-02
-skrot = "c2fdf7b1f3c211ec4eff4ef4584e97aef567e3a316dc3f8e3dad04256eee0edf"
+skrot = "e2566bbaaeee75856ddb496564b000551cd1fa6c20989b3ba5d7409dc213de04"
 podstawy = ["DU/1991/350 art. 45 ust. 1"]
-rachunek = "Termin 30.04.2025 wypada przed 1.04.2026: granica zakresu programu, bez wyniku."
+rachunek = "Dzień 2025-04-30 jest przed 1.04.2026, od którego wydruk podaje regułę terminu 30 kwietnia."
 
 [sprawdzenie.odmowa]
 kod = "przepisy.brak_reguly"

@@ -107,15 +107,15 @@ sesja = "645-645-R13-OrdPitPrzyklady"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B157"
+sesja = "B226"
 dzien = 2027-01-02
-skrot = "125635e04290af502091a9dbee95591ffc1c84cddcceb7527d884df659f4ef2f"
-podstawy = ["DU/1997/926 art. 56 § 1 i art. 56c", "DU/1997/926 art. 77 § 1 pkt 5 albo 5a", "DU/1997/926 art. 78 § 3 pkt 4 albo 4a", "DU/2021/67 § 1 (koszty upomnienia 16 zł)"]
-rachunek = "Termin 2026-06-30; zwrot brak nie po terminie (warunek art. 78 § 3 niespełniony): oprocentowanie 0."
+skrot = "eee590d8fb44e529b62329185ed3a92b5ab7841e36a1e8e4da8b862ba6c47ae2"
+podstawy = ["DU/1997/926 art. 77 § 1 pkt 5", "DU/1997/926 art. 78 § 3 pkt 4", "DU/2026/846 art. 35 pkt 1 (wejście 1.10.2026) i art. 22", "DU/1997/926 art. 78 § 1, art. 56 § 1, art. 56c"]
+rachunek = "kwota 10000 zł, źródło ZEZNANIE: termin 2026-06-30, koniec naliczania 2026-06-30 (termin); przysługuje false; surowe 0.000000 zł, próg nie."
 
 [sprawdzenie.ustalenia]
 "termin_zwrotu" = 2026-06-30
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 12 § 3; DU/1997/926 art. 12 § 5; DU/1997/926 art. 73 § 2 pkt 1; DU/1997/926 art. 77 § 1 pkt 5. Tylko drugi rachunek podaje: DU/1997/926 art. 56 § 1 i art. 56c; DU/1997/926 art. 77 § 1 pkt 5 albo 5a; DU/1997/926 art. 78 § 3 pkt 4 albo 4a; DU/2021/67 § 1 (koszty upomnienia 16 zł)."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 12 § 3; DU/1997/926 art. 12 § 5; DU/1997/926 art. 73 § 2 pkt 1. Tylko drugi rachunek podaje: DU/1997/926 art. 78 § 1, art. 56 § 1, art. 56c; DU/1997/926 art. 78 § 3 pkt 4; DU/2026/846 art. 35 pkt 1 (wejście 1.10.2026) i art. 22."

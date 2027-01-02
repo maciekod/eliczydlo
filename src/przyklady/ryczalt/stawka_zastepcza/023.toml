@@ -31,15 +31,15 @@ sesja = "306-E26-RyczaltC"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B46"
+sesja = "B216"
 dzien = 2027-01-02
-skrot = "7b57e60e09f7f76e69c3a35fc7b33be36e510bf618d3fca3b75f61ac6f844ba2"
-podstawy = ["DU/1998/930 art. 6 ust. 1 i art. 12 ust. 5"]
-rachunek = "Spółka cywilna z opodatkowaniem u wspólników: ryczałt liczy się u wspólnika, nie w spółce, więc program odmawia."
+skrot = "f979cb40f9ae387a1b4ec26e1c71f0fade8e1c0f989f21c4d6e75f5d6650c7af"
+podstawy = ["DU/1998/930 art. 12 ust. 5", "DU/1998/930 art. 6 ust. 1"]
+rachunek = "Spolka cywilna z opodatkowaniem U_WSPOLNIKOW: podatnikiem jest wspolnik; odmowa ryczalt.u_wspolnika."
 
 [sprawdzenie.odmowa]
 kod = "ryczalt.u_wspolnika"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 6 ust. 1 i art. 12 ust. 5."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 12 ust. 5; DU/1998/930 art. 6 ust. 1."

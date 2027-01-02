@@ -53,11 +53,11 @@ sesja = "317-E29-VatA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B96"
+sesja = "B220"
 dzien = 2027-01-02
-skrot = "49b3d2f7ca3a2157a61cf5d07f0a568fa2be8890a3c72b1010e833d83fb180cd"
-podstawy = ["DU/2004/535 art. 31a ust. 2d", "DU/2004/535 art. 31b ust. 1"]
-rachunek = "Transakcja poza przeliczeniem wg PDOF (transakcja_w_dochodowym = false): ust. 2d wymaga zasad z ust. 1–2; zmiana bez korekty (kurs_z_korekty = false): ust. 31b ust. 1, kurs pierwotnego wpisu z 2027-03-19, NBP."
+skrot = "11809c0bcea0cece21023f2676772d0c61af0b75b15b0eda5b29f4a791be5db6"
+podstawy = ["DU/2004/535 art. 31a ust. 1–2d, art. 31b ust. 1–4"]
+rachunek = "obowiązek 2027-03-20; faktura 2027-04-05; przychod 2027-03-18; dzień = 2027-03-19, zasada NBP"
 
 [sprawdzenie.ustalenia]
 "dzien_odniesienia" = 2027-03-19
@@ -65,4 +65,4 @@ rachunek = "Transakcja poza przeliczeniem wg PDOF (transakcja_w_dochodowym = fal
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 31b ust. 4. Tylko drugi rachunek podaje: DU/2004/535 art. 31a ust. 2d."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 31b ust. 1; DU/2004/535 art. 31b ust. 4. Tylko drugi rachunek podaje: DU/2004/535 art. 31a ust. 1–2d, art. 31b ust. 1–4."

@@ -3,7 +3,7 @@ dzien = "koniec_roku_podatkowego"
 
 [pola]
 przychod = "przychód ze źródła z PIT-11, kwota roczna"
-zwolnione = "kwota przychodu zwolnionego z pkt 152–154 ze źródła z PIT-11"
+zwolnione = "kwota przychodu zwolnionego z pkt 152–154 ze źródła z PIT-11; zwolnienie nie przekracza 85 528 zł w roku (art. 21 ust. 1 pkt 152-154 ustawy o PIT), więc kwotę wyższą program ogranicza do tego limitu"
 koszty = "koszty uzyskania przychodów ze źródła z PIT-11"
 
 [kwoty]
@@ -13,6 +13,6 @@ koszty_uznane = "Koszty uznane"
 [ustalenia]
 
 [odmowy]
-"pit.kwota_ujemna" = "kwota zwolniona jest większa od przychodu"
+"pit.kwota_ujemna" = "kwota zwolniona podana w zwolnione jest większa od przychodu; sprawdza się to na kwocie z PIT-11, przed ograniczeniem do limitu 85 528 zł"
 "pit.licz_dla_wspolnika" = "spółka cywilna: koszty płacą wspólnicy, więc ta reguła nie liczy kosztów"
 "pit.podatnik_nie_osoba" = "podatnik to spółka z o.o., która płaci CIT, a nie PIT"

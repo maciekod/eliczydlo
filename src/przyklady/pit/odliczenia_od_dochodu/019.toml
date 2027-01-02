@@ -53,11 +53,11 @@ sesja = "264-E12-Pit-Ulgi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B33"
+sesja = "B230"
 dzien = 2027-01-02
-skrot = "d9f863779ad484af5e5d0bc76efb18bf474a7b6dd7dcf20db71714d026e26507"
+skrot = "df420a59461602e0c1e4253f95b50b4ae2950af402cf576d03e47d192cd571f3"
 podstawy = ["DU/1991/350 art. 26 ust. 1 pkt 6a i ust. 6h"]
-rachunek = "internet 500 bez roku pierwszego odliczenia: brak wyniku"
+rachunek = "Internet 500.00 bez roku pierwszego odliczenia (brak internet_pierwszy_rok); program odmawia, wynik pusty."
 
 [sprawdzenie.odmowa]
 kod = "pit.internet_brak_roku"

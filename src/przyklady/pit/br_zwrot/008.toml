@@ -66,11 +66,11 @@ sesja = "330-E39-PitBR"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B68"
+sesja = "B205"
 dzien = 2027-01-02
-skrot = "cdfe1aacee522f29aff5add5ccbf6c398902aea1c90e0f757d6072d51e18ccd4"
+skrot = "d51576b541f5b81c5fecd14335413c59c821c9ee9652e1fab0099b6f888e8a8d"
 podstawy = ["DU/1991/350 art. 26ea ust. 1 pkt 1", "DU/1991/350 art. 27 ust. 1"]
-rachunek = "Rok pytania 2025 = rok rozpoczęcia; SKALA: 12 % × 1000.00 = 120.00 zł."
+rachunek = "1000.00 × 12 % = 120.00"
 
 [sprawdzenie.wynik]
 "zwrot" = "120.00"

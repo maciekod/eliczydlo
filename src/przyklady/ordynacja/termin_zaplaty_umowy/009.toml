@@ -128,11 +128,11 @@ sesja = "94-W5-PrzykladyA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B28"
+sesja = "B231"
 dzien = 2027-01-02
-skrot = "2edc118ba6bf3f742b3c34c36d69ab3de40a1876a34accf8c8263c4eecb01558"
+skrot = "9b4b806e8e851c99eaff4881fe13e1a0945050b08d946d834a4f374413c03b07"
 podstawy = ["DU/2013/403 art. 8 ust. 2", "DU/2013/403 art. 8 ust. 4"]
-rachunek = "Początek 2027-03-08; T − początek = 31 dni; limit 30 dni; przekracza=true, ponad 120=false, można odstąpić=false."
+rachunek = "Dłużnik publiczny, limit 30 dni: termin 2027-04-08 = 31 dni od 2027-03-08 > 30: termin ustawowy."
 
 [sprawdzenie.ustalenia]
 "faktura_przed_dostawa" = false

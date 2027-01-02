@@ -63,11 +63,11 @@ sesja = "266-E14-Ord-Ulgi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B26"
+sesja = "B202"
 dzien = 2027-01-02
-skrot = "c538f90093089ac20ed64d24aaeddfd0c7ba924b727f789193d536dd7ce38380"
+skrot = "f0a3fca96c4e4ebb3d4f7c0a2cc8edc90843976351cdd932b5f025d2584c079e"
 podstawy = ["DU/1997/926 art. 57 § 1"]
-rachunek = "podatek_panstwowy = false: należność lokalna, art. 57 § 1 nie obejmuje"
+rachunek = "Naleznosc jest podatkiem lokalnym: stawke ustala uchwala gminy; art. 57 § 1 dotyczy podatkow dochodu budzetu panstwa."
 
 [sprawdzenie.odmowa]
 kod = "ordynacja.oplata_lokalna"

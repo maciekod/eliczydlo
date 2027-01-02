@@ -144,11 +144,11 @@ sesja = "132-P4-PrzykladyVat"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B19"
+sesja = "B200"
 dzien = 2027-01-02
-skrot = "314db9a560c400870ccfb39eec23a4c2615a91379ae64e207cce3e34d4500154"
+skrot = "b6ecb7f718c75767c928e52a539f60558d533228f6279e9d77764e026f2e0d81"
 podstawy = ["DU/2004/535 art. 106ga ust. 1", "DU/2004/535 art. 106nda ust. 1"]
-rachunek = "Po 31.12.2026 nie działają art. 145l-145n, a wydruk nie podaje wyłączenia z art. 106ga ust. 2: faktura musi trafić do KSeF (art. 106ga ust. 1)."
+rachunek = "Od 1.01.2027 nie ma okien art. 145l–145n i nie ma wyłączenia → obowiązek KSeF (art. 106ga ust. 1); wystawienie w KSeF albo offline (art. 106nda ust. 1)."
 
 [sprawdzenie.ustalenia]
 "faktury.obowiazek_ksef" = true

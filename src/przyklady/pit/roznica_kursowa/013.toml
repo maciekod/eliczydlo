@@ -202,11 +202,11 @@ sesja = "331-E40-PitWaluty"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B77"
+sesja = "B209"
 dzien = 2027-01-02
-skrot = "780f02e256a4d17717a693f7ca610501a9c3a15ac44f9d47add98cfa7b836080"
-podstawy = ["DU/1991/350 art. 24c ust. 1", "DU/1991/350 art. 24c ust. 2 pkt 2", "DU/1991/350 art. 11a ust. 2", "DU/1991/350 art. 24c ust. 10", "DU/1991/350 art. 24c ust. 5"]
-rachunek = "100.00 x 4.0000 = 400.00; 100.00 x 3.7999 = 379.99; X-Y = 20.01; dodatnia 20.01, ujemna 0.00."
+skrot = "82f919da844237461bd127d5931379b2f7c8bd44202c254e3aec8fc127ebf9eb"
+podstawy = ["DU/1991/350 art. 24c ust. 2 pkt 2", "DU/1991/350 art. 24c ust. 5", "DU/1991/350 art. 24c ust. 6"]
+rachunek = "Początkowa: 100.00 × 4.0000 = 400.000000 zł → 400.00; zapłaty: 100.00 × 3.7999 = 379.990000 → 379.99; początkowa 400.00 − zapłaty 379.99 = 20.01 zł → dodatnia różnica (KOSZT)."
 
 [sprawdzenie.wynik]
 "kwota_waluta" = "100"
@@ -230,4 +230,4 @@ rachunek = "100.00 x 4.0000 = 400.00; 100.00 x 3.7999 = 379.99; X-Y = 20.01; dod
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 24c ust. 2; DU/1991/350 art. 24c ust. 3. Tylko drugi rachunek podaje: DU/1991/350 art. 11a ust. 2; DU/1991/350 art. 24c ust. 10."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 24c ust. 1; DU/1991/350 art. 24c ust. 2; DU/1991/350 art. 24c ust. 3. Tylko drugi rachunek podaje: DU/1991/350 art. 24c ust. 6."

@@ -38,11 +38,11 @@ sesja = "325-E36-OrdD"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B68"
+sesja = "B205"
 dzien = 2027-01-02
-skrot = "4d89c9dbfd98956269f4307dd7aba6e4eb340bf1e57341dd1ee36d9700c3e01a"
+skrot = "9d0c0215264bc084c379e4e2c0d039abb19a3cebe5ce35127bd4e83c9e7e69ec"
 podstawy = ["DU/1997/926 art. 193a § 1a pkt 1"]
-rachunek = "Dzień 2026-04-21: DU/2026/622 (stan 2026-04-21), faktura ustrukturyzowana wyłączona z § 1 przez § 1a pkt 1."
+rachunek = "faktura ustrukturyzowana (KSeF): art. 193a § 1a pkt 1 wyłącza żądanie → false"
 
 [sprawdzenie.ustalenia]
 "moze_zadac" = false

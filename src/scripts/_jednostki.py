@@ -569,8 +569,9 @@ def _brzmienie(tekst: str, *, po_dacie: bool) -> str:
         dodany = wartosc.startswith("<")
         return wartosc[1:-1] if dodany == po_dacie else ""
 
+    # Po skasowaniu `[...]` zostaje spacja przed końcem wiersza, więc każdy wiersz przycina się jak w `normalizuj_zrodlo`.
     wiersze = _ZNACZNIK.sub(zamien, tekst).split("\n")
-    return "\n".join(wiersz for wiersz in wiersze if wiersz.strip()).strip()
+    return "\n".join(wiersz.strip() for wiersz in wiersze if wiersz.strip()).strip()
 
 
 # Pola `Podstawa`, które wolno podać w wywołaniu w regule. Cytat jest tylko dla człowieka.

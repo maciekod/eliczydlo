@@ -100,11 +100,11 @@ sesja = "326-E37-PitUlgi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B36"
+sesja = "B210"
 dzien = 2027-01-02
-skrot = "3c52ffc186dac0d42575e88324bb1674352392abbb773e03b4e89f9ec0f90255"
-podstawy = ["DU/1991/350 art. 27f ust. 2 pkt 1 lit. b"]
-rachunek = "przysługuje 0.00; odliczenie min(0.00; 10000.00) = 0.00; zwrot min(0.00; składki 5000.00) = 0.00"
+skrot = "4a80e37b68f8840c6c4a1987c5c2f36564bca85a67d6123d7b406345d4404944"
+podstawy = ["DU/1991/350 art. 27f ust. 2 pkt 1 lit. b (tekst DU/2026/592)"]
+rachunek = "Stan INNY, dochód 56001 > 56000; ulga 0; zwrot 0."
 
 [sprawdzenie.wynik]
 "przysluguje" = "0.00"
@@ -113,4 +113,4 @@ rachunek = "przysługuje 0.00; odliczenie min(0.00; 10000.00) = 0.00; zwrot min(
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 27f ust. 2; DU/1991/350 art. 27f ust. 8; DU/1991/350 art. 27f ust. 9."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 27f ust. 2; DU/1991/350 art. 27f ust. 2 pkt 1 lit. b; DU/1991/350 art. 27f ust. 8; DU/1991/350 art. 27f ust. 9. Tylko drugi rachunek podaje: DU/1991/350 art. 27f ust. 2 pkt 1 lit. b (tekst DU/2026/592)."

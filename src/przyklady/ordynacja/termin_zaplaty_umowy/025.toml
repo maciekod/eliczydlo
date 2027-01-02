@@ -145,11 +145,11 @@ sesja = "94-W5-PrzykladyA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B28"
+sesja = "B231"
 dzien = 2027-01-02
-skrot = "02531d122677dc633df1dcbc1e04b16d7685b0bed03e50781bf7877f5d94cac3"
+skrot = "93e5ae6a83f5167815d35c08b9ad8829f02cbe67c2ab1d950af3e93947f752c5"
 podstawy = ["DU/2013/403 art. 7 ust. 2"]
-rachunek = "Początek 2025-01-02; T − początek = 60 dni; limit 60 dni; przekracza=false, ponad 120=false, można odstąpić=false."
+rachunek = "Doręczenie 2025-01-02, termin 2025-03-03 = 60 dni: w limicie."
 
 [sprawdzenie.ustalenia]
 "faktura_przed_dostawa" = false

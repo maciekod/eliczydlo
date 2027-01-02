@@ -43,11 +43,11 @@ jednostka = "art. 8 ust. 2"
 cytat = "ze skutkiem od pierwszego dnia roku obrotowego, bez względu na datę podjęcia decyzji"
 
 [sprawdzenie]
-sesja = "B22"
+sesja = "B201"
 dzien = 2027-01-02
-skrot = "9c1ed91644f7f01ced5db3655b9d53beef9109d5089c6f563e7e2bc8f9b85f6f"
+skrot = "50e1ba065da6732c84678382c4c3ebb1c235e2138c211e74484da3461be8ffd5"
 podstawy = ["DU/1994/591 art. 8 ust. 2"]
-rachunek = "Od 2027-01-01, pierwszego dnia roku; uchwała 2027-05-20 po początku roku. Dozwolone: zmiana działa od pierwszego dnia roku bez względu na datę decyzji (art. 8 ust. 2)."
+rachunek = "od 2027-01-01 = poczatek roku 2027-01-01; uchwala 2027-05-20 po poczatku roku (art. 8 ust. 2: bez wzgledu na date decyzji)."
 
 [sprawdzenie.ustalenia]
 "od_poczatku_roku" = true

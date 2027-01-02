@@ -118,11 +118,11 @@ sesja = "326-E37-PitUlgi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B36"
+sesja = "B210"
 dzien = 2027-01-02
-skrot = "89b4da3dd2f6fcbbfc9ce929fdaf8a2c6a0a367c0dffddeac96aa59a2c4ce257"
+skrot = "e5de3e4cf6c9a3d19498a886290e86a0a03eeaaae8437a4973217cab15f58001"
 podstawy = ["DU/1991/350 art. 27f ust. 2 pkt 1 lit. a i b"]
-rachunek = "przysługuje 0.00; odliczenie min(0.00; 10000.00) = 0.00; zwrot min(0.00; składki 5000.00) = 0.00"
+rachunek = "Dochód 112001 przekracza 112000 i 56000: ulga 0 w każdym stanie; zwrot 0."
 
 [sprawdzenie.wynik]
 "przysluguje" = "0.00"

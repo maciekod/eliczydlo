@@ -70,11 +70,11 @@ sesja = "308-E28-RdzenB"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B88"
+sesja = "B214"
 dzien = 2027-01-02
-skrot = "875f4a03e25c5b991c8f1f6a5f8753cacc51c822c230ed4a2087333c7017f2b8"
-podstawy = ["DU/2018/647 art. 15 ust. 1 pkt 1 lit. a; art. 5 ust. 1 pkt 1", "DU/1995/702 art. 9 ust. 1"]
-rachunek = "Nazwisko wspólnika: CEIDG i urząd skarbowy w 7 dni od 2026-03-10 → 2026-03-17."
+skrot = "2372af0bde6eae20fc6ebc7b2793c19d4e717acef4bcbc7b7b2ef8efebcd3d9b"
+podstawy = ["DU/2018/647 art. 15 ust. 1 pkt 1 lit. a", "DU/2018/647 art. 5 ust. 1 pkt 1", "DU/1995/702 art. 9 ust. 1"]
+rachunek = "Nazwisko wspólnika spółki cywilnej: CEIDG w 7 dni (art. 15 ust. 1 pkt 1 lit. a) i NIP-2 w 7 dni (art. 9 ust. 1), obie 2026-03-17."
 
 [sprawdzenie.ustalenia]
 "gdzie" = "CEIDG wspólnika i urząd skarbowy, NIP-2"
@@ -83,4 +83,4 @@ rachunek = "Nazwisko wspólnika: CEIDG i urząd skarbowy w 7 dni od 2026-03-10 �
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1995/702 art. 5 ust. 3; DU/2018/647 art. 15 ust. 1 pkt 1 lit. a. Tylko drugi rachunek podaje: DU/2018/647 art. 15 ust. 1 pkt 1 lit. a; art. 5 ust. 1 pkt 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1995/702 art. 5 ust. 3. Tylko drugi rachunek podaje: DU/2018/647 art. 5 ust. 1 pkt 1."

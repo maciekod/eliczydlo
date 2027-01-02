@@ -199,11 +199,11 @@ sesja = "265-E13-Pit-Wspolne"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B09"
+sesja = "B208"
 dzien = 2027-01-02
-skrot = "8cf178934bd67b43d50ec25af27b762a5d8868a463e503a52d16a989bf0e332a"
-podstawy = ["DU/1991/350 art. 30c ust. 1", "DU/1991/350 art. 30c ust. 4", "DU/1997/926 art. 63 § 1"]
-rachunek = "19% x 100000 = 19000; DE: zaplacono 9000, limit 7600, odliczono 7600; FR: zaplacono 1000, limit 3800, odliczono 1000; po odliczeniu = 19000 - 8600 = 10400"
+skrot = "0ad7fcedb514a2c783f0ab648e95d5294e64518133ee7052e8ed65b1899f9615"
+podstawy = ["DU/1991/350 art. 30c ust. 1", "DU/1991/350 art. 30c ust. 4"]
+rachunek = "Liniowy 19 %: 19000.000000; DE: limit 7600.000000, zapłacono 9000.000000 → 7600.000000; FR: limit 0.190000 × 20000.000000 = 3800.000000, zapłacono 1000.000000 → 1000.000000; razem 8600.000000; po odliczeniu 10400.000000."
 
 [sprawdzenie.wynik]
 "podatek_obliczony" = "19000.00"
@@ -212,4 +212,4 @@ rachunek = "19% x 100000 = 19000; DE: zaplacono 9000, limit 7600, odliczono 7600
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 27 ust. 1; DU/1991/350 art. 27 ust. 8; DU/1991/350 art. 27 ust. 9."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 27 ust. 1; DU/1991/350 art. 27 ust. 8; DU/1991/350 art. 27 ust. 9; DU/1997/926 art. 63 § 1."

@@ -88,15 +88,15 @@ sesja = "304-E24-RyczaltA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B46"
+sesja = "B217"
 dzien = 2027-01-02
-skrot = "74ee4dbb7959642facab22e48e426a75a499af500bc7e20b2f684a28d015f492"
-podstawy = ["DU/1998/930 art. 9 ust. 3", "DU/1997/926 art. 12 § 5"]
-rachunek = "Pierwszy przychód 2027-01-15, termin do 22.02.2027; złożono 23.02, po terminie przy rozpoczęciu działalności, więc księgi i zasady ogólne (art. 9 ust. 3)."
+skrot = "3443afcf935b557b2a2e0a5be53825afaf41ebe2356d111ea5599b48b22fe0f5"
+podstawy = ["DU/1998/930 art. 9 ust. 1 i 3", "DU/1997/926 art. 12 § 5"]
+rachunek = "termin 2027-02-22; zlozono 2027-02-23, po terminie; rozpoczecie dzialalnosci bez oswiadczenia w terminie"
 
 [sprawdzenie.ustalenia]
 "skutek" = "zasady_ogolne"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/930 art. 9 ust. 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/930 art. 9 ust. 1; DU/1998/930 art. 9 ust. 3. Tylko drugi rachunek podaje: DU/1998/930 art. 9 ust. 1 i 3."

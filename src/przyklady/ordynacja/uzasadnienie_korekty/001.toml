@@ -84,11 +84,11 @@ sesja = "267-E15-Ord-Korekty"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B06"
+sesja = "B205"
 dzien = 2027-01-02
-skrot = "081eaa8d19d554e705f116d0b8e067333eedebb13050111375301a8d15f5432d"
+skrot = "d1fc47ceb90727c3660bf0598dfb38b7c85a7de65e17efd752fff98822160575"
 podstawy = ["DU/1997/926 art. 81 § 2b"]
-rachunek = "spadek zobowiązania = 30000.00 − 30000.00 = 0.00; nadpłata wykazana w korekcie = 9999.99; nadpłata 9999.99 ≤ 10000.00 → wymagane=false."
+rachunek = "nadpłata z wpłat 9999.99 zł <= 10 000 zł; spadek zobowiązania 0.00 nie wlicza się do progu"
 
 [sprawdzenie.wynik]
 "spadek_zobowiazania" = "0.00"

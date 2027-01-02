@@ -250,11 +250,11 @@ sesja = "645-645-R13-OrdPitPrzyklady"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B157"
+sesja = "B226"
 dzien = 2027-01-02
-skrot = "b22d7caa7cf9088f4c3602d7b07b5958c394626f700c2b458eb68a3dda2bf1b6"
-podstawy = ["DU/1997/926 art. 56 § 1 i art. 56c", "DU/1997/926 art. 77 § 1 pkt 5 albo 5a", "DU/1997/926 art. 78 § 3 pkt 4 albo 4a", "DU/2021/67 § 1 (koszty upomnienia 16 zł)", "MP/2026/269 stawka 10.50%"]
-rachunek = "32.01 × (10.50%×93) / 365 = 0.8563771233 → 1 zł; od 2026-03-31 do 2026-07-01 włącznie."
+skrot = "14cef34a140b78b8d0c919974658906dc86cc707931e0c49e2c33a14c6102e27"
+podstawy = ["DU/1997/926 art. 77 § 1 pkt 5", "DU/1997/926 art. 78 § 3 pkt 4", "DU/2026/846 art. 35 pkt 1 (wejście 1.10.2026) i art. 22", "DU/1997/926 art. 78 § 1, art. 56 § 1, art. 56c"]
+rachunek = "kwota 32.01 zł, źródło ZEZNANIE: termin 2026-06-30, koniec naliczania 2026-07-01 (zwrot); przysługuje true, od 2026-03-31; surowe 0.856377 zł, próg nie."
 
 [sprawdzenie.wynik]
 "oprocentowanie_surowe" = "0.8563771232876712328767123288"
@@ -268,4 +268,4 @@ rachunek = "32.01 × (10.50%×93) / 365 = 0.8563771233 → 1 zł; od 2026-03-31 
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 12 § 3; DU/1997/926 art. 12 § 5; DU/1997/926 art. 56 § 1; DU/1997/926 art. 56c; DU/1997/926 art. 63 § 1; DU/1997/926 art. 73 § 2 pkt 1; DU/1997/926 art. 77 § 1 pkt 5; DU/1997/926 art. 78 § 1; DU/1997/926 art. 78 § 2; DU/1997/926 art. 78 § 3 pkt 4; DU/1997/926 art. 78 § 4; DU/2005/1373 § 2 ust. 1; DU/2021/67 § 1. Tylko drugi rachunek podaje: DU/1997/926 art. 56 § 1 i art. 56c; DU/1997/926 art. 77 § 1 pkt 5 albo 5a; DU/1997/926 art. 78 § 3 pkt 4 albo 4a; DU/2021/67 § 1 (koszty upomnienia 16 zł); MP/2026/269 stawka 10.50%."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 12 § 3; DU/1997/926 art. 12 § 5; DU/1997/926 art. 56 § 1; DU/1997/926 art. 56c; DU/1997/926 art. 63 § 1; DU/1997/926 art. 73 § 2 pkt 1; DU/1997/926 art. 78 § 1; DU/1997/926 art. 78 § 2; DU/1997/926 art. 78 § 4; DU/2005/1373 § 2 ust. 1; DU/2021/67 § 1. Tylko drugi rachunek podaje: DU/1997/926 art. 78 § 1, art. 56 § 1, art. 56c; DU/2026/846 art. 35 pkt 1 (wejście 1.10.2026) i art. 22."

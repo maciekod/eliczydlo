@@ -103,11 +103,11 @@ z = ["krok.suma_wn", "krok.suma_ma"]
 podstawy = [1]
 
 [sprawdzenie]
-sesja = "B05"
+sesja = "B201"
 dzien = 2027-01-02
-skrot = "b7f10df28fde622a4d8eda07a3bfe3de1c8d50bf24501b9a04c8f6b3428fc0f0"
-podstawy = ["DU/1994/591 art. 15 ust. 1", "DU/1994/591 art. 23 ust. 2 pkt 4"]
-rachunek = "Suma WN 1230,00; suma MA 1230,01: różnica 0,01, tolerancja 0."
+skrot = "e8c9cd0293dc7cb332ab494d42c5bb32e19ad45613dd9235941c969c33495720"
+podstawy = ["DU/1994/591 art. 23 ust. 2 pkt 4", "DU/1994/591 art. 24 ust. 3"]
+rachunek = "Wn 1230.00 / Ma 1230.01; ujecie 2027-03-10, operacja 2027-03-10; odmowa wg kolejnosci: ksiegi.dekret_niezbilansowany."
 
 [sprawdzenie.odmowa]
 kod = "ksiegi.dekret_niezbilansowany"
@@ -115,4 +115,4 @@ pole = "pozycje"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1994/591 art. 23 ust. 2 pkt 4."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1994/591 art. 15 ust. 1. Tylko drugi rachunek podaje: DU/1994/591 art. 23 ust. 2 pkt 4; DU/1994/591 art. 24 ust. 3."

@@ -65,11 +65,11 @@ sesja = "331-E40-PitWaluty"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B77"
+sesja = "B209"
 dzien = 2027-01-02
-skrot = "93f678c0f17ab2ee22b2328bb01d09194c99225bf994d306a8578b27bbe891f8"
-podstawy = ["DU/1991/350 art. 24c ust. 2 i 3"]
-rachunek = "Kwota 0.00 nie jest wieksza od zera."
+skrot = "2016a3f5ba2c1588948f3b7810851d7364cdbc6a5013d9f2397a2b03691308ba"
+podstawy = ["DU/1991/350 art. 24c ust. 2", "DU/1991/350 art. 24c ust. 3"]
+rachunek = "Kwota w walucie 0 nie jest większa od zera."
 
 [sprawdzenie.odmowa]
 kod = "pit.roznica_kwota_niedodatnia"
@@ -77,4 +77,4 @@ pole = "kwota_wal"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 24c ust. 1; DU/1991/350 art. 24c ust. 10. Tylko drugi rachunek podaje: DU/1991/350 art. 24c ust. 2 i 3."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 24c ust. 1; DU/1991/350 art. 24c ust. 10. Tylko drugi rachunek podaje: DU/1991/350 art. 24c ust. 2; DU/1991/350 art. 24c ust. 3."

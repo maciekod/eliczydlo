@@ -77,11 +77,11 @@ z = ["dane.polecenie.pozycje.0.kwota"]
 podstawy = [1]
 
 [sprawdzenie]
-sesja = "B05"
+sesja = "B201"
 dzien = 2027-01-02
-skrot = "bcb429c418d052ee927de89f8673f29d1466f99e403108f7ab268649eb7945d5"
+skrot = "ae973072f1d9dc0ba23358a0f8cf9e58fe8f3f91aee10312349814b337e23258"
 podstawy = ["DU/1994/591 art. 23 ust. 2 pkt 4"]
-rachunek = "Pozycja 402 WN ma kwotę 0,00 (zerowa); suma WN 0,00 różna od MA 1230,00."
+rachunek = "Wn 0.00 / Ma 1230.00; ujecie 2027-03-10, operacja 2027-03-10; odmowa wg kolejnosci: ksiegi.zla_kwota."
 
 [sprawdzenie.odmowa]
 kod = "ksiegi.zla_kwota"

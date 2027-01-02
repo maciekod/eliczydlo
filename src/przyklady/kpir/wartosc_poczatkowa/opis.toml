@@ -33,7 +33,3 @@ wartosc_poczatkowa = "wartość początkowa po zaokrągleniu do grosza"
 "kpir.vat_odliczony_za_duzy" = "odliczony VAT jest większy niż VAT z faktury"
 "kpir.wartosc_niedodatnia" = "wartość początkowa nie jest większa od zera"
 "kpir.spolka_cit" = "spółka z o.o. liczy amortyzację według ustawy o CIT"
-
-[autor]
-sesja = "239-P3-N03-2-2"
-dzien = 2027-01-02

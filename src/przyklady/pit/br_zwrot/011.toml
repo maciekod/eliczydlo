@@ -43,15 +43,11 @@ sesja = "330-E39-PitBR"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B29"
+sesja = "B205"
 dzien = 2027-01-02
-skrot = "2e3c9e25a92f702109c9d63761f9da2210d1c8ac8ab3ade447667af1db27c4c8"
-podstawy = ["DU/1991/350 art. 26ea ust. 1"]
-rachunek = "Spółka z o.o. nie korzysta z ulgi jako osoba fizyczna; kwota nie liczona."
+skrot = "96eae6813cd464192759aefbbc11ed4da6ea3a37c9da2cc6afcd52a0c5a5727b"
+podstawy = []
+rachunek = "Spółka z o.o. (SPOLKA_ZOO, CIT): nie korzysta z ulgi B+R jako osoba fizyczna; odmowa pit.br_zwrot_spolka (art. 26ea dotyczy podatnika PIT)."
 
 [sprawdzenie.odmowa]
 kod = "pit.br_zwrot_spolka"
-
-[uzgodnienie]
-sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 26ea ust. 1."

@@ -47,11 +47,11 @@ sesja = "326-E37-PitUlgi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B36"
+sesja = "B210"
 dzien = 2027-01-02
-skrot = "a4f08e0be27372ca42b69662d79a3c7522d2fbc2b11372d5ccb3b1cc8f9ed92a"
+skrot = "413c64e00551ea07e49fbcb25fcc7858f8e289ca08286aa1f35abe3fd87ce007"
 podstawy = ["DU/1991/350 art. 27f ust. 2 pkt 1 lit. a"]
-rachunek = "Odmowa, bez kwot."
+rachunek = "Małżeństwo cały rok, dochód 100000: ulga 1112,04 tylko gdy dochód małżonka <= 12000, w przeciwnym razie 0; dochód małżonka nieznany."
 
 [sprawdzenie.odmowa]
 kod = "pit.dzieci_brak_dochodu_malzonka"

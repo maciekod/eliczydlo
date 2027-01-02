@@ -73,11 +73,15 @@ sesja = "132-P4-PrzykladyVat"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B19"
+sesja = "B200"
 dzien = 2027-01-02
-skrot = "e4855f82b48dac0bc92ac96d2b1261afa9e5cd884b638ef3c3981192d1dfb2b0"
-podstawy = []
-rachunek = "Dzień 31.01.2026 jest przed 01.02.2026, więc przepisy programu nie mają zastosowania."
+skrot = "d330e93194662e3e4a373496622fc3eca8a68559d9804207b000083fb3b44882"
+podstawy = ["DU/2004/535 art. 145l"]
+rachunek = "Dzień 31.01.2026 jest przed 1.02.2026 – pierwszym dniem reguły (art. 106ga ust. 1 w związku z art. 145l) → przepisy.brak_reguly."
 
 [sprawdzenie.odmowa]
 kod = "przepisy.brak_reguly"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2004/535 art. 145l."

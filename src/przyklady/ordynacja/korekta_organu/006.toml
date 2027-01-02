@@ -117,11 +117,11 @@ sesja = "646-646-R14-OrdFakty"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B151"
+sesja = "B201"
 dzien = 2027-01-02
-skrot = "7b1f26c139d7837a9394dc71495e6db5f69fb95a2302633cff70dd1946a8ea33"
-podstawy = ["DU/2016/1947 art. 35cb ust. 1", "DU/2016/1947 art. 35cb ust. 2", "DU/2016/1947 art. 35cb ust. 3", "DU/1997/926 art. 274 § 3"]
-rachunek = "bez odsetek od 2027-05-01 (termin 2027-04-30 + 1 dzien); do 2027-05-24: termin sprzeciwu: doreczenie 2027-05-10 + 14 dni (Ord. art. 274 § 3) = 2027-05-24."
+skrot = "17c0b3b9080bc9bed70ab38ba3ceeba8f457e1a7283409407fb4bbe0266bb887"
+podstawy = ["DU/2016/1947 art. 35cb ust. 2", "DU/2016/1947 art. 35cb ust. 3", "DU/1997/926 art. 274 § 3", "DU/1997/926 art. 12 § 1"]
+rachunek = "od 2027-05-01 (dzien po terminie 2027-04-30) do 2027-05-24: termin sprzeciwu (art. 274 § 3: doreczenie + 14 dni)."
 
 [sprawdzenie.ustalenia]
 "bez_odsetek_od" = 2027-05-01
@@ -129,4 +129,4 @@ rachunek = "bez odsetek od 2027-05-01 (termin 2027-04-30 + 1 dzien); do 2027-05-
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 12 § 1; DU/1997/926 art. 12 § 5. Tylko drugi rachunek podaje: DU/2016/1947 art. 35cb ust. 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 12 § 5."

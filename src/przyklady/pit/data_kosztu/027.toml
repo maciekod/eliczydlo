@@ -44,15 +44,11 @@ sesja = "262-E10-Pit-Daty"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B08"
+sesja = "B205"
 dzien = 2027-01-02
-skrot = "aa7b0bb426db08f4d0a0334db7d73886b2a74d2405cd50af79c8a2a6967c4223"
-podstawy = ["DU/1998/930 art. 6 ust. 1"]
-rachunek = "ewidencja ryczaltu (ryczalt od przychodow ewidencjonowanych) nie ustala kosztow podatkowych -> odmowa, brak wyniku"
+skrot = "40d498152f59da9a017f7b73a5a376a94e0d6b36ece79c0df12bec127346d41a"
+podstawy = []
+rachunek = "Ewidencja ryczałtu (EWIDENCJA_RYCZALTU, RYCZALT) nie ustala kosztów podatkowych; odmowa pit.ryczalt_bez_kosztow."
 
 [sprawdzenie.odmowa]
 kod = "pit.ryczalt_bez_kosztow"
-
-[uzgodnienie]
-sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 6 ust. 1."

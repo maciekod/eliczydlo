@@ -116,11 +116,11 @@ sesja = "331-E40-PitWaluty"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B72"
+sesja = "B206"
 dzien = 2027-01-02
-skrot = "44fc2c4a2c5f49b230db2392d9aad56666d075125bb61b9a78f5e7300774a16f"
-podstawy = ["DU/1991/350 art. 9a ust. 2", "DU/1991/350 art. 9a ust. 1"]
-rachunek = "Pierwszy przychód 2026-05-05, termin 2026-06-20; oświadczenie 2026-06-23 po terminie: skala."
+skrot = "ced2d95d6d3ad455de728a72c48f37fd792f7df2b2428cb304a1070f66a97c53"
+podstawy = ["DU/1991/350 art. 9a ust. 2, 2a, 2b, 3, 7", "DU/1998/930 art. 9 ust. 1, 1a, 1b", "DU/1997/926 art. 12 § 5"]
+rachunek = "Oświadczenie 2026-06-23 po przesuniętym terminie 2026-06-22. Spóźnione, skala."
 
 [sprawdzenie.ustalenia]
 "spoznione" = true
@@ -129,4 +129,4 @@ rachunek = "Pierwszy przychód 2026-05-05, termin 2026-06-20; oświadczenie 2026
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 9a ust. 3; DU/1997/926 art. 12 § 5. Tylko drugi rachunek podaje: DU/1991/350 art. 9a ust. 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 9a ust. 2; DU/1991/350 art. 9a ust. 3. Tylko drugi rachunek podaje: DU/1991/350 art. 9a ust. 2, 2a, 2b, 3, 7; DU/1998/930 art. 9 ust. 1, 1a, 1b."

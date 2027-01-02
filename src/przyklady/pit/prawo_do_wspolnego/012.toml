@@ -126,11 +126,11 @@ sesja = "265-E13-Pit-Wspolne"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B10"
+sesja = "B208"
 dzien = 2027-01-02
-skrot = "abf251121ae827362b79f041426c3f46a90b632bf20a97489703750c204d89e9"
+skrot = "fe5046c4cc66e5b3326b2d7300a70f9df61e39c34853b31e48643d32f122faee"
 podstawy = ["DU/1991/350 art. 6 ust. 4c pkt 3"]
-rachunek = "dziecko ur. 2001-01-01 ukończy 25 lat 2026-01-01: brak dni w roku 2026 poniżej 25 lat"
+rachunek = "Przyjęto, że w dniu 25. urodzin nie przysługuje; dziecko nie jest dzieckiem z pkt 3 w żadnym dniu 2026."
 
 [sprawdzenie.ustalenia]
 "przysluguje" = false

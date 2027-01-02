@@ -83,11 +83,11 @@ sesja = "304-E24-RyczaltA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B46"
+sesja = "B217"
 dzien = 2027-01-02
-skrot = "ae0c3a48c2feb7109a856a0e7aebbd58218dda6d5cf102f9358a7dad616a5585"
+skrot = "7cd3763dfa38e435a5cd759d865c95113a6adadb5601365b52635e4c569450c3"
 podstawy = ["DU/1998/930 art. 9 ust. 1a", "DU/1997/926 art. 12 § 5"]
-rachunek = "Rezygnacja przed upływem terminu (przesuniętego na 22.02.2027), złożona 22.02; przyjęta."
+rachunek = "termin 2027-02-22; rezygnacja zlozona 2027-02-22, przed uplywem terminu"
 
 [sprawdzenie.ustalenia]
 "skutek" = "przyjete"

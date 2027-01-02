@@ -88,11 +88,11 @@ sesja = "304-E24-RyczaltA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B46"
+sesja = "B217"
 dzien = 2027-01-02
-skrot = "26331721845f03088ad9338af2623617a0f52021f3da43be83eecdc9282e3067"
+skrot = "ee9bd1176b2d64452d5cf7d45c83dd8b98285b74889ef6610ad8f635cbe5f42d"
 podstawy = ["DU/1998/930 art. 12 ust. 8a", "DU/1997/926 art. 12 § 5"]
-rachunek = "Zawiadomienie małżonków o rezygnacji złożone 22.02.2027, w terminie przesuniętym z 20.02; przyjęte."
+rachunek = "termin 2027-02-22; rezygnacja malzonkow zlozona 2027-02-22, w terminie"
 
 [sprawdzenie.ustalenia]
 "skutek" = "przyjete"

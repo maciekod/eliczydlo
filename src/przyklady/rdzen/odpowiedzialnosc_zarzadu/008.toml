@@ -91,11 +91,15 @@ sesja = "307-E27-RdzenA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B40"
+sesja = "B214"
 dzien = 2027-01-02
-skrot = "454cebfbe4a9867021c76bc54247885604700c08a4d992366b21c4a0b96ad481"
-podstawy = []
-rachunek = "forma JDG, brak zarządu: przepis nie ma zastosowania"
+skrot = "2612704223977fd646e9282b68b50013a9572cac214ccbfebb2245de3c37e470"
+podstawy = ["DU/2000/1037 art. 299 § 1"]
+rachunek = "Forma JDG nie ma zarządu; wybór dotyczy tylko spółki z o.o. (odmowa programu), wynik pusty."
 
 [sprawdzenie.odmowa]
 kod = "rdzen.tylko_spolka_zoo"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2000/1037 art. 299 § 1."

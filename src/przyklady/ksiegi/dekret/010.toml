@@ -77,11 +77,11 @@ z = ["dane.polecenie.rodzaj_dowodu"]
 podstawy = [1]
 
 [sprawdzenie]
-sesja = "B05"
+sesja = "B201"
 dzien = 2027-01-02
-skrot = "f8609be7c206ee9c5fb6d29daa4a4c93ac7d1993611c8bc494c95df0bb36cb29"
+skrot = "636a58980331500da87cce0dc1895d6eed9bd462cfc5c2468fc4eac315d7daaa"
 podstawy = ["DU/1994/591 art. 20 ust. 3 pkt 1"]
-rachunek = "Rodzaj ZBIORCZY; lista dowodow_zrodlowe pusta; WN 1230,00 = MA 1230,00."
+rachunek = "Wn 1230.00 / Ma 1230.00; ujecie 2027-03-10, operacja 2027-03-10; odmowa wg kolejnosci: ksiegi.dowod_zbiorczy."
 
 [sprawdzenie.odmowa]
 kod = "ksiegi.dowod_zbiorczy"

@@ -134,11 +134,11 @@ sesja = "262-E10-Pit-Daty"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B08"
+sesja = "B205"
 dzien = 2027-01-02
-skrot = "613addee7f905a8e8b8b40623decdc04236c24cb023de1c4269d8a4886d816a9"
-podstawy = ["DU/1991/350 art. 22 ust. 1", "DU/1991/350 art. 22 ust. 5c"]
-rachunek = "POSREDNI, okres 2026-07-01..2028-06-30 (731 dni) -> ust. 5c zd. 2: 7310.00 x 182/731 (2028) = 1820.00"
+skrot = "aeec46dfd34ab197a3453964c11d1c1f221e5e5e9797dadc371242f90cfcfa4f"
+podstawy = ["DU/1991/350 art. 22 ust. 1", "DU/1991/350 art. 22 ust. 5c", "DU/1991/350 art. 22 ust. 6"]
+rachunek = "kwota 7310.00; rok potrącenia wg podstaw: 2026: 1840.00, 2027: 3650.00, 2028: 1820.00; za rok 2028: 1820.00"
 
 [sprawdzenie.wynik]
 "koszt_roku" = "1820.00"
@@ -149,4 +149,4 @@ rachunek = "POSREDNI, okres 2026-07-01..2028-06-30 (731 dni) -> ust. 5c zd. 2: 7
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 22 ust. 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 22 ust. 1; DU/1991/350 art. 22 ust. 6."

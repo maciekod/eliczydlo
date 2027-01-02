@@ -31,15 +31,15 @@ sesja = "557-G3-PitB"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B109"
+sesja = "B207"
 dzien = 2027-01-02
-skrot = "055c3f82a043eda77ca114489b9b471f8d6ac17747d30ede5970a711d503cd38"
-podstawy = ["DU/1991/350 art. 1 ust. 1"]
-rachunek = "Spółka z o.o. płaci CIT, nie PIT: odliczenie IKZE nie dotyczy tego podatnika."
+skrot = "a0b34c40c91e41667f7623045ccd8adffdbfa0e2a144b6c2db8d2c6efbd424dc"
+podstawy = ["DU/1992/86 art. 1 (CIT)"]
+rachunek = "SPOLKA_ZOO płaci CIT, nie PIT."
 
 [sprawdzenie.odmowa]
 kod = "pit.podatnik_nie_osoba"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 1 ust. 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1992/86 art. 1 (CIT)."

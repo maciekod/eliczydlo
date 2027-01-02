@@ -38,3 +38,18 @@ podstawy = [2, 3]
 [autor]
 sesja = "206-V2-PrzykladyVat"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B191"
+dzien = 2027-01-02
+skrot = "16bbaceea197596604dfb4f2f1263839590dc3f9a8ef1de536bfe3a0ebab392a"
+podstawy = ["DU/2004/535 art. 19a ust. 5 pkt 4 i ust. 7", "DU/2004/535 art. 106i ust. 3 pkt 4"]
+rachunek = "Najem/leasing, brak faktury i brak terminu platnosci: bez terminu nie ustala sie dnia obowiazku."
+
+[sprawdzenie.odmowa]
+kod = "vat.moment_brak_terminu"
+pole = "termin_platnosci"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 19a ust. 5 pkt 4 lit. b; DU/2004/535 art. 19a ust. 7. Tylko drugi rachunek podaje: DU/2004/535 art. 19a ust. 5 pkt 4 i ust. 7."

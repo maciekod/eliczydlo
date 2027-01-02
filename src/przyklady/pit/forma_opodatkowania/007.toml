@@ -65,11 +65,11 @@ sesja = "331-E40-PitWaluty"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B72"
+sesja = "B206"
 dzien = 2027-01-02
-skrot = "4962e9c652c99151a1c9a1f82198e2ed8038b4deb2e2b72ec2114279d211e120"
-podstawy = ["DU/1991/350 art. 9a ust. 2b"]
-rachunek = "Forma poprzedniego roku LINIOWY bez rezygnacji w terminie: wybór trwa na lata następne, art. 30c."
+skrot = "9f8bab1bb717214ea34c581cb105daba6d803cada71e9ff9195095f4c72d9ba5"
+podstawy = ["DU/1991/350 art. 9a ust. 2, 2a, 2b, 3, 7", "DU/1998/930 art. 9 ust. 1, 1a, 1b", "DU/1997/926 art. 12 § 5"]
+rachunek = "Wybór z roku poprzedniego obowiązuje dalej (art. 9a ust. 2b); brak oświadczeń i brak przychodu od pracodawcy."
 
 [sprawdzenie.ustalenia]
 "spoznione" = false
@@ -78,4 +78,4 @@ rachunek = "Forma poprzedniego roku LINIOWY bez rezygnacji w terminie: wybór tr
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 9a ust. 2; DU/1991/350 art. 9a ust. 3. Tylko drugi rachunek podaje: DU/1991/350 art. 9a ust. 2b."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 9a ust. 2; DU/1991/350 art. 9a ust. 3. Tylko drugi rachunek podaje: DU/1991/350 art. 9a ust. 2, 2a, 2b, 3, 7; DU/1997/926 art. 12 § 5; DU/1998/930 art. 9 ust. 1, 1a, 1b."

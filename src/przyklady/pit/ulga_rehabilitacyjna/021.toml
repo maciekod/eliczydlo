@@ -19,3 +19,18 @@ podstawy = []
 [autor]
 sesja = "326-E37-PitUlgi"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B191"
+dzien = 2027-01-02
+skrot = "db9d75814abccdf7b36337b4bfe695925b54339713f6e6419683f25a084647e8"
+podstawy = ["DU/1991/350 art. 26 ust. 7a pkt 12"]
+rachunek = "Wydatek LEKI 100 zl bez miesiaca; limit i prog na leki liczy sie w miesiacu, odmowa."
+
+[sprawdzenie.odmowa]
+kod = "pit.leki_brak_miesiaca"
+pole = "wydatki.0.miesiac"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 26 ust. 7a pkt 12."

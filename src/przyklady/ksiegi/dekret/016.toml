@@ -77,11 +77,11 @@ z = ["dane.polecenie.rodzaj_dowodu"]
 podstawy = [1]
 
 [sprawdzenie]
-sesja = "B05"
+sesja = "B201"
 dzien = 2027-01-02
-skrot = "ac02fe921c684fb53c7d3d4f0cdf809a04798d87be1e04bb3b3af5a982380ae4"
+skrot = "b6b5cfdd0a444e8f19e050255835bf6f7308ff15eade5ff67764bddaaedeed4d"
 podstawy = ["DU/1994/591 art. 20 ust. 3 pkt 2", "DU/1994/591 art. 25 ust. 1 pkt 2"]
-rachunek = "Rodzaj KORYGUJACY bez koryguje_id i powod_korekty; WN 1230,00 = MA 1230,00."
+rachunek = "Wn 1230.00 / Ma 1230.00; ujecie 2027-03-10, operacja 2027-03-10; odmowa wg kolejnosci: ksiegi.korekta_pola."
 
 [sprawdzenie.odmowa]
 kod = "ksiegi.korekta_pola"

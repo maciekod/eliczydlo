@@ -44,15 +44,15 @@ sesja = "262-E10-Pit-Daty"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B30"
+sesja = "B206"
 dzien = 2027-01-02
-skrot = "f9b7025e7b6e4be6c719ada897990b96ccb3dc4f84e4f61b161ff1822db153b9"
-podstawy = ["DU/1991/350 art. 14 ust. 1c"]
-rachunek = "spółka z o.o. opodatkowana CIT: nie jest podatnikiem PIT."
+skrot = "0b04cea5c8be9b843257fad6c5517f3072dbc46fba4d677e9f1686d4fe753e75"
+podstawy = ["DU/1991/350 art. 14 ust. 1c, 1e, 1i, 1j, 3 pkt 1"]
+rachunek = "Spółka z o.o. płaci CIT (cecha opodatkowanie = CIT)."
 
 [sprawdzenie.odmowa]
 kod = "pit.podatnik_nie_osoba"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 14 ust. 1c."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 14 ust. 1c, 1e, 1i, 1j, 3 pkt 1."

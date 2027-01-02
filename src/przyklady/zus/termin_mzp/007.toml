@@ -23,3 +23,17 @@ podstawy = [1]
 [autor]
 sesja = "209-Z1-PrzykladyZus"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B191"
+dzien = 2027-01-02
+skrot = "201b3d762856c1913937b292a7144d6f527c2d870b3bc697559564c2c895066a"
+podstawy = ["DU/1998/887 art. 6 ust. 1 (brak odczytanego przepisu MZP)"]
+rachunek = "Forma SPOLKA_ZOO (wspolnik spolki z o.o.): Maly ZUS Plus dla wspolnika nie istnieje, odmowa wg kodu wydruku."
+
+[sprawdzenie.odmowa]
+kod = "zus.mzp_nie_dla_wspolnika"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/887 art. 18c ust. 1. Tylko drugi rachunek podaje: DU/1998/887 art. 6 ust. 1 (brak odczytanego przepisu MZP)."

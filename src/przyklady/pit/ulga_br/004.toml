@@ -87,11 +87,11 @@ sesja = "330-E39-PitBR"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B35"
+sesja = "B209"
 dzien = 2027-01-02
-skrot = "a31941534975e47fdefad7a9db4ae2bd7cecb9035f73aac337635c905d113b09"
-podstawy = ["DU/1991/350 art. 30c ust. 2", "DU/1991/350 art. 26e ust. 1", "DU/1991/350 art. 26e ust. 8"]
-rachunek = "Limit: min(dochód ze źródła 0.00, dochód dostępny 0.00) = 0.00; przysługujące 13000.00; ważne reszty 0.00. Odliczenie 0.00 = reszty 0.00 + rok bieżący 0.00; nieodliczone 13000.00."
+skrot = "5e6ef2c04dd2eb4a6e4651221986120367a83464bbaadbaea7d9419d396bf935"
+podstawy = ["DU/1991/350 art. 26e ust. 1", "DU/1991/350 art. 26e ust. 8", "DU/1991/350 art. 30c ust. 2"]
+rachunek = "Limit = min(dochód ze źródła -5000.00; dochód dostępny 0.00) = 0.00; przysługująca ulga 13000.00; resztą najstarszą pierwsza, wygasłe pominięte; odliczenie 0.00, z roku bieżącego 0.00, nieodliczone 13000.00."
 
 [sprawdzenie.wynik]
 "odliczenie" = "0.00"

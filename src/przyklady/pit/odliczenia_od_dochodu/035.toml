@@ -165,11 +165,11 @@ sesja = "326-E37-PitUlgi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B33"
+sesja = "B230"
 dzien = 2027-01-02
-skrot = "7e6218c1255b5eee634d5667f0228162d74330fcbb1c3d4306ddb4e22b8b18ba"
-podstawy = ["DU/1991/350 art. 26 ust. 1 pkt 6a i ust. 6h", "DU/2026/1541 art. 5 ust. 1"]
-rachunek = "internet: min(800; 760) = 760.00"
+skrot = "e2c8b46afc21eac8968af6a241aa4f69caf8db2b32155830e4144ee353acb3d9"
+podstawy = ["DU/2026/1541 art. 5 ust. 1 (prawo zachowane w 2027 dla pierwszego odliczenia w 2026)", "DU/1991/350 art. 26 ust. 1 pkt 6a (limit 760 zł) i ust. 6h (tekst do 2026)"]
+rachunek = "Internet 800.00 ograniczony do limitu 760.00; pierwszy rok 2026, więc w 2027 prawo z art. 5 ust. 1 DU/2026/1541 (drugi rok); odliczone 760.00."
 
 [sprawdzenie.wynik]
 "zwiazki" = "0.00"
@@ -182,4 +182,4 @@ rachunek = "internet: min(800; 760) = 760.00"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26 ust. 1 pkt 2c; DU/1991/350 art. 26 ust. 1 pkt 6a; DU/1991/350 art. 26 ust. 5; DU/1991/350 art. 26 ust. 6b; DU/2026/1541 art. 1 pkt 1 lit. a. Tylko drugi rachunek podaje: DU/1991/350 art. 26 ust. 1 pkt 6a i ust. 6h."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26 ust. 1 pkt 2c; DU/1991/350 art. 26 ust. 1 pkt 6a; DU/1991/350 art. 26 ust. 5; DU/1991/350 art. 26 ust. 6b; DU/2026/1541 art. 1 pkt 1 lit. a; DU/2026/1541 art. 5 ust. 1. Tylko drugi rachunek podaje: DU/1991/350 art. 26 ust. 1 pkt 6a (limit 760 zł) i ust. 6h (tekst do 2026); DU/2026/1541 art. 5 ust. 1 (prawo zachowane w 2027 dla pierwszego odliczenia w 2026)."

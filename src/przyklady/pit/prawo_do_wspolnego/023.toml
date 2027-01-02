@@ -98,11 +98,11 @@ sesja = "265-E13-Pit-Wspolne"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B10"
+sesja = "B208"
 dzien = 2027-01-02
-skrot = "82f927557c6d7bd9d8c56af7a6a390894e0a4071f1f26fd979730c337c42af67"
+skrot = "d0a7cd79afc4675572b8f0e3c95c964262abd8ef950fecd54c16af4110059d78"
 podstawy = ["DU/1991/350 art. 6a ust. 1"]
-rachunek = "brak daty zgonu (zgon) przy złożonym zeznaniu 2027-03-01"
+rachunek = "Przy zgonie małżonka brakuje daty zgonu."
 
 [sprawdzenie.odmowa]
 kod = "pit.wspolne_brak_daty"

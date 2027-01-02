@@ -125,11 +125,11 @@ sesja = "264-E12-Pit-Ulgi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B75"
+sesja = "B230"
 dzien = 2027-01-02
-skrot = "ce07e5d51d1975efbdcead75316e664ea1dab625a3d53ab8b417074e0679d56b"
-podstawy = ["DU/1991/350 art. 26 ust. 1 pkt 2c", "DU/1991/350 art. 26 ust. 1 pkt 6a i ust. 6h (DU/2026/592)", "DU/1991/350 art. 26 ust. 1 pkt 9 lit. a", "DU/1991/350 art. 26 ust. 5, 6f"]
-rachunek = "zwiazki: min(0.00; 840) = 0.00; internet: 0 wydatków = 0.00; darowizny: min(7000.00; 6% x 100000.75 = 6000.045) = 6000.045"
+skrot = "b1e9255eb0eefd7f44d1a2f99a934547d9536bd2987d4a6f34f7e6e96efe0a0d"
+podstawy = ["DU/1991/350 art. 26 ust. 1 pkt 9 lit. a", "DU/1991/350 art. 26 ust. 5"]
+rachunek = "Darowizna POZYTEK 7000.00 ponad limit: 6 % x 100000.75 = 6000.045 (bez zaokrąglania); odliczone 6000.045."
 
 [sprawdzenie.wynik]
 "zwiazki" = "0.00"
@@ -139,4 +139,4 @@ rachunek = "zwiazki: min(0.00; 840) = 0.00; internet: 0 wydatków = 0.00; darowi
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26 ust. 1 pkt 6a; DU/1991/350 art. 26 ust. 5; DU/1991/350 art. 26 ust. 6b. Tylko drugi rachunek podaje: DU/1991/350 art. 26 ust. 1 pkt 6a i ust. 6h (DU/2026/592); DU/1991/350 art. 26 ust. 1 pkt 9 lit. a; DU/1991/350 art. 26 ust. 5, 6f."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26 ust. 1 pkt 2c; DU/1991/350 art. 26 ust. 1 pkt 6a; DU/1991/350 art. 26 ust. 6b. Tylko drugi rachunek podaje: DU/1991/350 art. 26 ust. 1 pkt 9 lit. a."

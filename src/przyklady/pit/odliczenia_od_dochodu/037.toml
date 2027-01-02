@@ -60,11 +60,11 @@ sesja = "326-E37-PitUlgi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B33"
+sesja = "B207"
 dzien = 2027-01-02
-skrot = "b83c688f2886c11e365806106054c3995640f18d25fdbd21aff1a46245658029"
-podstawy = ["DU/1991/350 art. 26 ust. 1 pkt 9 lit. c i ust. 7 pkt 3"]
-rachunek = "krew bez liczby litrów: brak wyniku"
+skrot = "53599784a402433d03e26c1bd7da4e6fe4a399d1d72108a0bc16c1ec202a79a3"
+podstawy = ["DU/1991/350 art. 26 ust. 1 pkt 2c, 6a, 9; ust. 5; ust. 6f; ust. 6h (tekst z DU/2026/592)"]
+rachunek = "KREW bez kwoty i bez litrów oddanej krwi."
 
 [sprawdzenie.odmowa]
 kod = "pit.darowizna_brak_ilosci"
@@ -72,4 +72,4 @@ pole = "darowizny.0.litry"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26 ust. 1 pkt 2c; DU/1991/350 art. 26 ust. 1 pkt 6a. Tylko drugi rachunek podaje: DU/1991/350 art. 26 ust. 1 pkt 9 lit. c i ust. 7 pkt 3."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26 ust. 1 pkt 2c; DU/1991/350 art. 26 ust. 1 pkt 6a. Tylko drugi rachunek podaje: DU/1991/350 art. 26 ust. 1 pkt 2c, 6a, 9; ust. 5; ust. 6f; ust. 6h (tekst z DU/2026/592)."

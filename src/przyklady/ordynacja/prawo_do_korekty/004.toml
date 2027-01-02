@@ -90,11 +90,11 @@ sesja = "267-E15-Ord-Korekty"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B06"
+sesja = "B203"
 dzien = 2027-01-02
-skrot = "a8857a3e7fc91381447afbe7e0e46b88160b8ac9a836637fb2ea79e8027faac5"
-podstawy = ["DU/1997/926 art. 81 § 1", "DU/1997/926 art. 81b § 1", "DU/1997/926 art. 81b § 1 pkt 2 lit. a"]
-rachunek = "Dzień korekty 2026-05-21. kontrola zakończona 2026-05-20, w dniu korekty nie trwa: prawo przysługuje nadal (pkt 2 lit. a). Wynik: korekta dozwolona, przyczyna BRAK."
+skrot = "70eb75d2319e3f1188a49f9f1e1dbac3a0538b1467a3a3e1365ad766d34a5ab1"
+podstawy = ["DU/1997/926 art. 81b § 1 pkt 2 lit. a", "DU/1997/926 art. 291 § 4"]
+rachunek = "Kontrola zakończona 2026-05-20 (doręczenie protokołu); korekta 2026-05-21 jest po zakończeniu kontroli, więc przysługuje nadal (art. 81b § 1 pkt 2 lit. a)."
 
 [sprawdzenie.ustalenia]
 "wolno" = true
@@ -103,4 +103,4 @@ rachunek = "Dzień korekty 2026-05-21. kontrola zakończona 2026-05-20, w dniu k
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 81b § 1 pkt 1; DU/1997/926 art. 81b § 1 pkt 2 lit. b; DU/1997/926 art. 81b § 1a; DU/1997/926 art. 81b § 1f. Tylko drugi rachunek podaje: DU/1997/926 art. 81 § 1; DU/1997/926 art. 81b § 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 81b § 1 pkt 1; DU/1997/926 art. 81b § 1 pkt 2 lit. b; DU/1997/926 art. 81b § 1a; DU/1997/926 art. 81b § 1f. Tylko drugi rachunek podaje: DU/1997/926 art. 291 § 4."

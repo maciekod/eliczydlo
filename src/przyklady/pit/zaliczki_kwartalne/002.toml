@@ -84,11 +84,11 @@ sesja = "334-E43-PitZaliczki"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B80"
+sesja = "B210"
 dzien = 2027-01-02
-skrot = "9a7eaf5a2b2577b073d38586594c1cd5fb2c7f287f7174b7f8c277a7c7199702"
-podstawy = ["DU/1991/350 art. 44 ust. 3g, ust. 3h, ust. 3i; art. 4 pkt 20"]
-rachunek = "limit = 2 000 000 EUR x 4.2587 = 8517400.00, zaokr. do 1000 zl = 8517000.00; sprzedaz 8517000.00 <= limit: maly podatnik, kwartalne dozwolone."
+skrot = "18e81c5a5f16be9c4eaf2fc8ec2e73d4afe8feb29cf7107be1da2e5125396b10"
+podstawy = ["DU/1991/350 art. 5a pkt 20, art. 44 ust. 3g, 3i (tekst DU/2026/592)"]
+rachunek = "Limit: 2000000 x 4,2587 = 8517400 -> 8517000; sprzedaż 8517000 = limit, nie przekracza."
 
 [sprawdzenie.ustalenia]
 "kwartalne_dozwolone" = true
@@ -96,4 +96,4 @@ rachunek = "limit = 2 000 000 EUR x 4.2587 = 8517400.00, zaokr. do 1000 zl = 851
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 44 ust. 3g; DU/1991/350 art. 44 ust. 3i; DU/1991/350 art. 5a pkt 20. Tylko drugi rachunek podaje: DU/1991/350 art. 44 ust. 3g, ust. 3h, ust. 3i; art. 4 pkt 20."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 44 ust. 3g; DU/1991/350 art. 44 ust. 3i; DU/1991/350 art. 5a pkt 20. Tylko drugi rachunek podaje: DU/1991/350 art. 5a pkt 20, art. 44 ust. 3g, 3i (tekst DU/2026/592)."

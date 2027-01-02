@@ -113,16 +113,12 @@ samodzielnie_miesci_sie = true
 sesja = "208-R1-PrzykladyRyczalt"
 dzien = 2027-01-02
 
-[uzgodnienie]
-sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/930 art. 6 ust. 4 pkt 1 lit. a. Tylko drugi rachunek podaje: DU/1998/930 art. 6 ust. 4 pkt 1."
-
 [sprawdzenie]
-sesja = "B166"
+sesja = "B215"
 dzien = 2027-01-02
-skrot = "cc354b5e6510112b069c61955ed52ab57bd43e66f0197fbafde5ece8efc24599"
-podstawy = ["DU/1998/930 art. 6 ust. 4 pkt 1 lit. a; art. 4 ust. 2"]
-rachunek = "Przychód samodzielny 8 600 000,00 ≤ limit (nieprzekraczająca). Ryczałt od 2027-01-01."
+skrot = "8dcd74897ec36e7400222d5eefd7d75df4ca0ca759c0d56c3d638cf46aa7c899"
+podstawy = ["DU/1998/930 art. 6 ust. 4 pkt 1 lit. a", "DU/1998/930 art. 4 ust. 2"]
+rachunek = "przychod samodzielny 8 600 000,00 zl = limit 8 600 000,00 zl; limit jest nieprzekraczalny, wiec mieści sie"
 
 [sprawdzenie.wynik]
 "limit" = "8600000.00"

@@ -239,11 +239,11 @@ sesja = "E54-Nadplata"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B157"
+sesja = "B226"
 dzien = 2027-01-02
-skrot = "69b1264b57c269349db7e90d348cd3e3c39d32342b37beb7768dfbda6e6ebe4b"
-podstawy = ["DU/1997/926 art. 56 § 1 i art. 56c", "DU/1997/926 art. 77 § 1 pkt 4", "DU/1997/926 art. 78 § 3 pkt 3a", "DU/2021/67 § 1 (koszty upomnienia 16 zł)", "MP/2026/269 stawka 10.50%"]
-rachunek = "10000 × (10.50%×10) / 365 = 28.7671232877 → 29 zł; od 2026-10-01 do 2026-10-10 włącznie."
+skrot = "1201f68ca9a693d310596a6fe5d46e6757a50a30febd4d953658068d7c5db950"
+podstawy = ["DU/1997/926 art. 77 § 1 pkt 4", "DU/1997/926 art. 78 § 3 pkt 3a", "DU/2026/846 art. 35 pkt 1 (wejście 1.10.2026) i art. 22", "DU/1997/926 art. 78 § 1, art. 56 § 1, art. 56c"]
+rachunek = "kwota 10000 zł, źródło ORZECZENIE_TK_TSUE: termin 2026-11-04, koniec naliczania 2026-10-10 (zwrot); przysługuje true, od 2026-10-01; surowe 28.767123 zł, próg nie."
 
 [sprawdzenie.wynik]
 "oprocentowanie_surowe" = "28.76712328767123287671232877"
@@ -257,4 +257,4 @@ rachunek = "10000 × (10.50%×10) / 365 = 28.7671232877 → 29 zł; od 2026-10-0
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 12 § 1; DU/1997/926 art. 12 § 5; DU/1997/926 art. 56 § 1; DU/1997/926 art. 56c; DU/1997/926 art. 63 § 1; DU/1997/926 art. 78 § 1; DU/1997/926 art. 78 § 2; DU/2005/1373 § 2 ust. 1; DU/2021/67 § 1. Tylko drugi rachunek podaje: DU/1997/926 art. 56 § 1 i art. 56c; DU/2021/67 § 1 (koszty upomnienia 16 zł); MP/2026/269 stawka 10.50%."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 12 § 1; DU/1997/926 art. 12 § 5; DU/1997/926 art. 56 § 1; DU/1997/926 art. 56c; DU/1997/926 art. 63 § 1; DU/1997/926 art. 78 § 1; DU/1997/926 art. 78 § 2; DU/2005/1373 § 2 ust. 1; DU/2021/67 § 1. Tylko drugi rachunek podaje: DU/1997/926 art. 78 § 1, art. 56 § 1, art. 56c; DU/2026/846 art. 35 pkt 1 (wejście 1.10.2026) i art. 22."

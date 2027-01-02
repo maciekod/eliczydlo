@@ -63,11 +63,11 @@ jednostka = "art. 8 ust. 3"
 cytat = "Okres ten nie może być krótszy niż dwanaście i dłuższy niż dwadzieścia trzy kolejne miesiące kalendarzowe."
 
 [sprawdzenie]
-sesja = "B04"
+sesja = "B199"
 dzien = 2027-01-02
-skrot = "6feac013c44e21e781cf4c9d7850b16c7ae43ee184890f9419f04d0c3ec84697"
+skrot = "8437be69b25d5683684d6a9987de497dd64c7cf13e11053e1589b6de17d7afed"
 podstawy = ["DU/1992/86 art. 8 ust. 3"]
-rachunek = "PO_ZMIANIE 2026-01-01 do 2026-12-31 = 12 miesięcy, w granicy 12–23 (art. 8 ust. 3)."
+rachunek = "PO_ZMIANIE, 2026-01-01..2026-12-31 = 12 miesięcy, mieści się w 12..23 (ust. 3)."
 
 [sprawdzenie.ustalenia]
 "rok_poprawny" = true

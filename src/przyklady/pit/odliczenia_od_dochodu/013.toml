@@ -132,11 +132,11 @@ sesja = "264-E12-Pit-Ulgi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B33"
+sesja = "B230"
 dzien = 2027-01-02
-skrot = "532ffdd5dbb0da3047d00fab3a5665add83b0b6cbf7075b87691b2802eb4adec"
-podstawy = ["DU/1991/350 art. 26 ust. 5 pkt 1-2", "DU/1991/350 art. 26 ust. 1 pkt 9 lit. a"]
-rachunek = "darowizna POZYTEK 500.00, obdarowany wyłączony: 0.00"
+skrot = "0b656300345326e09440605e00a0c942779b540b639da622291e5823186b5dbb"
+podstawy = ["DU/1991/350 art. 26 ust. 5 pkt 1", "DU/1991/350 art. 26 ust. 1 pkt 9"]
+rachunek = "POZYTEK 500.00 na rzecz obdarowanego wyłączonego (obdarowany_wylaczony=true): odliczeniu nie podlegają darowizny na rzecz osób fizycznych (ust. 5 pkt 1), więc 0.00."
 
 [sprawdzenie.wynik]
 "zwiazki" = "0.00"
@@ -146,4 +146,4 @@ rachunek = "darowizna POZYTEK 500.00, obdarowany wyłączony: 0.00"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26 ust. 1 pkt 2c; DU/1991/350 art. 26 ust. 1 pkt 6a; DU/1991/350 art. 26 ust. 5; DU/1991/350 art. 26 ust. 6b. Tylko drugi rachunek podaje: DU/1991/350 art. 26 ust. 1 pkt 9 lit. a; DU/1991/350 art. 26 ust. 5 pkt 1-2."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26 ust. 1 pkt 2c; DU/1991/350 art. 26 ust. 1 pkt 6a; DU/1991/350 art. 26 ust. 5; DU/1991/350 art. 26 ust. 6b. Tylko drugi rachunek podaje: DU/1991/350 art. 26 ust. 1 pkt 9; DU/1991/350 art. 26 ust. 5 pkt 1."

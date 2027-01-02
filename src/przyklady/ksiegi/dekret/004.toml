@@ -77,11 +77,11 @@ z = ["dane.polecenie.opis"]
 podstawy = [1]
 
 [sprawdzenie]
-sesja = "B05"
+sesja = "B201"
 dzien = 2027-01-02
-skrot = "bfb5ba4f51f5620df79591884f5ca088b1232187e84b544e7e89f2d10d55c685"
-podstawy = ["DU/1994/591 art. 21 ust. 1 pkt 3", "DU/1994/591 art. 23 ust. 2 pkt 3"]
-rachunek = "Pole opis puste (''); pozostałe dane kompletne, WN 1230,00 = MA 1230,00."
+skrot = "a72da53575a974a0be1604531d091184cfcf01ea9301362f019a071fc63fa9df"
+podstawy = ["DU/1994/591 art. 21 ust. 1 pkt 1", "DU/1994/591 art. 23 ust. 2 pkt 3"]
+rachunek = "Wn 1230.00 / Ma 1230.00; ujecie 2027-03-10, operacja 2027-03-10; odmowa wg kolejnosci: ksiegi.dekret_niepelny."
 
 [sprawdzenie.odmowa]
 kod = "ksiegi.dekret_niepelny"
@@ -89,4 +89,4 @@ pole = "opis"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1994/591 art. 23 ust. 2. Tylko drugi rachunek podaje: DU/1994/591 art. 21 ust. 1 pkt 3; DU/1994/591 art. 23 ust. 2 pkt 3."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1994/591 art. 23 ust. 2. Tylko drugi rachunek podaje: DU/1994/591 art. 21 ust. 1 pkt 1; DU/1994/591 art. 23 ust. 2 pkt 3."

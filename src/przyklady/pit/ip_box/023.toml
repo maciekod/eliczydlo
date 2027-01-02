@@ -27,15 +27,15 @@ sesja = "330-E39-PitBR"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B31"
+sesja = "B206"
 dzien = 2027-01-02
-skrot = "5d7eaf990dd95e8fe5245cb19a7230b15c3e45a6aed791082902b2129c1c7bd0"
-podstawy = ["DU/1991/350 art. 1 i art. 3 ust. 1"]
-rachunek = "Spółka z o.o. rozlicza dochód w CIT; PIT IP Box jej nie dotyczy."
+skrot = "162125bd8c6181a49cf14e7eb8c333b5f59ec09eb8de52f909dc7480e0e0da42"
+podstawy = ["DU/1991/350 art. 30ca ust. 1, 4, 6, 7, 10", "DU/1991/350 art. 26e ust. 1", "DU/1991/350 art. 30cb ust. 1, 3", "DU/1997/926 art. 63 § 1"]
+rachunek = "Spółka z o.o. rozlicza IP Box w module CIT."
 
 [sprawdzenie.odmowa]
 kod = "pit.ip_box_spolka"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 1 i art. 3 ust. 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 26e ust. 1; DU/1991/350 art. 30ca ust. 1, 4, 6, 7, 10; DU/1991/350 art. 30cb ust. 1, 3; DU/1997/926 art. 63 § 1."

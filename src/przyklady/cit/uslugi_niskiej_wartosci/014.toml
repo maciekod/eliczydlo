@@ -96,15 +96,15 @@ sesja = "642-G15-CitKsiegi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B136"
+sesja = "B231"
 dzien = 2027-01-02
-skrot = "fc4f965ac1f5cbc00d433d5e66641050cfd20aec679af226183c55aa21b91e5b"
-podstawy = ["DU/1992/86 art. 3 ust. 1"]
-rachunek = "forma JDG: podatnik nie jest spółką kapitałową, CIT się nie płaci."
+skrot = "ccc51f460a6b7f83131ea688598b6270aa4d86005bdc7594f9d0859c8dfcaf82"
+podstawy = ["DU/1992/86 art. 11f ust. 1"]
+rachunek = "Forma JDG, opodatkowanie SKALA: CIT się nie płaci; odmowa cit.nie_podatnik."
 
 [sprawdzenie.odmowa]
 kod = "cit.nie_podatnik"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1992/86 art. 1 ust. 1. Tylko drugi rachunek podaje: DU/1992/86 art. 3 ust. 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1992/86 art. 1 ust. 1. Tylko drugi rachunek podaje: DU/1992/86 art. 11f ust. 1."

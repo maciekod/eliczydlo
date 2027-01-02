@@ -76,18 +76,18 @@ stawka = "0.17"
 sesja = "208-R1-PrzykladyRyczalt"
 dzien = 2027-01-02
 
-[uzgodnienie]
-sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2026/1585 art. 3 pkt 3 lit. a tiret pierwsze; art. 4 ust. 1."
-
 [sprawdzenie]
-sesja = "B168"
+sesja = "B216"
 dzien = 2027-01-02
-skrot = "15980197423c2c5f85543244ba93485a95876fad789d9c7362613da025b5f1dd"
-podstawy = ["DU/1998/930 art. 12 ust. 1 pkt 1 lit. a"]
-rachunek = "P1: 100.00 x 0.17 (art. 12 ust. 1 pkt 1 lit. a); bez limitu, nadwyzka 0.00"
+skrot = "0b4152339a0f19902cd35d3efc779de287419b28133ade840df160f5b56b86e3"
+podstawy = ["DU/1998/930 art. 12 ust. 1 pkt 1"]
+rachunek = "Punkt 1, wolne zawody, 2027-01-01: 100 x 17 %."
 
 [sprawdzenie.wynik]
 "przychod_podstawowy" = "100.00"
 "przychod_nadwyzka" = "0.00"
 "stawka" = "0.17"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/930 art. 12 ust. 1 pkt 1 lit. a. Tylko drugi rachunek podaje: DU/1998/930 art. 12 ust. 1 pkt 1."

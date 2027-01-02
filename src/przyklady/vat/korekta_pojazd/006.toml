@@ -127,15 +127,15 @@ sesja = "320-E31-VatC"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B93"
+sesja = "B197"
 dzien = 2027-01-02
-skrot = "ea8110f88ebd15fb0548e9ba4220cb8555ddafe6f79f5842cafe379e7dfb0427"
-podstawy = ["DU/2004/535 art. 90b ust. 1 pkt 1–2, ust. 4–6 (tekst DU/2026/1263)"]
-rachunek = "Podatek 3000, wartosc poczatkowa 15000 (okno 12 mies.), zmiana NA_FIRMOWE w 12. miesiacu od nabycia, odliczone 0.5, proporcja 1; brak warunku pkt 1 ani pkt 2 albo zmiana poza oknem; korekta 0.00."
+skrot = "71b1ed4d3f2bdef2cc1cc125c27b1b9417a56ff0b6638ed8de844725eb5f206e"
+podstawy = ["DU/2004/535 art. 90b ust. 1 pkt 2, ust. 4-6", "DU/2004/535 art. 86a ust. 1, art. 90b ust. 5"]
+rachunek = "zmiana poza oknem korekty (idx 12, wartość 15000): korekta 0"
 
 [sprawdzenie.wynik]
 "korekta" = "0.00"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 90b ust. 1; DU/2004/535 art. 90b ust. 2; DU/2004/535 art. 90b ust. 4; DU/2004/535 art. 90b ust. 5; DU/2004/535 art. 90b ust. 6. Tylko drugi rachunek podaje: DU/2004/535 art. 90b ust. 1 pkt 1–2, ust. 4–6 (tekst DU/2026/1263)."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 90b ust. 1; DU/2004/535 art. 90b ust. 2; DU/2004/535 art. 90b ust. 4; DU/2004/535 art. 90b ust. 5; DU/2004/535 art. 90b ust. 6. Tylko drugi rachunek podaje: DU/2004/535 art. 86a ust. 1, art. 90b ust. 5; DU/2004/535 art. 90b ust. 1 pkt 2, ust. 4-6."

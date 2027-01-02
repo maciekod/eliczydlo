@@ -40,17 +40,17 @@ podstawy = []
 sesja = "208-R1-PrzykladyRyczalt"
 dzien = 2027-01-02
 
-[uzgodnienie]
-sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 12 ust. 1 pkt 4 lit. a; DU/1998/930 art. 2 ust. 1a."
-
 [sprawdzenie]
-sesja = "B168"
+sesja = "B216"
 dzien = 2027-01-02
-skrot = "36f5bec893da74693971a32097455b557e37ebacde061d843dc6ffdd71f7782e"
-podstawy = ["DU/1998/930 art. 6 ust. 1a"]
-rachunek = "Najem prywatny (art. 6 ust. 1a) podano w punkcie P5; dozwolone P4 i P1B."
+skrot = "2a387d120c020b41a12dc19c8fa4c862dc6f34568dfbef8533fc1f8c5a108f27"
+podstawy = ["DU/1998/930 art. 12 ust. 1 pkt 4 lit. a"]
+rachunek = "Najem prywatny podany w punkcie P5; przychod najmu idzie w punkcie 4 (art. 6 ust. 1a); odmowa."
 
 [sprawdzenie.odmowa]
 kod = "ryczalt.najem_zly_punkt"
 pole = "punkt"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 12 ust. 1 pkt 4 lit. a."

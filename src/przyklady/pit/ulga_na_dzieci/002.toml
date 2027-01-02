@@ -247,11 +247,11 @@ sesja = "326-E37-PitUlgi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B36"
+sesja = "B210"
 dzien = 2027-01-02
-skrot = "dbf3e836a0c41a1b5dbd6d1c02a9acd489c2929ed41a8c23e0874b2e33731d58"
-podstawy = ["DU/1991/350 art. 27f ust. 2 pkt 1 lit. a", "DU/1991/350 art. 27f ust. 2"]
-rachunek = "przysługuje 1112.04; odliczenie min(1112.04; 10000.00) = 1112.04; zwrot min(0.00; składki 5000.00) = 0.00"
+skrot = "1f9a494179c216588bf6d60953d9c3d52c6c96efcf086ae684fa25b556840fc0"
+podstawy = ["DU/1991/350 art. 27f ust. 2 pkt 1 lit. a (tekst DU/2026/592)"]
+rachunek = "Małżeństwo cały rok: 100000 + 12000 = 112000, nie przekracza 112000; 12 x 92,67 = 1112,04; odliczenie 1112,04; zwrot 0."
 
 [sprawdzenie.wynik]
 "przysluguje" = "1112.04"
@@ -260,4 +260,4 @@ rachunek = "przysługuje 1112.04; odliczenie min(1112.04; 10000.00) = 1112.04; z
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 27f ust. 3; DU/1991/350 art. 27f ust. 4; DU/1991/350 art. 27f ust. 8; DU/1991/350 art. 27f ust. 9."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 27f ust. 2; DU/1991/350 art. 27f ust. 2 pkt 1 lit. a; DU/1991/350 art. 27f ust. 3; DU/1991/350 art. 27f ust. 4; DU/1991/350 art. 27f ust. 8; DU/1991/350 art. 27f ust. 9. Tylko drugi rachunek podaje: DU/1991/350 art. 27f ust. 2 pkt 1 lit. a (tekst DU/2026/592)."

@@ -127,15 +127,15 @@ sesja = "555-G1-OrdA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B159"
+sesja = "B204"
 dzien = 2027-01-02
-skrot = "ef1930cf104c2ec3bf8097118914a3e694ca8af08169005aacc88f5af576a02b"
-podstawy = ["DU/1997/926 art. 56 § 1"]
-rachunek = "KOREKTA_PO_ZAWIADOMIENIU: zaniżenie 23331 > 25 % należnej 80000 (20000.00) i > 5 × MW 4806 = 24030 (dzień po terminie 2026-01-01) -> próg nie spełniony, 56b nie stosuje się; brak korekty -> 56a nie stosuje się -> stawka podstawowa."
+skrot = "9b805a3fb25cdefebe4406c4e45f81a2b436f3598cc6bc38aa830adc26ea35d2"
+podstawy = ["DU/1997/926 art. 56b pkt 2 lit. a (próg)", "DU/1997/926 art. 56a § 3 pkt 1", "DU/2025/1242 § 1 (minimalne wynagrodzenie 4806 zł od 2026-01-01)"]
+rachunek = "Próg: 23331 > 25% x 80000 = 20000, ale nie > 5 x 4806 = 24030 (dzień po terminie 2026-01-01). Wynik: PODSTAWOWA."
 
 [sprawdzenie.ustalenia]
 "rodzaj" = "PODSTAWOWA"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 56b pkt 2; DU/2025/1242 § 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 56 § 1; DU/1997/926 art. 56b pkt 2; DU/2025/1242 § 1. Tylko drugi rachunek podaje: DU/1997/926 art. 56a § 3 pkt 1; DU/1997/926 art. 56b pkt 2 lit. a (próg); DU/2025/1242 § 1 (minimalne wynagrodzenie 4806 zł od 2026-01-01)."

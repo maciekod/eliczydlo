@@ -53,11 +53,11 @@ sesja = "330-E39-PitBR"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B29"
+sesja = "B205"
 dzien = 2027-01-02
-skrot = "d4402942316ae2548f40c1f115e40b98efd46251f508dfe5cc80fdcdbbe1f5ac"
+skrot = "40dc0b6cefd50eade0a862d829ff9dce158d25d72117360bd077b605d39fdaca"
 podstawy = ["DU/1991/350 art. 26ea ust. 4"]
-rachunek = "Ust. 4: prowadzenie działalności w roku 2026 albo w dwóch latach przed nim wyłącza ust. 1; 0.00."
+rachunek = "rok rozpoczęcia 2026; wcześniejsza działalność → 0,00"
 
 [sprawdzenie.wynik]
 "zwrot" = "0.00"

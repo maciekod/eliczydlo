@@ -83,11 +83,11 @@ sesja = "304-E24-RyczaltA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B46"
+sesja = "B217"
 dzien = 2027-01-02
-skrot = "f14bf4bfc688614f834748145f7e2bc565f458bdf20941dfe7342832553d8cbf"
+skrot = "62bf7cdbd385196c5f7165da575a85f2dfd5ead5c3c43bce6331db1dab8be2f2"
 podstawy = ["DU/1998/930 art. 9 ust. 1", "DU/1997/926 art. 12 § 5"]
-rachunek = "Pierwszy przychód 2027-01-15; termin przesunięty na 22.02.2027; złożono 22.02, w ostatnim dniu terminu, więc w terminie."
+rachunek = "termin 2027-02-22 (po sobocie i niedzieli); zlozono 2027-02-22, ostatni dzien terminu"
 
 [sprawdzenie.ustalenia]
 "skutek" = "przyjete"

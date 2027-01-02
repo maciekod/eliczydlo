@@ -43,11 +43,11 @@ sesja = "330-E39-PitBR"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B35"
+sesja = "B209"
 dzien = 2027-01-02
-skrot = "ea89a1fdf56b3af42eb267119e1d91c6ec03feb63fbbd29d5786facb7a3b51f2"
+skrot = "13dcca2facfd68343e468e912d5df0ef770bd1b8abc96726e7707dfa88d05214"
 podstawy = ["DU/1991/350 art. 26e ust. 1"]
-rachunek = "Brak obliczenia: spółka z o.o., ulga dla osób fizycznych."
+rachunek = "Spółka z o.o.: ulga B+R jest dla osób fizycznych."
 
 [sprawdzenie.odmowa]
 kod = "pit.ulga_br_spolka"

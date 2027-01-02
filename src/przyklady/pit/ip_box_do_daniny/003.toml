@@ -30,11 +30,15 @@ sesja = "330-E39-PitBR"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B31"
+sesja = "B206"
 dzien = 2027-01-02
-skrot = "69d62d432cce3725bfd1be656faa6b6066f2df918d376fc55ac3a116c9a70e07"
-podstawy = ["DU/1991/350 art. 30h ust. 2"]
-rachunek = "Ryczałt: dochody z art. 27, 9 i 30c do podstawy daniny nie należą."
+skrot = "ddc340040d3577d759adcc6a8f0edf04dd21bd136a721b757ca956511d00479b"
+podstawy = ["DU/1991/350 art. 30h ust. 1, 2", "DU/1991/350 art. 30ca ust. 1"]
+rachunek = "Ryczałt: danina z IP Box program nie liczy."
 
 [sprawdzenie.odmowa]
 kod = "pit.ip_box_do_daniny_ryczalt"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 30h ust. 2. Tylko drugi rachunek podaje: DU/1991/350 art. 30ca ust. 1; DU/1991/350 art. 30h ust. 1, 2."

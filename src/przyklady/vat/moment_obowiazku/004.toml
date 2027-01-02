@@ -75,3 +75,17 @@ dzien_obowiazku = 2027-05-02
 [autor]
 sesja = "206-V2-PrzykladyVat"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B191"
+dzien = 2027-01-02
+skrot = "8a55c21e5f269396bd3ef84a4dd9f27f5fb81be18a64b592f718c18c366e8aec"
+podstawy = ["DU/2004/535 art. 19a ust. 5 pkt 3 lit. a", "DU/2004/535 art. 106i ust. 3 pkt 1", "DU/1997/926 art. 12 § 1 i § 5"]
+rachunek = "Usluga budowlana dla podatnika: termin wystawienia 2027-05-01 przesuniety na 2027-05-04; faktura 2027-05-02 w terminie, wiec obowiazek z wystawienia faktury: 2027-05-02."
+
+[sprawdzenie.ustalenia]
+"dzien_obowiazku" = 2027-05-02
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 12 § 1; DU/1997/926 art. 12 § 5. Tylko drugi rachunek podaje: DU/1997/926 art. 12 § 1 i § 5."

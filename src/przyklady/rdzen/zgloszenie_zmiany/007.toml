@@ -45,12 +45,16 @@ sesja = "308-E28-RdzenB"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B88"
+sesja = "B214"
 dzien = 2027-01-02
-skrot = "281046631d302fa13ad26387a13947a7760f29a1a622742f512ed9d4abca7ef6"
-podstawy = ["DU/1997/769 art. 22"]
-rachunek = "Wniosek do KRS w 7 dni od zdarzenia 2026-03-10 → 2026-03-17."
+skrot = "535c64fa8f5f843ace0e6bd9a8ad21b3ef9c8dc9b6eefc9cab4ede0a759173a5"
+podstawy = ["DU/1997/769 art. 22 ust. 1"]
+rachunek = "Adres spółki z o.o. to adres z KRS: wniosek do KRS w 7 dni od zdarzenia (art. 22 ust. 1), czyli 2026-03-17."
 
 [sprawdzenie.ustalenia]
 "gdzie" = "KRS"
 "ksiegi.termin_wniosku_krs" = 2026-03-17
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/769 art. 22. Tylko drugi rachunek podaje: DU/1997/769 art. 22 ust. 1."

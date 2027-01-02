@@ -131,11 +131,11 @@ sesja = "174-E6-PrzykladyOrdKsiegi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B07"
+sesja = "B205"
 dzien = 2027-01-02
-skrot = "a45d22d23ef491d641a76ea97d720ab7f1e87fcae2c6839cfffac46a5ead0e17"
+skrot = "76a7a00020b6d1b044900869676b3f0c9fc50abd376f1c19d022500b265083d0"
 podstawy = ["DU/1997/926 art. 62 § 1"]
-rachunek = "Wpłata 1050 pokrywa zaległość A w całości (należność 1000, odsetki 50); nadwyżka 0.00."
+rachunek = "wpłata 1050.00 − koszty 0.00 = 1050.00; na_naleznosc@A=1000.00, na_odsetki@A=50.00; nadwyżka 0.00"
 
 [sprawdzenie.wynik]
 "na_koszty" = "0"

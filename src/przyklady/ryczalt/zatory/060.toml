@@ -226,3 +226,22 @@ nierozliczone = "4000"
 [autor]
 sesja = "r083-W1-zatory"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B218"
+dzien = 2027-01-02
+skrot = "15b6b4475f8cb0fc06766f555e781f8b92cabe090cd5ea7a4abf99dd923f5d69"
+podstawy = ["DU/1998/930 art. 11 ust. 9"]
+rachunek = "Przychod po zatorach: D_170 0.000000, D_30 0.000000, N_85 0.000000; zwiekszenia 0.000000; zmniejszenia w okresie 3000.000000; reszty z lat ranych 0.000000; nierozliczone 4000.000000; z1.2027 uzyte 3000.000000, reszta 4000.000000."
+
+[sprawdzenie.wynik]
+"po_zatorach.D_170" = "0"
+"uzyte.z1.2027" = "3000"
+"reszta.z1.2027" = "4000"
+"zmniejszenia_uzyte" = "3000"
+"reszty_uzyte" = "0"
+"nierozliczone" = "4000"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/930 art. 11 ust. 10 pkt 2; DU/1998/930 art. 11 ust. 11; DU/1998/930 art. 11 ust. 4; DU/1998/930 art. 11 ust. 5."

@@ -184,16 +184,12 @@ nierozliczone = "0"
 sesja = "329-E38-Zatory"
 dzien = 2027-01-02
 
-[uzgodnienie]
-sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/930 art. 11 ust. 10; DU/1998/930 art. 11 ust. 11; DU/1998/930 art. 11 ust. 4; DU/1998/930 art. 11 ust. 5."
-
 [sprawdzenie]
-sesja = "B172"
+sesja = "B218"
 dzien = 2027-01-02
-skrot = "c0e0a4805885ed0a100690ac59672307d3b977f7f4209590ed19d772378e1ecd"
-podstawy = ["DU/1998/930 art. 11 ust. 4 pkt 2", "DU/1998/930 art. 11 ust. 10"]
-rachunek = "Stan: zwiększono 1000.00, zapłacono wcześniej 0.00; zapłata w okresie 0.00 → zmniejszenie z ust. 9 0.00. Przychód części D_170 5000.00 + zwiększenia 0.00 − zmniejszenia 0.00 = D_170 5000.00."
+skrot = "8a54ea868939165e69f671286a201d9e74b89e945f0e9ce716adb8e814295f12"
+podstawy = ["DU/1998/930 art. 11 ust. 9"]
+rachunek = "Przychod po zatorach: D_170 5000.000000, D_30 0.000000, N_85 0.000000; zwiekszenia 0.000000; zmniejszenia w okresie 0.000000; reszty z lat ranych 0.000000; nierozliczone 0.000000; z1.2027 uzyte 0.000000, reszta 0.000000."
 
 [sprawdzenie.wynik]
 "po_zatorach.D_170" = "5000"
@@ -201,3 +197,7 @@ rachunek = "Stan: zwiększono 1000.00, zapłacono wcześniej 0.00; zapłata w ok
 "zmniejszenia_uzyte" = "0"
 "reszty_uzyte" = "0"
 "nierozliczone" = "0"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/930 art. 11 ust. 10; DU/1998/930 art. 11 ust. 11; DU/1998/930 art. 11 ust. 4; DU/1998/930 art. 11 ust. 5."

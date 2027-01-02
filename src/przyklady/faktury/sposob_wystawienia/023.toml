@@ -121,11 +121,11 @@ sesja = "132-P4-PrzykladyVat"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B19"
+sesja = "B200"
 dzien = 2027-01-02
-skrot = "2d80cc4ba1fade1a784212bc9dda841f644cc305221776495c17685a5598f44a"
-podstawy = ["DU/2004/535 art. 106ga ust. 2 pkt 5", "DU/2004/535 art. 106ga ust. 3", "DU/2025/1740 § 2 pkt 4"]
-rachunek = "Usługi zwolnione z węższym zakresem danych (rozporządzenie § 2 pkt 4): brak obowiązku; faktura poza KSeF (ust. 3). § 3 dobrowolnego KSeF nie przewiduje."
+skrot = "985a628e0d73d76ab1e21c314d6969ebfe4484159ab6d8154d936616c0004da0"
+podstawy = ["DU/2004/535 art. 106ga ust. 1", "DU/2004/535 art. 106ga ust. 2 pkt 5", "DU/2025/1740 § 2 pkt 4", "DU/2004/535 art. 106ga ust. 3"]
+rachunek = "Rozporządzenie DU/2025/1740 § 2 pkt 4 (usługi zwolnione, węższy zakres danych). Brak obowiązku i brak opcji KSeF."
 
 [sprawdzenie.ustalenia]
 "faktury.obowiazek_ksef" = true
@@ -136,4 +136,4 @@ rachunek = "Usługi zwolnione z węższym zakresem danych (rozporządzenie § 2 
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 106ga ust. 1; DU/2004/535 art. 106ga ust. 4; DU/2025/1740 § 2. Tylko drugi rachunek podaje: DU/2004/535 art. 106ga ust. 2 pkt 5; DU/2004/535 art. 106ga ust. 3."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 106ga ust. 4; DU/2025/1740 § 2. Tylko drugi rachunek podaje: DU/2004/535 art. 106ga ust. 2 pkt 5; DU/2004/535 art. 106ga ust. 3."

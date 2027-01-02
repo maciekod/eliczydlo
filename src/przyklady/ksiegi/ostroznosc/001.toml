@@ -27,11 +27,11 @@ sesja = "337-E46-KsiegiB"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B21"
+sesja = "B201"
 dzien = 2027-01-02
-skrot = "63a498a6dc14360e9a1f5d48964619f3e4fd957a7573a56fff71dc0872342f95"
-podstawy = ["DU/1994/591 art. 7 ust. 2b i ust. 2c pkt 2"]
-rachunek = "Spółka kapitałowa (SPOLKA_ZOO): rezygnacja z zasady ostrożności wyłączona (ust. 2c pkt 2)."
+skrot = "815d9c0a0abd3e2d54b5bec711056f20a51a5fa4a02164eebff423a26ed76cb2"
+podstawy = ["DU/1994/591 art. 7 ust. 2c pkt 2", "DU/1994/591 art. 7 ust. 2b"]
+rachunek = "Spolka kapitalowa (SPOLKA_ZOO) wylaczona z art. 7 ust. 2b przez ust. 2c pkt 2; rezygnacja odrzucona, brak kategorii nie zmienia wyniku."
 
 [sprawdzenie.odmowa]
 kod = "ksiegi.ostroznosc_wymagana"
@@ -39,4 +39,4 @@ pole = "rezygnuje"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1994/591 art. 7 ust. 2c pkt 2. Tylko drugi rachunek podaje: DU/1994/591 art. 7 ust. 2b i ust. 2c pkt 2."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1994/591 art. 7 ust. 2b."

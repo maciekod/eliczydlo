@@ -146,11 +146,11 @@ sesja = "67-K1-N10-4-2"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B39"
+sesja = "B238"
 dzien = 2027-01-02
-skrot = "f6bd831ee95532a84d921f2111991171eb50ce2a0e3d071bbfbe27e66c1a7342"
-podstawy = ["DU/2000/1037 art. 274 § 2", "DU/1997/926 art. 116b § 1", "DU/2000/1037 art. 270 pkt 2", "DU/2000/1037 art. 279", "DU/2000/1037 art. 286 § 1", "DU/1964/93 art. 112"]
-rachunek = "ogloszenie 2027-03-02 +3 mies. = 2027-06-02 (śr); +6 mies. = 2027-09-02 (czw); podzial od 2027-09-03 (KSH 286 § 1)"
+skrot = "e5168a42bee07fea35392d0d8f523a61ae131c23446d1325a5136f586f6e1575"
+podstawy = ["DU/2000/1037 art. 279", "DU/2000/1037 art. 286 § 1", "DU/1964/93 art. 112 i 115"]
+rachunek = "ogloszenie 2027-03-02: +3 mies. = 2027-06-02; +6 mies. = 2027-09-02; podzial od 2027-09-03; brak dnia podzialu: wolno_dzielic = nie"
 
 [sprawdzenie.ustalenia]
 "oznaczenie_firmy" = "w likwidacji"
@@ -165,4 +165,4 @@ rachunek = "ogloszenie 2027-03-02 +3 mies. = 2027-06-02 (śr); +6 mies. = 2027-0
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1964/93 art. 115. Tylko drugi rachunek podaje: DU/1964/93 art. 112; DU/2000/1037 art. 270 pkt 2."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1964/93 art. 115; DU/1997/926 art. 116b § 1; DU/2000/1037 art. 274 § 2. Tylko drugi rachunek podaje: DU/1964/93 art. 112 i 115."

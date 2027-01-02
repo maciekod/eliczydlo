@@ -219,3 +219,14 @@ dzien = 2027-01-02
 [uzgodnienie]
 sesja = "0-Main"
 powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 27 ust. 1; DU/1991/350 art. 44 ust. 6e; MP/2026/1163 poz. 1163. Tylko drugi rachunek podaje: DU/1991/350 art. 30c ust. 2b; MP/2026/1163 kwota składki zdrowotnej 2027: 15 100 zł."
+
+[sprawdzenie]
+sesja = "B197"
+dzien = 2027-01-02
+skrot = "468f07f22158879161059c1e6a49f2aa71712fccc89efa66ec7e684567e00d32"
+podstawy = ["DU/1991/350 art. 44 ust. 6b, 6h, 6j", "DU/1991/350 art. 30c ust. 2 pkt 2, ust. 2b", "MP/2026/1163 limit 15100 zł"]
+rachunek = "podstawa 120000.00 (zeznanie za 2025) * 0,19 / 12 = 1900.0000 -> 1900; obniżka 19 % z min(500; 1200) = 95.00; zaliczka 1805.00"
+
+[sprawdzenie.wynik]
+"podstawa" = "120000"
+"zaliczka" = "1805"

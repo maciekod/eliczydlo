@@ -83,17 +83,17 @@ podstawy = []
 sesja = "329-E38-Zatory"
 dzien = 2027-01-02
 
-[uzgodnienie]
-sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/930 art. 11 ust. 10; DU/1998/930 art. 11 ust. 11; DU/1998/930 art. 11 ust. 4; DU/1998/930 art. 11 ust. 5. Tylko drugi rachunek podaje: DU/1998/930 art. 11 ust. 20."
-
 [sprawdzenie]
-sesja = "B172"
+sesja = "B218"
 dzien = 2027-01-02
-skrot = "3a895408be9de4577490442cdcbecffc39168ed50c6d6c5f88a559c25ad9d88a"
-podstawy = ["DU/1998/930 art. 11 ust. 4 pkt 2"]
-rachunek = "Odmowa: brakuje odpowiedzi pozycje.0.przychod_kasowy, bez której nie rozstrzygnę ust. 10 i ust. 4 ustawy (DU/1998/930)."
+skrot = "3ab733a053f07a42326b58430feca36292997d3ef7fa3c72421384bc344e68fc"
+podstawy = ["DU/1998/930 art. 11 ust. 4"]
+rachunek = "Brak flagi potrzebnej do ust. 4 w pozycji: przychod_kasowy."
 
 [sprawdzenie.odmowa]
 kod = "ryczalt.zator_brak_odpowiedzi"
 pole = "pozycje.0.przychod_kasowy"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/930 art. 11 ust. 10; DU/1998/930 art. 11 ust. 11; DU/1998/930 art. 11 ust. 5."

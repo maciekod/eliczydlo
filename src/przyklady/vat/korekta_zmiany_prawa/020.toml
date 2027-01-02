@@ -33,12 +33,16 @@ sesja = "207-V3-PrzykladyVat"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B177"
+sesja = "B220"
 dzien = 2027-01-02
-skrot = "b4b8b8d86f99a13e5e5e2fcc1336c006837b09d678663faddb9eb350df1ad50c"
-podstawy = ["DU/2004/535 art. 91 ust. 7"]
-rachunek = "Nie wiadomo, czy VAT przy zakupie (przed zmianą) odliczono; od tego zależy, czy jest przyrost."
+skrot = "24ffa866142aa5d93d041f10646d5d41036305e809dc1bba4a960c9484066535"
+podstawy = []
+rachunek = "odmowa: vat.brak_odpowiedzi_o_odliczeniu"
 
 [sprawdzenie.odmowa]
 kod = "vat.brak_odpowiedzi_o_odliczeniu"
 pole = "odliczono_przed_zmiana"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 91 ust. 7."

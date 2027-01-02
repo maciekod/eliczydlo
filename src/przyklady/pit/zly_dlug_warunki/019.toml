@@ -123,11 +123,11 @@ sesja = "263-E11-Pit-ZleDlugi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B13"
+sesja = "B211"
 dzien = 2027-01-02
-skrot = "c23ed60da8e04c15bca8029da79b90dd57f24f27bd121978cbd500b4a0ca1873"
+skrot = "7505fb2fc0a7fe5cd34cbca813c1f54d834f91e658664eadb370432fb728fbff"
 podstawy = ["DU/1991/350 art. 26i ust. 10 pkt 2"]
-rachunek = "odmowa: brak obu dat"
+rachunek = "odmowa: brak obu dat (faktury i umowy)"
 
 [sprawdzenie.odmowa]
 kod = "pit.zly_dlug_brak_daty"

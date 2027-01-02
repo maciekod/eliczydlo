@@ -29,3 +29,14 @@ dzien = 2027-01-02
 [uzgodnienie]
 sesja = "0-Main"
 powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 10."
+
+[sprawdzenie]
+sesja = "B194"
+dzien = 2027-01-02
+skrot = "31fb4a73234411a1f88eb452586ca8024a44d0e632034e2c84c5b60f5b82b7f6"
+podstawy = ["DU/1998/930 art. 10"]
+rachunek = "Przychod 0.00 nie jest dodatni; odmowa ryczalt.kwota_niedodatnia."
+
+[sprawdzenie.odmowa]
+kod = "ryczalt.kwota_niedodatnia"
+pole = "przychod"

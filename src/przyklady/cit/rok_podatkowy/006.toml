@@ -68,15 +68,15 @@ jednostka = "art. 8 ust. 2a"
 cytat = "pierwszy rok podatkowy może trwać od dnia rozpoczęcia działalności do końca roku kalendarzowego następującego po roku, w którym rozpoczęto działalność"
 
 [sprawdzenie]
-sesja = "B04"
+sesja = "B232"
 dzien = 2027-01-02
-skrot = "e1a6f0ad043769aa081935ff98f20a53e708338ebc7d0609e21bc4edc5a3a5db"
-podstawy = ["DU/1992/86 art. 8 ust. 2a"]
-rachunek = "PIERWSZY, start 2026-07-01 (druga połowa roku kalendarzowego), koniec 2027-12-31 = koniec roku kalendarzowego następującego po roku rozpoczęcia (art. 8 ust. 2a)."
+skrot = "01a7c50c3b30441497db51aa2a7eb16311fe625f34b595dc559775c8fa3ac7fb"
+podstawy = ["DU/1992/86 art. 8 ust. 2a", "DU/1992/86 art. 8 ust. 2"]
+rachunek = "Pierwszy rok 2026-07-01 do 2027-12-31 (18 miesięcy). Ust. 2 ogranicza pierwszy rok do 12 miesięcy, ale ust. 2a dopuszcza start w drugiej połowie roku z rokiem kończącym się w końcu następnego roku kalendarzowego."
 
 [sprawdzenie.ustalenia]
 "rok_poprawny" = true
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1992/86 art. 8 ust. 1; DU/1992/86 art. 8 ust. 2; DU/1992/86 art. 8 ust. 3."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1992/86 art. 8 ust. 1; DU/1992/86 art. 8 ust. 3."

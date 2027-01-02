@@ -69,15 +69,15 @@ dzien = 2027-01-02
 rodzaj = "PODWYZSZONA"
 
 [sprawdzenie]
-sesja = "B159"
+sesja = "B204"
 dzien = 2027-01-02
-skrot = "092c993469b1f0184b7a148a1c2ef1470ecdae47e8f444249c9d843058262943"
-podstawy = ["DU/1997/926 art. 56 § 1", "DU/1997/926 art. 56b pkt 1"]
-rachunek = "UJAWNIONE_W_KONTROLI: zaniżenie 25000.01 > 25 % należnej 100000 (25000.00) i > 5 × MW 4806 = 24030 (dzień po terminie 2026-01-27) -> 150 % stawki."
+skrot = "1e3dc5c80932985ecc2211a8512f8ec334e445ce0f9e9f993bcac6cf2a400c1e"
+podstawy = ["DU/1997/926 art. 56b pkt 1", "DU/1997/926 art. 56b pkt 2 (próg)", "DU/1997/926 art. 56ba", "DU/2025/1242 § 1 (minimalne wynagrodzenie 4806 zł od 2026-01-01)"]
+rachunek = "VAT, ujawnienie w kontroli (pkt 1), bez progu wg odczytu przyjętego: PODWYZSZONA. Próg też spełniony: 25000,01 > 25% x 100000 = 25000 i > 5 x 4806 = 24030."
 
 [sprawdzenie.ustalenia]
 "rodzaj" = "PODWYZSZONA"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 56b. Tylko drugi rachunek podaje: DU/1997/926 art. 56 § 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 56b. Tylko drugi rachunek podaje: DU/1997/926 art. 56b pkt 2 (próg); DU/1997/926 art. 56ba; DU/2025/1242 § 1 (minimalne wynagrodzenie 4806 zł od 2026-01-01)."

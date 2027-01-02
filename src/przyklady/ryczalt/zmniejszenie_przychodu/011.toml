@@ -41,3 +41,14 @@ cytat = "Jeżeli w okresie rozliczeniowym, w którym podatnik ma obowiązek doko
 [uzgodnienie]
 sesja = "0-Main"
 powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 14 ust. 1m."
+
+[sprawdzenie]
+sesja = "B194"
+dzien = 2027-01-02
+skrot = "bf09f2e08594f81d3df5412586eb0369aaf88258bab5e27f920f51f30d7060a7"
+podstawy = ["DU/1998/930 art. 6 ust. 1e"]
+rachunek = "Przychod z tej samej stawki -1 jest ujemny; odmowa ryczalt.kwota_ujemna."
+
+[sprawdzenie.odmowa]
+kod = "ryczalt.kwota_ujemna"
+pole = "przychod_punktu"

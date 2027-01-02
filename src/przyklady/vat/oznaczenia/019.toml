@@ -85,15 +85,15 @@ sesja = "317-E29-VatA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B123"
+sesja = "B227"
 dzien = 2027-01-02
-skrot = "ae13522a669107c341e478b395a520695e03014465d1f38c420a78da72d4d832"
-podstawy = ["DU/2004/535 art. 109 ust. 3", "DU/2004/535 art. 113 ust. 1"]
-rachunek = "vat = ZWOLNIONY → sprzedaż zwolniona z art. 113 ust. 1 poza obowiązkiem ewidencji z art. 109 ust. 3 → odmowa vat.tylko_czynny"
+skrot = "4ebeb7393415e41827841b61a4e583d2a22a395d56b7282f089bc2e421cd70a4"
+podstawy = ["DU/2019/1988 oznaczenia ewidencji (sprzedaż, zakup, TP)", "DU/2025/1800 oznaczenia od 1.02.2026 (ust. 5 sprzedaż, ust. 8 zakup, § 11c)"]
+rachunek = "odmowa: vat.tylko_czynny"
 
 [sprawdzenie.odmowa]
 kod = "vat.tylko_czynny"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2004/535 art. 113 ust. 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 109 ust. 3. Tylko drugi rachunek podaje: DU/2019/1988 oznaczenia ewidencji (sprzedaż, zakup, TP); DU/2025/1800 oznaczenia od 1.02.2026 (ust. 5 sprzedaż, ust. 8 zakup, § 11c)."

@@ -45,11 +45,11 @@ sesja = "317-E29-VatA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B123"
+sesja = "B227"
 dzien = 2027-01-02
-skrot = "4db5443309cbc9f58a6d6557b762b78f2fd8ef89ffc7d4fcfb46494ea12f561e"
-podstawy = ["DU/2025/1800 § 10 ust. 5 pkt 1"]
-rachunek = "faktura sprzedaży: poza_ksef=false, offline=false, offline_inny=false, brak nr_ksef → brak NUMER_KSEF/OFF/BFK/DI"
+skrot = "981bc245ab2319f08ebbe9d67a97aba2c8722e127b33c167187b7af28a3587f1"
+podstawy = ["DU/2019/1988 oznaczenia ewidencji (sprzedaż, zakup, TP)", "DU/2025/1800 oznaczenia od 1.02.2026 (ust. 5 sprzedaż, ust. 8 zakup, § 11c)"]
+rachunek = "odmowa: vat.brak_znacznika_ksef"
 
 [sprawdzenie.odmowa]
 kod = "vat.brak_znacznika_ksef"
@@ -57,4 +57,4 @@ pole = "nr_ksef"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2025/1800 § 10 ust. 5 pkt 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2019/1988 oznaczenia ewidencji (sprzedaż, zakup, TP); DU/2025/1800 oznaczenia od 1.02.2026 (ust. 5 sprzedaż, ust. 8 zakup, § 11c)."

@@ -213,12 +213,16 @@ sesja = "265-E13-Pit-Wspolne"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B09"
+sesja = "B227"
 dzien = 2027-01-02
-skrot = "f2fc2af5a08a3805a66b0c693bbfa60c79a8892e4f7b1081b6777b382db12599"
-podstawy = ["DU/1991/350 art. 6 ust. 2", "DU/1991/350 art. 27 ust. 1", "DU/1997/926 art. 63 § 1"]
-rachunek = "(200000 + 100000) / 2 = 150000; skala(150000) = 20400 (zaokr.); podatek = 2 x 20400 = 40800"
+skrot = "7ffed09624b8804c39c0665bcfb82d87a6a42b1c7f23e5a21461a6bc570a9fcd"
+podstawy = ["DU/1991/350 art. 6 ust. 2 (samotny rodzic: ust. 4c-4d); art. 27 ust. 1", "DU/1997/926 art. 63 § 1 (zaokrąglenie do pełnych złotych)"]
+rachunek = "(200000.00 + 100000.00)/2 = 150000.00 -> 150000; skala(150000)=20400.00; 2 x = 40800.00 -> 40800"
 
 [sprawdzenie.wynik]
 "polowa_sumy_zaokraglona" = "150000"
 "podatek" = "40800"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 27 ust. 1; DU/1991/350 art. 6 ust. 2; DU/1997/926 art. 63 § 1. Tylko drugi rachunek podaje: DU/1991/350 art. 6 ust. 2 (samotny rodzic: ust. 4c-4d); art. 27 ust. 1; DU/1997/926 art. 63 § 1 (zaokrąglenie do pełnych złotych)."

@@ -33,3 +33,13 @@ dzien = 2027-01-02
 [uzgodnienie]
 sesja = "0-Main"
 powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 6 ust. 1."
+
+[sprawdzenie]
+sesja = "B194"
+dzien = 2027-01-02
+skrot = "50038ea22eeb07ec49132a9c4e98dde9c893ef449af93146e96e1d389668182b"
+podstawy = ["DU/1998/930 art. 10"]
+rachunek = "Opodatkowanie SKALA, nie ryczalt; odmowa ryczalt.inna_forma."
+
+[sprawdzenie.odmowa]
+kod = "ryczalt.inna_forma"

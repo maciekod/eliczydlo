@@ -72,3 +72,18 @@ dzien = 2027-01-02
 [uzgodnienie]
 sesja = "0-Main"
 powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/930 art. 12 ust. 1 pkt 7; DU/1998/930 art. 12 ust. 1 pkt 7 lit. f. Tylko drugi rachunek podaje: DU/1998/930 art. 12 ust. 1 pkt 7 lit. f, trzeci tiret."
+
+[sprawdzenie]
+sesja = "B193"
+dzien = 2027-01-02
+skrot = "949e920301c30543cdb23065fd0c74648d6c52e52225f2983175cabfa2742a11"
+podstawy = ["DU/1998/930 art. 12 ust. 1 pkt 7 lit. f tiret 3"]
+rachunek = "500 x 3 % = 15"
+
+[sprawdzenie.wynik]
+"przychod_zbycia" = "500.00"
+"stawka" = "0.03"
+
+[sprawdzenie.ustalenia]
+"punkt" = "P7"
+"sposob" = "ryczalt"

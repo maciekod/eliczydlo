@@ -234,11 +234,11 @@ sesja = "619-619-G12-PlacePrzyklady"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B129"
+sesja = "B213"
 dzien = 2027-01-02
-skrot = "1a23515f202e985a0437471c1f25458b807bf5f52412eadf9eb4ec9a6f68ce97"
-podstawy = ["DU/2025/620 art. 259 ust. 1", "DU/2006/1121 art. 29 ust. 1", "DU/2025/1242 par. 1", "DU/2025/620 art. 262 ust. 1", "DU/2006/1121 art. 9b ust. 1"]
-rachunek = "FP, FS i FGS = 0 (zwolnienie BEZROBOTNY_50 trwa w tym miesiacu)."
+skrot = "21803a2b91b31a4165e13a44549f656a2e9c84677035190cbbce3c398a8a801b"
+podstawy = ["DU/2025/620 art. 262 ust. 1", "DU/2006/1121 art. 9b ust. 1"]
+rachunek = "bezrobotny 50+ zatrudniony 2025-02-15: zwolnienie 12 miesiecy od marca 2025 do lutego 2026; wyplata 2026-02-28 zwolniona: FP/FS 0,00; FGSP 0,00"
 
 [sprawdzenie.wynik]
 "fp_fs" = "0.00"
@@ -250,4 +250,4 @@ rachunek = "FP, FS i FGS = 0 (zwolnienie BEZROBOTNY_50 trwa w tym miesiacu)."
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2006/1121 art. 9b ust. 2; DU/2025/620 art. 2 pkt 28; DU/2025/620 art. 261. Tylko drugi rachunek podaje: DU/2006/1121 art. 29 ust. 1; DU/2006/1121 art. 9b ust. 1; DU/2025/1242 par. 1; DU/2025/620 art. 259 ust. 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2006/1121 art. 9b ust. 2; DU/2025/620 art. 2 pkt 28; DU/2025/620 art. 261. Tylko drugi rachunek podaje: DU/2006/1121 art. 9b ust. 1."

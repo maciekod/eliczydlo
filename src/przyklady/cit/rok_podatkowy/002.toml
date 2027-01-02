@@ -35,11 +35,11 @@ jednostka = "art. 8 ust. 2"
 cytat = "niedłużej jednak niż dwanaście kolejnych miesięcy kalendarzowych"
 
 [sprawdzenie]
-sesja = "B04"
+sesja = "B199"
 dzien = 2027-01-02
-skrot = "5287b24a73e742a7fd738c4543a28ea5a015263b3aa85b387df578491e368085"
+skrot = "1102bf955989d369a4e614ec8d905602c8f46206c85c3ad1e8a5027914a9c19e"
 podstawy = ["DU/1992/86 art. 8 ust. 1"]
-rachunek = "ZWYKLY 2026-02-01 do 2026-12-31 = 11 miesięcy kalendarzowych; rok ZWYKLY ma 12 (art. 8 ust. 1)."
+rachunek = "ZWYKLY, 2026-02-01..2026-12-31 = 11 miesięcy; ust. 1 wymaga roku kalendarzowego albo 12 kolejnych miesięcy."
 
 [sprawdzenie.odmowa]
 kod = "cit.rok_podatkowy_niedozwolony"

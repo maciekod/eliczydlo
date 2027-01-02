@@ -77,11 +77,11 @@ sesja = "320-E31-VatC"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B93"
+sesja = "B197"
 dzien = 2027-01-02
-skrot = "573231c4a1f3e63ce435b433bed3382fec782c00d0db0b694884b043942c98a4"
+skrot = "d8d2adf9fa96adf1e4ef7f35371a8bb70bd5e4b8fa86dc990dc747d874521842"
 podstawy = ["DU/2004/535 art. 90b ust. 1"]
-rachunek = "Firma zwolniona z VAT: nie ma pojazdu z odliczeniem do korygowania; odmowa."
+rachunek = "cecha vat = ZWOLNIONY: firma nie ma pojazdu z odliczeniem do korygowania; brak kwoty"
 
 [sprawdzenie.odmowa]
 kod = "vat.tylko_czynny"

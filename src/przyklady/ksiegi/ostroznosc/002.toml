@@ -31,15 +31,15 @@ sesja = "337-E46-KsiegiB"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B21"
+sesja = "B201"
 dzien = 2027-01-02
-skrot = "c9a6f3feee3a577c5d47ac85df06fcf5483e4fe914dd950bec55736651f6e452"
-podstawy = ["DU/1994/591 art. 7 ust. 2b; art. 3 ust. 1 pkt 1a i 1b"]
-rachunek = "JDG LINIOWY rezygnuje; kategoria nieznana: rezygnacja dopuszczalna tylko dla mikro/małej, więc warunkowa do zamknięcia roku."
+skrot = "74483997db078917ec83ebcc20f4515880d3264ac78c41c9eb4813d57167fe74"
+podstawy = ["DU/1994/591 art. 7 ust. 2b", "DU/1994/591 art. 7 ust. 2c", "DU/1994/591 art. 8 ust. 1"]
+rachunek = "Rezygnacja z zasady ostroznosci (art. 7 ust. 2b) mozliwa tylko dla jednostki mikro lub malej; kategoria nieznana (brak) -> rezygnacja warunkowa do zamkniecia roku."
 
 [sprawdzenie.ustalenia]
 "warunkowo" = true
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1994/591 art. 7 ust. 2b. Tylko drugi rachunek podaje: DU/1994/591 art. 7 ust. 2b; art. 3 ust. 1 pkt 1a i 1b."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1994/591 art. 7 ust. 2c; DU/1994/591 art. 8 ust. 1."

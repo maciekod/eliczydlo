@@ -149,11 +149,11 @@ sesja = "263-E11-Pit-ZleDlugi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B13"
+sesja = "B211"
 dzien = 2027-01-02
-skrot = "31ca4da1fc8215afc5820c84a1f5e402539b4417c1d58454e07ec76886913c56"
+skrot = "89781255da526ae06865c162a65180c359a6a8400260f43663f0bec735ca8f42"
 podstawy = ["DU/1991/350 art. 26i ust. 1 pkt 1", "DU/1991/350 art. 26i ust. 1 pkt 2"]
-rachunek = "podstawa 10000 - zmniejszenie 10000 (rok 10000, z reszt 0) + zwiekszenie 5000 = 5000; reszta razem 2000.00"
+rachunek = "podstawa 10000 - zmniejszenie 10000 (z prawa roku 10000, z reszt 0) + zwiekszenie 5000 = 5000; strata 0 -> 0; reszta do przeniesienia 2000"
 
 [sprawdzenie.wynik]
 "zmniejszenie_roku" = "10000"

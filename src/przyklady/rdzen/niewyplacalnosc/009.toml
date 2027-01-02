@@ -51,15 +51,15 @@ sesja = "307-E27-RdzenA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B39"
+sesja = "B213"
 dzien = 2027-01-02
-skrot = "498ad8d37206c3f53e6f226edd0cdded046ffebb69fa2f9b2ccdc8987d52a4af"
-podstawy = ["DU/2003/535 art. 11 ust. 1a", "DU/2003/535 art. 21 ust. 1"]
-rachunek = "dzien badania 2025-01-15 przed 2026-06-10: brak reguly w programie"
+skrot = "44befd7bae4d51837cdd478b413aef1f3f013aa35dc9ebd3d1ab5c770ef0707f"
+podstawy = ["DU/2003/535 art. 11 ust. 1a"]
+rachunek = "na_dzien 2025-01-15 przed 2026-06-10 (poczatek tekstu wg wydruku)"
 
 [sprawdzenie.odmowa]
 kod = "przepisy.brak_reguly"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2003/535 art. 11 ust. 1; DU/2003/535 art. 11 ust. 2; DU/2003/535 art. 21 ust. 2."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2003/535 art. 11 ust. 1; DU/2003/535 art. 11 ust. 2; DU/2003/535 art. 21 ust. 1; DU/2003/535 art. 21 ust. 2."

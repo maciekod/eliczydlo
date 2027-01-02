@@ -98,3 +98,13 @@ kwota_zl = "979.48"
 [autor]
 sesja = "559-G5-Vat"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B191"
+dzien = 2027-01-02
+skrot = "bb2aed6eac3c744450ba6a8ca125857e3df395a7cec1f2381957b2a849e19785"
+podstawy = ["DU/2004/535 art. 31a ust. 1"]
+rachunek = "230 EUR x 4.2586 = 979.478 zl -> 979.48 zl. Kurs NBP z 2026-01-30 (piatek) to ostatni dzien roboczy przed 2026-01-31."
+
+[sprawdzenie.wynik]
+"kwota_zl" = "979.48"

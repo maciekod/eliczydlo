@@ -121,11 +121,11 @@ sesja = "132-P4-PrzykladyVat"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B19"
+sesja = "B200"
 dzien = 2027-01-02
-skrot = "941b882be156239c48748dcddd298be3542ab8485382a731b1ae81ff458ec969"
-podstawy = ["DU/2004/535 art. 106ga ust. 2 pkt 5", "DU/2004/535 art. 106ga ust. 3", "DU/2025/1740 § 2 pkt 6"]
-rachunek = "Samofakturowanie przez sprzedawcę bez NIP, gdy podatnik upoważnił nabywcę (rozporządzenie § 2 pkt 6): brak obowiązku; § 3 dotyczy tylko § 2 pkt 5, więc dobrowolny KSeF nie jest dozwolony mimo wdt=true; faktura poza KSeF (art. 106ga ust. 3)."
+skrot = "1c84759af9e9160444d8108890f21041bae74932add99bff23347add6336faf2"
+podstawy = ["DU/2004/535 art. 106ga ust. 1", "DU/2004/535 art. 106ga ust. 2 pkt 5", "DU/2025/1740 § 2 pkt 6", "DU/2004/535 art. 106ga ust. 3"]
+rachunek = "Rozporządzenie DU/2025/1740 § 2 pkt 6 (sprzedawca bez NIP). Flaga WDT dotyczy tylko pkt 5 (§ 3), więc nie ma opcji KSeF."
 
 [sprawdzenie.ustalenia]
 "faktury.obowiazek_ksef" = true
@@ -136,4 +136,4 @@ rachunek = "Samofakturowanie przez sprzedawcę bez NIP, gdy podatnik upoważnił
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 106ga ust. 1; DU/2004/535 art. 106ga ust. 4; DU/2025/1740 § 2; DU/2025/1740 § 3. Tylko drugi rachunek podaje: DU/2004/535 art. 106ga ust. 2 pkt 5; DU/2004/535 art. 106ga ust. 3."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 106ga ust. 4; DU/2025/1740 § 2; DU/2025/1740 § 3. Tylko drugi rachunek podaje: DU/2004/535 art. 106ga ust. 2 pkt 5; DU/2004/535 art. 106ga ust. 3."

@@ -67,13 +67,17 @@ sesja = "335-E44-Faktury"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B103"
+sesja = "B231"
 dzien = 2027-01-02
-skrot = "edbfe146c493dd156b98035d592c9d424a61e0fc2a7e6b414a452b9e59cbf811"
-podstawy = ["DU/2004/535 art. 106na ust. 1", "DU/2004/535 art. 106na ust. 4"]
-rachunek = "KSeF, nabywca z art. 106gb ust. 4 bez dnia otrzymania poza KSeF: data faktycznego otrzymania (art. 106na ust. 4) nieznana."
+skrot = "32a673a5c1efa35f26d23433ff2e933345c148b73939184a87a92cdcaee2b109"
+podstawy = ["DU/2004/535 art. 106nda ust. 2"]
+rachunek = "Sposób KSEF, przesłano 2026-03-10, numer nadano 2026-03-10. Nabywca_ust4 true, brak odbioru poza KSeF: otrzymana false."
 
 [sprawdzenie.ustalenia]
 "przeslano_po_dacie" = false
 "data_wystawienia" = 2026-03-10
 "otrzymana" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 106na ust. 1; DU/2004/535 art. 106na ust. 4. Tylko drugi rachunek podaje: DU/2004/535 art. 106nda ust. 2."

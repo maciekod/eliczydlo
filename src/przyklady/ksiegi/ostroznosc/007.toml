@@ -31,11 +31,15 @@ sesja = "337-E46-KsiegiB"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B21"
+sesja = "B201"
 dzien = 2027-01-02
-skrot = "81744ee5fc82a8e7652cb4d1394bf854b447eda4e92f39368daf4db2521e8af0"
-podstawy = ["DU/1994/591 art. 7 ust. 2b"]
-rachunek = "JDG nie zgłasza rezygnacji (rezygnuje = false): nie ma czego warunkować."
+skrot = "859445bde470b6887845b36283d360b60c72b639cd5dfc2b9ca5a079b6ff6925"
+podstawy = ["DU/1994/591 art. 7 ust. 2b", "DU/1994/591 art. 7 ust. 2c", "DU/1994/591 art. 8 ust. 1"]
+rachunek = "Brak rezygnacji (rezygnuje=false): warunkowo=false."
 
 [sprawdzenie.ustalenia]
 "warunkowo" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1994/591 art. 7 ust. 2c; DU/1994/591 art. 8 ust. 1."

@@ -186,15 +186,15 @@ jednostka = "art. 1 ust. 1"
 cytat = "Ustawa reguluje opodatkowanie podatkiem dochodowym dochodów osób prawnych i spółek kapitałowych w organizacji."
 
 [sprawdzenie]
-sesja = "B03"
+sesja = "B198"
 dzien = 2027-01-02
-skrot = "7d1cee5a8008235f601b26140f2af4f0c6eb21b43761a0d03e4b5ee3b902a40d"
-podstawy = ["DU/1992/86 art. 28j ust. 1"]
-rachunek = "Forma JDG: CIT się nie płaci, nie ma wyniku."
+skrot = "f598b7f0a5b1f90baa48a7078985b97731236b0d7ac30b63becdbf0f3a4639ab"
+podstawy = ["DU/1992/86 wydruk, cit.nie_podatnik"]
+rachunek = "forma JDG: CIT nie jest płacony"
 
 [sprawdzenie.odmowa]
 kod = "cit.nie_podatnik"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1992/86 art. 1 ust. 1; DU/2026/1585 art. 4 ust. 2. Tylko drugi rachunek podaje: DU/1992/86 art. 28j ust. 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1992/86 art. 1 ust. 1; DU/2026/1585 art. 4 ust. 2. Tylko drugi rachunek podaje: DU/1992/86 wydruk, cit.nie_podatnik."

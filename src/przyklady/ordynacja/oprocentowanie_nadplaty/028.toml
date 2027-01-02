@@ -281,11 +281,11 @@ sesja = "E54-Nadplata"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B157"
+sesja = "B226"
 dzien = 2027-01-02
-skrot = "f814c15b3590839e42b83fdb91c957a35cf9d5b5878083abeaa3bed320a5b6ff"
-podstawy = ["DU/1997/926 art. 56 § 1 i art. 56c", "DU/1997/926 art. 77 § 2 pkt 3", "DU/1997/926 art. 78 § 3 pkt 4", "DU/2021/67 § 1 (koszty upomnienia 16 zł)", "MP/2025/1252 stawka 11.00%", "MP/2026/269 stawka 10.50%"]
-rachunek = "10000 × (11.00%×3 + 10.50%×99) / 365 = 293.8356164384 → 294 zł; od 2026-03-02 do 2026-06-11 włącznie."
+skrot = "32a316e00a269973790c4c6e5948889743aab9cbadb84f5a3b76432863f44c1a"
+podstawy = ["DU/1997/926 art. 77 § 2 pkt 3", "DU/1997/926 art. 78 § 3 pkt 4", "DU/2026/846 art. 35 pkt 1 (wejście 1.10.2026) i art. 22", "DU/1997/926 art. 78 § 1, art. 56 § 1, art. 56c"]
+rachunek = "kwota 10000 zł, źródło KOREKTA_W_TERMINIE: termin 2026-06-10, koniec naliczania 2026-06-11 (zwrot); przysługuje true, od 2026-03-02; surowe 293.835616 zł, próg nie."
 
 [sprawdzenie.wynik]
 "oprocentowanie_surowe" = "293.8356164383561643835616438"
@@ -299,4 +299,4 @@ rachunek = "10000 × (11.00%×3 + 10.50%×99) / 365 = 293.8356164384 → 294 zł
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 12 § 3; DU/1997/926 art. 12 § 5; DU/1997/926 art. 56 § 1; DU/1997/926 art. 56c; DU/1997/926 art. 63 § 1; DU/1997/926 art. 78 § 1; DU/1997/926 art. 78 § 2; DU/1997/926 art. 78 § 4; DU/2005/1373 § 2 ust. 1; DU/2021/67 § 1. Tylko drugi rachunek podaje: DU/1997/926 art. 56 § 1 i art. 56c; DU/2021/67 § 1 (koszty upomnienia 16 zł); MP/2025/1252 stawka 11.00%; MP/2026/269 stawka 10.50%."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 12 § 3; DU/1997/926 art. 12 § 5; DU/1997/926 art. 56 § 1; DU/1997/926 art. 56c; DU/1997/926 art. 63 § 1; DU/1997/926 art. 78 § 1; DU/1997/926 art. 78 § 2; DU/1997/926 art. 78 § 4; DU/2005/1373 § 2 ust. 1; DU/2021/67 § 1. Tylko drugi rachunek podaje: DU/1997/926 art. 78 § 1, art. 56 § 1, art. 56c; DU/2026/846 art. 35 pkt 1 (wejście 1.10.2026) i art. 22."

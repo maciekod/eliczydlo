@@ -136,11 +136,11 @@ sesja = "94-W5-PrzykladyA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B28"
+sesja = "B231"
 dzien = 2027-01-02
-skrot = "6277cd4ee527ddfb66adec69c7418f7cf60370688167e2c02b200e0936c0eabc"
-podstawy = ["DU/2013/403 art. 7 ust. 2", "DU/2013/403 art. 7 ust. 4"]
-rachunek = "Początek 2027-03-11; T − początek = 60 dni; limit 60 dni; przekracza=false, ponad 120=false, można odstąpić=false."
+skrot = "6fe8bda4cc3b31aa57fc1983acc36c5c4594c770cdc28966cd70e28915ca8c4b"
+podstawy = ["DU/2013/403 art. 7 ust. 4"]
+rachunek = "Doręczenie nieustalone: liczy się od otrzymania 2027-03-11 (art. 7 ust. 4); termin 2027-05-10 = 60 dni: w limicie."
 
 [sprawdzenie.ustalenia]
 "poczatek" = 2027-03-11
@@ -151,4 +151,4 @@ rachunek = "Początek 2027-03-11; T − początek = 60 dni; limit 60 dni; przekr
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1964/93 art. 115; DU/2013/403 art. 13 ust. 2; DU/2013/403 art. 7 ust. 3a."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1964/93 art. 115; DU/2013/403 art. 13 ust. 2; DU/2013/403 art. 7 ust. 2; DU/2013/403 art. 7 ust. 3a."

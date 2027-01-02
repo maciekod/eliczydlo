@@ -45,12 +45,16 @@ sesja = "333-E42-PitKwoty"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B32"
+sesja = "B207"
 dzien = 2027-01-02
-skrot = "da418c0269136254d7e62fff508acdb29b984023b5d8907501f2cd5d75e94138"
-podstawy = ["DU/1991/350 art. 22 ust. 7b pkt 1"]
-rachunek = "ROWNE_CZESCI bez liczby miesięcy; rozłożenia nie da się ustalić."
+skrot = "c388501d54958835fed904f70027f298e0e5eea9da1e5c2413c8050686e01865"
+podstawy = ["DU/1991/350 art. 22 ust. 7b pkt 1 (w miesiącu poniesienia albo w równych częściach do 12 miesięcy)"]
+rachunek = "ROWNE_CZESCI bez liczby miesięcy: nie da się ustalić części miesięcznej."
 
 [sprawdzenie.odmowa]
 kod = "pit.koszt_brak_danych"
 pole = "liczba_miesiecy"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 22 ust. 7b pkt 1. Tylko drugi rachunek podaje: DU/1991/350 art. 22 ust. 7b pkt 1 (w miesiącu poniesienia albo w równych częściach do 12 miesięcy)."

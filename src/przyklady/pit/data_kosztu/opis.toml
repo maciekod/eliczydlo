@@ -10,7 +10,7 @@ rozliczenie_memorialowe = "KPiR: czy firma stale rozdziela koszty na lata, art. 
 rok_przychodu = "rok przychodu, do którego odnosi się koszt bezpośredni, art. 22 ust. 5–5b"
 data_zamkniecia = "złożenie zeznania w KPiR albo sporządzenie sprawozdania w księgach; brak znaczy, że jeszcze nie nastąpiło"
 okres = "okres, którego dotyczy koszt pośredni, art. 22 ust. 5c; brak znaczy, że koszt nie dotyczy okresu. Podaje się go tylko wtedy, gdy z dokumentu nie wynika, jaka część kosztu dotyczy którego roku."
-data_zbycia_inwestycji = "zbycie albo likwidacja zaniechanej inwestycji, art. 22 ust. 5e; brak znaczy, że jeszcze nie nastąpiły"
+data_zbycia_inwestycji = "zbycie albo likwidacja zaniechanej inwestycji, art. 22 ust. 5e; brak znaczy, że jeszcze nie nastąpiły; ust. 5e stosuje się przy każdej metodzie rozliczania kosztów, więc pole rozliczenie_memorialowe nie jest tu potrzebne, a bez daty zbycia koszt roku wynosi 0"
 
 [kwoty]
 kwota = "Kwota kosztu"

@@ -137,11 +137,11 @@ sesja = "264-E12-Pit-Ulgi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B33"
+sesja = "B230"
 dzien = 2027-01-02
-skrot = "3f9d7ece0a3ac3da71709801081b082dd958777d22cc4349535ab57af3ac6623"
-podstawy = ["DU/1991/350 art. 26 ust. 6f"]
-rachunek = "darowizna POZYTEK 500.00 zaliczona do kosztów (art. 23 ust. 1 pkt 11): 0.00"
+skrot = "1722696ff8b4c9cf19effe40560f4d83c6a420b92f272814427dd20e35baea01"
+podstawy = ["DU/1991/350 art. 26 ust. 6f", "DU/1991/350 art. 26 ust. 1 pkt 9"]
+rachunek = "POZYTEK 500.00 zaliczone do kosztów uzyskania przychodów (w_kosztach=true): odliczenia nie stosuje się (ust. 6f), więc 0.00."
 
 [sprawdzenie.wynik]
 "zwiazki" = "0.00"
@@ -151,4 +151,4 @@ rachunek = "darowizna POZYTEK 500.00 zaliczona do kosztów (art. 23 ust. 1 pkt 1
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26 ust. 1 pkt 2c; DU/1991/350 art. 26 ust. 1 pkt 6a; DU/1991/350 art. 26 ust. 5; DU/1991/350 art. 26 ust. 6b."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26 ust. 1 pkt 2c; DU/1991/350 art. 26 ust. 1 pkt 6a; DU/1991/350 art. 26 ust. 5; DU/1991/350 art. 26 ust. 6b. Tylko drugi rachunek podaje: DU/1991/350 art. 26 ust. 1 pkt 9."

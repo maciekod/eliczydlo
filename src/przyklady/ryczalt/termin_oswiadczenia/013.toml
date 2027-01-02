@@ -69,11 +69,15 @@ sesja = "304-E24-RyczaltA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B46"
+sesja = "B217"
 dzien = 2027-01-02
-skrot = "cb7877915c06645f61e3135bf9e53c9a4da22ad7a45988549e8c84c15a1ff572"
-podstawy = ["DU/1998/930 art. 9 ust. 1", "DU/1997/926 art. 12 § 5"]
-rachunek = "Pierwszy przychód 2025-01-15: 20.02.2025 (czwartek), bez przesunięcia; brak daty złożenia, więc skutek nieustalony."
+skrot = "c0293cd42583ceec8b27ab28278be169d8befe376d5baafd83802c6bb7f31308"
+podstawy = ["DU/1998/930 art. 9 ust. 1"]
+rachunek = "pierwszy przychod 2025-01-15 -> 20.02.2025 (czwartek)"
 
 [sprawdzenie.ustalenia]
 "termin" = 2025-02-20
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 12 § 5."

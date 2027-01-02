@@ -212,11 +212,11 @@ jednostka = "art. 28j ust. 1 pkt 3 lit. a"
 cytat = "a w przypadku gdy rokiem podatkowym nie jest okres kolejnych dwunastu miesięcy kalendarzowych – przez co najmniej 82 % dni przypadających w roku podatkowym"
 
 [sprawdzenie]
-sesja = "B03"
+sesja = "B198"
 dzien = 2027-01-02
-skrot = "0a3cda6bfcd71cb5a667035713d8bcbd39f8e7758b6cdc63d5fcf1b9857e57d5"
-podstawy = ["DU/1992/86 art. 28j ust. 1 pkt 3 lit. a", "DU/1992/86 art. 28j ust. 1 pkt 3 lit. b", "DU/1992/86 art. 28c pkt 2a", "MP/2026/1032 przeciętne miesięczne wynagrodzenie 9386.28 zł", "DU/2026/1585 art. 2 pkt 15 lit. a; art. 4 ust. 2"]
-rachunek = "dni z 3 etatami 301 wobec 300 → tak; wydatki praca+inne min 0.00 wobec 3 × 9386.28 = 28158.84, osoby razem min 0 wobec 3 → nie; rok działalności brak (ponad 3 lata): start nie dotyczy. Wynik: spełniony (etaty)."
+skrot = "4a2533fac0b34aed19d93d32ea3ab2ea22fdb78ed618dee0ac275ed37fd0eed3"
+podstawy = ["DU/1992/86 art. 28j ust. 1 pkt 3 lit. a i b, ust. 2 pkt 2, ust. 3", "DU/2026/1585 art. 2 pkt 15 lit. a"]
+rachunek = "dni z 3 etatami 301 ≥ 300; wydatki i osoby 0"
 
 [sprawdzenie.ustalenia]
 "start_dzialalnosci" = false
@@ -227,4 +227,4 @@ rachunek = "dni z 3 etatami 301 wobec 300 → tak; wydatki praca+inne min 0.00 w
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1992/86 art. 28j ust. 2 pkt 2. Tylko drugi rachunek podaje: DU/1992/86 art. 28c pkt 2a; DU/1992/86 art. 28j ust. 1 pkt 3 lit. b; DU/2026/1585 art. 2 pkt 15 lit. a; art. 4 ust. 2; MP/2026/1032 przeciętne miesięczne wynagrodzenie 9386.28 zł."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1992/86 art. 28j ust. 1 pkt 3 lit. a; DU/1992/86 art. 28j ust. 2 pkt 2. Tylko drugi rachunek podaje: DU/1992/86 art. 28j ust. 1 pkt 3 lit. a i b, ust. 2 pkt 2, ust. 3; DU/2026/1585 art. 2 pkt 15 lit. a."

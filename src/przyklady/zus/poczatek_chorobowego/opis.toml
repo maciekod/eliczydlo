@@ -10,7 +10,7 @@ mzp_od_stycznia = "czy obowiązek powstał w styczniu przy Małym ZUS Plus"
 [kwoty]
 
 [ustalenia]
-chorobowe_od = "dzień objęcia chorobowym"
+chorobowe_od = "dzień objęcia chorobowym. Art. 14 ust. 1 ustawy systemowej: od dnia wskazanego we wniosku, nie wcześniej niż od dnia złożenia. Zgłoszenie po terminie odbiera tylko prawo do dnia sprzed złożenia (ust. 1a); późniejszy dzień wskazany we wniosku zostaje"
 w_terminie = "czy zgłoszenie złożono nie później niż dnia terminu"
 "zus.termin_zgloszenia" = "termin zgłoszenia po przesunięciu na dzień roboczy"
 "zus.termin_zgloszenia.ustawowy" = "termin zgłoszenia przed przesunięciem"

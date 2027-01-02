@@ -42,11 +42,11 @@ sesja = "318-E30-VatB"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B96"
+sesja = "B221"
 dzien = 2027-01-02
-skrot = "ab5bc44945e500a003314770176e4ec7302fc4ddce16f65d04f5509c1be05d2a"
-podstawy = ["DU/2004/535 art. 86a ust. 5 pkt 1 lit. a i c", "DU/2004/535 art. 86a ust. 3 pkt 1 lit. a"]
-rachunek = "Pojazd przeznaczony wyłącznie do odprzedaży albo najmu, będących przedmiotem działalności: brak obowiązku ewidencji (ust. 5 pkt 1), więc użycie wyłącznie do działalności, udział 1."
+skrot = "d41c3f220198f60ddf920cae81d4d0aabeacf46725ab3ca46b07e27a3fdce6d3"
+podstawy = ["DU/2004/535 art. 86a ust. 3 pkt 1 lit. a, ust. 5 pkt 1"]
+rachunek = "podstawa ODPRZEDAZ_NAJEM: ust. 1 nie stosuje się, 100 %"
 
 [sprawdzenie.wynik]
 "udzial" = "1"
@@ -56,4 +56,4 @@ rachunek = "Pojazd przeznaczony wyłącznie do odprzedaży albo najmu, będącyc
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 86a ust. 5 pkt 1 lit. c. Tylko drugi rachunek podaje: DU/2004/535 art. 86a ust. 3 pkt 1 lit. a; DU/2004/535 art. 86a ust. 5 pkt 1 lit. a i c."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 86a ust. 5 pkt 1 lit. c. Tylko drugi rachunek podaje: DU/2004/535 art. 86a ust. 3 pkt 1 lit. a, ust. 5 pkt 1."

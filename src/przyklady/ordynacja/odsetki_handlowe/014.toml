@@ -56,9 +56,9 @@ sesja = "324-E35-OrdC"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B65"
+sesja = "B202"
 dzien = 2027-01-02
-skrot = "73f636d50edc32feb483b5bc4a0c950a889dc248f8c901fd8730d40daaceb88b"
+skrot = "b2687598a54fafa1cbf078773e9f913a372f4c02b4442ed64557e0fb841872c5"
 podstawy = ["DU/2013/403 art. 7 ust. 1 pkt 1"]
 rachunek = "Odmowa: wierzyciel nie spelnil swojego swiadczenia (art. 7 ust. 1 pkt 1)."
 

@@ -103,11 +103,16 @@ def zly_dlug_pozycja(r: Rachunek, d: DanePozycjiDlugu) -> Obliczenie:
     # Ust. 14 nie mówi, co z prawem powstałym po dniu zeznania. Przy ostatnim roku formy zeznanie bierze prawa z dnia
     # zeznania, a późniejsze zostają do korekty.
     granica = d.dzien_zeznania if d.ostatni_rok_formy else r.dzien
+    # 90 dni kończy się z końcem dnia 90. (art. 26i ust. 11), więc w dniu zeznania, które wypada na ten dzień, prawa jeszcze
+    # nie ma. Przy metodzie kasowej (ust. 21) nie ma biegu 90 dni, więc dzień ustalenia przychodu liczy się normalnie.
+    przed_granica = d.ostatni_rok_formy and podstawa_dnia is PIT_26I_11
+    relacja = Relacja.MNIEJSZE if przed_granica else Relacja.NIE_WIEKSZE
+    nazwa_granicy = "Dzień prawa przed dniem zeznania" if przed_granica else "Dzień prawa nie później niż granica roku"
     if not r.porownaj_dni(
         "uplynelo_do_granicy",
-        "Dzień prawa nie później niż granica roku",
+        nazwa_granicy,
         dzien_prawa,
-        Relacja.NIE_WIEKSZE,
+        relacja,
         granica,
         (PIT_26I_14, podstawa_dnia),
     ):

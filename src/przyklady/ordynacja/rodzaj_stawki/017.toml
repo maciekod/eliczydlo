@@ -51,15 +51,15 @@ dzien = 2027-01-02
 rodzaj = "PODWYZSZONA"
 
 [sprawdzenie]
-sesja = "B159"
+sesja = "B204"
 dzien = 2027-01-02
-skrot = "665a34adb2d166e96cfa3361fe13e4e5f95f2f982c6b03489eb6bbbc5b49925b"
-podstawy = ["DU/1997/926 art. 56 § 1", "DU/1997/926 art. 56b pkt 3"]
-rachunek = "BRAK_DEKLARACJI: ujawnienie przez organ niezłożenia deklaracji i braku zapłaty (art. 56b pkt 3), bez progu -> 150 % stawki."
+skrot = "5a0b6cd4c6570797fda4ef80c94ce434b2f1fb3440a4800ec94bf3cfbfe80639"
+podstawy = ["DU/1997/926 art. 56b pkt 3", "DU/1997/926 art. 56c"]
+rachunek = "VAT, ujawnienie BRAK_DEKLARACJI (brak deklaracji i brak zapłaty w chwili ujawnienia, ujawnione przez organ). Pkt 3 nie ma progu. sankcja_vat=false. Wynik: PODWYZSZONA."
 
 [sprawdzenie.ustalenia]
 "rodzaj" = "PODWYZSZONA"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1997/926 art. 56 § 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1997/926 art. 56c."

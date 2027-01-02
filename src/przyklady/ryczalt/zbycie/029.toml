@@ -45,3 +45,13 @@ dzien = 2027-01-02
 [uzgodnienie]
 sesja = "0-Main"
 powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/930 art. 6 ust. 1. Tylko drugi rachunek podaje: DU/1998/930 art. 12 ust. 1 pkt 7."
+
+[sprawdzenie]
+sesja = "B194"
+dzien = 2027-01-02
+skrot = "1ee07139308411339a38bd2a357a6d9f06f9a08fad8228d1e36a7d2d847c0c9c"
+podstawy = ["DU/1998/930 art. 15 ust. 1"]
+rachunek = "Firma prowadzi KPiR, a nie ewidencje przychodow ryczaltu (ksiega = KPIR); odmowa ryczalt.inna_ksiega."
+
+[sprawdzenie.odmowa]
+kod = "ryczalt.inna_ksiega"

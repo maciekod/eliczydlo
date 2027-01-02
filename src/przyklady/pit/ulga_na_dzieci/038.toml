@@ -55,15 +55,15 @@ sesja = "326-E37-PitUlgi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B36"
+sesja = "B210"
 dzien = 2027-01-02
-skrot = "d8a6e0381f3fab43f0461882b8d98775ebd9a2022411b7b95ae4ace27b0c8d08"
-podstawy = ["DU/1991/350 art. 1 ust. 1", "DU/1991/350 art. 27f ust. 1"]
-rachunek = "Odmowa, bez kwot."
+skrot = "5e2a0b1b4942ef6755c6fdf1acb3ad2e6039de47ea41f5bf72ab53829b6598c2"
+podstawy = ["DU/1991/350 art. 27f ust. 1"]
+rachunek = "Forma SPOLKA_ZOO, księgi KSIEGI_RACHUNKOWE, opodatkowanie CIT: podatnik to spółka, PIT nie liczony."
 
 [sprawdzenie.odmowa]
 kod = "pit.podatnik_nie_osoba"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 1 ust. 1; DU/1991/350 art. 27f ust. 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 27f ust. 1."

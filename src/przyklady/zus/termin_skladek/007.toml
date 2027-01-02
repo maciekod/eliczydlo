@@ -71,11 +71,11 @@ sesja = "209-Z1-PrzykladyZus"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B57"
+sesja = "B222"
 dzien = 2027-01-02
-skrot = "e3677d94ea61ad91f7bffea7f33772b7957335bd37462f075a472d164c4b23cd"
-podstawy = ["DU/1998/887 art. 47 ust. 1 pkt 4", "DU/1997/926 art. 12 § 5"]
-rachunek = "składki za 2026-12: 20. dzień = 2027-01-20, po przesunięciu 2027-01-20"
+skrot = "5d2863a7b783741231c05d1b5b606f4e46a0bb67b960b892b1e7473f13afb258"
+podstawy = ["DU/1998/887 art. 47 ust. 1 pkt 4", "DU/1997/926 art. 14 § 5"]
+rachunek = "SPOLKA_CYWILNA / platnik FIRMA: termin 20. dzień miesiąca 2027-01-20; Wednesday -> 2027-01-20."
 
 [sprawdzenie.ustalenia]
 "zus.termin_skladek" = 2027-01-20
@@ -83,4 +83,4 @@ rachunek = "składki za 2026-12: 20. dzień = 2027-01-20, po przesunięciu 2027-
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/887 art. 31."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 12 § 5; DU/1998/887 art. 31. Tylko drugi rachunek podaje: DU/1997/926 art. 14 § 5."

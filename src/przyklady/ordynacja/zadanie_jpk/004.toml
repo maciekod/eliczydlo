@@ -33,11 +33,11 @@ sesja = "325-E36-OrdD"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B68"
+sesja = "B205"
 dzien = 2027-01-02
-skrot = "1a500fbdce9df34d97645d39b75ae577572e14065f48317d6ac5569cc9858809"
+skrot = "7a69a7dc9f4355a49d671d394c0b4fddbd172ccb8da99723e1e5c93bc0eb93ff"
 podstawy = ["DU/1997/926 art. 193a § 1"]
-rachunek = "KPiR prowadzona programem; dokument magazynowy traktowany jako dowód księgowy, § 1a go nie wyłącza."
+rachunek = "DOKUMENT_MAGAZYNOWY, prowadzone programem = true → true"
 
 [sprawdzenie.ustalenia]
 "moze_zadac" = true

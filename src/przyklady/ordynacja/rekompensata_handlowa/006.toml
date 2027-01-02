@@ -119,11 +119,11 @@ sesja = "324-E35-OrdC"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B68"
+sesja = "B203"
 dzien = 2027-01-02
-skrot = "e08f9212615e197af6a06de7cd8a4f8b17cdd3561bf939567e20862c3dc96837"
+skrot = "93bb762749e0719a9fe72e3e05ad18cc988832bc58b4b904c080fe9515b8af30"
 podstawy = ["DU/2013/403 art. 10 ust. 1 pkt 3", "DU/2013/403 art. 10 ust. 1a"]
-rachunek = "Świadczenie 50000 zł równe 50000 zł: 100 euro × kurs 4.25 = 425.00 zł."
+rachunek = "Świadczenie 50000 zł (równe 50000 zł lub wyższe): 100 euro x 4,25 = 425,00 zł; kurs z 2026-08-31."
 
 [sprawdzenie.wynik]
 "rekompensata" = "425.00"

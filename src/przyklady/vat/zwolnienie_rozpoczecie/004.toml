@@ -160,11 +160,11 @@ sesja = "205-V1-PrzykladyVat"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B56"
+sesja = "B227"
 dzien = 2027-01-02
-skrot = "ddbef38358efc6e672d698f32613bcf07029934055be1368c14c4a1c67fb3a96"
-podstawy = ["DU/2004/535 art. 113 ust. 2, 5, 9, 10"]
-rachunek = "240000 x 61/366 = 40000.00; narastająco do C1 = 40000.01, nadwyżka 0.01; zwolnienie traci moc od 2028-11-01."
+skrot = "17b79479e7a6a83a6137d11eb04672ace19949168062ab78348ae5958f945099"
+podstawy = ["DU/2004/535 art. 113 ust. 1, 5, 9, 10 (ust. 1a od 1.01.2027 wg DU/2026/1270)", "DU/2004/535 art. 13 ust. 3 (przemieszczenie własnych towarów)"]
+rachunek = "limit = 240000 x 61/366 = 40000; sprzedaż do C1 = 40000.01 > limit o 0.01: zwolnienie traci moc od tej czynności"
 
 [sprawdzenie.wynik]
 "limit_proporcjonalny_grosze" = "40000.00"
@@ -178,4 +178,4 @@ rachunek = "240000 x 61/366 = 40000.00; narastająco do C1 = 40000.01, nadwyżka
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 113 ust. 1; DU/2004/535 art. 113 ust. 9. Tylko drugi rachunek podaje: DU/2004/535 art. 113 ust. 2, 5, 9, 10."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 113 ust. 1; DU/2004/535 art. 113 ust. 9. Tylko drugi rachunek podaje: DU/2004/535 art. 113 ust. 1, 5, 9, 10 (ust. 1a od 1.01.2027 wg DU/2026/1270); DU/2004/535 art. 13 ust. 3 (przemieszczenie własnych towarów)."

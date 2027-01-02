@@ -100,3 +100,17 @@ dzien = 2027-01-02
 [uzgodnienie]
 sesja = "0-Main"
 powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 10 ust. 2 pkt 4. Tylko drugi rachunek podaje: DU/1998/930 art. 12 ust. 1 pkt 7 lit. f."
+
+[sprawdzenie]
+sesja = "B193"
+dzien = 2027-01-02
+skrot = "523261f614b9966e2397e4cfc2074663d63b8e48e432d3af36e2e50dcea3aaa1"
+podstawy = ["DU/1998/930 art. 12 ust. 1 pkt 7 lit. f"]
+rachunek = "wycofano 2022-03-15: zbycie 2028-04-02 po szesciu latach: poza ryczaltem"
+
+[sprawdzenie.wynik]
+"przychod_zbycia" = "0.00"
+
+[sprawdzenie.ustalenia]
+"szesc_lat_trwa" = false
+"sposob" = "poza_ryczaltem"

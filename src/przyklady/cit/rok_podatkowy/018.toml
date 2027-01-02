@@ -40,11 +40,11 @@ sesja = "575-G8-Firma"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B102"
+sesja = "B199"
 dzien = 2027-01-02
-skrot = "893022fb329e53132cd92530e24c972bbd43f9a8d8ad7399bdee056be712d493"
+skrot = "44e83aa221aefb92f0ea147142d225672a599f87e07d54bc5611110709086733"
 podstawy = ["DU/1992/86 art. 8 ust. 2"]
-rachunek = "Okres 02.07.2027-30.12.2028 trwa około 18 miesięcy: pierwszy rok nie może trwać dłużej niż 12 miesięcy i musi kończyć się 31.12 roku kalendarzowego albo ostatnim dniem wybranego 12-miesięcznego roku; 30.12.2028 nie spełnia żadnego z tych warunków."
+rachunek = "PIERWSZY, 2027-07-02..2028-12-30 = 18 miesięcy, ponad 12 (ust. 2)."
 
 [sprawdzenie.odmowa]
 kod = "cit.rok_podatkowy_niedozwolony"

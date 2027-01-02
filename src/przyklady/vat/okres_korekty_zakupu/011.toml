@@ -126,11 +126,11 @@ sesja = "636-636-R11-VatPrzyklady"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B179"
+sesja = "B221"
 dzien = 2027-01-02
-skrot = "3e3bb8b5ec08e80c7f671a8296373853e50fbb930a140f8366ca5478b3276679"
-podstawy = ["DU/2004/535 art. 86 ust. 19a (brzmienie do 31.01.2026)"]
-rachunek = "Ujęcie w okresie 2025-05 (dzień 2025-05-16)"
+skrot = "36b7853eae7efe2a7f1d2d4f73462f5e1213545e3fa392ed9084f9ac2851d98b"
+podstawy = ["DU/2004/535 art. 86 ust. 19a zd. 1–2 w dawnym brzmieniu (DU/2021/2076 art. 1 pkt 4 lit. a)"]
+rachunek = "zmniejszenie podatku naliczonego; dzień ujęcia 2025-05-16"
 
 [sprawdzenie.ustalenia]
 "korekta" = true
@@ -140,4 +140,4 @@ rachunek = "Ujęcie w okresie 2025-05 (dzień 2025-05-16)"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 86 ust. 19a; DU/2021/2076 art. 1 pkt 4 lit. a; DU/2023/1598 art. 11. Tylko drugi rachunek podaje: DU/2004/535 art. 86 ust. 19a (brzmienie do 31.01.2026)."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 86 ust. 19a; DU/2021/2076 art. 1 pkt 4 lit. a; DU/2023/1598 art. 11. Tylko drugi rachunek podaje: DU/2004/535 art. 86 ust. 19a zd. 1–2 w dawnym brzmieniu (DU/2021/2076 art. 1 pkt 4 lit. a)."

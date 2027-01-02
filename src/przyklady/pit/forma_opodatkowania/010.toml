@@ -99,11 +99,11 @@ sesja = "331-E40-PitWaluty"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B72"
+sesja = "B206"
 dzien = 2027-01-02
-skrot = "5383faab2fb8093bfd4c00867f6e9618135c02f0c7ddbfb7184ca2494055717d"
-podstawy = ["DU/1991/350 art. 9a ust. 3 pkt 2", "DU/1991/350 art. 9a ust. 2b"]
-rachunek = "Forma poprzedniego roku LINIOWY; przychód od pracodawcy za usługi 2026-03-05 odpowiadające czynnościom z etatu: utrata liniowego w 2026, skala od początku roku."
+skrot = "ba297352abb26541cc21d2efe64aa531dc51b1d851962a0dc707fb69f0495160"
+podstawy = ["DU/1991/350 art. 9a ust. 2, 2a, 2b, 3, 7", "DU/1998/930 art. 9 ust. 1, 1a, 1b", "DU/1997/926 art. 12 § 5"]
+rachunek = "Przychód od pracodawcy za usługi 2026-03-05 – traci liniowy w roku (art. 9a ust. 3 pkt 2); zaliczki wg skali."
 
 [sprawdzenie.ustalenia]
 "spoznione" = false
@@ -112,4 +112,4 @@ rachunek = "Forma poprzedniego roku LINIOWY; przychód od pracodawcy za usługi 
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 9a ust. 2; DU/1991/350 art. 9a ust. 3; DU/1997/926 art. 12 § 5. Tylko drugi rachunek podaje: DU/1991/350 art. 9a ust. 2b; DU/1991/350 art. 9a ust. 3 pkt 2."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 9a ust. 2; DU/1991/350 art. 9a ust. 3. Tylko drugi rachunek podaje: DU/1991/350 art. 9a ust. 2, 2a, 2b, 3, 7; DU/1998/930 art. 9 ust. 1, 1a, 1b."

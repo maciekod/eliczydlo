@@ -155,11 +155,11 @@ sesja = "132-P4-PrzykladyVat"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B19"
+sesja = "B200"
 dzien = 2027-01-02
-skrot = "2f4973b5cbbd1f64d3be1ca1f2f70f46c31c34ec849f5984a195fd984fc94be8"
+skrot = "e956847770c37581a1fcf72c3c39f37c39c7a98cef2524c99ea18bf19ab77ba0"
 podstawy = ["DU/2004/535 art. 106ga ust. 1", "DU/2004/535 art. 145m ust. 1", "DU/2004/535 art. 106nda ust. 1"]
-rachunek = "9000.00 + 999.00 = 9999.00 nie przekracza 10000.00 (art. 145m ust. 1): faktura może iść poza KSeF."
+rachunek = "Art. 145m: 9 000 + 999 = 9 999 ≤ 10 000 zł, prawo nieutracone → faktura poza KSeF; obowiązku nie ma."
 
 [sprawdzenie.ustalenia]
 "faktury.obowiazek_ksef" = true

@@ -129,11 +129,11 @@ sesja = "270-E18-Rdzen"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B40"
+sesja = "B214"
 dzien = 2027-01-02
-skrot = "6c67b22b25770e68627780684c024e47e498b2a5527278752c46993b47c5d873"
-podstawy = ["DU/2000/1037 art. 551 § 1, § 4", "DU/2000/1037 art. 560 § 1"]
-rachunek = "pierwsze 2027-05-10 w terminie; drugie 2027-05-23: odstęp 13 dni < 14, przed uchwałą 2027-06-10"
+skrot = "dcdebbec47c865495912cd9e637c3fa31c4855b734cbe01d9bbcc114290ce084"
+podstawy = ["DU/2000/1037 art. 551 § 1 i 4", "DU/2000/1037 art. 560 § 1"]
+rachunek = "Pierwsze 2027-05-10 w terminie; drugie 2027-05-23: odstęp 13 dni (za krótko, art. 560 § 1), drugie przed uchwałą 2027-06-10."
 
 [sprawdzenie.ustalenia]
 "przeksztalcenie_dozwolone" = true
@@ -144,4 +144,4 @@ rachunek = "pierwsze 2027-05-10 w terminie; drugie 2027-05-23: odstęp 13 dni < 
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2000/1037 art. 551 § 4. Tylko drugi rachunek podaje: DU/2000/1037 art. 551 § 1, § 4."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2000/1037 art. 551 § 4. Tylko drugi rachunek podaje: DU/2000/1037 art. 551 § 1 i 4."

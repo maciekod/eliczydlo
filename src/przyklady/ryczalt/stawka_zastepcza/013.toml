@@ -27,11 +27,11 @@ sesja = "306-E26-RyczaltC"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B46"
+sesja = "B216"
 dzien = 2027-01-02
-skrot = "c055ccbf8d65aaebbdb7a23b2af56b6c995d7bc9024ec12491d3214f413f78b6"
-podstawy = ["DU/1998/930 art. 12 ust. 1 pkt 8 i art. 6 ust. 1d"]
-rachunek = "Punkt P8 (2 %, art. 6 ust. 1d) ma osobną ewidencję produktów rolnych, więc program odmawia."
+skrot = "512eb02784e10851ce86d35d2d5f27acf3cb45daaacd8a079c025c16d4db811d"
+podstawy = ["DU/1998/930 art. 12 ust. 1 pkt 8", "DU/1998/930 art. 15 ust. 3"]
+rachunek = "Punkt 8 (P8) ma osobna ewidencje produktow rolnych; odmowa ryczalt.punkt8_poza_ewidencja."
 
 [sprawdzenie.odmowa]
 kod = "ryczalt.punkt8_poza_ewidencja"
@@ -39,4 +39,4 @@ pole = "punkty"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 12 ust. 1 pkt 8 i art. 6 ust. 1d."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 12 ust. 1 pkt 8; DU/1998/930 art. 15 ust. 3."

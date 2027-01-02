@@ -145,11 +145,11 @@ sesja = "94-W5-PrzykladyA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B28"
+sesja = "B231"
 dzien = 2027-01-02
-skrot = "271867038282bf83cc3ef912b1d1ca8cb0019aad320fa885fccfaf9d147e72fb"
+skrot = "e831d87cdb75224022e23fc867207c767bc9e1f6d7578730e18b4233b384b1ce"
 podstawy = ["DU/2013/403 art. 7 ust. 2"]
-rachunek = "Początek 2027-03-11; T − początek = 60 dni; limit 60 dni; przekracza=false, ponad 120=false, można odstąpić=false."
+rachunek = "Doręczenie 2027-03-11, termin 2027-05-10 = 60 dni: w limicie. Forma spółki z o.o. nie zmienia reguły zapłaty."
 
 [sprawdzenie.ustalenia]
 "faktura_przed_dostawa" = false

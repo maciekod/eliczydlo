@@ -69,11 +69,11 @@ sesja = "270-E18-Rdzen"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B86"
+sesja = "B214"
 dzien = 2027-01-02
-skrot = "a0f89a13aee69457e4385331e187ce0219aa2286bc951786d8a8a559010ebaf0"
+skrot = "866a9377c3ed1bbb1eea9b57136529c284d9d172c4360bd645cc7e1a3e82479a"
 podstawy = ["DU/2015/2009 § 12 ust. 3"]
-rachunek = "8 znaków, wymagane 9 (PODMIOT, § 12 ust. 3); odmowa z długości"
+rachunek = "Numer 12345678 ma 8 cyfr, podmiot wymaga 9 (§ 12 ust. 3): odmowa, wynik pusty."
 
 [sprawdzenie.odmowa]
 kod = "rdzen.regon_dlugosc"

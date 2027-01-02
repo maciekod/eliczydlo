@@ -110,11 +110,11 @@ sesja = "265-E13-Pit-Wspolne"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B10"
+sesja = "B208"
 dzien = 2027-01-02
-skrot = "50146eb637007b1cbe8da47104dc6d53fae71697300ea596876572e329ab1dee"
+skrot = "9e91b979891e4c9150dda6946ab0b7cf9a81f4437ea635d05b18f9b1f68e39c0"
 podstawy = ["DU/1991/350 art. 6a ust. 1"]
-rachunek = "zeznanie 2027-02-01 przed zgonem 2027-02-10: art. 6a ust. 1 nie ma zastosowania"
+rachunek = "Zeznanie złożone przed zgonem."
 
 [sprawdzenie.ustalenia]
 "przysluguje" = false

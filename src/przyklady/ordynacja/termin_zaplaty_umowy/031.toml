@@ -185,11 +185,11 @@ sesja = "94-W5-PrzykladyA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B28"
+sesja = "B231"
 dzien = 2027-01-02
-skrot = "ca50b8247597dca3619eda44f82473db2017881adb9f19686cd724e1d3030f5d"
-podstawy = ["DU/2013/403 art. 7 ust. 2", "DU/2013/403 art. 9 ust. 2"]
-rachunek = "Początek 2027-04-09; T − początek = 60 dni; limit 60 dni; przekracza=false, ponad 120=false, można odstąpić=false."
+skrot = "e0ae891d91db90c7abeda891f496c0a6d4925d4e3f4bd0e775ac7701f947f95b"
+podstawy = ["DU/2013/403 art. 9 ust. 2", "DU/2013/403 art. 7 ust. 2"]
+rachunek = "Badanie 2027-03-11..2027-04-09 (29 dni ≤ 30); doręczenie 2027-03-11 w trakcie badania: od końca 2027-04-09; termin 2027-06-08 = 60 dni: w limicie."
 
 [sprawdzenie.ustalenia]
 "badanie_za_dlugie" = false
