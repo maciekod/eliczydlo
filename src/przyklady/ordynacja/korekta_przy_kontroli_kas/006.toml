@@ -96,14 +96,18 @@ sesja = "322-E33-OrdB"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B24"
+sesja = "B224"
 dzien = 2027-01-02
-skrot = "56da68d00635806f450041a0cdfdf62fc04f737902fcda74fe0d5aee1fb1f0f6"
-podstawy = ["DU/2016/1947 art. 62 ust. 4"]
-rachunek = "W=2026-10-31, 2026-10-31+14 = 2026-11-14 (2026-11-14 dzień wolny, art. 12 § 5 -> 2026-11-16); D=2026-11-17 po terminie; kontrola trwa"
+skrot = "36adf4959fae2cdf7ca2a9e1ef2b708fe9629a5d1694b8f1c118617c34a90017"
+podstawy = ["DU/2016/1947 art. 62 ust. 2 i 4"]
+rachunek = "upoważnienie doręczono 2026-10-31; termin 14 dni (art. 62 ust. 4) kończy się 2026-11-16; 2026-11-17 po terminie, kontrola trwa: skutku nie ma"
 
 [sprawdzenie.ustalenia]
 "wolno" = false
 "przyczyna" = "PO_TERMINIE_KAS"
 "nie_cofa_ustalen" = false
 "zgodna_z_wynikiem" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2016/1947 art. 62 ust. 4. Tylko drugi rachunek podaje: DU/2016/1947 art. 62 ust. 2 i 4."

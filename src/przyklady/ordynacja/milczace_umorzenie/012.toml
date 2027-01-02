@@ -58,11 +58,11 @@ sesja = "266-E14-Ord-Ulgi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B25"
+sesja = "B224"
 dzien = 2027-01-02
-skrot = "1bb7d89d9d4d8f1e2d8746fb73377bef32c466cedd89fda9af47ae9f720e1a17"
+skrot = "31e96bcf73795ca65b31508162725b666726e15a3bc4b952df9f58118f076c1d"
 podstawy = ["DU/1997/926 art. 67a § 6"]
-rachunek = "dni_zawieszenia = -1 < 0; wynik nie powstaje"
+rachunek = "liczba dni zawieszenia ujemna: wydruk nie wskazuje daty ani pola"
 
 [sprawdzenie.odmowa]
 kod = "ordynacja.dni_ujemne"

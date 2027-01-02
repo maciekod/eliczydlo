@@ -77,3 +77,20 @@ zgodna_z_wynikiem = false
 [autor]
 sesja = "322-E33-OrdB"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B224"
+dzien = 2027-01-02
+skrot = "4f527d59d67b42060eb249b12b32c924c024044b567268309b9cf71bb0208356"
+podstawy = ["DU/2016/1947 art. 62 ust. 4b–4c", "DU/2016/1947 art. 83 ust. 1c–1d"]
+rachunek = "zawiadomienie o uwzględnieniu doręczone 2026-11-20 kończy kontrolę (art. 62 ust. 4c): art. 82 ust. 1–5 nie stosuje się, korekta 2026-11-23 bez limitu 14 dni"
+
+[sprawdzenie.ustalenia]
+"wolno" = true
+"przyczyna" = "BRAK"
+"nie_cofa_ustalen" = true
+"zgodna_z_wynikiem" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2016/1947 art. 62 ust. 4c. Tylko drugi rachunek podaje: DU/2016/1947 art. 62 ust. 4b–4c; DU/2016/1947 art. 83 ust. 1c–1d."

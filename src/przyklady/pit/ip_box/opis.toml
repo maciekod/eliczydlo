@@ -6,8 +6,8 @@ prawa = "prawa własności intelektualnej w roku: udziały, przychody i koszty c
 
 [kwoty]
 podstawa = "Podstawa podatku z IP Box"
-podatek = "Podatek z IP Box"
-dochod_wylaczony = "Suma wyników praw na stawce 5 % minus dochod_poza_5. Tę kwotę odejmuje się od dochodu z działalności, a dochod_poza_5 już w nim zostaje."
+podatek = "Podatek z IP Box, zaokrąglony do pełnych złotych (art. 63 § 1 Ordynacji)"
+dochod_wylaczony = "Suma wyników praw na stawce 5 % minus dochod_poza_5. Wynik prawa to przychód minus koszt, przed odliczeniem B+R i strat z lat ubiegłych; strata prawa wchodzi do sumy ze znakiem minus. Tę kwotę odejmuje się od dochodu z działalności, a dochod_poza_5 już w nim zostaje."
 dochod_poza_5 = "Część dochodu praw IP Box ponad wskaźnik, zostaje na skali albo 19 %. Nie obejmuje praw w całości poza IP Box, których dochodu nie da się ustalić (art. 30cb ust. 3 PIT)."
 przychod_razem = "Przychód praw na stawce 5 %"
 koszt_razem = "Koszt praw na stawce 5 %"

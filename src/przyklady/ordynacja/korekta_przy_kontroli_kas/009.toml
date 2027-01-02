@@ -111,11 +111,11 @@ sesja = "322-E33-OrdB"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B64"
+sesja = "B224"
 dzien = 2027-01-02
-skrot = "175321ef2f70eb9fb6abe45b72a416d7a4350157b6302c854b9dbcbcb0e71b3f"
-podstawy = ["DU/2016/1947 art. 82 ust. 3", "DU/2016/1947 art. 83 ust. 1c", "DU/1997/926 art. 12 § 1"]
-rachunek = "Wynik 2026-12-01 z nieprawidłowościami; termin 14 dni (art. 82 ust. 3) upływa 2026-12-15; złożenie 2026-12-16 po terminie, przed przekształceniem: brak skutków prawnych."
+skrot = "71f3d72a1f5f7398d2412cba7f859c9f5b76e7ed28d2d91fab73bb8bc0d6479b"
+podstawy = ["DU/2016/1947 art. 82 ust. 3–4", "DU/2016/1947 art. 83 ust. 1c"]
+rachunek = "wynik doręczono 2026-12-01; termin 14 dni (art. 82 ust. 3) kończy się 2026-12-15; korekta 2026-12-16 po terminie bez uwzględnienia przed tą datą: skutku nie ma"
 
 [sprawdzenie.ustalenia]
 "wolno" = false
@@ -125,4 +125,4 @@ rachunek = "Wynik 2026-12-01 z nieprawidłowościami; termin 14 dni (art. 82 ust
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1997/926 art. 12 § 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2016/1947 art. 82 ust. 3. Tylko drugi rachunek podaje: DU/2016/1947 art. 82 ust. 3–4."

@@ -82,11 +82,11 @@ sesja = "337-E46-KsiegiB"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B63"
+sesja = "B225"
 dzien = 2027-01-02
-skrot = "c179eab09ba763b20ce9bffd05d54118ecf875705728ac79f613a3a4a72ee3e2"
-podstawy = ["DU/1994/591 art. 26 ust. 1 pkt 1", "DU/1994/591 art. 26 ust. 3 pkt 1"]
-rachunek = "GOTOWKA: spis na 2026-12-31; okno 2026-12-31 do 2026-12-31."
+skrot = "5110e9a43eefcc9818e32798c429ad289c1f2693abde58451bb32f537c72a917"
+podstawy = ["DU/1994/591 art. 26 ust. 1 pkt 1 lub 2", "DU/1994/591 art. 26 ust. 3 pkt 1", "DU/1994/591 art. 26 ust. 4"]
+rachunek = "gotówka: spis z natury na 2026-12-31 (art. 26 ust. 1 pkt 1); aktywa pieniężne wyłączone z terminu (art. 26 ust. 3 pkt 1): ro = zd = 2026-12-31"
 
 [sprawdzenie.ustalenia]
 "dzien_inwentaryzacji" = 2026-12-31
@@ -97,4 +97,4 @@ rachunek = "GOTOWKA: spis na 2026-12-31; okno 2026-12-31 do 2026-12-31."
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1994/591 art. 26 ust. 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1994/591 art. 26 ust. 1; DU/1994/591 art. 26 ust. 1 pkt 1. Tylko drugi rachunek podaje: DU/1994/591 art. 26 ust. 1 pkt 1 lub 2; DU/1994/591 art. 26 ust. 4."

@@ -62,15 +62,15 @@ sesja = "266-E14-Ord-Ulgi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B25"
+sesja = "B224"
 dzien = 2027-01-02
-skrot = "0ba4f70f6fefd4a4a0ed840195955eb4a4d7aeadb14b8b2fe3adee1edd5540fe"
-podstawy = ["DU/2026/875 art. 20 ust. 2", "DU/1997/926 art. 67a § 3"]
-rachunek = "wniosek 2026-12-31 w roku poprzedzającym rok od (rok podatkowy od 2027-01-01); § 3–15 nie stosuje się"
+skrot = "d7509caa413ed63ec728d9f9b09aed847367d6e7d5262ad0e2718fcb1c7d9b8b"
+podstawy = ["DU/1997/926 art. 67a (DU/2026/875)"]
+rachunek = "wniosek 2026-12-31 przed 1.01.2027: art. 67a § 3–15 (DU/2026/875) obowiązują od 1.01.2027"
 
 [sprawdzenie.odmowa]
 kod = "przepisy.brak_reguly"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1997/926 art. 67a § 3; DU/2026/875 art. 20 ust. 2."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1997/926 art. 67a (DU/2026/875)."

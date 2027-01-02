@@ -104,11 +104,11 @@ sesja = "683-G17-OrdVatKoniec"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B151"
+sesja = "B224"
 dzien = 2027-01-02
-skrot = "19fae30a5fb1758418db8f8034d19b8a4a87f8850de8ac6c3c18911f22f3e0fb"
-podstawy = ["DU/2016/1947 art. 62 ust. 4", "DU/2016/1947 art. 62 ust. 4c", "DU/2016/1947 art. 83 ust. 1c", "DU/2016/1947 art. 83 ust. 1d", "DU/2016/1947 art. 94 ust. 1 pkt 1", "DU/1997/926 art. 12 § 1", "DU/1997/926 art. 12 § 5"]
-rachunek = "termin 14 dni od upowaznienia 2026-11-16; zakonczenie 2026-11-18; zlozono 2026-11-17 przed zakonczeniem -> wolno=False."
+skrot = "1b41727b2d9461ddc410f36ed31d8fed0efa7db33928a6e85e9400832399ccb2"
+podstawy = ["DU/2016/1947 art. 62 ust. 2 i 4"]
+rachunek = "upoważnienie doręczono 2026-11-02; termin 14 dni (art. 62 ust. 4) kończy się 2026-11-16; 2026-11-17 po terminie, kontrola trwa: skutku nie ma"
 
 [sprawdzenie.ustalenia]
 "wolno" = false
@@ -118,4 +118,4 @@ rachunek = "termin 14 dni od upowaznienia 2026-11-16; zakonczenie 2026-11-18; zl
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1997/926 art. 12 § 1; DU/1997/926 art. 12 § 5; DU/2016/1947 art. 62 ust. 4c; DU/2016/1947 art. 83 ust. 1c; DU/2016/1947 art. 83 ust. 1d; DU/2016/1947 art. 94 ust. 1 pkt 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2016/1947 art. 62 ust. 4. Tylko drugi rachunek podaje: DU/2016/1947 art. 62 ust. 2 i 4."

@@ -18,3 +18,17 @@ podstawy = []
 [autor]
 sesja = "303-E23-CitEst4"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B225"
+dzien = 2027-01-02
+skrot = "9b1ceb4342cccb2020c9508d25a901efbe8208fe66ed1186c81a401434aa05da"
+podstawy = ["DU/1992/86 art. 27 ust. 1", "DU/1992/86 art. 8 ust. 1"]
+rachunek = "koniec roku 2026-03-17 przed 18.03.2026 (tekst ustawy o CIT, DU/2026/554, od 2026-03-18)"
+
+[sprawdzenie.odmowa]
+kod = "przepisy.brak_reguly"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1992/86 art. 27 ust. 1; DU/1992/86 art. 8 ust. 1."

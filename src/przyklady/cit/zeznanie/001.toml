@@ -56,11 +56,11 @@ jednostka = "art. 12 § 5"
 cytat = "Jeżeli ostatni dzień terminu do wykonania czynności przypada na sobotę lub dzień ustawowo wolny od pracy, za ostatni dzień terminu uważa się następny dzień po dniu lub dniach wolnych od pracy"
 
 [sprawdzenie]
-sesja = "B05"
+sesja = "B225"
 dzien = 2027-01-02
-skrot = "99fca7e1ebdab380784481420e8197f0acd78788e933d7a00db72d8f6ae14f71"
-podstawy = ["DU/1992/86 art. 8 ust. 1", "DU/1992/86 art. 27 ust. 1"]
-rachunek = "Koniec roku podatkowego 2026-12-31 (rok kalendarzowy); 3 miesiące po nim = 2027-03-31 (środa), dzień roboczy, bez przesunięcia."
+skrot = "cacc1d3f9361c731747cdf6639a288fa5ef5ab91f7e51c6a0aeb0eb6ccdf1754"
+podstawy = ["DU/1992/86 art. 27 ust. 1", "DU/1992/86 art. 8 ust. 1"]
+rachunek = "koniec roku podatkowego 2026-12-31 + 3 miesiące (koniec trzeciego miesiąca roku następnego, art. 27 ust. 1, liczony od końca roku podatkowego) = 2027-03-31; 2027-03-31"
 
 [sprawdzenie.ustalenia]
 "termin_zeznania" = 2027-03-31

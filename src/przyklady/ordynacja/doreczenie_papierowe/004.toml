@@ -64,15 +64,15 @@ sesja = "321-E32-OrdA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B23"
+sesja = "B225"
 dzien = 2027-01-02
-skrot = "eb5016d4d7884ae893e436dcad41cbc3113ced31d39903268f1efbed13fd770a"
-podstawy = ["DU/1997/926 art. 150 § 1 i § 4", "DU/1997/926 art. 12 § 1"]
-rachunek = "Pierwsze zawiadomienie 2026-12-14; odbiór 2026-12-27 w okresie do 2026-12-28, więc doręczenie 2026-12-27."
+skrot = "ac4af3ffe4c0d15656c4be5545a9ba0982021b4079abd1ccadde47ad0ed5699c"
+podstawy = ["DU/1997/926 art. 144 § 1b", "DU/1997/926 art. 150 § 1 i § 4", "DU/1997/926 art. 153 § 2"]
+rachunek = "awizo 2026-12-14; odbiór 2026-12-27 w okresie 14 dni do 2026-12-28: doręczono przy odbiorze"
 
 [sprawdzenie.ustalenia]
 "doreczono" = 2026-12-27
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 150 § 1 pkt 1; DU/1997/926 art. 150 § 4. Tylko drugi rachunek podaje: DU/1997/926 art. 12 § 1; DU/1997/926 art. 150 § 1 i § 4."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 150 § 1 pkt 1; DU/1997/926 art. 150 § 4. Tylko drugi rachunek podaje: DU/1997/926 art. 144 § 1b; DU/1997/926 art. 150 § 1 i § 4; DU/1997/926 art. 153 § 2."

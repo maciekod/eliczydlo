@@ -30,11 +30,11 @@ jednostka = "art. 1 ust. 1"
 cytat = "Ustawa reguluje opodatkowanie podatkiem dochodowym dochodów osób prawnych i spółek kapitałowych w organizacji."
 
 [sprawdzenie]
-sesja = "B05"
+sesja = "B225"
 dzien = 2027-01-02
-skrot = "298126eee690f087667b8cd9109b1fdfc7c2b832d8a2ea7d4dff75cab4406687"
+skrot = "b76372b634befd693cf824b35744423c0449889ff0069e36da2e1fe0d074cdfa"
 podstawy = ["DU/1992/86 art. 1 ust. 1"]
-rachunek = "Cecha forma = JDG: osoba fizyczna poza CIT; brak terminu CIT."
+rachunek = "forma JDG: CIT się nie płaci (art. 1 ust. 1 i art. 1 ust. 2 ustawy o CIT)"
 
 [sprawdzenie.odmowa]
 kod = "cit.nie_podatnik"

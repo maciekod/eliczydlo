@@ -70,11 +70,11 @@ sesja = "322-E33-OrdB"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B24"
+sesja = "B224"
 dzien = 2027-01-02
-skrot = "41584f6205f23ca97eb1cd7be1be47c2a2be38fcab838dc533a77b7cafa98e16"
-podstawy = ["DU/2016/1947 art. 62 ust. 2"]
-rachunek = "D=2026-11-01 przed doręczeniem upoważnienia 2026-11-02: kontrola nie wszczęta, art. 62 ust. 4 nie działa"
+skrot = "2eb248f704ec4f7ab076b1a94a6118a47fa95ff0f1520ffd651d1c3597dc1080"
+podstawy = ["DU/2016/1947 art. 62 ust. 2 i 4"]
+rachunek = "dzień 2026-11-01 przed doręczeniem upoważnienia 2026-11-02: kontrola jeszcze nie wszczęta (art. 62 ust. 2), termin z ust. 4 nie działa"
 
 [sprawdzenie.ustalenia]
 "wolno" = true
@@ -84,4 +84,4 @@ rachunek = "D=2026-11-01 przed doręczeniem upoważnienia 2026-11-02: kontrola n
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2016/1947 art. 62 ust. 4. Tylko drugi rachunek podaje: DU/2016/1947 art. 62 ust. 2."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2016/1947 art. 62 ust. 4. Tylko drugi rachunek podaje: DU/2016/1947 art. 62 ust. 2 i 4."

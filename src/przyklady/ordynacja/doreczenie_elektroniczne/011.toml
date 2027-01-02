@@ -139,11 +139,11 @@ sesja = "321-E32-OrdA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B151"
+sesja = "B224"
 dzien = 2027-01-02
-skrot = "672b4d7b48988bf55db119455f742d951dc99cf63369464294bf08ed725a1539"
-podstawy = ["DU/2020/2320 art. 41 ust. 1 pkt 3", "DU/2020/2320 art. 42 ust. 1 pkt 1", "DU/2020/2320 art. 42 ust. 2"]
-rachunek = "wplynelo 2024-12-31; koniec okresu 14 dni = 2025-01-14; odebrano brak poza okresem/brak -> doreczono = fikcja 2025-01-15."
+skrot = "65775087d8fa893ab6886c35b96f341cb25399a98bd42a75f6258ac841117ef7"
+podstawy = ["DU/2020/2320 art. 41 ust. 1 pkt 1 i 3", "DU/2020/2320 art. 42 ust. 1 pkt 1 i 2"]
+rachunek = "wpłynęło 2024-12-31; brak odbioru; doręczono fikcyjnie 2025-01-15 (adres do doręczeń: art. 41 ust. 1 pkt 3 i art. 42 ust. 2 ustawy o doręczeniach)"
 
 [sprawdzenie.ustalenia]
 "doreczono" = 2025-01-15
@@ -153,4 +153,4 @@ rachunek = "wplynelo 2024-12-31; koniec okresu 14 dni = 2025-01-14; odebrano bra
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2016/1947 art. 35d ust. 1; DU/2016/1947 art. 35e ust. 10 pkt 1; DU/2016/1947 art. 35e ust. 10 pkt 2; DU/2016/1947 art. 35e ust. 4 pkt 1; DU/2016/1947 art. 35e ust. 4 pkt 2. Tylko drugi rachunek podaje: DU/2020/2320 art. 42 ust. 1 pkt 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2016/1947 art. 35d ust. 1; DU/2016/1947 art. 35e ust. 10 pkt 1; DU/2016/1947 art. 35e ust. 10 pkt 2; DU/2016/1947 art. 35e ust. 4 pkt 1; DU/2016/1947 art. 35e ust. 4 pkt 2; DU/2020/2320 art. 41 ust. 1 pkt 3; DU/2020/2320 art. 42 ust. 2. Tylko drugi rachunek podaje: DU/2020/2320 art. 41 ust. 1 pkt 1 i 3; DU/2020/2320 art. 42 ust. 1 pkt 1 i 2."

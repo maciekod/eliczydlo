@@ -73,11 +73,11 @@ sesja = "322-E33-OrdB"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B24"
+sesja = "B224"
 dzien = 2027-01-02
-skrot = "2477c028bce263deb51bb10b8cd3e738548518ca39371da08be6f8f879bdf0e9"
+skrot = "839f06bb53cf179eb32b7861eab63a34924fd1641abe2dfb9628211524e65081"
 podstawy = ["DU/2016/1947 art. 82 ust. 4"]
-rachunek = "wynik 2026-12-01 bez nieprawidłowości: uprawnienie trwa po zakończeniu; D=2026-12-16"
+rachunek = "wynik bez nieprawidłowości (2026-12-01): prawo do korekty trwa (art. 82 ust. 4)"
 
 [sprawdzenie.ustalenia]
 "wolno" = true
