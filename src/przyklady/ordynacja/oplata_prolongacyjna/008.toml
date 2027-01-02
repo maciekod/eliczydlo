@@ -69,11 +69,11 @@ sesja = "266-E14-Ord-Ulgi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B26"
+sesja = "B202"
 dzien = 2027-01-02
-skrot = "418eb7ad2bbd4de1d489111a47c47794a9c12fd8ca479c9087330483704e2910"
-podstawy = ["DU/2005/1373 § 11 pkt 2"]
-rachunek = "pierwszy dzień opłaty 2026-03-26 > termin_raty 2026-03-25"
+skrot = "814095d082119c8c0d4f426e300890313562ec63b2536b658f858cb111b22a23"
+podstawy = ["DU/1997/926 art. 57 § 1", "DU/1997/926 art. 57 § 2 i 3", "DU/1997/926 art. 56 § 1", "DU/2005/1373 § 3", "DU/2005/1373 § 11 pkt 2"]
+rachunek = "Termin raty 2026-03-25 nie jest po 2026-03-25 (pierwszy dzien opłaty to 2026-03-26)."
 
 [sprawdzenie.odmowa]
 kod = "ordynacja.termin_raty_za_wczesny"
@@ -81,4 +81,4 @@ pole = "termin_raty"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2005/1373 § 11 pkt 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2005/1373 § 11 pkt 1. Tylko drugi rachunek podaje: DU/1997/926 art. 56 § 1; DU/1997/926 art. 57 § 1; DU/1997/926 art. 57 § 2 i 3; DU/2005/1373 § 3."

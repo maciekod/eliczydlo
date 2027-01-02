@@ -72,3 +72,18 @@ dzien = 2027-01-02
 [uzgodnienie]
 sesja = "0-Main"
 powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/930 art. 12 ust. 1 pkt 7."
+
+[sprawdzenie]
+sesja = "B193"
+dzien = 2027-01-02
+skrot = "6623ebb433b91dfc4e1f2a14eec49afadd328b1395af5ac743ab73f36d91025d"
+podstawy = ["DU/1998/930 art. 12 ust. 1 pkt 7 lit. f"]
+rachunek = "40 000 x 3 % = 1200"
+
+[sprawdzenie.wynik]
+"przychod_zbycia" = "40000.00"
+"stawka" = "0.03"
+
+[sprawdzenie.ustalenia]
+"punkt" = "P7"
+"sposob" = "ryczalt"

@@ -63,11 +63,11 @@ jednostka = "art. 8 ust. 3"
 cytat = "Okres ten nie może być krótszy niż dwanaście i dłuższy niż dwadzieścia trzy kolejne miesiące kalendarzowe."
 
 [sprawdzenie]
-sesja = "B102"
+sesja = "B199"
 dzien = 2027-01-02
-skrot = "28e0eed3b62278934b2398c6b716e94b5572f3a2f0e2812cef1bc9f006d9b427"
+skrot = "fb9b084f658881734556a3ff94b1632a2d97d4a0fd8acfffa9475a9264b501ad"
 podstawy = ["DU/1992/86 art. 8 ust. 2"]
-rachunek = "Pierwszy rok od 02.07.2027 (rozpoczęcie działalności) do 31.12.2027, czyli do końca roku kalendarzowego: dozwolone (art. 8 ust. 2), długość około 6 miesięcy."
+rachunek = "PIERWSZY, 2027-07-02..2027-12-31: krócej niż 12 miesięcy, kończy się ostatnim dniem roku kalendarzowego (ust. 2)."
 
 [sprawdzenie.ustalenia]
 "rok_poprawny" = true

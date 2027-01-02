@@ -17,12 +17,12 @@ metoda_kasowa_sprzedawcy = "sprzedawca zastosował metodę kasową; tylko zakup"
 [kwoty]
 
 [ustalenia]
-znacznik = "znacznik faktury: NUMER_KSEF, OFF, DI albo BFK; od 1.02.2026"
+znacznik = "znacznik faktury: NUMER_KSEF, OFF, DI albo BFK; od 1.02.2026. Przed tym dniem pola nie ma, a reszta ustaleń powstaje normalnie, bez odmowy. Faktura wystawiona z kasy nie ma numeru KSeF, więc dostaje BFK. Dla faktury z poza_ksef = true znacznikiem jest BFK, także gdy offline_inny = true"
 typ = "typ dokumentu w ewidencji: RO, WEW, FP, VAT_RR albo BRAK"
 imp = "czy to import towarów przy zakupie"
 mk = "czy sprzedawca wybrał metodę kasową"
 gtu = "oznaczenie grupy towarów, gdy wykazywane"
-tp = "oznaczenie TP: powiązanie nabywcy, bez powiązania tylko przez Skarb Państwa"
+tp = "oznaczenie TP: powiązanie nabywcy, bez powiązania tylko przez Skarb Państwa; przy dowodzie FAKTURA podaje się je zawsze, także false przy zakupie"
 
 [odmowy]
 "vat.brak_znacznika_ksef" = "faktura nie ma numeru KSeF ani oznaczenia OFF, BFK lub DI"

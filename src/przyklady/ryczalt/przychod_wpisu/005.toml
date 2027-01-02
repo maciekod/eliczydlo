@@ -22,11 +22,11 @@ sesja = "173-E5-PrzykladyRyczaltZus"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B15"
+sesja = "B215"
 dzien = 2027-01-02
-skrot = "feb9985ec8df66dab504790bbd53e1322832751bc6faa63268709086f0703366"
-podstawy = ["DU/1991/350 art. 14 ust. 1 zd. 2"]
-rachunek = "VAT należny 100.00 >= kwota 100.00"
+skrot = "5ecdb1f2b33f73b420e5ba740315472c957d4b6d6da1d0faab99efbbf79f44c1"
+podstawy = ["DU/1991/350 art. 14 ust. 1"]
+rachunek = "VAT 100,00 = kwota 100,00; przychod 0 lub ujemny"
 
 [sprawdzenie.odmowa]
 kod = "ryczalt.vat_za_duzy"
@@ -34,4 +34,4 @@ pole = "vat_nalezny"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 14 ust. 1 zd. 2."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 14 ust. 1."

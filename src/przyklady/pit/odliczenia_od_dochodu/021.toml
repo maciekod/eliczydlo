@@ -125,11 +125,11 @@ sesja = "264-E12-Pit-Ulgi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B33"
+sesja = "B207"
 dzien = 2027-01-02
-skrot = "c44d090c20f52c95b311a0e52087ccd2ade750730b94aed8be22177cffea0b25"
-podstawy = ["DU/1998/930 art. 11 ust. 1", "DU/1991/350 art. 26 ust. 1 pkt 2c"]
-rachunek = "zwiazki: min(800; 840) = 800.00 (ryczałt)"
+skrot = "6a78fb95c8758202ae7b13cd76a4c778c8c907e93d72f6774a794113141a3f7d"
+podstawy = ["DU/1998/930 art. 11 ust. 1 (ryczałt odlicza wydatki z art. 26 ust. 1 pkt 2c, 6a, 9)", "DU/1991/350 art. 26 ust. 1 pkt 2c, 6a, 9; ust. 5; ust. 6f; ust. 6h (tekst z DU/2026/592)"]
+rachunek = "Ryczałt ewidencjonowany: składki na związki 800,00 zł ≤ 840 zł → 800,00 zł."
 
 [sprawdzenie.wynik]
 "zwiazki" = "800.00"
@@ -139,4 +139,4 @@ rachunek = "zwiazki: min(800; 840) = 800.00 (ryczałt)"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26 ust. 5; DU/1998/930 art. 11 ust. 2."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26 ust. 1 pkt 2c; DU/1991/350 art. 26 ust. 5; DU/1998/930 art. 11 ust. 1; DU/1998/930 art. 11 ust. 2. Tylko drugi rachunek podaje: DU/1991/350 art. 26 ust. 1 pkt 2c, 6a, 9; ust. 5; ust. 6f; ust. 6h (tekst z DU/2026/592); DU/1998/930 art. 11 ust. 1 (ryczałt odlicza wydatki z art. 26 ust. 1 pkt 2c, 6a, 9)."

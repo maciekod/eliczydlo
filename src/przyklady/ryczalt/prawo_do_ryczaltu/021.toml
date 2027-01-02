@@ -67,16 +67,16 @@ podstawy = []
 sesja = "574-G7-RyczPlace"
 dzien = 2027-01-02
 
-[uzgodnienie]
-sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 6 ust. 1."
-
 [sprawdzenie]
-sesja = "B166"
+sesja = "B215"
 dzien = 2027-01-02
-skrot = "182eb07f2fbc474330b71205a897190c1b4471ef6183fb92564584c75abe093d"
-podstawy = ["DU/1998/930 art. 1 pkt 1"]
-rachunek = "Spółka z o.o. na CIT: ryczałt nie dotyczy tej formy."
+skrot = "0e3f6beda53f9adac392e2f282033ca4af11bdb60104f3b2cae2e02430a9b41b"
+podstawy = ["DU/1998/930 art. 1"]
+rachunek = "cechy: SPOLKA_ZOO, ksiegi rachunkowe, CIT; ryczalt tej formy nie dotyczy"
 
 [sprawdzenie.odmowa]
 kod = "ryczalt.spolka_zoo"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 1."

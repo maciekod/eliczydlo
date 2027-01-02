@@ -60,11 +60,11 @@ sesja = "302-E22-CitEst3"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B01"
+sesja = "B198"
 dzien = 2027-01-02
-skrot = "91bb07d4995a528969e8d51bb287ee42d00c1419015d5e1803ad0120af1471a8"
-podstawy = ["DU/1992/86 art. 28e ust. 1", "DU/1992/86 art. 28j ust. 1 pkt 7"]
-rachunek = "Wybor od poczatku roku obrotowego: 2027-01-01 - 2027-12-31."
+skrot = "2d8156af88c04e7d0944dff14327a16e6fc7366566c8518b16e2353113d9d380"
+podstawy = ["DU/1992/86 art. 28e ust. 1; art. 28j ust. 1 pkt 7", "DU/2026/1585 art. 2 pkt 15 lit. b (uchylony ust. 5)"]
+rachunek = "wybór od 2027-01-01 = początek roku obrotowego; brak wyboru w trakcie roku, więc ograniczenie art. 28j ust. 5 nie działa; rok ryczałtu 2027-01-01..2027-12-31"
 
 [sprawdzenie.ustalenia]
 "rok_od" = 2027-01-01
@@ -72,4 +72,4 @@ rachunek = "Wybor od poczatku roku obrotowego: 2027-01-01 - 2027-12-31."
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1992/86 art. 28j ust. 1 pkt 7."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1992/86 art. 28e ust. 1. Tylko drugi rachunek podaje: DU/1992/86 art. 28e ust. 1; art. 28j ust. 1 pkt 7; DU/2026/1585 art. 2 pkt 15 lit. b (uchylony ust. 5)."

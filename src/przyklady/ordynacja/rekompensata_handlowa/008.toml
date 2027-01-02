@@ -119,11 +119,11 @@ sesja = "324-E35-OrdC"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B68"
+sesja = "B203"
 dzien = 2027-01-02
-skrot = "954d6a5d296ef4b67280b838d8ea89cfa8b1f2e083a502db02568bc99377ce26"
+skrot = "367592f372f70961ee05819c0112bcb54ac0c00c9a2e55a95a0f6e522c23ca94"
 podstawy = ["DU/2013/403 art. 10 ust. 1 pkt 2", "DU/2013/403 art. 10 ust. 1a"]
-rachunek = "Świadczenie 10000 zł: 70 euro × kurs 4.25 = 297.50 zł; dzień kursu to ostatni dzień roboczy maja 2026 (31 maja niedziela, 29 maja piątek)."
+rachunek = "Świadczenie 10000 zł (ponad 5000 zł, poniżej 50000 zł): 70 euro x 4,25 = 297,50 zł; kurs z ostatniego dnia roboczego maja 2026 (2026-05-29, bo 31.05 to niedziela)."
 
 [sprawdzenie.wynik]
 "rekompensata" = "297.50"

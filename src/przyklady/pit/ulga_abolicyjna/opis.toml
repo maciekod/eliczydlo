@@ -9,7 +9,7 @@ kraj_wylaczony = "czy kraj jest na liście wyłączonych, None gdy nie wiadomo"
 praca_poza_ladem = "czy praca albo usługi są wykonywane poza terytorium lądowym państw"
 
 [kwoty]
-odliczenie = "Ulga abolicyjna"
+odliczenie = "Ulga abolicyjna, bez zaokrąglania: ustawa nie każe zaokrąglać odliczenia, zaokrągla się dopiero podatek"
 
 [ustalenia]
 praca_poza_ladem = "Praca albo usługi poza lądem państw"

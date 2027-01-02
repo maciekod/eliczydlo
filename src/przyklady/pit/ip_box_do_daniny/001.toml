@@ -30,11 +30,15 @@ sesja = "330-E39-PitBR"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B31"
+sesja = "B206"
 dzien = 2027-01-02
-skrot = "cf2e0134e99c4285b1e007b863491e9d6197ec2a03e00ade701dda5e5c38f316"
-podstawy = ["DU/1991/350 art. 30h ust. 2"]
-rachunek = "Podstawa z IP Box 39000.00 zł; nadwyżka ponad 1 000 000 zł = 0.00; w podstawie daniny z IP Box 0.00."
+skrot = "54f15fadcca37fdfd71049ecf69f662c3da5473708514c95203777be1cf6b64c"
+podstawy = ["DU/1991/350 art. 30h ust. 1, 2", "DU/1991/350 art. 30ca ust. 1"]
+rachunek = "Podstawa IP Box 39000.00 zł nie wchodzi do sumy dla daniny (art. 30h ust. 2); dochód z IP Box wliczany do daniny: 0.00."
 
 [sprawdzenie.wynik]
 "ip_box_danina" = "0.00"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 30h ust. 2. Tylko drugi rachunek podaje: DU/1991/350 art. 30ca ust. 1; DU/1991/350 art. 30h ust. 1, 2."

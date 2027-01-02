@@ -9,7 +9,7 @@ sprzedaz_rolna = "sprzedaż produktów rolnych z art. 6 ust. 1d: prawda albo fa�
 
 [kwoty]
 podstawa = "przychód zaokrąglony do pełnych złotych"
-ryczalt = "ryczałt od przychodu spoza ewidencji"
+ryczalt = "ryczałt od przychodu spoza ewidencji; zaokrąglony do pełnych złotych, od 50 groszy w górę (art. 63 § 1 Ordynacji podatkowej)"
 
 [ustalenia]
 sprzedaz_rolna = "sprzedaż rolna: prawda albo fałsz"

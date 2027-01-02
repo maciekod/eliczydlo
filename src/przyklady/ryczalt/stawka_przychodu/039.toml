@@ -75,3 +75,19 @@ stawka = "0.17"
 [autor]
 sesja = "148-U1-Ryczalt"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B193"
+dzien = 2027-01-02
+skrot = "7cf66af0cd4a75d759ef83436ea9a3224b65588ed7af84f4a026b2311f0318de"
+podstawy = ["DU/1998/930 art. 12 ust. 1 pkt 1 lit. b", "DU/2026/1585 art. 3 pkt 1 i 3 lit. a; art. 4 ust. 1 pkt 19"]
+rachunek = "50 000 x 17 % = 8500"
+
+[sprawdzenie.wynik]
+"przychod_podstawowy" = "50000.00"
+"przychod_nadwyzka" = "0.00"
+"stawka" = "0.17"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2026/1585 art. 3 pkt 1 i 3 lit. a; art. 4 ust. 1 pkt 19."

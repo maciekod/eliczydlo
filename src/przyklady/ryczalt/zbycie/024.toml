@@ -62,3 +62,16 @@ sposob = "poza_ryczaltem"
 [autor]
 sesja = "304-E24-RyczaltA"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B193"
+dzien = 2027-01-02
+skrot = "1d36591975a91cb3f0c7bdea0b1769c6d9cfdb630b45c040c2f4956a9ab60095"
+podstawy = ["DU/2021/2105 art. 51", "DU/1991/350 art. 14 ust. 2 pkt 19"]
+rachunek = "nabyto 2021-12-31: art. 14 ust. 2 pkt 19 PIT nie dotyczy skladnikow nabytych przed 2022: poza ryczaltem, przychod 0"
+
+[sprawdzenie.wynik]
+"przychod_zbycia" = "0.00"
+
+[sprawdzenie.ustalenia]
+"sposob" = "poza_ryczaltem"

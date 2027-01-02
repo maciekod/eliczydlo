@@ -114,3 +114,22 @@ tp = false
 [autor]
 sesja = "317-E29-VatA"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B191"
+dzien = 2027-01-02
+skrot = "d45412e7dddc56b5261dd815317ac363a55cdf1e235f2adb33006956fa0f386e"
+podstawy = ["DU/2019/1988 § 10 ust. 5 (brzmienie DU/2025/1800 § 1 pkt 1 lit. c)", "DU/2019/1988 § 10 ust. 4 pkt 3 (TP)", "DU/2019/1988 § 10 ust. 3 pkt 1 lit. b (GTU_02)"]
+rachunek = "Sprzedaz, faktura z numerem KSeF KSEF-2026-0009, GTU_02 -> NUMER_KSEF, gtu GTU_02; brak powiazania -> tp false."
+
+[sprawdzenie.ustalenia]
+"znacznik" = "NUMER_KSEF"
+"typ" = "BRAK"
+"imp" = false
+"mk" = false
+"gtu" = "GTU_02"
+"tp" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2019/1988 § 10 ust. 3; DU/2019/1988 § 10 ust. 4 pkt 3; DU/2019/1988 § 10 ust. 4b; DU/2019/1988 § 10 ust. 5; DU/2019/1988 § 11 ust. 2 pkt 1; DU/2019/1988 § 11 ust. 8; DU/2021/1179 § 1. Tylko drugi rachunek podaje: DU/2019/1988 § 10 ust. 3 pkt 1 lit. b (GTU_02); DU/2019/1988 § 10 ust. 4 pkt 3 (TP); DU/2019/1988 § 10 ust. 5 (brzmienie DU/2025/1800 § 1 pkt 1 lit. c)."

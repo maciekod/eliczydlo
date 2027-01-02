@@ -50,17 +50,17 @@ podstawy = []
 sesja = "208-R1-PrzykladyRyczalt"
 dzien = 2027-01-02
 
-[uzgodnienie]
-sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 12 ust. 6 i 13."
-
 [sprawdzenie]
-sesja = "B168"
+sesja = "B216"
 dzien = 2027-01-02
-skrot = "acdee13fdba117b9ff4b8e459bbaf722525467f62fa67a59aedab776857a88ed"
-podstawy = ["DU/1998/930 art. 12 ust. 6 i 13"]
-rachunek = "Oswiadczenie malzonkow dotyczy tylko najmu prywatnego (art. 12 ust. 6 i 13 w zwiazku z art. 6 ust. 1a); przy dzialalnosci przepis nie ma zastosowania."
+skrot = "e9e80955b0e61c9f7c2d79488f16a64a98c2a3a296104386744cc5779151af43"
+podstawy = ["DU/1998/930 art. 12 ust. 6"]
+rachunek = "Oswiadczenie malzonkow zaznaczono przy dzialalnosci; odmowa ryczalt.limit_malzonkow_nie_dotyczy."
 
 [sprawdzenie.odmowa]
 kod = "ryczalt.limit_malzonkow_nie_dotyczy"
 pole = "limit_malzonkow"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 12 ust. 6."

@@ -177,11 +177,11 @@ miesiac_ujecia = "2027-03"
 na_biezaco = false
 
 [sprawdzenie]
-sesja = "B63"
+sesja = "B201"
 dzien = 2027-01-02
-skrot = "8d513f84a4032474e39ce758f7f2f14a8bb7f762147ed8d9dd10be1f5897fc66"
-podstawy = ["DU/1994/591 art. 20 ust. 1", "DU/1994/591 art. 23 ust. 2", "DU/1994/591 art. 15 ust. 1", "DU/1994/591 art. 20 ust. 2 pkt 1"]
-rachunek = "Suma Wn -100.00 = suma Ma -100.00 (bilans); ujecie 2027-03-10, operacja 2027-03-10."
+skrot = "c5c2d3a568110cf48ec4b48e7e7904fd4749d809bc2d3cc2af362cc092568040"
+podstawy = ["DU/1994/591 art. 20 ust. 1", "DU/1994/591 art. 21 ust. 1", "DU/1994/591 art. 23 ust. 2 pkt 1", "DU/1994/591 art. 23 ust. 2 pkt 4"]
+rachunek = "Wn -100.00 = Ma -100.00; ujecie 2027-03-10 (miesiac 2027-03)"
 
 [sprawdzenie.wynik]
 "suma_wn" = "-100.00"
@@ -194,4 +194,4 @@ rachunek = "Suma Wn -100.00 = suma Ma -100.00 (bilans); ujecie 2027-03-10, opera
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1994/591 art. 21 ust. 1 pkt 6; DU/1994/591 art. 24 ust. 5 pkt 1; DU/1994/591 art. 24 ust. 5 pkt 2; DU/1994/591 art. 25 ust. 1 pkt 2. Tylko drugi rachunek podaje: DU/1994/591 art. 20 ust. 2 pkt 1; DU/1994/591 art. 23 ust. 2."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1994/591 art. 15 ust. 1; DU/1994/591 art. 21 ust. 1 pkt 6; DU/1994/591 art. 24 ust. 5 pkt 1; DU/1994/591 art. 24 ust. 5 pkt 2; DU/1994/591 art. 25 ust. 1 pkt 2. Tylko drugi rachunek podaje: DU/1994/591 art. 21 ust. 1; DU/1994/591 art. 23 ust. 2 pkt 1; DU/1994/591 art. 23 ust. 2 pkt 4."

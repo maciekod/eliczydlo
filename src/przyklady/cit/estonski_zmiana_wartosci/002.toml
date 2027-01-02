@@ -62,15 +62,15 @@ sesja = "301-E21-CitEst2"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B03"
+sesja = "B198"
 dzien = 2027-01-02
-skrot = "b3068f7781d9c5901125d6e0bc5ece03b8d876ac0b5a1132ca3e795a78417302"
-podstawy = ["DU/1992/86 art. 28m ust. 1 pkt 4", "DU/1992/86 art. 28n ust. 1 pkt 3"]
-rachunek = "Suma wartości rynkowych 100.00 − suma wartości podatkowych 100.00 = 0.00; dochód 0.00 (0 gdy różnica ujemna)."
+skrot = "912b4387cf0c6314da89091d4b26b6e180292dd3ee7836c42ba46aae06ac6f33"
+podstawy = ["DU/1992/86 art. 28m ust. 1 pkt 4"]
+rachunek = "składnik: rynkowa 100.00 - podatkowa 100.00 = 0.00; brak niedoboru, oba odczyty 0.00"
 
 [sprawdzenie.wynik]
 "dochod" = "0.00"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1992/86 art. 28m ust. 6; DU/1992/86 art. 28m ust. 7. Tylko drugi rachunek podaje: DU/1992/86 art. 28n ust. 1 pkt 3."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1992/86 art. 28m ust. 6; DU/1992/86 art. 28m ust. 7."

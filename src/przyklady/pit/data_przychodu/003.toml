@@ -59,11 +59,11 @@ sesja = "262-E10-Pit-Daty"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B30"
+sesja = "B206"
 dzien = 2027-01-02
-skrot = "4fd0d34b4ff4d76e959bbca33de99d832fa57eef3ab4aecad8e8962eef74d0fb"
-podstawy = ["DU/1991/350 art. 14 ust. 1c pkt 2"]
-rachunek = "wykonanie 2026-03-10, faktura 2026-03-12, zapłata 2026-03-09: zapłata w tym samym miesiącu przed wykonaniem ogranicza datę, więc 2026-03-09."
+skrot = "4602f76bc13753ff56eff614c0f0e921f7589656aca8af71dfb2fba13399b7d9"
+podstawy = ["DU/1991/350 art. 14 ust. 1c, 1e, 1i, 1j, 3 pkt 1"]
+rachunek = "Usługa/rzecz: min(wykonanie 2026-03-10, faktura 2026-03-12, zapłata 2026-03-09) = 2026-03-09; przychód; brak wyłączenia ust. 3."
 
 [sprawdzenie.ustalenia]
 "jest_przychodem" = true
@@ -71,4 +71,4 @@ rachunek = "wykonanie 2026-03-10, faktura 2026-03-12, zapłata 2026-03-09: zapł
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 14 ust. 1c. Tylko drugi rachunek podaje: DU/1991/350 art. 14 ust. 1c pkt 2."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 14 ust. 1c. Tylko drugi rachunek podaje: DU/1991/350 art. 14 ust. 1c, 1e, 1i, 1j, 3 pkt 1."

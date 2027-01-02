@@ -40,3 +40,17 @@ cytat = "z tytułu umowy najmu, dzierżawy lub umowy o podobnym charakterze, wł
 sesja = "148-U1-Ryczalt"
 dzien = 2027-01-02
 
+[sprawdzenie]
+sesja = "B193"
+dzien = 2027-01-02
+skrot = "95a6f69e0af9ce194a025039b11cc10df26cb60e5b32865db7079e85759134d2"
+podstawy = ["DU/1998/930 art. 12 ust. 1 pkt 1 lit. b", "DU/2026/1585 art. 3 pkt 3 lit. a; art. 4 ust. 1"]
+rachunek = "najem od podmiotu powiazanego od 2027-01-01: punkt 1 lit. b po 17 %, nie punkt 4"
+
+[sprawdzenie.odmowa]
+kod = "ryczalt.najem_powiazany_punkt_1b"
+pole = "punkt"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2026/1585 art. 3 pkt 3 lit. a; art. 4 ust. 1."

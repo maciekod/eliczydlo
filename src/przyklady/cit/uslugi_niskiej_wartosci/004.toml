@@ -187,11 +187,11 @@ powod = "wybiera wariant porównania narzutu, w rachunku jest tylko wynik porów
 podstawy = []
 
 [sprawdzenie]
-sesja = "B04"
+sesja = "B199"
 dzien = 2027-01-02
-skrot = "19ba726033ea54919967c17d787e83cfe5d7188f116788f9bbbef53995d6797d"
-podstawy = ["DU/1992/86 art. 11f ust. 1 pkt 1-3", "DU/1992/86 art. 11f ust. 2 pkt 1-4", "DU/1992/86 art. 11d ust. 1 pkt 3-4"]
-rachunek = "Świadczenie, narzut 0.05 >= 0.05 (art. 11f ust. 1 pkt 1 lit. b); udział 1 % <= 2 %; pozostałe warunki spełnione: uproszczenie tak."
+skrot = "9620cbb086f164a8031d74163614706f0a51850927998c84180b85732ede4617"
+podstawy = ["DU/1992/86 art. 11f ust. 1 pkt 1", "DU/1992/86 art. 11f ust. 1 pkt 2", "DU/1992/86 art. 11f ust. 1 pkt 3", "DU/1992/86 art. 11f ust. 2 pkt 1-4", "DU/1992/86 art. 11d ust. 1 pkt 3-4"]
+rachunek = "nabycie=nie, narzut 0.05 wobec progu 5 % (nie mniej): True; udział obcych 1000/100000 = 0.01000 wobec 0,02: True; uproszczenie = z załącznika 6, wspomagające, nie główne, udział ≤2 %, nie odsprzedawane: True."
 
 [sprawdzenie.ustalenia]
 "uproszczenie" = true
@@ -207,4 +207,4 @@ rachunek = "Świadczenie, narzut 0.05 >= 0.05 (art. 11f ust. 1 pkt 1 lit. b); ud
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1992/86 art. 11f ust. 1; DU/1992/86 art. 11f ust. 1 pkt 1; DU/1992/86 art. 11f ust. 1 pkt 1 lit. a; DU/1992/86 art. 11f ust. 1 pkt 1 lit. b; DU/1992/86 art. 11f ust. 1 pkt 2; DU/1992/86 art. 11f ust. 1 pkt 3; DU/1992/86 art. 11f ust. 2; DU/1992/86 art. 11f ust. 2 pkt 1; DU/1992/86 art. 11f ust. 2 pkt 2; DU/1992/86 art. 11f ust. 2 pkt 3; DU/1992/86 art. 11f ust. 2 pkt 4; DU/1992/86 art. 11n pkt 11. Tylko drugi rachunek podaje: DU/1992/86 art. 11d ust. 1 pkt 3-4; DU/1992/86 art. 11f ust. 1 pkt 1-3; DU/1992/86 art. 11f ust. 2 pkt 1-4."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1992/86 art. 11f ust. 1; DU/1992/86 art. 11f ust. 1 pkt 1 lit. a; DU/1992/86 art. 11f ust. 1 pkt 1 lit. b; DU/1992/86 art. 11f ust. 2; DU/1992/86 art. 11f ust. 2 pkt 1; DU/1992/86 art. 11f ust. 2 pkt 2; DU/1992/86 art. 11f ust. 2 pkt 3; DU/1992/86 art. 11f ust. 2 pkt 4; DU/1992/86 art. 11n pkt 11. Tylko drugi rachunek podaje: DU/1992/86 art. 11d ust. 1 pkt 3-4; DU/1992/86 art. 11f ust. 2 pkt 1-4."

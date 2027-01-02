@@ -154,11 +154,11 @@ sesja = "326-E37-PitUlgi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B33"
+sesja = "B207"
 dzien = 2027-01-02
-skrot = "15f134322c23e8c0febbccce378e2d3d3289fcc99f07a86c87775d888ab61d14"
-podstawy = ["DU/1991/350 art. 26 ust. 1 pkt 6a i ust. 6h"]
-rachunek = "internet: min(760; 760) = 760.00"
+skrot = "e9ad032d78e1aa2e348047a5371a24bb37c2ffb2c647babdc7ca8f5e35af7626"
+podstawy = ["DU/1991/350 art. 26 ust. 1 pkt 2c, 6a, 9; ust. 5; ust. 6f; ust. 6h (tekst z DU/2026/592)"]
+rachunek = "Internet 760,00 zł = limit 760 zł."
 
 [sprawdzenie.wynik]
 "zwiazki" = "0.00"
@@ -171,4 +171,4 @@ rachunek = "internet: min(760; 760) = 760.00"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26 ust. 1 pkt 2c; DU/1991/350 art. 26 ust. 1 pkt 6a; DU/1991/350 art. 26 ust. 5; DU/1991/350 art. 26 ust. 6b. Tylko drugi rachunek podaje: DU/1991/350 art. 26 ust. 1 pkt 6a i ust. 6h."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26 ust. 1 pkt 2c; DU/1991/350 art. 26 ust. 1 pkt 6a; DU/1991/350 art. 26 ust. 5; DU/1991/350 art. 26 ust. 6b. Tylko drugi rachunek podaje: DU/1991/350 art. 26 ust. 1 pkt 2c, 6a, 9; ust. 5; ust. 6f; ust. 6h (tekst z DU/2026/592)."

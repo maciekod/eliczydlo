@@ -60,15 +60,15 @@ sesja = "300-E20-CitEst1"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B17"
+sesja = "B198"
 dzien = 2027-01-02
-skrot = "14dda9f5c56503d49d37b537a5dbf424dd2eb43099dd1f14cefe83e435023ac0"
-podstawy = ["DU/1992/86 art. 28s ust. 4", "DU/1997/926 art. 12 § 1"]
-rachunek = "INFORMACJA_O_WSPOLNIKU, zdarzenie 2027-01-31: 30 dni od dnia upływu terminu (art. 28s ust. 4) → 2027-03-02."
+skrot = "1385edcc0b4c480a104caf25b330ee12fa89ac237cfc316d81a7df8467a0e03e"
+podstawy = ["DU/1992/86 art. 28s ust. 4"]
+rachunek = "INFORMACJA_O_WSPOLNIKU: 30 dni od dnia upływu terminu 2027-01-31 → 2027-03-02 (wtorek)"
 
 [sprawdzenie.ustalenia]
 "termin" = 2027-03-02
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 12 § 5. Tylko drugi rachunek podaje: DU/1997/926 art. 12 § 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 12 § 5."

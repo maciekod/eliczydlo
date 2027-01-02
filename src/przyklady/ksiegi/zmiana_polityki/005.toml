@@ -40,15 +40,15 @@ z = []
 podstawy = []
 
 [sprawdzenie]
-sesja = "B22"
+sesja = "B201"
 dzien = 2027-01-02
-skrot = "913408b22cd28a495b2f3863d8f7698f94b41421fc5f485dbf48048d1d3ae97e"
-podstawy = ["DU/1994/591 art. 2 ust. 1 pkt 2"]
-rachunek = "KPiR: firma nie prowadzi ksiąg rachunkowych (art. 2 ust. 1 pkt 2)."
+skrot = "7f33bd61d150e0c610f2ab3e5b41aa33c390f50f25853946013b3a9c431db6ab"
+podstawy = ["DU/1994/591 art. 2 ust. 2"]
+rachunek = "Forma KPiR: ksiegi rachunkowe nie maja zastosowania, zmiana polityki rachunkowosci nie dotyczy."
 
 [sprawdzenie.odmowa]
 kod = "ksiegi.nie_prowadzi_ksiag"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1994/591 art. 2 ust. 1 pkt 2."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1994/591 art. 2 ust. 2."

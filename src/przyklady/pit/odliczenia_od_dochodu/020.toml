@@ -40,12 +40,16 @@ sesja = "264-E12-Pit-Ulgi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B33"
+sesja = "B207"
 dzien = 2027-01-02
-skrot = "270c5262285dbeea44704278c540d3772b2abcc79ce05b0ccc90321b0be58b6b"
-podstawy = []
-rachunek = "zwiazki = -1: kwota ujemna, brak wyniku"
+skrot = "8380d52a5b904edacac8a75c93b658a96539768d3b4364d57ef811f7df96cf58"
+podstawy = ["DU/1991/350 art. 26 ust. 1 pkt 2c, 6a, 9; ust. 5; ust. 6f; ust. 6h (tekst z DU/2026/592)"]
+rachunek = "Składki na związki −1,00 zł: kwota ujemna."
 
 [sprawdzenie.odmowa]
 kod = "pit.kwota_ujemna"
 pole = "zwiazki"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 26 ust. 1 pkt 2c, 6a, 9; ust. 5; ust. 6f; ust. 6h (tekst z DU/2026/592)."

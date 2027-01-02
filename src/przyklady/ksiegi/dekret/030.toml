@@ -131,12 +131,16 @@ z = ["krok.najmniejsza", "krok.najwieksza"]
 podstawy = [1]
 
 [sprawdzenie]
-sesja = "B05"
+sesja = "B201"
 dzien = 2027-01-02
-skrot = "4c5629043bf2810b12a5b91ced3d67788e01c21a54905d0d6cdb3600ecdfab39"
-podstawy = ["DU/1994/591 art. 25 ust. 1 pkt 2"]
-rachunek = "Pozycje 402 WN +1000,00 i 402 WN -100,00 oraz 210 MA 900,00: znaki dodatnie i ujemne w jednym zapisie; suma WN 900,00 = MA 900,00."
+skrot = "9f6e1739a0244d5fe56314293902725f660a96fd2b45902f0f81e1f4eb6cb3f1"
+podstawy = ["DU/1994/591 art. 23 ust. 2 pkt 4", "DU/1994/591 art. 24 ust. 3"]
+rachunek = "Wn 900.00 / Ma 900.00; ujecie 2027-03-10, operacja 2027-03-10; odmowa wg kolejnosci: ksiegi.mieszane_znaki."
 
 [sprawdzenie.odmowa]
 kod = "ksiegi.mieszane_znaki"
 pole = "pozycje"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1994/591 art. 25 ust. 1 pkt 2. Tylko drugi rachunek podaje: DU/1994/591 art. 23 ust. 2 pkt 4; DU/1994/591 art. 24 ust. 3."

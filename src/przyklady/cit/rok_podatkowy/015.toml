@@ -68,11 +68,11 @@ jednostka = "art. 8 ust. 6"
 cytat = "za rok podatkowy uważa się okres od pierwszego dnia miesiąca następującego po zakończeniu poprzedniego roku podatkowego do dnia zamknięcia ksiąg rachunkowych"
 
 [sprawdzenie]
-sesja = "B62"
+sesja = "B199"
 dzien = 2027-01-02
-skrot = "cdbd585e3ac5628e27aafdcf33076c2a254ce7584fb0d4772053a6f7ba08f27b"
+skrot = "f9b43bccf1da6426f5e9d9a5ff33b1b233d666c363e01f286be5e906c7fe1c2f"
 podstawy = ["DU/1992/86 art. 8 ust. 6"]
-rachunek = "SKROCONY: od 2026-01-01 (pierwszy dzień miesiąca po końcu roku poprzedniego) do dnia zamknięcia ksiąg 2026-06-30 (art. 8 ust. 6)."
+rachunek = "SKROCONY, 2026-01-01..2026-06-30: od pierwszego dnia miesiąca po zakończeniu poprzedniego roku do dnia zamknięcia ksiąg (ust. 6)."
 
 [sprawdzenie.ustalenia]
 "rok_poprawny" = true

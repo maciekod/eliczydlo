@@ -50,15 +50,15 @@ sesja = "262-E10-Pit-Daty"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B30"
+sesja = "B206"
 dzien = 2027-01-02
-skrot = "2a03b0cbbbddda02f51c8d3cb2d2c4ea626820db021a90ffcc44c3933d80bf13"
-podstawy = ["DU/1991/350 art. 14 ust. 1c pkt 1"]
-rachunek = "wykonanie 2025-12-20, faktura 2025-12-31; zapłata nieznana może tylko przesunąć datę wcześniej: przychód przed 2026-01-01."
+skrot = "5e11eec6a4ac9707ffb22751044b5909089c582153219060fa06929a7c9531e8"
+podstawy = ["DU/1991/350 art. 14 ust. 1c, 1e, 1i, 1j, 3 pkt 1"]
+rachunek = "Dzień powstania przychodu 2025-12-20 jest przed 1.01.2026."
 
 [sprawdzenie.odmowa]
 kod = "przepisy.brak_reguly"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 14 ust. 1c pkt 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 14 ust. 1c, 1e, 1i, 1j, 3 pkt 1."

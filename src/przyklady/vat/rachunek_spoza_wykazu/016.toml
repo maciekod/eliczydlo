@@ -94,3 +94,18 @@ termin = 2026-09-02
 [autor]
 sesja = "559-G5-Vat"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B191"
+dzien = 2027-01-02
+skrot = "f3125bd758cb33c5900b2172e781033782b0036e1d9e3dc4289d1908587e4347"
+podstawy = ["DU/1997/926 art. 117ba § 1", "DU/1997/926 art. 117ba § 3 pkt 2 i § 4", "DU/2018/646 art. 19"]
+rachunek = "Przelew 2026-08-26 na rachunek spoza wykazu, dostawca czynny, kontrahent przedsiebiorca: § 1 dziala, ale zawiadomienie z 2026-09-01 miesci sie w 7 dniach od zlecenia (do 2026-09-02, sroda), wiec wylaczenie z § 3 pkt 2 -> ryzyko false."
+
+[sprawdzenie.ustalenia]
+"ryzyko" = false
+"termin" = 2026-09-02
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 117ba § 3 pkt 1; DU/1997/926 art. 117ba § 3 pkt 2; DU/2018/646 art. 19 pkt 2. Tylko drugi rachunek podaje: DU/1997/926 art. 117ba § 3 pkt 2 i § 4; DU/2018/646 art. 19."

@@ -71,3 +71,14 @@ podstawy = [1]
 [autor]
 sesja = "177-U1-VatPojazd"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B197"
+dzien = 2027-01-02
+skrot = "a86f41d84e711bf45e5d8b33255d051ca8209debe0ee93509450ec0b42bb788f"
+podstawy = ["DU/2004/535 art. 90b ust. 1"]
+rachunek = "zmiana 2026-09 przed miesiącem nabycia 2027-05: brak kwoty"
+
+[sprawdzenie.odmowa]
+kod = "vat.zmiana_przed_nabyciem"
+pole = "miesiac_zmiany"

@@ -64,3 +64,18 @@ podstawy = [2]
 [autor]
 sesja = "206-V2-PrzykladyVat"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B191"
+dzien = 2027-01-02
+skrot = "c83e2ee97318e7435b95360b27d7a592782a485582fd3503869f1d6923c7e358"
+podstawy = ["DU/2004/535 art. 19a ust. 5 pkt 4 (z wyjatkiem importu uslug, art. 28b)"]
+rachunek = "import_uslug = true: art. 19a ust. 5 pkt 4 nie obejmuje importu uslug, odmowa."
+
+[sprawdzenie.odmowa]
+kod = "vat.moment_import_uslug"
+pole = "import_uslug"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 106i ust. 3 pkt 4; DU/2004/535 art. 19a ust. 5 pkt 4; DU/2004/535 art. 19a ust. 5 pkt 4 lit. b; DU/2004/535 art. 19a ust. 5a pkt 1. Tylko drugi rachunek podaje: DU/2004/535 art. 19a ust. 5 pkt 4 (z wyjatkiem importu uslug, art. 28b)."

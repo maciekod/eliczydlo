@@ -125,3 +125,17 @@ korekta = "0.00"
 [autor]
 sesja = "320-E31-VatC"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B197"
+dzien = 2027-01-02
+skrot = "be38d6194d9f03b062defc72ec58a037bc5c9ce8bacbb7fd212241face2d0633"
+podstawy = ["DU/2004/535 art. 90b ust. 1 pkt 2, ust. 4-6", "DU/2004/535 art. 86a ust. 1, art. 90b ust. 5"]
+rachunek = "zmiana poza oknem korekty (idx 60, wartość 80000): korekta 0"
+
+[sprawdzenie.wynik]
+"korekta" = "0.00"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 90b ust. 1; DU/2004/535 art. 90b ust. 2; DU/2004/535 art. 90b ust. 4; DU/2004/535 art. 90b ust. 5; DU/2004/535 art. 90b ust. 6. Tylko drugi rachunek podaje: DU/2004/535 art. 86a ust. 1, art. 90b ust. 5; DU/2004/535 art. 90b ust. 1 pkt 2, ust. 4-6."

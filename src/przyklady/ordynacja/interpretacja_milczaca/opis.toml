@@ -8,6 +8,8 @@ wydano = "dzień wydania interpretacji, gdy ją wydano; brak, gdy nie wydano alb
 
 [kwoty]
 
+# Skutek milczenia: art. 14o § 1 ustawy Ordynacja (DU/1997/926, tekst DU/2026/622): "W razie niewydania interpretacji indywidualnej w terminie określonym w art. 14d uznaje się, że w dniu następującym po dniu, w którym upłynął termin wydania interpretacji, została wydana interpretacja stwierdzająca prawidłowość stanowiska wnioskodawcy w pełnym zakresie." Termin wydania z art. 14d, a skutek z art. 14o § 1.
+
 [ustalenia]
 wydac_do = "ostatni dzień wydania interpretacji w terminie"
 milczaca = "czy interpretacja jest milcząca"

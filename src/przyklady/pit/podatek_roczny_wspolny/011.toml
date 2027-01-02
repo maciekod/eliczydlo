@@ -68,3 +68,17 @@ podstawy = []
 [autor]
 sesja = "265-E13-Pit-Wspolne"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B191"
+dzien = 2027-01-02
+skrot = "a24b40bf920a3f2966f821bbff12314e585480deb2cfce0a44e27cdbe55c9c44"
+podstawy = ["DU/1991/350 art. 6 ust. 2"]
+rachunek = "Dzien 2025-12-31 jest przed 2026-01-01, od ktorego wydruk podaje regule; odmowa bez dalszego liczenia."
+
+[sprawdzenie.odmowa]
+kod = "przepisy.brak_reguly"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 27 ust. 1; DU/1997/926 art. 63 § 1."

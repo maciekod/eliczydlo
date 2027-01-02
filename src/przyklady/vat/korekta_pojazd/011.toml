@@ -175,3 +175,17 @@ korekta = "5400.00"
 [autor]
 sesja = "320-E31-VatC"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B197"
+dzien = 2027-01-02
+skrot = "071eaf3596bb5af40a43db9ef4be51443fdd6aacda72b38b7baaec81800251a9"
+podstawy = ["DU/2004/535 art. 90b ust. 1 pkt 2, ust. 4-6", "DU/2004/535 art. 86a ust. 1, art. 90b ust. 5"]
+rachunek = "12000 * 1 * (1 - 0.50) * 54 / 60 = 5400.00"
+
+[sprawdzenie.wynik]
+"korekta" = "5400.00"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 90b ust. 1; DU/2004/535 art. 90b ust. 2; DU/2004/535 art. 90b ust. 4; DU/2004/535 art. 90b ust. 5; DU/2004/535 art. 90b ust. 6. Tylko drugi rachunek podaje: DU/2004/535 art. 86a ust. 1, art. 90b ust. 5; DU/2004/535 art. 90b ust. 1 pkt 2, ust. 4-6."

@@ -43,11 +43,11 @@ jednostka = "art. 8 ust. 2"
 cytat = "ze skutkiem od pierwszego dnia roku obrotowego, bez względu na datę podjęcia decyzji"
 
 [sprawdzenie]
-sesja = "B22"
+sesja = "B201"
 dzien = 2027-01-02
-skrot = "87b92220d88aa9cd62998a13927bd4ed732175dab43499fd9621661fe6208848"
+skrot = "377e82d6fdfd4f885304f982dac0a29612fc477314f7ae317e7037a53c972db9"
 podstawy = ["DU/1994/591 art. 8 ust. 2"]
-rachunek = "Od 2027-01-01, czyli pierwszego dnia roku 2027; uchwała 2026-12-15 przed początkiem roku (art. 8 ust. 2)."
+rachunek = "od 2027-01-01 = poczatek roku 2027-01-01; uchwala 2026-12-15 nie po poczatku roku (art. 8 ust. 2: bez wzgledu na date decyzji)."
 
 [sprawdzenie.ustalenia]
 "od_poczatku_roku" = true

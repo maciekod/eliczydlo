@@ -43,15 +43,15 @@ sesja = "618-618-G11-RyczOpis"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B114"
+sesja = "B229"
 dzien = 2027-01-02
-skrot = "f4c4dffe8222214bb9f2eed915008961fff1880a19ae7b93a0ba5b6d867e52cd"
-podstawy = ["DU/1998/930 art. 2 ust. 1", "DU/1998/930 art. 17 ust. 1–2"]
-rachunek = "opodatkowanie SKALA (KPIR): ryczałt nie jest formą opodatkowania."
+skrot = "931c2992a3834273f49f1f88331f65f082c4bf81049610f1762d9ce0593e9f7d"
+podstawy = ["DU/1998/930 art. 2 ust. 1"]
+rachunek = "cechy: JDG, KPIR, SKALA; ryczalt nie jest formą opodatkowania tej działalności"
 
 [sprawdzenie.odmowa]
 kod = "ryczalt.inna_forma"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 17 ust. 1–2; DU/1998/930 art. 2 ust. 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 2 ust. 1."

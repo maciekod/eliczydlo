@@ -71,11 +71,11 @@ sesja = "94-W5-PrzykladyA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B28"
+sesja = "B204"
 dzien = 2027-01-02
-skrot = "cf5d81ad879b2bc2006ed078c06a2c3bae6cca1e63053b2ff5ab79377ee98909"
+skrot = "274739ba443e3121c9c2493c50cf465a1aa8c55e11e599d0f9d5facb6b8b8d6d"
 podstawy = ["DU/2013/403 art. 9 ust. 1"]
-rachunek = "Badanie 2027-03-11–2027-04-11 trwa 31 dni > 30."
+rachunek = "Badanie 2027-03-11 do 2027-04-11 = 31 dni > 30 (art. 9 ust. 1). Odmowa bez pola (kod nie nazywa pola)."
 
 [sprawdzenie.odmowa]
 kod = "ordynacja.badanie_za_dlugie"

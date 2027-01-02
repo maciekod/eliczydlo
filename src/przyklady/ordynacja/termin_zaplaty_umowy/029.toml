@@ -42,11 +42,11 @@ sesja = "94-W5-PrzykladyA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B28"
+sesja = "B204"
 dzien = 2027-01-02
-skrot = "ce90c50135132f7315732d7d6523a35185a7b9dc085a085706ac706c19d472df"
-podstawy = ["DU/2013/403 art. 4 pkt 2", "DU/2013/403 art. 4 pkt 6"]
-rachunek = "Dłużnik publiczny i oznaczony jako duży wobec mniejszego."
+skrot = "b8cbcb07f73884e8f7bac288a41012f35d8c2e2ecc5d41b8a51f0ec08c5c129a"
+podstawy = ["DU/2013/403 art. 4 pkt 2 i art. 2 pkt 1 (podmiot publiczny) oraz art. 7 ust. 2a"]
+rachunek = "Dłużnik publiczny oznaczony jako duży wobec mniejszego: podmiot publiczny nie może być duży wobec mikro/małego/średniego. Kod sprzeczny_dluznik przed termin_bez_oceny (brak dluzszy_uzgodniony, termin 2027-05-10)."
 
 [sprawdzenie.odmowa]
 kod = "ordynacja.sprzeczny_dluznik"
@@ -54,4 +54,4 @@ pole = "duzy_wobec_mniejszego"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2013/403 art. 4 pkt 2; DU/2013/403 art. 4 pkt 6."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2013/403 art. 4 pkt 2 i art. 2 pkt 1 (podmiot publiczny) oraz art. 7 ust. 2a."

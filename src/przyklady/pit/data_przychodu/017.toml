@@ -46,12 +46,16 @@ sesja = "262-E10-Pit-Daty"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B30"
+sesja = "B206"
 dzien = 2027-01-02
-skrot = "55a4d096d13a87b86377a3491846630c2e2dc0285ef5d8c3a03412e9c73bd3c1"
-podstawy = ["DU/1991/350 art. 14 ust. 1e"]
-rachunek = "koniec okresu 2027-04-01, poprzedni koniec 2026-03-31: 366 dni, okres dłuższy niż rok."
+skrot = "e011520b2cf95d034a8eb1ce1118fe17a7ad1e704c8ba5e5ce4c5782ad1d6e9c"
+podstawy = ["DU/1991/350 art. 14 ust. 1c, 1e, 1i, 1j, 3 pkt 1"]
+rachunek = "Okres od 2026-03-31 do 2027-04-01 jest dłuższy niż rok."
 
 [sprawdzenie.odmowa]
 kod = "pit.okres_dluzszy_niz_rok"
 pole = "koniec_okresu_rozliczeniowego"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 14 ust. 1e. Tylko drugi rachunek podaje: DU/1991/350 art. 14 ust. 1c, 1e, 1i, 1j, 3 pkt 1."

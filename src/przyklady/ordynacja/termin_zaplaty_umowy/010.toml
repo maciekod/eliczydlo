@@ -128,11 +128,11 @@ sesja = "94-W5-PrzykladyA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B28"
+sesja = "B204"
 dzien = 2027-01-02
-skrot = "9b0dfca4e94be60e3a7a15f4f21b82e5e9e50e312f0e9172d7bfb1e8c423c27d"
-podstawy = ["DU/2013/403 art. 8 ust. 2"]
-rachunek = "Początek 2027-03-11; T − początek = 60 dni; limit 60 dni; przekracza=false, ponad 120=false, można odstąpić=false."
+skrot = "34c3ee9a501340d9f91ec671154c6a96267bee377584153579a71c5803dc01f3"
+podstawy = ["DU/2013/403 art. 8 ust. 2 i ust. 4a", "DU/1964/93 art. 111 § 2"]
+rachunek = "Dłużnik publiczny leczniczy: limit 60 dni (art. 8 ust. 2). Poczatek 2027-03-11. Termin 2027-05-10 = 60 dni, nie przekracza. Brak odstąpienia."
 
 [sprawdzenie.ustalenia]
 "faktura_przed_dostawa" = false
@@ -143,4 +143,4 @@ rachunek = "Początek 2027-03-11; T − początek = 60 dni; limit 60 dni; przekr
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1964/93 art. 115; DU/2013/403 art. 13 ust. 2; DU/2013/403 art. 8 ust. 5."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1964/93 art. 115; DU/2013/403 art. 13 ust. 2; DU/2013/403 art. 8 ust. 2; DU/2013/403 art. 8 ust. 5. Tylko drugi rachunek podaje: DU/1964/93 art. 111 § 2; DU/2013/403 art. 8 ust. 2 i ust. 4a."

@@ -72,16 +72,12 @@ z = ["dane.polecenie.data_operacji", "dane.rok_operacji_otwarty"]
 podstawy = [1]
 
 [sprawdzenie]
-sesja = "B05"
+sesja = "B201"
 dzien = 2027-01-02
-skrot = "ea7f6709d0f0467e0528a0a19e651eb5acdbbaf6a1c0379dfdf8b0fbc2fb18f9"
-podstawy = ["DU/1994/591 art. 20 ust. 1", "DU/1994/591 art. 24 ust. 3"]
-rachunek = "Rok 2026 otwarty; operacja 2026-12-30, ujęcie 2027-01-05 (poza rokiem operacji)."
+skrot = "5c3e27959a0ec55660dab10b1453d6342bece553d4797ac703b8273e577058bb"
+podstawy = ["DU/1994/591 art. 20 ust. 1"]
+rachunek = "Wn 1230.00 / Ma 1230.00; ujecie 2027-01-05, operacja 2026-12-30; odmowa wg kolejnosci: ksiegi.zly_rok_ujecia."
 
 [sprawdzenie.odmowa]
 kod = "ksiegi.zly_rok_ujecia"
 pole = "data_ujecia"
-
-[uzgodnienie]
-sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1994/591 art. 24 ust. 3."

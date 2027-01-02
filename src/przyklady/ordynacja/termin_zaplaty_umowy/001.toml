@@ -145,11 +145,11 @@ sesja = "94-W5-PrzykladyA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B28"
+sesja = "B204"
 dzien = 2027-01-02
-skrot = "28bcbe6945ff1a39e66a025e80ed6b3608c0218ca5fd55316ad962e211ab1cd7"
-podstawy = ["DU/2013/403 art. 7 ust. 2"]
-rachunek = "Początek 2027-03-11; T − początek = 59 dni; limit 60 dni; przekracza=false, ponad 120=false, można odstąpić=false."
+skrot = "685c27f3dcc95468d12977ddfe0e31f6841707a6bb67c7200d6a2668f73b5c3e"
+podstawy = ["DU/2013/403 art. 7 ust. 2, ust. 3a, ust. 4", "DU/1964/93 art. 111 § 2"]
+rachunek = "Dostawa i doręczenie faktury 2027-03-11, poczatek 2027-03-11. Termin 2027-05-09 = 59 dni (bez dnia początkowego), nie przekracza 60. Brak ponad 120 dni i brak dużego dłużnika, więc brak odstąpienia."
 
 [sprawdzenie.ustalenia]
 "faktura_przed_dostawa" = false
@@ -161,4 +161,4 @@ rachunek = "Początek 2027-03-11; T − początek = 59 dni; limit 60 dni; przekr
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1964/93 art. 115; DU/2013/403 art. 13 ust. 2; DU/2013/403 art. 7 ust. 3a; DU/2013/403 art. 7 ust. 4."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1964/93 art. 115; DU/2013/403 art. 13 ust. 2; DU/2013/403 art. 7 ust. 2; DU/2013/403 art. 7 ust. 3a; DU/2013/403 art. 7 ust. 4. Tylko drugi rachunek podaje: DU/1964/93 art. 111 § 2; DU/2013/403 art. 7 ust. 2, ust. 3a, ust. 4."

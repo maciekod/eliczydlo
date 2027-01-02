@@ -50,11 +50,11 @@ powod = "dzień wyegzekwowania wyznacza przepisy, do rachunku nie wchodzi jako k
 podstawy = []
 
 [sprawdzenie]
-sesja = "B151"
+sesja = "B201"
 dzien = 2027-01-02
-skrot = "a546bb2d645b5a72ae4d4ea78d206a928d69f71e53dd9f869c51f78d0c751be7"
+skrot = "a576aa283c2d839db6c2579cbba849b7917e80a0a628d86f63ee516ac4ce7e1a"
 podstawy = []
-rachunek = "Dzien przed najstarszym przepisem reguly (DU/1966/151 stan 2026-08-31)."
+rachunek = "Dzien 2026-08-29 przed stanem prawnym DU/1966/151 (t.j. DU/2026/1311, stan 2026-08-30/31): brak tekstu obowiazujacego tego dnia."
 
 [sprawdzenie.odmowa]
 kod = "przepisy.brak_reguly"

@@ -117,11 +117,11 @@ sesja = "304-E24-RyczaltA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B44"
+sesja = "B229"
 dzien = 2027-01-02
-skrot = "49beceac3c8ff1cc6b1cfaebe7246e81302165f6f541219506fecf676d777b06"
-podstawy = ["DU/1998/930 art. 17 ust. 1 i 2", "DU/1997/926 art. 63 § 1"]
-rachunek = "podstawa 3 zł (z 3); 5 × 0.15 × 3 = 2.25; granica 75 % = 2.25; mniejsza = 2.25; zaokr. = 2"
+skrot = "c55510758ec746a0e23696508645bbc770bc84c889941d72d1842a7b4cce9909"
+podstawy = ["DU/1998/930 art. 17 ust. 2", "DU/1998/930 art. 12 ust. 1 pkt 2 (15 %)", "DU/1997/926 art. 63 § 1"]
+rachunek = "3 x 5 x 15 % = 2,250000 = granica 75 % (2,250000); zaokraglenie 2,25 -> 2 (25 gr pominiete)"
 
 [sprawdzenie.wynik]
 "podstawa" = "3"
@@ -129,4 +129,4 @@ rachunek = "podstawa 3 zł (z 3); 5 × 0.15 × 3 = 2.25; granica 75 % = 2.25; mn
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/930 art. 17 ust. 2. Tylko drugi rachunek podaje: DU/1998/930 art. 17 ust. 1 i 2."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 12 ust. 1 pkt 2 (15 %)."

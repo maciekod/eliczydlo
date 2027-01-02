@@ -206,11 +206,11 @@ jednostka = "art. 28j ust. 2 pkt 2"
 cytat = "z tym że począwszy od drugiego roku podatkowego podatnik jest obowiązany do corocznego zwiększenia zatrudnienia o co najmniej 1 etat w pełnym wymiarze czasu pracy"
 
 [sprawdzenie]
-sesja = "B03"
+sesja = "B198"
 dzien = 2027-01-02
-skrot = "6ff3320208c9fc2f0138dbca42ec31ea4e98bd1e92049b5824be111b4ec182c5"
-podstawy = ["DU/1992/86 art. 28j ust. 1 pkt 3 lit. a", "DU/1992/86 art. 28j ust. 1 pkt 3 lit. b", "DU/1992/86 art. 28c pkt 2a", "MP/2026/1032 przeciętne miesięczne wynagrodzenie 9386.28 zł", "DU/2026/1585 art. 2 pkt 15 lit. a; art. 4 ust. 2", "DU/1992/86 art. 28j ust. 2 pkt 2"]
-rachunek = "dni z 3 etatami 0 wobec 300 → nie; wydatki praca+inne min 0.00 wobec 3 × 9386.28 = 28158.84, osoby razem min 0 wobec 3 → nie; rok działalności 1: start tak. Wynik: spełniony (start)."
+skrot = "1152530c2ed56d0350b9bbe591723e507719ce597399d548dfda6ca7c20c58bd"
+podstawy = ["DU/1992/86 art. 28j ust. 1 pkt 3 lit. a i b, ust. 2 pkt 2, ust. 3", "DU/2026/1585 art. 2 pkt 15 lit. a"]
+rachunek = "rok rozpoczęcia (rok_od_rozpoczecia 1): warunek pkt 3 nie dotyczy roku rozpoczęcia; dni z 3 etatami 0; wydatki i osoby 0"
 
 [sprawdzenie.ustalenia]
 "start_dzialalnosci" = true
@@ -219,4 +219,4 @@ rachunek = "dni z 3 etatami 0 wobec 300 → nie; wydatki praca+inne min 0.00 wob
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1992/86 art. 28c pkt 2a; DU/1992/86 art. 28j ust. 1 pkt 3 lit. a; DU/1992/86 art. 28j ust. 1 pkt 3 lit. b; DU/2026/1585 art. 2 pkt 15 lit. a; art. 4 ust. 2; MP/2026/1032 przeciętne miesięczne wynagrodzenie 9386.28 zł."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1992/86 art. 28j ust. 2 pkt 2. Tylko drugi rachunek podaje: DU/1992/86 art. 28j ust. 1 pkt 3 lit. a i b, ust. 2 pkt 2, ust. 3; DU/2026/1585 art. 2 pkt 15 lit. a."

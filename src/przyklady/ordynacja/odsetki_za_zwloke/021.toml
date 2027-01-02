@@ -175,11 +175,11 @@ powod = "wybiera wariant stawki z przepisów, do rachunku nie wchodzi jako kwota
 podstawy = []
 
 [sprawdzenie]
-sesja = "B101"
+sesja = "B202"
 dzien = 2027-01-02
-skrot = "8c65fcb74acbca8682b7c860a86b848013a61d637cd4335080d2a48b7f617480"
-podstawy = ["DU/1997/926 art. 53 § 1", "DU/1997/926 art. 54 § 1 pkt 5", "DU/1997/926 art. 56 § 1", "DU/1997/926 art. 56c", "DU/1997/926 art. 63 § 1", "DU/2005/1373 § 2 ust. 1", "DU/2005/1373 § 4 ust. 1 pkt 1"]
-rachunek = "odsetki surowe = 100000 x 13.50% x 1/365 = 36.9863013699; zaokr. do zł (art. 63 § 1) = 37; próg 8,70 zł: w_progu=false, odsetki = 37"
+skrot = "02582b4afcf4d1e734fc928b7bb8403cdc3711ecaba539e0a59fe8865565fd09"
+podstawy = ["DU/1997/926 art. 56 § 1", "DU/1997/926 art. 53 § 1", "DU/2005/1373 § 2 ust. 1", "DU/1997/926 art. 54 § 1 pkt 5", "DU/1997/926 art. 63 § 1"]
+rachunek = "Kz=100000; okresy: 2025-05-08..2025-05-08 (1 dni, stawka 13.50% wg lomb. 5.75%); odsetki dni = 36.986301 = 36.986301; prog 3 x 2,90 = 8.70; zaokr. do zl = 37 -> do zaplaty 37"
 
 [sprawdzenie.wynik]
 "odsetki_surowe" = "36.98630136986301369863013699"
@@ -191,4 +191,4 @@ rachunek = "odsetki surowe = 100000 x 13.50% x 1/365 = 36.9863013699; zaokr. do 
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 53 § 4; DU/1997/926 art. 55 § 2. Tylko drugi rachunek podaje: DU/1997/926 art. 53 § 1; DU/2005/1373 § 4 ust. 1 pkt 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 53 § 4; DU/1997/926 art. 55 § 2; DU/1997/926 art. 56c. Tylko drugi rachunek podaje: DU/1997/926 art. 53 § 1."

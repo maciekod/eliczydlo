@@ -61,11 +61,11 @@ sesja = "331-E40-PitWaluty"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B72"
+sesja = "B206"
 dzien = 2027-01-02
-skrot = "1856a1953c93bdccad498a6fbd537d8fe53e06fdd2c58ddc22aa9a8584420f3c"
-podstawy = ["DU/1991/350 art. 9a ust. 2"]
-rachunek = "Brak pierwszego przychodu w 2026, więc termin z ust. 2 nie wystąpił; oświadczenie 2026-09-01 przed końcem roku: art. 30c."
+skrot = "fb52bbbe7cc531a462a35a2768f744521748f61e4ddfe2b6509220749c0d909f"
+podstawy = ["DU/1991/350 art. 9a ust. 2, 2a, 2b, 3, 7", "DU/1998/930 art. 9 ust. 1, 1a, 1b", "DU/1997/926 art. 12 § 5"]
+rachunek = "Oświadczenie 2026-09-01; brak pierwszego przychodu w roku, termin jeszcze nie minął."
 
 [sprawdzenie.ustalenia]
 "spoznione" = false
@@ -74,4 +74,4 @@ rachunek = "Brak pierwszego przychodu w 2026, więc termin z ust. 2 nie wystąpi
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 9a ust. 3."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 9a ust. 2; DU/1991/350 art. 9a ust. 3. Tylko drugi rachunek podaje: DU/1991/350 art. 9a ust. 2, 2a, 2b, 3, 7; DU/1997/926 art. 12 § 5; DU/1998/930 art. 9 ust. 1, 1a, 1b."

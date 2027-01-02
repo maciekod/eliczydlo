@@ -18,7 +18,7 @@ rok = "rok podatkowy, którego dotyczy transakcja, progi czyta się na 31.12 teg
 [kwoty]
 
 [ustalenia]
-uproszczenie = "czy usługa spełnia warunki uproszczenia"
+uproszczenie = "czy usługa spełnia warunki uproszczenia z art. 11f ustawy o CIT; prawda tylko wtedy, gdy spełnione są wszystkie pozostałe ustalenia, także narzut i kraj usługodawcy"
 narzut_w_granicy = "czy narzut mieści się w granicy z art. 11f ust. 1 pkt 1"
 udzial_obcych_w_granicy = "czy udział usług dla podmiotów niepowiązanych nie przekracza 2 %"
 metoda_dopuszczalna = "czy narzut ustalono metodą z art. 11d ust. 1 pkt 3 albo 4"

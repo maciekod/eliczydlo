@@ -90,3 +90,21 @@ sposob = "poza_ryczaltem"
 [autor]
 sesja = "304-E24-RyczaltA"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B193"
+dzien = 2027-01-02
+skrot = "633d29a0478abc1a7cb0b2e8e0da5ec72193f596b1c70f5f17ea99d0379e714c"
+podstawy = ["DU/1998/930 art. 12 ust. 1 pkt 7 lit. f"]
+rachunek = "wycofano 2021-01-15; zbycie 2027-02-02 po szesciu latach: poza ryczaltem"
+
+[sprawdzenie.wynik]
+"przychod_zbycia" = "0.00"
+
+[sprawdzenie.ustalenia]
+"szesc_lat_trwa" = false
+"sposob" = "poza_ryczaltem"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 12 § 4."

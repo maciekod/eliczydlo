@@ -77,11 +77,11 @@ sesja = "208-R1-PrzykladyRyczalt"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B168"
+sesja = "B216"
 dzien = 2027-01-02
-skrot = "d439726100a2e43f01b7c714fe04e7998a595c86dba556956562de1e837178f4"
+skrot = "d602da2e81c45b76928884e526d886bfed167d717f11ef29a59878335348aaaf"
 podstawy = ["DU/1998/930 art. 12 ust. 1 pkt 6"]
-rachunek = "P6: 100.00 x 0.055 (art. 12 ust. 1 pkt 6); bez limitu, nadwyzka 0.00"
+rachunek = "Punkt 6: 100 x 5,5 %."
 
 [sprawdzenie.wynik]
 "przychod_podstawowy" = "100.00"

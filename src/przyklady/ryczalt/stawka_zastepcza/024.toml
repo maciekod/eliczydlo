@@ -31,15 +31,15 @@ sesja = "306-E26-RyczaltC"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B46"
+sesja = "B216"
 dzien = 2027-01-02
-skrot = "a03ef0896b2535045bd0acaff55d44b86e77a4f8cc64b52c51aa061a8a406201"
-podstawy = ["DU/1998/930 art. 1 pkt 1 i art. 6 ust. 1"]
-rachunek = "Spółka z o.o. na CIT: ryczałt dotyczy osób fizycznych i spółek cywilnych, więc stawek ryczałtu nie liczę; program odmawia."
+skrot = "57222a3ebe66fec42f159a6206b37e5bd6c5ca6face106b2d2da88dc5a8a7fd4"
+podstawy = ["DU/1998/930 art. 6 ust. 1"]
+rachunek = "Spolka z o.o. na CIT: ryczalt sie nie liczy; odmowa ryczalt.spolka_zoo."
 
 [sprawdzenie.odmowa]
 kod = "ryczalt.spolka_zoo"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 1 pkt 1 i art. 6 ust. 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 6 ust. 1."

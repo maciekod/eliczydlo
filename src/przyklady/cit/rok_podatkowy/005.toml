@@ -35,11 +35,11 @@ jednostka = "art. 8 ust. 2"
 cytat = "niedłużej jednak niż dwanaście kolejnych miesięcy kalendarzowych"
 
 [sprawdzenie]
-sesja = "B04"
+sesja = "B199"
 dzien = 2027-01-02
-skrot = "5cab2884ea6c5ce5bc8a343a83e1b192470f54e6f5c94bf813a7efd21b61c5a9"
+skrot = "3dc3f29475d3cb5f2813646593216f749e253280a8c087fcc9d4b6594b8c4904"
 podstawy = ["DU/1992/86 art. 8 ust. 2"]
-rachunek = "PIERWSZY 2026-03-15 do 2027-03-31 obejmuje 13 miesięcy kalendarzowych (mar 2026–mar 2027); pierwszy rok trwa najdłużej 12 miesięcy (art. 8 ust. 2)."
+rachunek = "PIERWSZY, 2026-03-15..2027-03-31 = 12 miesięcy i 17 dni, ponad 12 miesięcy (ust. 2)."
 
 [sprawdzenie.odmowa]
 kod = "cit.rok_podatkowy_niedozwolony"

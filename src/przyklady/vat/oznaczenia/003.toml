@@ -89,3 +89,21 @@ tp = false
 [autor]
 sesja = "317-E29-VatA"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B191"
+dzien = 2027-01-02
+skrot = "b3f08557e3e224dc7794a81f4a71f4d6ff3e264fc395a64bcab39b9df4868945"
+podstawy = ["DU/2019/1988 § 10 ust. 5 (brzmienie DU/2025/1800 § 1 pkt 1 lit. c)", "DU/2019/1988 § 10 ust. 4 pkt 3 (TP)"]
+rachunek = "Sprzedaz, faktura papierowa/elektroniczna poza KSeF (poza_ksef) -> znacznik BFK; typ BRAK; tp false."
+
+[sprawdzenie.ustalenia]
+"znacznik" = "BFK"
+"typ" = "BRAK"
+"imp" = false
+"mk" = false
+"tp" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2019/1988 § 10 ust. 4 pkt 3; DU/2019/1988 § 10 ust. 4b; DU/2019/1988 § 10 ust. 5; DU/2019/1988 § 11 ust. 2 pkt 1; DU/2019/1988 § 11 ust. 8. Tylko drugi rachunek podaje: DU/2019/1988 § 10 ust. 4 pkt 3 (TP); DU/2019/1988 § 10 ust. 5 (brzmienie DU/2025/1800 § 1 pkt 1 lit. c)."

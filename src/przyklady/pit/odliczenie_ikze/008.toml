@@ -55,11 +55,11 @@ sesja = "172-E4-PrzykladyPitB"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B08"
+sesja = "B207"
 dzien = 2027-01-02
-skrot = "a50d34b759346272a7f0ee817ea6cc9ef7bdd0191a8b47b0ea0f1953b4549506"
-podstawy = ["DU/1991/350 art. 26 ust. 1 pkt 2b", "DU/2004/1205 art. 13a ust. 1", "MP/2026/1062 pkt 2 obwieszczenia"]
-rachunek = "wplaty 12040.00; limit 1,2x 2027 = 12039.60; odliczenie min = 12039.60; ponad limit = 0.40"
+skrot = "f03280e025133d8203566ddc51d873531ee6ae63b49517c9ceb87624acab191e"
+podstawy = ["DU/1991/350 art. 26 ust. 1 pkt 2b; art. 30c ust. 2 pkt 3", "MP/2026/1062 obwieszczenie: limit wpłat IKZE 2027 (ust. 1 12 039,60 zł; ust. 1a 18 059,40 zł)"]
+rachunek = "Nie prowadzi działalności → limit 2027 ust. 1 12039,60 zł; wpłaty 12040,00 zł → odliczenie 12039,60 zł, ponad limit 0,40 zł."
 
 [sprawdzenie.wynik]
 "odliczenie" = "12039.60"
@@ -67,4 +67,4 @@ rachunek = "wplaty 12040.00; limit 1,2x 2027 = 12039.60; odliczenie min = 12039.
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: MP/2026/1062 pkt 1. Tylko drugi rachunek podaje: DU/2004/1205 art. 13a ust. 1; MP/2026/1062 pkt 2 obwieszczenia."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26 ust. 1 pkt 2b; MP/2026/1062 pkt 1. Tylko drugi rachunek podaje: DU/1991/350 art. 26 ust. 1 pkt 2b; art. 30c ust. 2 pkt 3; MP/2026/1062 obwieszczenie: limit wpłat IKZE 2027 (ust. 1 12 039,60 zł; ust. 1a 18 059,40 zł)."

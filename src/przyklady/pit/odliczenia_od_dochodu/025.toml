@@ -44,15 +44,15 @@ sesja = "264-E12-Pit-Ulgi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B33"
+sesja = "B207"
 dzien = 2027-01-02
-skrot = "78b1d97ec77650fe29167306344db7db95481c4ea545c2c48a4f06441d0f4ee6"
-podstawy = ["DU/1991/350 art. 30c ust. 2 i 3"]
-rachunek = "LINIOWY: pkt 2c, 6a i 9 nieodliczalne przy 19 %; wyjątki art. 30c ust. 2-3 (składki pkt 2, IKE pkt 2b, darowizna pkt 9 lit. d) nie występują w danych"
+skrot = "5141c1f6386862d158dfa7a6ec5296142ba8382d5bb05b995ece428dd3da274c"
+podstawy = ["DU/1991/350 art. 30c ust. 2 (podatek liniowy)"]
+rachunek = "Podatek liniowy: odliczenie od dochodu za związki i internet oraz darowizny w limicie nie występuje."
 
 [sprawdzenie.odmowa]
 kod = "pit.odliczenie_nie_dla_liniowego"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 30c ust. 2 i 3."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 30c ust. 2 (podatek liniowy)."

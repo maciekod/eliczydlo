@@ -39,11 +39,11 @@ jednostka = "art. 1 ust. 1"
 cytat = "Ustawa reguluje opodatkowanie podatkiem dochodowym dochodów osób prawnych i spółek kapitałowych w organizacji."
 
 [sprawdzenie]
-sesja = "B04"
+sesja = "B199"
 dzien = 2027-01-02
-skrot = "39efd3398cc0dff0f65fc5f8e6bcff874cb918d0bb1ac6cc30ef967e9d3a4b84"
+skrot = "3ccf3dc497f5c715a2a668a61d58fcac418a0a9c45213d4ddd606fa34380d86d"
 podstawy = ["DU/1992/86 art. 1 ust. 2"]
-rachunek = "Spółka cywilna (niemająca osobowości prawnej) nie jest podatnikiem CIT (art. 1 ust. 2); brak pola do sprawdzenia roku."
+rachunek = "Spółka cywilna (U_WSPOLNIKOW): spółka niemająca osobowości prawnej jest wyłączona z CIT (art. 1 ust. 2); opodatkowanie u wspólników."
 
 [sprawdzenie.odmowa]
 kod = "cit.nie_podatnik"

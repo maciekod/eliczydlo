@@ -89,3 +89,21 @@ tp = false
 [autor]
 sesja = "317-E29-VatA"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B191"
+dzien = 2027-01-02
+skrot = "e5943f8ac71792e2b76078bf3b4b10666571e9095ec339e64d16a27c8d917560"
+podstawy = ["DU/2019/1988 § 10 ust. 5 (brzmienie DU/2025/1800 § 1 pkt 1 lit. c)", "DU/2019/1988 § 10 ust. 4 pkt 3 (TP)", "DU/2025/1800 § 1 pkt 6 lit. b (cz. II pkt 15)"]
+rachunek = "Sprzedaz, faktura wystawiona w innej formie offline (offline_inny), bez numeru KSeF -> DI (czesc II pkt 15 zalacznika); typ BRAK; tp false."
+
+[sprawdzenie.ustalenia]
+"znacznik" = "DI"
+"typ" = "BRAK"
+"imp" = false
+"mk" = false
+"tp" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2019/1988 § 10 ust. 4 pkt 3; DU/2019/1988 § 10 ust. 4b; DU/2019/1988 § 10 ust. 5; DU/2019/1988 § 11 ust. 2 pkt 1; DU/2019/1988 § 11 ust. 8. Tylko drugi rachunek podaje: DU/2019/1988 § 10 ust. 4 pkt 3 (TP); DU/2019/1988 § 10 ust. 5 (brzmienie DU/2025/1800 § 1 pkt 1 lit. c); DU/2025/1800 § 1 pkt 6 lit. b (cz. II pkt 15)."

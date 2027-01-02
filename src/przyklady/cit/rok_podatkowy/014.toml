@@ -35,11 +35,11 @@ jednostka = "art. 8 ust. 2"
 cytat = "niedłużej jednak niż dwanaście kolejnych miesięcy kalendarzowych"
 
 [sprawdzenie]
-sesja = "B04"
+sesja = "B199"
 dzien = 2027-01-02
-skrot = "35b6798ee40bcb0a162aff6c31513c7c2318bc07c52e49e337067925f259e501"
+skrot = "cc8feaa613cf679f9d78c4cd9356a35349383e7ea27521df8a5983508ea44256"
 podstawy = ["DU/1992/86 art. 8 ust. 3"]
-rachunek = "PO_ZMIANIE 2026-01-01 do 2027-12-31 = 24 miesiące; okres po zmianie roku nie może przekroczyć 23 miesięcy (art. 8 ust. 3)."
+rachunek = "PO_ZMIANIE, 2026-01-01..2027-12-31 = 24 miesiące, ponad 23 (ust. 3)."
 
 [sprawdzenie.odmowa]
 kod = "cit.rok_podatkowy_niedozwolony"

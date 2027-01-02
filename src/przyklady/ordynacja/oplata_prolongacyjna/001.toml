@@ -72,11 +72,15 @@ dzien = 2027-01-02
 oplata = "0"
 
 [sprawdzenie]
-sesja = "B26"
+sesja = "B202"
 dzien = 2027-01-02
-skrot = "4899736822efefe6d56f2d251fef991b0c8cb4e49cf27009e6ae5d8435f2cdf9"
-podstawy = ["DU/1997/926 art. 57 § 5"]
-rachunek = "przyczyna decyzji: klęska żywiołowa lub wypadek losowy → nie ustala się opłaty: 0"
+skrot = "932f0681c9cdd529daad8a216a6dd954ea88bf1a2b44845cb97d32c09d11aa34"
+podstawy = ["DU/1997/926 art. 57 § 1", "DU/1997/926 art. 57 § 2 i 3", "DU/1997/926 art. 56 § 1", "DU/2005/1373 § 3", "DU/2005/1373 § 11 pkt 1", "DU/1997/926 art. 57 § 5"]
+rachunek = "Przyczyna decyzji: klęska żywiołowa albo wypadek losowy, więc opłata nie jest ustalana (art. 57 § 5): 0 zł."
 
 [sprawdzenie.wynik]
 "oplata" = "0"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1997/926 art. 56 § 1; DU/1997/926 art. 57 § 1; DU/1997/926 art. 57 § 2 i 3; DU/2005/1373 § 11 pkt 1; DU/2005/1373 § 3."

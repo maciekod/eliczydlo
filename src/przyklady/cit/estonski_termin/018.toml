@@ -67,11 +67,11 @@ sesja = "300-E20-CitEst1"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B17"
+sesja = "B198"
 dzien = 2027-01-02
-skrot = "1ec79c820932450099169c33a92cf93049de0e63952be6c9c306838d7a62f7dc"
+skrot = "e8d3933762adc468a88ae407d9f6d1792b46219e18a88593e6b63e4bb1fe9b52"
 podstawy = ["DU/1992/86 art. 28t ust. 1 pkt 4"]
-rachunek = "MIESIECZNY, zdarzenie 2026-03-18: 20. dzień miesiąca następnego (art. 28t ust. 1 pkt 4) → 2026-04-20."
+rachunek = "MIESIECZNY: 20. dnia miesiąca następnego po 2026-03 = 2026-04-20 (poniedziałek)"
 
 [sprawdzenie.ustalenia]
 "termin" = 2026-04-20

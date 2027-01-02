@@ -185,11 +185,11 @@ sesja = "94-W5-PrzykladyA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B28"
+sesja = "B204"
 dzien = 2027-01-02
-skrot = "d32795e232c954e3a5d8484c8033154c69795902981c31c4f57e95c533ee259a"
-podstawy = ["DU/2013/403 art. 7 ust. 2", "DU/2013/403 art. 7 ust. 3", "DU/2013/403 art. 9 ust. 2"]
-rachunek = "Początek 2027-03-18; T − początek = 61 dni; limit 60 dni; przekracza=true, ponad 120=false, można odstąpić=false."
+skrot = "20350b0c875ce50f7751ef7b252fde49e7e4db3145a4e4d1665a99ef97390392"
+podstawy = ["DU/2013/403 art. 9 ust. 1 i ust. 2", "DU/2013/403 art. 7 ust. 2, ust. 3", "DU/1964/93 art. 111 § 2"]
+rachunek = "Badanie 2027-03-11 do 2027-03-18 (7 dni). Faktura doręczona 2027-03-18, najpóźniej w dniu końca badania, więc termin od 2027-03-18 (art. 9 ust. 2). Termin 2027-05-18 = 61 dni > 60, bez uzgodnienia: termin ustawowy."
 
 [sprawdzenie.ustalenia]
 "badanie_za_dlugie" = false
@@ -203,4 +203,4 @@ rachunek = "Początek 2027-03-18; T − początek = 61 dni; limit 60 dni; przekr
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1964/93 art. 115; DU/2013/403 art. 13 ust. 2; DU/2013/403 art. 7 ust. 3a; DU/2013/403 art. 7 ust. 4; DU/2013/403 art. 9 ust. 1. Tylko drugi rachunek podaje: DU/2013/403 art. 7 ust. 3."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1964/93 art. 115; DU/2013/403 art. 13 ust. 2; DU/2013/403 art. 7 ust. 2; DU/2013/403 art. 7 ust. 3a; DU/2013/403 art. 7 ust. 4; DU/2013/403 art. 9 ust. 1; DU/2013/403 art. 9 ust. 2. Tylko drugi rachunek podaje: DU/1964/93 art. 111 § 2; DU/2013/403 art. 7 ust. 2, ust. 3; DU/2013/403 art. 9 ust. 1 i ust. 2."

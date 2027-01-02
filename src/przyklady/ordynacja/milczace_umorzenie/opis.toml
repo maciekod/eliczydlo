@@ -4,6 +4,7 @@ dzien = "dzien_zdarzenia"
 [pola]
 wniosek = "dzień złożenia wniosku o umorzenie"
 rok_podatkowy_od = "pierwszy dzień roku podatkowego, w którym podatnik złożył wniosek, a nie roku, którego wniosek dotyczy (art. 20 ust. 1 DU/2026/875)"
+# Przepis przejściowy, art. 20 ust. 2 DU/2026/875 (ustawa wchodzi w życie 1.01.2027, art. 22): "W sprawach wszczętych na wniosek o umorzenie zaległości podatkowych, odsetek za zwłokę lub opłaty prolongacyjnej, o którym mowa w art. 67a § 1 pkt 3 ustawy zmienianej w art. 6, złożony przez wnioskodawcę do końca roku podatkowego poprzedzającego rok podatkowy rozpoczynający się najwcześniej w dniu wejścia w życie niniejszej ustawy przepisów [...] art. 67a § 3–15 ustawy zmienianej w art. 6 nie stosuje się." Nowa zasada (art. 67a § 3–15) dotyczy więc wniosków z roku podatkowego rozpoczynającego się najwcześniej 1.01.2027; wniosek z roku od 1.07.2026 (przed 1.01.2027) jest poza nią i nie jest milcząco załatwiany.
 kwota_w_roku = "suma wniosków podatnika do tego organu w tym podatku w roku, łącznie z tym wnioskiem, w złotych"
 wezwanie = "czy organ wezwał podatnika do uzupełnienia wniosku"
 odmowa_zgody = "czy organ, którego zgoda jest wymagana do udzielenia ulgi, odmówił wyrażenia zgody (art. 67a § 5 pkt 2)"

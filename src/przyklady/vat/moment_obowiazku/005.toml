@@ -67,3 +67,17 @@ dzien_obowiazku = 2027-05-04
 [autor]
 sesja = "206-V2-PrzykladyVat"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B191"
+dzien = 2027-01-02
+skrot = "fcded4be1cda719f4b1996cc607f984324a2f4a38a8087ba50c90154ac071fc5"
+podstawy = ["DU/2004/535 art. 19a ust. 7", "DU/2004/535 art. 106i ust. 3 pkt 1", "DU/1997/926 art. 12 § 1 i § 5"]
+rachunek = "Brak faktury: art. 19a ust. 7 -> chwila upływu terminu wystawienia (art. 106i ust. 3 pkt 1): 2027-04-01 + 30 dni = 2027-05-01 (sobota), przesuniete (Ordynacja art. 12 § 5; 2-3 V dni wolne) na 2027-05-04."
+
+[sprawdzenie.ustalenia]
+"dzien_obowiazku" = 2027-05-04
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 12 § 1; DU/1997/926 art. 12 § 5. Tylko drugi rachunek podaje: DU/1997/926 art. 12 § 1 i § 5."

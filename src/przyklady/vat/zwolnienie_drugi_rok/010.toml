@@ -35,3 +35,18 @@ podstawy = [1]
 [autor]
 sesja = "559-G5-Vat"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B191"
+dzien = 2027-01-02
+skrot = "81c3883c7100cea33373ab7028a9f868fafe44d8039c75ff5b09b43edaee5170"
+podstawy = ["DU/2004/535 art. 113 ust. 9"]
+rachunek = "Czynnosc C1 z 2028-01-02 lezy poza rokiem poprzednim i badania 2027, odmowa wg kodu wydruku."
+
+[sprawdzenie.odmowa]
+kod = "vat.czynnosc_poza_latami"
+pole = "czynnosci.0.dzien"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 113 ust. 1. Tylko drugi rachunek podaje: DU/2004/535 art. 113 ust. 9."

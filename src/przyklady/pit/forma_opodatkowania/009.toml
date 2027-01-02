@@ -123,11 +123,11 @@ sesja = "331-E40-PitWaluty"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B72"
+sesja = "B206"
 dzien = 2027-01-02
-skrot = "1c38d650afdc5fdaf8e6de89f40989a0512db97bec836914f5faaeaaa99e5dca"
-podstawy = ["DU/1991/350 art. 9a ust. 7", "DU/1991/350 art. 9a ust. 2"]
-rachunek = "Dział specjalny (pkt 4) może wybrać art. 30c (ust. 7); pierwszy przychód 2026-12-10, termin 2026-12-31; oświadczenie 2026-12-31 w terminie: LINIOWY."
+skrot = "9aaebedc975f6f7842899188cfe348ca9a756d3c471bd46d0c82d2efd17ad1ef"
+podstawy = ["DU/1991/350 art. 9a ust. 2, 2a, 2b, 3, 7", "DU/1998/930 art. 9 ust. 1, 1a, 1b", "DU/1997/926 art. 12 § 5"]
+rachunek = "Dział specjalny: art. 9a ust. 7 (wybór art. 30c); oświadczenie 2026-12-31 w terminie (pierwszy przychód 2026-12-10)."
 
 [sprawdzenie.ustalenia]
 "spoznione" = false
@@ -136,4 +136,4 @@ rachunek = "Dział specjalny (pkt 4) może wybrać art. 30c (ust. 7); pierwszy p
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 9a ust. 3; DU/1997/926 art. 12 § 5. Tylko drugi rachunek podaje: DU/1991/350 art. 9a ust. 7."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 9a ust. 2; DU/1991/350 art. 9a ust. 3. Tylko drugi rachunek podaje: DU/1991/350 art. 9a ust. 2, 2a, 2b, 3, 7; DU/1998/930 art. 9 ust. 1, 1a, 1b."

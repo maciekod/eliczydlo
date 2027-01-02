@@ -30,15 +30,15 @@ sesja = "330-E39-PitBR"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B31"
+sesja = "B206"
 dzien = 2027-01-02
-skrot = "502491a271af8daa3fd28297f09d980b4de7fa90fb9b4f7d6ba1929ed27dffbb"
-podstawy = ["DU/1991/350 art. 8 ust. 1 i art. 30h ust. 1"]
-rachunek = "Spółka cywilna nie płaci daniny sama."
+skrot = "ac7dc8541f886d6a64d47607354503e5ab2103bbc6e18e6f5cc0b6c8e66395c4"
+podstawy = ["DU/1991/350 art. 30h ust. 1, 2", "DU/1991/350 art. 30ca ust. 1"]
+rachunek = "Spółka cywilna nie płaci daniny sama; płaci wspólnik według udziału."
 
 [sprawdzenie.odmowa]
 kod = "pit.ip_box_do_daniny_u_wspolnika"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 8 ust. 2 pkt 2. Tylko drugi rachunek podaje: DU/1991/350 art. 8 ust. 1 i art. 30h ust. 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 8 ust. 2 pkt 2. Tylko drugi rachunek podaje: DU/1991/350 art. 30ca ust. 1; DU/1991/350 art. 30h ust. 1, 2."

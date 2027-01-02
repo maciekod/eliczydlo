@@ -11,7 +11,7 @@ dochod = "dochód z art. 9 przed składkami, od którego liczy się limit darowi
 [kwoty]
 zwiazki = "Składki na związki zawodowe do odliczenia"
 internet = "Odliczenie za internet"
-darowizny = "Darowizny do odliczenia w limicie"
+darowizny = "Darowizny do odliczenia w limicie; limit procentowy liczy się bez zaokrąglania, bo ustawa go nie zaokrągla, więc kwota może mieć więcej niż dwa miejsca po przecinku"
 darowizny_odrebne = "Darowizny spoza limitu"
 
 [ustalenia]

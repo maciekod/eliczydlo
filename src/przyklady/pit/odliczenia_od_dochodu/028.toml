@@ -44,11 +44,11 @@ sesja = "264-E12-Pit-Ulgi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B33"
+sesja = "B207"
 dzien = 2027-01-02
-skrot = "0101137a4ad549ca7e965baed035158733a75c25d211cd62649996344050f9f4"
+skrot = "2862cdbd3abf1c5b3ec6de0f81346655a422d5a51778a4c002b566df50ee4803"
 podstawy = ["DU/1991/350 art. 3 ust. 1"]
-rachunek = "SPOLKA_ZOO, CIT: podatnik nie jest osobą fizyczną"
+rachunek = "SPOLKA_ZOO płaci CIT, nie PIT."
 
 [sprawdzenie.odmowa]
 kod = "pit.podatnik_nie_osoba"

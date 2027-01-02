@@ -50,11 +50,11 @@ sesja = "262-E10-Pit-Daty"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B30"
+sesja = "B206"
 dzien = 2027-01-02
-skrot = "fa0a450afbd5b74e01df13ebe534961244d747409a9665c6ac54d146de455b8c"
-podstawy = ["DU/1991/350 art. 14 ust. 1c pkt 1"]
-rachunek = "faktura 2026-03-12 tylko ogranicza datę z góry; dzień wykonania nie jest znany, więc data nie jest ustalona."
+skrot = "05f86616071cca13e01005aead16b6db3a8f16046de47cd2cf0e5eee1fa298ac"
+podstawy = ["DU/1991/350 art. 14 ust. 1c, 1e, 1i, 1j, 3 pkt 1"]
+rachunek = "Przy RZECZ_PRAWO_USLUGA data wykonania jest wymagana; bez niej nie da się porównać z fakturą i zapłatą (art. 14 ust. 1c)."
 
 [sprawdzenie.odmowa]
 kod = "pit.przychod_brak_daty"
@@ -62,4 +62,4 @@ pole = "data_wykonania"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 14 ust. 1c. Tylko drugi rachunek podaje: DU/1991/350 art. 14 ust. 1c pkt 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 14 ust. 1c. Tylko drugi rachunek podaje: DU/1991/350 art. 14 ust. 1c, 1e, 1i, 1j, 3 pkt 1."

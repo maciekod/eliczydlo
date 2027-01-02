@@ -88,11 +88,11 @@ sesja = "304-E24-RyczaltA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B46"
+sesja = "B217"
 dzien = 2027-01-02
-skrot = "d7dc67dc853694eb6412fc713114fe8e30619da253b54ae594e918eaea5812bf"
+skrot = "2c13227e50b37e36159e28ea7ac6e382a4968459db2338505821855c599038ad"
 podstawy = ["DU/1998/930 art. 12 ust. 7", "DU/1997/926 art. 12 § 5"]
-rachunek = "Pierwszy przychód z najmu 2027-01-15; termin przesunięty na 22.02.2027; złożono 22.02, w terminie."
+rachunek = "termin 2027-02-22; oswiadczenie malzonkow zlozone 2027-02-22, w terminie"
 
 [sprawdzenie.ustalenia]
 "skutek" = "przyjete"

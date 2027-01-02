@@ -47,3 +47,18 @@ podstawy = [1, 2]
 [autor]
 sesja = "615-615-G9-PitInwestycje"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B191"
+dzien = 2027-01-02
+skrot = "42465d2b372fe54ef0b4bbd6914559237f54e0d495d92ce9b1741585856f2b10"
+podstawy = ["DU/1991/350 art. 27f ust. 2 pkt 2", "DU/1991/350 art. 27f ust. 2b"]
+rachunek = "Dwoje dzieci: ulga z pkt 2 (92,67 zl za kazde dziecko za miesiac) wymaga co najmniej jednego dnia roku, w ktorym piecza obejmowala oboje (ust. 2b). Dni 6 i 12 w maju nie pozwalaja tego ustalic, wiec odmowa."
+
+[sprawdzenie.odmowa]
+kod = "pit.dzieci_brak_dnia_wspolnego"
+pole = "dzieci.0.dni"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 27f ust. 2. Tylko drugi rachunek podaje: DU/1991/350 art. 27f ust. 2 pkt 2."

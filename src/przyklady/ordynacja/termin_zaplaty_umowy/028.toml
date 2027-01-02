@@ -53,11 +53,11 @@ sesja = "94-W5-PrzykladyA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B28"
+sesja = "B204"
 dzien = 2027-01-02
-skrot = "42eef7beebdb7275a42d5b665c9c08f3b1743411eb10eba746ecee3b0666a41e"
+skrot = "6eb4e3270f555b1abd65b009a47e34be2acdf8accd34052e422f9e7cf8db6d2b"
 podstawy = ["DU/2013/403 art. 9 ust. 1"]
-rachunek = "Badanie kończy się 2027-03-10 przed otrzymaniem 2027-03-11."
+rachunek = "Badanie kończy się 2027-03-10, a towar otrzymano 2027-03-11, więc badanie kończy się przed otrzymaniem. Odmowa bez pola (kod nie nazywa pola)."
 
 [sprawdzenie.odmowa]
 kod = "ordynacja.badanie_przed_otrzymaniem"

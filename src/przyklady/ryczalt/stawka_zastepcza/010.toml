@@ -45,11 +45,11 @@ sesja = "306-E26-RyczaltC"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B90"
+sesja = "B216"
 dzien = 2027-01-02
-skrot = "88b3f8dbc163758d61e25e8adede5ccb57e506136a921405a3bd91c6722448e6"
-podstawy = ["DU/1998/930 art. 12 ust. 3 zd. 1", "DU/1998/930 art. 12 ust. 1 pkt 2b", "DU/1998/930 art. 12 ust. 1 pkt 5"]
-rachunek = "ewidencja pozwala ustalić przychody każdego rodzaju (P2B 12 %, P5 8,5 %): każdy rodzaj ma własną stawkę z art. 12 ust. 1; kwota stawki nie powstaje; kilka_stawek = true."
+skrot = "99db20da1793fd6ec31c874f08f45c5f174c9e6917e80dfb0848b7de5e31f7b8"
+podstawy = ["DU/1998/930 art. 12 ust. 1 pkt 2b, 5", "DU/1998/930 art. 12 ust. 3"]
+rachunek = "Punkty P2B i P5, ewidencja kazdego rodzaju = tak: kwota stawki nie powstaje."
 
 [sprawdzenie.ustalenia]
 "kilka_stawek" = true
@@ -57,4 +57,4 @@ rachunek = "ewidencja pozwala ustalić przychody każdego rodzaju (P2B 12 %, P5 
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/930 art. 12 ust. 3. Tylko drugi rachunek podaje: DU/1998/930 art. 12 ust. 1 pkt 2b; DU/1998/930 art. 12 ust. 1 pkt 5; DU/1998/930 art. 12 ust. 3 zd. 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 12 ust. 1 pkt 2b, 5."

@@ -45,12 +45,16 @@ sesja = "262-E10-Pit-Daty"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B30"
+sesja = "B206"
 dzien = 2027-01-02
-skrot = "17faa8e5f9b9c3948f6f3a4537c98f15e89c506ec2629ecf7fcfc5e2412d9559"
-podstawy = ["DU/1991/350 art. 14 ust. 1j"]
-rachunek = "WPLATA_Z_KASY: brak wyboru daty wpłaty z ust. 1j."
+skrot = "ad097e8215116259a1b474e9d4da9b8c0fb1064a70e5fe9f8c69bfe2da191043"
+podstawy = ["DU/1991/350 art. 14 ust. 1c, 1e, 1i, 1j, 3 pkt 1"]
+rachunek = "Przy wpłacie z kasy brak wyboru, czy wpłata jest przychodem w dniu wpłaty (art. 14 ust. 1j)."
 
 [sprawdzenie.odmowa]
 kod = "pit.przychod_brak_wyboru"
 pole = "wybrano_date_wplaty"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 14 ust. 1j. Tylko drugi rachunek podaje: DU/1991/350 art. 14 ust. 1c, 1e, 1i, 1j, 3 pkt 1."

@@ -36,3 +36,14 @@ dzien = 2027-01-02
 [uzgodnienie]
 sesja = "0-Main"
 powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/930 art. 12 ust. 10. Tylko drugi rachunek podaje: DU/1998/930 art. 12 ust. 1 pkt 7 lit. f."
+
+[sprawdzenie]
+sesja = "B193"
+dzien = 2027-01-02
+skrot = "3ed8ae34b6de5148f218d12fc492f4331a3c27a73c65a9a12ce33df1b19d82dd"
+podstawy = ["DU/1998/930 art. 12 ust. 10 pkt 4; art. 12 ust. 1 pkt 7 lit. f"]
+rachunek = "RUCHOMY nie pasuje do SPOLDZIELCZE_UZYTKOWE (spoldzielcze prawo do lokalu uzytkowego to prawo majatkowe)"
+
+[sprawdzenie.odmowa]
+kod = "ryczalt.zbycie_niespojne"
+pole = "grupa"
