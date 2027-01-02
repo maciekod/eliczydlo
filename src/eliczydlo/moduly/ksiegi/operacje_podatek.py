@@ -9,12 +9,14 @@ from datetime import date
 from typing import Never
 
 from eliczydlo.moduly.ksiegi import usluga_podatek
+from eliczydlo.moduly.ksiegi.dane_konto import KontoPlanu
 from eliczydlo.moduly.ksiegi.dane_podatek import PokazDochodPodatkowy, ZalozKontaPrawaIp, ZapiszRozniceKsiag
-from eliczydlo.moduly.ksiegi.reguly_podatek import FORMY_ROZNIC, KOD_ROZNICE_NIE_DOTYCZA, PODSTAWY
+from eliczydlo.moduly.ksiegi.reguly_podatek import FORMY_ROZNIC, KOD_LICZY_CIT, KOD_NIE_PROWADZI_KSIAG
 from eliczydlo.operacje.deklaracja import Menu, Operacja, PoleWejscia, Skutek, WynikKarta
+from eliczydlo.silnik.firma import Forma
 from eliczydlo.silnik.kontekst import Kontekst
 from eliczydlo.silnik.kwoty import kwota_tekst
-from eliczydlo.silnik.odmowa import OpisOdmowy
+from eliczydlo.silnik.odmowa import Odmowa
 from eliczydlo.silnik.slad import Obliczenie
 from eliczydlo.silnik.wybor import Dostepnosc, Stan
 
@@ -31,18 +33,20 @@ def _zdanie_dochodu(obliczenie: Obliczenie) -> str:
     return f"Dochód z ksiąg: {kwota_tekst(obliczenie.kwota('dochod').wartosc)} zł."
 
 
-def _zapisz_roznice(k: Kontekst, p: ZapiszRozniceKsiag) -> str:
+def _zapisz_roznice(k: Kontekst, p: ZapiszRozniceKsiag) -> None:
     usluga_podatek.zapisz_roznice(k, p)
-    return f"Zapisano różnice podatkowe za {p.miesiac.od:%m.%Y}."
 
 
-def _zaloz_konta(k: Kontekst, p: ZalozKontaPrawaIp) -> str:
-    konta = usluga_podatek.zaloz_konta_prawa_ip(k, p)
-    return f"Założono konta praw IP{p.prawo_id}: {', '.join(konto.numer for konto in konta)}."
+def _zdanie_zapisu(_: None) -> str:
+    return "Zapisano różnice podatkowe za miesiąc."
 
 
-def _zdanie_tekstu(tekst: str) -> str:
-    return tekst
+def _zaloz_konta(k: Kontekst, p: ZalozKontaPrawaIp) -> tuple[KontoPlanu, ...]:
+    return usluga_podatek.zaloz_konta_prawa_ip(k, p)
+
+
+def _zdanie_kont(konta: tuple[KontoPlanu, ...]) -> str:
+    return f"Założono konta: {', '.join(konto.numer for konto in konta)}."
 
 
 def _dzien_roznic(p: ZapiszRozniceKsiag) -> date:
@@ -50,21 +54,21 @@ def _dzien_roznic(p: ZapiszRozniceKsiag) -> date:
 
 
 def _dostepnosc_roznic(k: Kontekst, dzien: date) -> Dostepnosc:
-    if k.firma.na_dzien(dzien).forma in FORMY_ROZNIC:
-        return Dostepnosc(Stan.LICZY, None)
-    return Dostepnosc(
-        Stan.NIE_DOTYCZY,
-        OpisOdmowy(
-            kod=KOD_ROZNICE_NIE_DOTYCZA,
-            komunikat="Różnice podatkowe wpisuje się w JDG i spółce cywilnej.",
-            co_dalej="Dla spółki z o.o. dochód liczy rozliczenie CIT.",
-            pole=None,
-            przepisy=PODSTAWY,
-        ),
+    # Spółka z o.o. ma dochód w CIT, więc różnice podatkowe PIT wpisuje się tylko w JDG i spółce cywilnej.
+    forma = k.firma.na_dzien(dzien).forma
+    if forma in FORMY_ROZNIC:
+        return Dostepnosc(stan=Stan.LICZY, odmowa=None)
+    kod = KOD_LICZY_CIT if forma is Forma.SPOLKA_ZOO else KOD_NIE_PROWADZI_KSIAG
+    odmowa = Odmowa(
+        kod,
+        "Różnice podatkowe wpisuje się w JDG i spółce cywilnej.",
+        "Wybierz formę firmy, w której dochód liczy się z ksiąg.",
+        pole="miesiac",
     )
+    return Dostepnosc(stan=Stan.NIE_DOTYCZY, odmowa=odmowa.opis())
 
 
-_OKRES = PoleWejscia(nazwa="okres", etykieta="Miesiąc albo rok", podstaw=_miesiac_dzis)
+_OKRES = PoleWejscia(nazwa="okres", etykieta="Pełne miesiące roku obrotowego", podstaw=_miesiac_dzis)
 _MIESIAC = PoleWejscia(nazwa="miesiac", etykieta="Miesiąc", podstaw=_miesiac_dzis)
 
 _ROZNICE = PoleWejscia(
@@ -85,21 +89,21 @@ _ROZNICE = PoleWejscia(
 # Bez jawnego typu mypy nie wnioskuje typu operacji, której R albo P zostaje Never.
 type OperacjaPodatku = (
     Operacja[PokazDochodPodatkowy, Obliczenie, Never, Never]
-    | Operacja[ZapiszRozniceKsiag, str, Never, Never]
-    | Operacja[ZalozKontaPrawaIp, str, Never, Never]
+    | Operacja[ZapiszRozniceKsiag, None, Never, Never]
+    | Operacja[ZalozKontaPrawaIp, tuple[KontoPlanu, ...], Never, Never]
 )
 
 OPERACJE: tuple[OperacjaPodatku, ...] = (
     Operacja(
         klucz="ksiegi.dochod_podatkowy",
         nazwa="Dochód z ksiąg",
-        opis="Dochód z ksiąg za pełne miesiące roku obrotowego z przychodami, kosztami i różnicami podatkowymi",
+        opis="Dochód z ksiąg za pełne miesiące roku obrotowego, z przychodami, kosztami i różnicami podatkowymi",
         skutek=Skutek.ODCZYT,
         polecenie=PokazDochodPodatkowy,
         wykonaj=_dochod,
         pola=(_OKRES,),
         wynik=WynikKarta(zdanie=_zdanie_dochodu),
-        menu=Menu("Księgi", 80),
+        menu=Menu("Księgi", 90),
     ),
     Operacja(
         klucz="ksiegi.roznice_wpisz",
@@ -116,22 +120,22 @@ OPERACJE: tuple[OperacjaPodatku, ...] = (
             PoleWejscia(nazwa="spoleczne_wlasciciela", etykieta="Składki społeczne właściciela"),
             PoleWejscia(nazwa="zdrowotna_wlasciciela", etykieta="Składka zdrowotna właściciela"),
         ),
-        wynik=WynikKarta(zdanie=_zdanie_tekstu),
+        wynik=WynikKarta(zdanie=_zdanie_zapisu),
         dostepnosc=_dostepnosc_roznic,
         dzien=_dzien_roznic,
     ),
     Operacja(
         klucz="ksiegi.konta_prawa_ip",
         nazwa="Konta prawa IP",
-        opis="Zakłada konto analityczne IP dla prawa na kontach wynikowych, żeby jego przychody i koszty były widoczne",
+        opis="Zakłada konta analityczne IP dla prawa na kontach wynikowych, żeby jego przychody i koszty były osobno",
         skutek=Skutek.ZAPIS,
         polecenie=ZalozKontaPrawaIp,
         wykonaj=_zaloz_konta,
         pola=(
             PoleWejscia(nazwa="prawo_id", etykieta="Numer prawa"),
-            PoleWejscia(nazwa="nazwa", etykieta="Nazwa konta"),
+            PoleWejscia(nazwa="nazwa", etykieta="Nazwa prawa"),
             PoleWejscia(nazwa="syntetyki", etykieta="Konta wynikowe, np. 700 i 402"),
         ),
-        wynik=WynikKarta(zdanie=_zdanie_tekstu),
+        wynik=WynikKarta(zdanie=_zdanie_kont),
     ),
 )

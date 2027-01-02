@@ -19,6 +19,7 @@ from eliczydlo.moduly.place.operacje_kedu_zgloszenia import OPERACJE_KEDU_ZGLOSZ
 from eliczydlo.moduly.place.operacje_odnotowanie import OPERACJE_ODNOTOWANIA, OperacjaOdnotowania
 from eliczydlo.moduly.place.operacje_podroz import OPERACJE_PODROZY, OperacjaPodroz
 from eliczydlo.moduly.place.operacje_zwolnienie import OPERACJE_ZWOLNIENIA, OperacjaZwolnienia
+from eliczydlo.moduly.place.operacje_pfron import OPERACJE_PFRON, OperacjaPfron
 from eliczydlo.moduly.place.dane_umowa import (
     DodajUmowe,
     InnyTytul,
@@ -181,6 +182,7 @@ type OperacjaPlace = (
     | OperacjaNieobecnosci
     | OperacjaPodroz
     | OperacjaZwolnienia
+    | OperacjaPfron
 )
 
 OPERACJE: tuple[OperacjaPlace, ...] = (
@@ -290,4 +292,5 @@ OPERACJE: tuple[OperacjaPlace, ...] = (
     *OPERACJE_NIEOBECNOSCI,
     *OPERACJE_PODROZY,
     *OPERACJE_ZWOLNIENIA,
+    *OPERACJE_PFRON,
 )

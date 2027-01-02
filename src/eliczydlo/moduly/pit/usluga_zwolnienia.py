@@ -11,6 +11,7 @@ from datetime import date
 from decimal import Decimal
 from typing import assert_never
 
+from eliczydlo.moduly.kpir import usluga as usluga_kpir
 from eliczydlo.moduly.pit.dane_zwolnienia import (
     KOD_BRAK_PLATNIKOW,
     KOD_BRAK_TYTULU,
@@ -274,9 +275,6 @@ def _przychody(k: Kontekst, okres: Okres, wspolnik_id: str | None) -> tuple[Przy
             continue
         match okres_cech.cechy.ksiega:
             case Ksiega.KPIR:
-                # Księgi importuje się tutaj, bo usługi ksiąg wołają pit i import na górze zamknąłby cykl.
-                from eliczydlo.moduly.kpir import usluga as usluga_kpir
-
                 for przychod in usluga_kpir.przychody_dni(k, czesc):
                     udzial = _udzial(k, wspolnik_id, przychod.dzien)
                     if udzial is not None:

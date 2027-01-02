@@ -101,6 +101,8 @@ from eliczydlo.moduly.cit.reguly_podatki_szczegolne import KODY_ODMOW as KODY_OD
 from eliczydlo.moduly.cit.reguly_podatki_szczegolne import WYBORY as WYBORY_PODATKI_SZCZEGOLNE
 from eliczydlo.moduly.cit.reguly_roznice import KODY_ODMOW as KODY_ODMOW_ROZNICE
 from eliczydlo.moduly.cit.reguly_roznice import WYBORY as WYBORY_ROZNICE
+from eliczydlo.moduly.cit.reguly_roznice_kursowe import KODY_ODMOW as KODY_ODMOW_ROZNICE_KURSOWE
+from eliczydlo.moduly.cit.reguly_roznice_kursowe import WYBORY as WYBORY_ROZNICE_KURSOWE
 from eliczydlo.moduly.cit.reguly_finansowanie_nkup import KODY_ODMOW as KODY_ODMOW_FINANSOWANIE
 from eliczydlo.moduly.cit.reguly_finansowanie_nkup import WYBORY as WYBORY_FINANSOWANIE
 from eliczydlo.moduly.cit.reguly_kapital_wlasny import KODY_ODMOW as KODY_ODMOW_KAPITAL_WLASNY
@@ -115,6 +117,7 @@ from eliczydlo.moduly.cit.reguly_zrodlo_obowiazki import KODY_ODMOW as KODY_ODMO
 from eliczydlo.moduly.cit.reguly_zrodlo_obowiazki import WYBORY_ZRODLA_OBOWIAZKI
 from eliczydlo.moduly.cit.dane_kapital_wlasny import DaneKosztuKapitalu, DaneZwrotuDoplaty
 from eliczydlo.moduly.cit.dane_tpr import DaneTpr
+from eliczydlo.moduly.cit.dane_roznice_kursowe import DaneKorektyWyceny, DaneRoznicyKursowej, DaneWyboruMetody
 from eliczydlo.moduly.cit.reguly_tpr import KODY_ODMOW as KODY_ODMOW_TPR
 from eliczydlo.moduly.cit.reguly_tpr import WYBOR_INFORMACJI_TPR
 from eliczydlo.silnik.wybor import Wybor
@@ -189,7 +192,10 @@ WYBORY: tuple[
     | Wybor[DaneOdsetek]
     | Wybor[DaneDluguNaKapital]
     | Wybor[DaneOdpisuNaleznosci]
-    | Wybor[DaneTpr], ...
+    | Wybor[DaneTpr]
+    | Wybor[DaneRoznicyKursowej]
+    | Wybor[DaneWyboruMetody]
+    | Wybor[DaneKorektyWyceny], ...
 ] = (
     WYBOR_USLUGI,
     WYBOR_POZYCZKI,
@@ -208,6 +214,7 @@ WYBORY: tuple[
     *WYBORY_ODPIS,
     *WYBORY_WARTOSC,
     *WYBORY_ROZNICE,
+    *WYBORY_ROZNICE_KURSOWE,
     *WYBORY_KAPITAL_WLASNY,
     *WYBORY_SAMOCHOD,
     *WYBORY_BUDYNKI,
@@ -227,6 +234,7 @@ WYBORY: tuple[
 # Odmowy uproszczeń cen transferowych zapisane są w regułach, więc ich kody trzymamy razem z nimi.
 KODY_ODMOW: tuple[str, ...] = (
     *KODY_ODMOW_ROZNICE,
+    *KODY_ODMOW_ROZNICE_KURSOWE,
     "cit.tp_brak_kraju",
     "cit.tp_uslugi_brak_wartosci",
     "cit.tp_pozyczka_brak_stopy",

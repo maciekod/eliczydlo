@@ -66,6 +66,14 @@ def _zdanie_prawa(o: Obliczenie) -> str:
 _WYNIK_PRAWA = WynikKarta(zdanie=_zdanie_prawa)
 
 
+def _zdanie_platnikow(o: Obliczenie) -> str:
+    # Za rok zakończony liczy się suma z PIT-11, więc kwota wpisana tutaj tylko do roku, który trwa.
+    return f"{_zdanie_prawa(o)} Za rok zakończony liczy się kwota z PIT-11."
+
+
+_WYNIK_PLATNIKOW = WynikKarta(zdanie=_zdanie_platnikow)
+
+
 def _dzien_roku(rok: int) -> date:
     # Zwolnienie dotyczy całego roku, więc operacja liczy się na jego ostatni dzień.
     return date(rok, 12, 31)
@@ -183,7 +191,7 @@ OPERACJE_PRAWA_ZWOLNIENIA: tuple[OperacjaPrawaZwolnienia, ...] = (
             PoleWejscia(nazwa="wspolnik_id", etykieta="Wspólnik", gdy=_GDY_WSPOLNIK),
             PoleWejscia(nazwa="kwota", etykieta="Kwota zwolniona u płatników w roku"),
         ),
-        wynik=_WYNIK_PRAWA,
+        wynik=_WYNIK_PLATNIKOW,
         cofniecie=_COFNIECIE_PRAWA,
         dzien=_dzien_platnikow,
         dostepnosc=dostepnosc_zwolnienia,

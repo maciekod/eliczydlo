@@ -574,7 +574,7 @@ podstawy = [{ eli = "DU/1997/776", jednostka = "art. 21 ust. 1" }]
 [[fakt]]
 klucz = "place.pfron_prog_zatrudnienia"
 nazwa = "Próg zatrudnienia osób z niepełnosprawnościami"
-jednostka = "SZTUKI"
+jednostka = "ETATY"
 czytaj_na = "dzien_zdarzenia"
 odnawiane = "nie"
 gdzie_szukac = "art. 21 ust. 1 ustawy o rehabilitacji (tekst jednolity DU/2026/884)"
@@ -616,6 +616,21 @@ odczytano_z = "DU/2026/884"
 wzor = { typ = "dzien_miesiaca", miesiecy_po = 1, dzien = 20 }
 przesuniecie = "NASTEPNY_ROBOCZY"
 podstawy = [{ eli = "DU/1997/776", jednostka = "art. 49 ust. 2" }, { eli = "DU/1997/926", jednostka = "art. 12 § 5" }]
+
+[[fakt]]
+klucz = "place.pfron_obnizka_certyfikat"
+nazwa = "Obniżka wpłaty na PFRON za certyfikat dostępności"
+jednostka = "ULAMEK"
+czytaj_na = "dzien_zdarzenia"
+odnawiane = "nie"
+gdzie_szukac = "art. 21 ust. 8 ustawy o rehabilitacji (tekst jednolity DU/2026/884)"
+
+[[fakt.wersja]]
+od = 2026-06-16
+od_rodzaj = "znany_od"
+odczytano_z = "DU/2026/884"
+wartosc = "0.05"
+podstawy = [{ eli = "DU/1997/776", jednostka = "art. 21 ust. 8" }]
 
 [[fakt]]
 klucz = "place.przecietne_kwartalne_pfron"
@@ -2256,7 +2271,7 @@ czytaj_na = "dzien_zdarzenia"
 odnawiane = "nie"
 gdzie_szukac = "§ 2 pkt 3 rozporządzenia KM, zmiana DU/2023/5 (plan 64, N06-place-2-11; tekst nie w zbiorze)"
 
-# Potrącenia z wynagrodzenia: granice z art. 87 § 3 Kodeksu pracy, tekst z DU/2026/1245.
+# Potrącenia z wynagrodzenia: granice z art. 87 § 3 Kodeksu pracy. Brzmienie jest takie samo w DU/2023/1465 (stan 13.06.2023) i w DU/2026/1245 (stan 27.08.2026), więc znane jest od najwcześniejszego sprawdzonego stanu.
 [[fakt]]
 klucz = "place.potracenie_alimenty"
 nazwa = "Część wynagrodzenia, do której można potrącić świadczenia alimentacyjne"
@@ -2266,9 +2281,9 @@ odnawiane = "nie"
 gdzie_szukac = "art. 87 § 3 pkt 1 Kodeksu pracy (DU/1974/141)"
 
 [[fakt.wersja]]
-od = 2026-11-05
+od = 2023-06-13
 od_rodzaj = "znany_od"
-odczytano_z = "DU/2026/1245"
+odczytano_z = "DU/2023/1465"
 wartosc = "0.6"
 podstawy = [{ eli = "DU/1974/141", jednostka = "art. 87 § 3 pkt 1" }]
 
@@ -2281,8 +2296,8 @@ odnawiane = "nie"
 gdzie_szukac = "art. 87 § 3 pkt 2 Kodeksu pracy (DU/1974/141)"
 
 [[fakt.wersja]]
-od = 2026-11-05
+od = 2023-06-13
 od_rodzaj = "znany_od"
-odczytano_z = "DU/2026/1245"
+odczytano_z = "DU/2023/1465"
 wartosc = "0.5"
 podstawy = [{ eli = "DU/1974/141", jednostka = "art. 87 § 3 pkt 2" }]

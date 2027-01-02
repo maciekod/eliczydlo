@@ -2820,9 +2820,9 @@ odnawiane = "nie"
 gdzie_szukac = "art. 15a ust. 5 ustawy o CIT (5 %)"
 
 [[fakt.wersja]]
-od = 2026-03-18
+od = 2023-12-29
 od_rodzaj = "znany_od"
-odczytano_z = "DU/2026/554"
+odczytano_z = "DU/2023/2805"
 wartosc = "0.05"
 podstawy = [{ eli = "DU/1992/86", jednostka = "art. 15a ust. 5" }]
 zbior = ["S2b-105"]
@@ -2837,9 +2837,9 @@ odnawiane = "nie"
 gdzie_szukac = "art. 9b ust. 3 ustawy o CIT (trzy lata podatkowe)"
 
 [[fakt.wersja]]
-od = 2026-03-18
+od = 2023-12-29
 od_rodzaj = "znany_od"
-odczytano_z = "DU/2026/554"
+odczytano_z = "DU/2023/2805"
 wartosc = "3"
 podstawy = [{ eli = "DU/1992/86", jednostka = "art. 9b ust. 3" }]
 zbior = ["S2b-102"]
@@ -2851,9 +2851,9 @@ nazwa = "Dzień średniego kursu NBP do różnic kursowych"
 gdzie_szukac = "art. 15a ust. 6 ustawy o CIT (ostatni dzień roboczy przed)"
 
 [[termin.wersja]]
-od = 2026-03-18
+od = 2023-12-29
 od_rodzaj = "znany_od"
-odczytano_z = "DU/2026/554"
+odczytano_z = "DU/2023/2805"
 wzor = { typ = "przed_dniach_roboczych", liczba = 1 }
 przesuniecie = "BRAK"
 podstawy = [{ eli = "DU/1992/86", jednostka = "art. 15a ust. 6" }]

@@ -113,7 +113,9 @@ def _dowod_tabeli(
     if not t.klucz:
         raise ValueError(f"tabela {t.stara} nie ma klucza, a przeniesienie_id wiąże wiersze po kluczu")
     kolumny_stare = tuple(dict.fromkeys((*t.klucz, *t.kolumny)))
-    _, wiersze_stare = _wiersze(stara, f"SELECT {_lista(kolumny_stare)} FROM {_nazwa(t.stara)}")
+    # Wiersze przeniesione do innej tabeli nie są brakiem, więc dowód ich w starej stronie nie liczy.
+    where = f" WHERE NOT ({t.przeniesione_gdzie_indziej})" if t.przeniesione_gdzie_indziej else ""
+    _, wiersze_stare = _wiersze(stara, f"SELECT {_lista(kolumny_stare)} FROM {_nazwa(t.stara)}{where}")
     nazwy_nowe, wiersze_nowe = _wiersze(nowa, t.odtworzenie)
     brak = [k for k in t.klucz if k not in nazwy_nowe]
     if brak:

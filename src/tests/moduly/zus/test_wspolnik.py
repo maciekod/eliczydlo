@@ -6,6 +6,7 @@ Zegar stoi na 2.01.2027. Dane są fikcyjne, a numery PESEL i NIP mają poprawne 
 
 from __future__ import annotations
 
+import sqlite3
 from collections.abc import Iterator
 from dataclasses import replace
 from datetime import date, datetime
@@ -287,13 +288,33 @@ def test_v06_wycofanie_bez_powodu_i_drugi_raz(k: Kontekst) -> None:
     assert drugi.value.kod == "zus.juz_wycofany"
 
 
-# V-07: wycofanie zapisów osoby z wpisami za trzy miesiące oddaje 3, a odczyt składek jest pusty.
-# Dwa okna wspólnika z tego przykładu nie są w teście, bo ich numer wspólnika daje usługa osoby, której tu nie wołam.
-def test_v07_wycofanie_zapisow_osoby_oddaje_liczbe_miesiecy(k: Kontekst) -> None:
+def _okno_wspolnika(conn: sqlite3.Connection, osoba_id: int, nazwa: str, od: date) -> int:
+    # Okno wspolnika wstawia sie wprost, jak w testach zus_kartoteka, bo zapis okna nie jest w tym kroku.
+    kursor = conn.execute(
+        'INSERT INTO wspolnik (nazwa, udzial_licznik, udzial_mianownik, forma, od, "do", utworzono, osoba_id) '
+        "VALUES (?, 1, 2, 'SKALA', ?, NULL, '2026-01-01T00:00:00.000Z', ?)",
+        (nazwa, od.isoformat(), osoba_id),
+    )
+    return int(kursor.lastrowid or 0)
+
+
+# V-07: wycofanie zapisów osoby z wpisami za trzy miesiące na dwóch oknach wspólnika oddaje 3, a odczyt jest pusty.
+# Miesiące 1 i 2 stać idzie na pierwsze okno, 3 na drugie, więc wycofanie musi objesć oba.
+def test_v07_wycofanie_zapisow_osoby_z_dwoma_oknami_oddaje_liczbe_miesiecy(k: Kontekst) -> None:
     k, anna, _ = _spolka(k)
     _okres_wspolnika(k, anna)
-    for miesiac in (date(2026, 1, 1), date(2026, 2, 1), date(2026, 3, 1)):
-        _skladka(k, anna, miesiac)
+    pierwsze = _okno_wspolnika(k.conn, anna, "Anna", OD)
+    drugie = _okno_wspolnika(k.conn, anna, "Anna druga", date(2026, 2, 1))
+    for okno, miesiac in ((pierwsze, date(2026, 1, 1)), (pierwsze, date(2026, 2, 1)), (drugie, date(2026, 3, 1))):
+        p = ZapiszSkladkeReczna(
+            osoba_id=None,
+            wspolnik_id=okno,
+            miesiac=Okres.miesiac(miesiac.year, miesiac.month),
+            rodzaj=RodzajSkladki.SPOLECZNE,
+            kwota=Decimal("1000.00"),
+        )
+        podglad = usluga_reczna.podglad_zapisz_skladke_reczna(k, p)
+        usluga_reczna.zapisz_skladke_reczna(_potwierdzony(k, podglad), p)
     assert len(usluga_wspolnik_odczyt.skladki_miesiecy(k, anna, None)) == 3
     with transakcja(k.conn):
         liczba = usluga_wspolnik_odczyt.wycofaj_zapisy_osoby(k, anna, "Wykreślenie ze spółki.")

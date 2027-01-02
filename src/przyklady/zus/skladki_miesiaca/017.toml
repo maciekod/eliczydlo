@@ -1,6 +1,5 @@
 opis = "Grudzień 2026, 10 ubezpieczonych i stopa z ZUS 0,39 %: poniżej najniższej stopy 0,40 %, program odmawia."
 na_dzien = 2026-12-31
-
 [cechy]
 forma = "JDG"
 ksiega = "KPIR"
@@ -96,7 +95,7 @@ jednostka = "§ 6 ust. 2"
 cytat = "zaokrągla się zgodnie z zasadą matematyczną"
 
 [[podstawa]]
-eli = "DU/2022/1771"
+eli = "DU/2017/1831"
 jednostka = "§ 5 ust. 2"
 cytat = "podlegają zaokrągleniu do pełnych groszy w górę, jeżeli końcówka jest równa lub wyższa od 0,50 grosza"
 
@@ -107,7 +106,7 @@ cytat = "Podstawę wymiaru składek na ubezpieczenie chorobowe oraz ubezpieczeni
 
 [[podstawa]]
 eli = "DU/1998/887"
-jednostka = "art. 16 ust. 4 pkt 1"
+jednostka = "art. 16 ust. 4"
 cytat = "finansują w całości, z własnych środków, sami ubezpieczeni"
 
 [[podstawa]]
@@ -216,7 +215,7 @@ podstawy = [16]
 
 [odmowa]
 kod = "zus.stopa_poza_zakresem"
-pole = "stopa_wypadkowa.stopa_z_zus"
+pole = "stopa_z_zus"
 z = ["dane.stopa_wypadkowa.stopa_z_zus"]
 podstawy = [16]
 

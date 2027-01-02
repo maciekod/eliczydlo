@@ -42,8 +42,8 @@ KODY_ODMOW: tuple[str, ...] = (
 # Stawki z danych: klucz w `vat.toml` dla każdej stawki z art. 146ef i art. 41 ust. 2a.
 KLUCZE_STAWEK: tuple[tuple[StawkaTowaru, str], ...] = (
     (StawkaTowaru.PODSTAWOWA, "vat.stawka_podstawowa"),
-    (StawkaTowaru.OBNIZONA, "vat.stawka_obnizona_8"),
-    (StawkaTowaru.OBNIZONA_DRUGA, "vat.stawka_obnizona_5"),
+    (StawkaTowaru.OBNIZONA, "vat.stawka_obnizona"),
+    (StawkaTowaru.OBNIZONA_DRUGA, "vat.stawka_obnizona_druga"),
 )
 
 _NAZWY_STAWEK: dict[StawkaTowaru, str] = {

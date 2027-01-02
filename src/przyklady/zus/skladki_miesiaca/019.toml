@@ -1,6 +1,5 @@
 opis = "Kwiecień 2027, 9 ubezpieczonych: po 31.03.2027 nie ma wpisanej najwyższej stopy grup, program odmawia."
 na_dzien = 2027-04-01
-
 [cechy]
 forma = "JDG"
 ksiega = "KPIR"
@@ -89,7 +88,7 @@ jednostka = "§ 6 ust. 2"
 cytat = "zaokrągla się zgodnie z zasadą matematyczną"
 
 [[podstawa]]
-eli = "DU/2022/1771"
+eli = "DU/2017/1831"
 jednostka = "§ 5 ust. 2"
 cytat = "podlegają zaokrągleniu do pełnych groszy w górę, jeżeli końcówka jest równa lub wyższa od 0,50 grosza"
 
@@ -100,7 +99,7 @@ cytat = "Podstawę wymiaru składek na ubezpieczenie chorobowe oraz ubezpieczeni
 
 [[podstawa]]
 eli = "DU/1998/887"
-jednostka = "art. 16 ust. 4 pkt 1"
+jednostka = "art. 16 ust. 4"
 cytat = "finansują w całości, z własnych środków, sami ubezpieczeni"
 
 [[podstawa]]
@@ -203,7 +202,7 @@ podstawy = [10]
 [odmowa]
 kod = "przepisy.brak_wartosci"
 z = ["dane.stopa_wypadkowa.liczba_ubezpieczonych"]
-podstawy = [10]
+podstawy = []
 
 [autor]
 sesja = "254-P3-PrzykladyZus"

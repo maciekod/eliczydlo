@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from eliczydlo.moduly.zus import (
+    operacje_etap,
     operacje_fundusze,
     operacje_kartoteka,
     operacje_korekta,
@@ -19,6 +20,7 @@ from eliczydlo.moduly.zus import (
 )
 
 OPERACJE = (
+    *operacje_etap.OPERACJE,
     *operacje_fundusze.OPERACJE,
     *operacje_kartoteka.OPERACJE,
     *operacje_korekta.OPERACJE,

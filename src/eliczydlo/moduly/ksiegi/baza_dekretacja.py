@@ -8,9 +8,10 @@ from __future__ import annotations
 
 import sqlite3
 from collections.abc import Iterable
+from dataclasses import dataclass
 from datetime import datetime
 
-from eliczydlo.silnik.baza.zapis import dodaj_zapis
+from eliczydlo.silnik.baza.zapis import cofnij, dodaj_zapis
 
 # Kolumna faktury w tabeli powiązań. Sprzedaż i zakup mają osobne kolumny, bo CHECK wymaga dokładnie jednej.
 SPRZEDAZ = "faktura_sprzedazy_id"
@@ -195,6 +196,93 @@ def dodaj_powiazanie(
 ) -> int:
     # Wiersz dekretu faktury: jedna rola na dekret, a dokument wskazany kolumną sprzedaży albo zakupu.
     return dodaj_zapis(conn, "dekret_pomocniczy_faktury", naglowek, teraz=teraz)
+
+
+@dataclass(frozen=True, slots=True)
+class WierszZaliczki:
+    """Czynna zaliczka zakupu: niecofnięty wiersz `zaliczka_zakupu`. Bez rozliczenia, gdy `rozliczona_faktura_id` jest pusta."""
+
+    id: int
+    faktura_id: int
+    dekret_id: int
+    rozrachunek_id: int
+    konto_id: int
+    w_tym_kwota_gr: int
+    prawo: str
+    proporcja: str | None
+    srodek_trwaly: int
+    rozliczona_faktura_id: int | None
+    dekret_rozliczenia_id: int | None
+
+
+type _SurowyWierszZaliczki = tuple[
+    int, int, int, int, int, int, str, str | None, int, int | None, int | None
+]
+
+# Wiersz jest czynny, gdy nie jest cofnięciem i nic go nie cofa. Cofnięcie zostaje w tabeli, więc zwykły SELECT go widzi.
+_CZYNNA_ZALICZKA = "z.cofa_id IS NULL AND NOT EXISTS (SELECT 1 FROM zaliczka_zakupu AS c WHERE c.cofa_id = z.id)"
+
+
+def czynne_zaliczki(conn: sqlite3.Connection, faktura_id: int) -> tuple[WierszZaliczki, ...]:
+    return _zaliczki(conn, f"z.faktura_zakupu_id = ? AND {_CZYNNA_ZALICZKA}", (faktura_id,))
+
+
+def zaliczki_rozliczone_przez(conn: sqlite3.Connection, faktura_id: int) -> tuple[WierszZaliczki, ...]:
+    # Zaliczki, które rozlicza ta faktura końcowa. Cofnięcie faktury przywraca je jako nierozliczone.
+    return _zaliczki(conn, f"z.rozliczona_faktura_id = ? AND {_CZYNNA_ZALICZKA}", (faktura_id,))
+
+
+def otwarte_zaliczki_kontrahenta(conn: sqlite3.Connection, kontrahent_id: int) -> tuple[tuple[int, str, int], ...]:
+    # Jedno zapytanie: czynne zaliczki bez rozliczenia, z rozrachunkiem tego kontrahenta. Zwraca (id faktury, numer dowodu, netto w groszach).
+    wiersze: list[tuple[int, str, int]] = conn.execute(
+        "SELECT z.faktura_zakupu_id, d.numer_dowodu, g.w_tym_netto_gr FROM zaliczka_zakupu AS z "
+        "JOIN rozrachunek AS r ON r.id = z.rozrachunek_id "
+        "JOIN dekret AS d ON d.id = z.dekret_id "
+        "JOIN dekret_pomocniczy_faktury AS g ON g.dekret_id = z.dekret_id AND g.rola = 'glowny' "
+        f"WHERE r.kontrahent_id = ? AND r.wycofano IS NULL AND z.rozliczona_faktura_id IS NULL AND {_CZYNNA_ZALICZKA} "
+        "ORDER BY z.faktura_zakupu_id",
+        (kontrahent_id,),
+    ).fetchall()
+    return tuple(wiersze)
+
+
+def _zaliczki(conn: sqlite3.Connection, warunek: str, parametry: tuple[int, ...]) -> tuple[WierszZaliczki, ...]:
+    wiersze: list[_SurowyWierszZaliczki] = conn.execute(
+        "SELECT z.id, z.faktura_zakupu_id, z.dekret_id, z.rozrachunek_id, z.konto_id, z.w_tym_kwota_gr, "
+        "z.prawo_do_odliczenia, z.proporcja, z.srodek_trwaly, z.rozliczona_faktura_id, z.dekret_rozliczenia_id "
+        f"FROM zaliczka_zakupu AS z WHERE {warunek} ORDER BY z.id",
+        parametry,
+    ).fetchall()
+    return tuple(WierszZaliczki(*wiersz) for wiersz in wiersze)
+
+
+def dodaj_zaliczke(conn: sqlite3.Connection, naglowek: dict[str, int | str | None], teraz: datetime) -> int:
+    return dodaj_zapis(conn, "zaliczka_zakupu", naglowek, teraz=teraz)
+
+
+def cofnij_zaliczke(conn: sqlite3.Connection, zaliczka_id: int, powod: str, teraz: datetime) -> int:
+    return cofnij(conn, "zaliczka_zakupu", zaliczka_id, powod=powod, teraz=teraz)
+
+
+def numer_dekretu(conn: sqlite3.Connection, dekret_id: int) -> str | None:
+    wiersz: tuple[str | None] | None = conn.execute(
+        "SELECT numer_dowodu FROM dekret WHERE id = ?", (dekret_id,)
+    ).fetchone()
+    return None if wiersz is None else wiersz[0]
+
+
+def numer_faktury_zakupu(conn: sqlite3.Connection, faktura_id: int) -> str | None:
+    wiersz: tuple[str] | None = conn.execute(
+        "SELECT numer FROM faktura_zakupu WHERE id = ?", (faktura_id,)
+    ).fetchone()
+    return None if wiersz is None else wiersz[0]
+
+
+def numer_konta(conn: sqlite3.Connection, konto_id: int) -> str:
+    wiersz: tuple[str] | None = conn.execute("SELECT numer FROM konto WHERE id = ?", (konto_id,)).fetchone()
+    if wiersz is None:
+        raise ValueError(f"Nie ma konta {konto_id}.")
+    return wiersz[0]
 
 
 def _istnieje(conn: sqlite3.Connection, zapytanie: str, *parametry: int) -> bool:

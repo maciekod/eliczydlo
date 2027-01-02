@@ -1,0 +1,124 @@
+opis = "Wiersz J8 planu: JDG z VAT miesięcznym w 2028 r., zwolnienie z wykazu środków trwałych jeszcze obowiązuje."
+na_dzien = 2028-12-31
+brak = ["miejsca", "miejsce_ustalone"]
+
+[cechy]
+forma = "JDG"
+ksiega = "EWIDENCJA_RYCZALTU"
+opodatkowanie = "RYCZALT"
+vat = "CZYNNY"
+
+[dane]
+vat_miesieczny = true
+
+[dane.rok]
+od = 2028-01-01
+do = 2028-12-31
+
+
+[[podstawa]]
+eli = "DU/2021/2105"
+jednostka = "art. 66 ust. 1 pkt 1"
+cytat = "w pkt 1 wyrazy „31 grudnia 2024 r.” zastępuje się wyrazami „31 grudnia 2025 r.”"
+
+[[podstawa]]
+eli = "DU/2026/1697"
+jednostka = "§ 1"
+cytat = "na podstawie art. 15 ust. 12 tej ustawy – za lata 2026–2028"
+
+[[podstawa]]
+eli = "DU/1997/926"
+jednostka = "art. 17 § 1"
+cytat = "właściwość miejscową organów podatkowych ustala się według miejsca zamieszkania albo adresu siedziby podatnika"
+
+[[podstawa]]
+eli = "DU/1998/930"
+jednostka = "art. 15 ust. 12"
+cytat = "w terminie do dnia upływu terminu złożenia zeznania, o którym mowa w art. 21 ust. 2 pkt 2"
+
+[[podstawa]]
+eli = "DU/1997/926"
+jednostka = "art. 12 § 5"
+cytat = "za ostatni dzień terminu uważa się następny dzień po dniu lub dniach wolnych od pracy"
+
+[[pominiete]]
+pole = "rok"
+powod = "Rok wchodzi do wyniku przez okres i termin, których wartości zapisano dla tego roku."
+podstawy = []
+
+[[okres]]
+id = "vat"
+klucz = "ryczalt.jpk_ewp_vat_miesieczny"
+wartosc = true
+podstawy = [1]
+
+[[okres]]
+id = "zwolnienie"
+klucz = "rdzen.zwolnienie_wykazu_ryczalt"
+wartosc = true
+podstawy = [2]
+
+[[fakt]]
+id = "lat"
+klucz = "ryczalt.termin_jpk_ewp"
+wartosc = "1"
+czesc = "lat_po"
+podstawy = [4]
+
+[[fakt]]
+id = "miesiac"
+klucz = "ryczalt.termin_jpk_ewp"
+wartosc = "4"
+czesc = "miesiac"
+podstawy = [4]
+
+[[fakt]]
+id = "dzien"
+klucz = "ryczalt.termin_jpk_ewp"
+wartosc = "30"
+czesc = "dzien"
+podstawy = [4]
+
+[[rachunek]]
+krok = "obowiazek"
+dzialanie = "ustal"
+z = ["okres.vat", "dane.vat_miesieczny"]
+wynik = true
+podstawy = [1]
+
+[[rachunek]]
+krok = "wykaz_st_zwolniony"
+dzialanie = "ustal"
+z = ["okres.zwolnienie"]
+wynik = true
+podstawy = [2]
+
+[[rachunek]]
+krok = "urzad_jpk"
+dzialanie = "ustal"
+z = ["na_dzien"]
+wynik = "ZAMIESZKANIE"
+podstawy = [3]
+
+[[rachunek]]
+krok = "termin_bazowy"
+dzialanie = "data_roku"
+z = ["na_dzien", "fakt.lat", "fakt.miesiac", "fakt.dzien"]
+wynik = 2029-04-30
+podstawy = [4]
+
+[[rachunek]]
+krok = "termin"
+dzialanie = "nastepny_roboczy"
+z = ["krok.termin_bazowy"]
+wynik = 2029-04-30
+podstawy = [5]
+
+[ustalenia]
+obowiazek = true
+wykaz_st_zwolniony = true
+urzad_jpk = "ZAMIESZKANIE"
+
+[autor]
+sesja = "256-P3-PrzykladyPit"
+dzien = 2027-01-02

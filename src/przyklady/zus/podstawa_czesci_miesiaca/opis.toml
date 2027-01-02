@@ -17,4 +17,4 @@ podstawa_czesci = "podstawa przypadająca na dni podstawy, zaokrąglona do grosz
 [[watpliwosc]]
 pole = "podstawa_czesci"
 jednostka = "art. 18 ust. 9"
-opis = "Ustawa nie podaje zasady zaokrąglania wyniku. Program zaokrągla do grosza od połowy, jak w wyjaśnieniu ZUS z 11.06.2018, które nie jest przepisem."
+opis = "Art. 18 ust. 9 nie podaje zasady zaokrąglania wyniku; rachunek zaokrągla do grosza od połowy bez przepisu (zgodnie z plan N07-1-6)."

@@ -13,7 +13,7 @@ from datetime import date
 from eliczydlo.moduly.rdzen.dane_osoby import Adres, Rola, ZapiszOsobe
 from eliczydlo.moduly.rdzen.usluga_osoby import zapisz_osobe
 from eliczydlo.moduly.zus import usluga_kartoteka
-from eliczydlo.moduly.zus.dane_kartoteka import RodzajWspolnika, ZapiszOkresWspolnika, ZmianaPodstawy
+from eliczydlo.moduly.zus.dane_kartoteka import RodzajWspolnika, WynikZapisu, ZapiszOkresWspolnika, ZmianaPodstawy
 from eliczydlo.silnik import potwierdzenie
 from eliczydlo.silnik.kontekst import Kontekst
 from tests.operacje.przyklad import PrzykladOperacji
@@ -24,6 +24,25 @@ def _bez_stanu(k: Kontekst) -> None:
 
 
 _BRAK_ADRESU = Adres(None, None, None, None, None, None, None, None)
+
+
+def _wlasciciel(k: Kontekst) -> None:
+    """Właściciel JDG z id 1, którego zmiana etapu składek ma dane właśnie z niego."""
+    zapisz_osobe(
+        k,
+        ZapiszOsobe(
+            id=None,
+            imie="Jan",
+            nazwisko="Testowy",
+            pesel="85030700009",
+            data_urodzenia=None,
+            kobieta=False,
+            nip="5260250274",
+            rola=Rola.WLASCICIEL,
+            adres=_BRAK_ADRESU,
+            kod_urzedu_skarbowego=None,
+        ),
+    )
 
 
 def _wspolnik_anna(k: Kontekst) -> None:
@@ -183,5 +202,43 @@ PRZYKLADY: tuple[PrzykladOperacji, ...] = (
         teksty=(("tabela", "OKRES_WSPOLNIKA"), ("wiersz_id", "1"), ("powod", " ")),
         wynik=None,
         kod_odmowy="zus.brak_powodu",
+    ),
+    PrzykladOperacji(
+        klucz="zus.etap_zmien",
+        opis="Pełne składki od 1.12.2026 z chorobowym, zgłoszone tego dnia: okres zostaje otwarty z kodem 0510.",
+        przygotuj=_wlasciciel,
+        teksty=(
+            ("osoba_id", "1"),
+            ("etap", "PELNE"),
+            ("od", "2026-12-01"),
+            ("zgloszono", "2026-12-01"),
+            ("chorobowe", "tak"),
+            ("podstawa_zdrowotnej", "DOCHOD"),
+            ("poczatek_dzialalnosci", "2026-10-01"),
+            ("pierwsza_dzialalnosc", "tak"),
+            ("byly_pracodawca", "nie"),
+            ("rolnik_art_5a", "nie"),
+            ("emerytura_renta", "0"),
+            ("niepelnosprawnosc", "0"),
+        ),
+        wynik=WynikZapisu(id=1, do_korekty=(), uwagi=()),
+    ),
+    PrzykladOperacji(
+        klucz="zus.etap_zmien",
+        opis="Ulga na start od 1.10.2026 bez statusu emerytury i renty: odmowa, nie ma z czego ustalić zdrowotnej.",
+        przygotuj=_wlasciciel,
+        teksty=(
+            ("osoba_id", "1"),
+            ("etap", "ULGA_NA_START"),
+            ("od", "2026-10-01"),
+            ("chorobowe", "nie"),
+            ("podstawa_zdrowotnej", "DOCHOD"),
+            ("poczatek_dzialalnosci", "2026-10-01"),
+            ("pierwsza_dzialalnosc", "tak"),
+            ("byly_pracodawca", "nie"),
+            ("rolnik_art_5a", "nie"),
+        ),
+        wynik=None,
+        kod_odmowy="zus.brak_prawa_do_swiadczenia",
     ),
 )

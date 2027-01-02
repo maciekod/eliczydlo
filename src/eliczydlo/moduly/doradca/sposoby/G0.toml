@@ -560,6 +560,18 @@ jednostka = "art. 210 § 1"
 cytat = "W umowie między spółką a członkiem zarządu oraz w sporze z nim spółkę reprezentuje"
 sha256 = ["b50212e9629d35041273e6ec00842db05eeb2a6de27dde33dd23804a5a3c4ec1"]
 
+[[G010.podstawa]]
+eli = "DU/2026/1585"
+jednostka = "art. 3 pkt 3 lit. a"
+cytat = "w pkt 4 wprowadzenie do wyliczenia otrzymuje brzmienie:"
+sha256 = ["918a24e36e945aa92b352187c61b988471d2e1fdb57a2a828a3a6abb467ca078"]
+
+[[G010.podstawa]]
+eli = "DU/2026/1585"
+jednostka = "art. 4 ust. 1"
+cytat = "Przepisy ustaw zmienianych w art. 1 i art. 3, w brzmieniu nadanym niniejszą ustawą, stosuje się do dochodów (przychodów) uzyskanych od dnia 1 stycznia 2027 r."
+sha256 = ["30148f5c4a8a8c1609dbfffb5818d5d27f653ea13adb628aceb78380ba1074a3"]
+
 [G010.przyklad]
 dzien = 2027-01-02
 
@@ -795,6 +807,18 @@ jednostka = "art. 13 pkt 7"
 cytat = "przychody otrzymywane przez osoby, niezależnie od sposobu ich powoływania, należące do składu zarządów, rad nadzorczych"
 sha256 = []
 
+[[G014.podstawa]]
+eli = "DU/2026/1585"
+jednostka = "art. 3 pkt 3 lit. a"
+cytat = "w pkt 4 wprowadzenie do wyliczenia otrzymuje brzmienie:"
+sha256 = ["918a24e36e945aa92b352187c61b988471d2e1fdb57a2a828a3a6abb467ca078"]
+
+[[G014.podstawa]]
+eli = "DU/2026/1585"
+jednostka = "art. 4 ust. 1"
+cytat = "Przepisy ustaw zmienianych w art. 1 i art. 3, w brzmieniu nadanym niniejszą ustawą, stosuje się do dochodów (przychodów) uzyskanych od dnia 1 stycznia 2027 r."
+sha256 = ["30148f5c4a8a8c1609dbfffb5818d5d27f653ea13adb628aceb78380ba1074a3"]
+
 [G014.przyklad]
 dzien = 2027-01-02
 
@@ -852,6 +876,274 @@ klucz = "cit.stawka_obnizona"
 klucz = "cit.stawka_podstawowa"
 
 [[G015.przyklad.klucze]]
+klucz = "pit.dywidenda_stawka"
+
+[G016]
+nazwa = "Pożyczka od wspólnika dla spółki z odsetkami"
+werdykt = "DZIALA"
+dotyczy_opis = "Wspólnik sp. z o.o. z wolną gotówką, spółka na klasycznym CIT. Na estońskim CIT nie działa (odsetki to ukryty zysk)."
+zdanie = "Kapitał wraca bez PIT, odsetki rynkowe są kosztem spółki po zapłacie i płacisz od nich 19% bez składek, a pożyczka wspólnika dla spółki kapitałowej nie ma PCC."
+warunki = ["Pieniądze faktycznie przelane, umowa przed naliczaniem", "Oprocentowanie rynkowe lub safe harbour z obwieszczenia aktualnego w dniu umowy (do 5 lat, bez prowizji, limit 20 mln zł)", "Zgoda zgromadzenia i art. 210 KSH, gdy pożyczkodawca jest w zarządzie", "Koszt dopiero po zapłacie, przy dużych kwotach limit z art. 15c", "Pożyczka wspólnika w upadłości stoi dalej w kolejce"]
+kroki = ["Umowa na piśmie z oprocentowaniem i terminem", "Przelew z tytułem", "Wypłacaj odsetki, spółka pobiera 19% i składa PIT-8AR", "Spłatę kapitału przelewaj osobno"]
+ile_daje = "10 000 zł zysku jako odsetki: 8100 zł netto wobec 7371 zł z dywidendy (CIT 9) i 6561 zł (CIT 19). Przykład: 200 000 zł na 8% (stawka przykładowa) to 16 000 zł odsetek: 12 960 zł zamiast 11 793,60 zł przy CIT 9."
+co_moze_pojsc_zle = "Zawyżona stawka (doszacowanie, ukryta dywidenda), brak zgody organu spółki, strata pieniędzy w upadłości."
+co_mowia_zle = "Marże 2024 z filmów (2,2 i 3,1 pp) są nieaktualne jako punkt odniesienia, bierze się obwieszczenie z dnia umowy."
+na_2027 = "Od transakcji kontrolowanych w roku podatkowym rozpoczynającym się po 31.12.2026 (DU 2026 poz. 1585, art. 4 ust. 2 pkt 1) zmienia się art. 11g ust. 1 pkt 1 CIT: oprocentowanie pożyczki ustala się w oparciu o stopę zmienną, nie rzadziej niż co 3 miesiące, z bazowej stopy procentowej i marży."
+dlaczego = ""
+za = []
+przeciw = []
+orzeczenia = []
+karty = ["N01"]
+wartosc = []
+sprawdzono = 2027-01-02
+koniec_wedlug = "KALENDARZ"
+po_koncu = ""
+kroki_po_koncu = []
+wstrzymane = ""
+
+[[G016.dotyczy]]
+forma = ["SPOLKA_ZOO"]
+opodatkowanie = ["CIT"]
+
+[[G016.podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 30a ust. 1 pkt 1"
+cytat = "1) z odsetek od pożyczek, z wyjątkiem gdy udzielanie pożyczek jest przedmiotem działalności gospodarczej;"
+sha256 = ["b8a1b8b6d76745f45dd2a644246f25af26ec4f0e63bf2cbde0c614b23b590181"]
+
+[[G016.podstawa]]
+eli = "DU/2000/959"
+jednostka = "art. 9 pkt 10 lit. i"
+cytat = "i) przez wspólnika (akcjonariusza) spółce kapitałowej;"
+sha256 = ["c2f23ff9898f1186e5c334fa0a138d3da86d23fd7d650656d51d84996fadd84b"]
+
+[[G016.podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 11g ust. 1"
+cytat = "organ podatkowy odstępuje od określenia dochodu (straty) podatnika w zakresie wysokości oprocentowania tej pożyczki, jeżeli łącznie są spełnione następujące warunki"
+sha256 = []
+
+[[G016.podstawa]]
+eli = "DU/2026/1585"
+jednostka = "art. 2 pkt 2"
+cytat = "wysokość oprocentowania pożyczki jest ustalana w oparciu o stopę zmienną, nierzadziej niż co 3 miesiące"
+sha256 = []
+
+[[G016.podstawa]]
+eli = "DU/2026/1585"
+jednostka = "art. 4 ust. 2 pkt 1"
+cytat = "1) art. 11g ust. 1 pkt 1 ustawy zmienianej w art. 2, w brzmieniu nadanym niniejszą ustawą, który stosuje się do transakcji kontrolowanych dokonywanych w roku podatkowym rozpoczynającym się po dniu 31 grudnia 2026 r.;"
+sha256 = ["4a0342fcaa5d8fed307595eb3adb7c6f561563f819f93ad77f507d372692ccb2"]
+
+[G016.przyklad]
+dzien = 2026-12-31
+
+[[G016.przyklad.klucze]]
+klucz = "pit.zryczalt_30a_stawka"
+
+[[G016.przyklad.klucze]]
+klucz = "pit.dywidenda_stawka"
+
+[[G016.przyklad.klucze]]
+klucz = "cit.stawka_obnizona"
+
+[[G016.przyklad.klucze]]
+klucz = "cit.stawka_podstawowa"
+
+[G017]
+nazwa = "Pożyczka ze spółki dla wspólnika zamiast dywidendy"
+werdykt = "DZIALA_WARUNKOWO"
+dotyczy_opis = "Sp. z o.o. na CIT klasycznym, gdy wspólnik naprawdę potrzebuje pieniędzy na czas i je odda. Na estońskim CIT odpada."
+zdanie = "To legalna pożyczka, a nie wypłata: odsuwa podatek tylko wtedy, gdy realnie ją spłacasz, a rolowanie i umorzenie nie działają."
+warunki = ["Pisemna umowa, termin, rynkowe odsetki i faktyczny zamiar spłaty.", "Członek zarządu lub rady: zgoda zgromadzenia wspólników (art. 15 KSH) i reprezentacja z art. 210 KSH.", "Spółka nie narusza kapitału zakładowego i ma płynność.", "Estoński CIT: cała kwota pożyczki to ukryty zysk z ryczałtem 10% lub 20%."]
+kroki = ["Uzyskaj zgodę i podpisz umowę przez właściwą osobę.", "Przelej pieniądze na rachunek.", "Płać odsetki i raty w terminach.", "Przy pożyczce bez odsetek sprawdź PCC-3 (0,5%, 14 dni) i przychód z darmowego świadczenia."]
+ile_daje = "100 000 zł na rok przy 7% (stawka przykładowa): odsuwasz 19 000 zł PIT od dywidendy, płacisz spółce 7 000 zł odsetek, z czego 630 zł CIT i później 19% od reszty. Po spłacie nie masz żadnej wypłaty ani oszczędności. Dopóki pożyczka nie jest oddana, dług zostaje."
+co_moze_pojsc_zle = "Uznanie za pozorną i opodatkowanie jak dywidendy, przychód przy umorzeniu lub przedawnieniu, roszczenia spółki lub syndyka o zwrot, w estońskim CIT ryczałt od dnia wypłaty."
+co_mowia_zle = "Pożyczka nie zastępuje dywidendy. Rada o 0% lub 2% na 5 do 10 lat bez realnej spłaty prowadzi do sporu. PCC przy odsetkowej pożyczce od spółki będącej podatnikiem VAT zwykle nie występuje, bo to czynność zwolniona z VAT; źródło o PCC upraszcza."
+na_2027 = "Od 01.01.2027 (rok podatkowy po 31.12.2026, DU 2026 poz. 1585, art. 2 pkt 16 lit. a) ukryte zyski w estońskim CIT obejmują świadczenia bez względu na źródło finansowania, także z zysków sprzed ryczałtu. Pożyczka dla wspólnika z art. 28m ust. 3 pkt 1 nadal jest ukrytym zyskiem."
+dlaczego = ""
+za = []
+przeciw = []
+orzeczenia = []
+karty = ["N01"]
+wartosc = []
+sprawdzono = 2027-01-02
+koniec_wedlug = "KALENDARZ"
+po_koncu = ""
+kroki_po_koncu = []
+wstrzymane = ""
+
+[[G017.dotyczy]]
+forma = ["SPOLKA_ZOO"]
+opodatkowanie = ["CIT"]
+
+[[G017.podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 28m ust. 3 pkt 1"
+cytat = "kwotę pożyczki (kredytu) udzielonej przez podatnika udziałowcowi, akcjonariuszowi albo wspólnikowi"
+sha256 = []
+
+[[G017.podstawa]]
+eli = "DU/2000/1037"
+jednostka = "art. 15 § 1"
+cytat = "Zawarcie przez spółkę kapitałową umowy kredytu, pożyczki, poręczenia lub innej podobnej"
+sha256 = []
+
+[[G017.podstawa]]
+eli = "DU/2000/959"
+jednostka = "art. 2 pkt 4 lit. b"
+cytat = "jeżeli przynajmniej jedna ze stron jest zwolniona od podatku od towarów i usług z tytułu dokonania tej czynności"
+sha256 = ["100dfa93f543ce2eb73bcb1cae01608b433af4cfb223da3167314457febace5d"]
+
+[[G017.podstawa]]
+eli = "DU/2026/1585"
+jednostka = "art. 2 pkt 16 lit. a"
+cytat = "a) w ust. 3 wprowadzenie do wyliczenia otrzymuje brzmienie:"
+sha256 = ["45905df77bfa46a632a69c1b423d3ab0c4583ff27d1b01e22452df9f75a09332"]
+
+[[G017.podstawa]]
+eli = "DU/2026/1585"
+jednostka = "art. 4 ust. 2"
+cytat = "Przepisy ustawy zmienianej w art. 2, w brzmieniu nadanym niniejszą ustawą, stosuje się do dochodów (przychodów) uzyskanych w roku podatkowym rozpoczynającym się po dniu 31 grudnia 2026 r., z wyjątkiem:"
+sha256 = ["fa68418d72abb61ca9e12a44180fde3f14b2ea95afe69fc03de839f249d10e8d"]
+
+[G017.przyklad]
+dzien = 2026-12-31
+
+[[G017.przyklad.klucze]]
+klucz = "cit.stawka_obnizona"
+
+[[G017.przyklad.klucze]]
+klucz = "pit.dywidenda_stawka"
+
+[G018]
+nazwa = "Dopłaty zamiast kapitału i ich zwrot bez podatku"
+werdykt = "DZIALA_WARUNKOWO"
+dotyczy_opis = "Sp. z o.o., której umowa przewiduje dopłaty, klasyczny i estoński CIT."
+zdanie = "Zwrot dopłat do wysokości wpłaty jest bez PIT, ale to odzyskanie własnych pieniędzy, a nie wypłata zysku."
+warunki = ["Dopłaty przewidziane w umowie spółki i uchwalone, proporcjonalnie do udziałów", "Zwrot tylko gdy niepotrzebne na pokrycie straty, po miesiącu od ogłoszenia", "PCC 0,5% przy wniesieniu", "Zwolniona jest tylko kwota faktycznie wniesiona (na estońskim nadwyżka to ukryty zysk)", "Gdy spółka korzystała z kosztu z art. 15cb, zwrot przed upływem 3 lat od końca roku wpłaty daje jej przychód"]
+kroki = ["Sprawdź lub zmień umowę spółki", "Uchwała o dopłatach, wpłata na rachunek, PCC", "Uchwała o zwrocie, ogłoszenie, odczekaj miesiąc", "Przelej do wysokości wpłaty"]
+ile_daje = "100 000 zł dopłaty: koszt PCC 500 zł, zwrot 100 000 zł bez PIT. Sam zwrot nic nie zarabia. Dodatek z art. 15cb przy założonej stopie 5% plus 1 pp: 6000 zł kosztu rocznie przez 3 lata, czyli ok. 1620 zł CIT przy 9% i 3420 zł przy 19%, przy zwrocie po terminie."
+co_moze_pojsc_zle = "Zwrot przy stracie lub bez ogłoszenia jest wypłatą do zwrotu. Odsetki od dopłat nie są kosztem."
+co_mowia_zle = "Rada, by po prostu \"wypłacać przez dopłaty\", myli zwrot wkładu z wypłatą zysku."
+na_2027 = "BEZ ZMIAN dla zwrotu dopłat."
+dlaczego = ""
+za = []
+przeciw = []
+orzeczenia = []
+karty = ["N01"]
+wartosc = []
+sprawdzono = 2027-01-02
+koniec_wedlug = "KALENDARZ"
+po_koncu = ""
+kroki_po_koncu = []
+wstrzymane = ""
+
+[[G018.dotyczy]]
+forma = ["SPOLKA_ZOO"]
+opodatkowanie = ["CIT"]
+
+[[G018.dotyczy]]
+forma = ["SPOLKA_ZOO"]
+opodatkowanie = ["CIT_ESTONSKI"]
+
+[[G018.podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 21 ust. 1 pkt 51"
+cytat = "51) przychody otrzymane z tytułu zwrotu wspólnikom dopłat wniesionych do spółki zgodnie z odrębnymi przepisami"
+sha256 = ["ecf9752b1534c3b49c849f64ce1e0d858aae0e2295f9ef88855654154c2ca728"]
+
+[[G018.podstawa]]
+eli = "DU/2000/1037"
+jednostka = "art. 179 § 1"
+cytat = "Dopłaty mogą być zwracane wspólnikom, jeżeli nie są wymagane na pokrycie straty wykazanej"
+sha256 = []
+
+[[G018.podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 15cb ust. 5"
+cytat = "Przepis ust. 1 stosuje się, jeżeli zwrot dopłaty lub podział i wypłata zysku nastąpi niewcześniej niż po upływie 3 lat"
+sha256 = []
+
+[G018.przyklad]
+dzien = 2026-12-31
+
+[[G018.przyklad.klucze]]
+klucz = "pcc.umowa_spolki_stawka"
+
+[[G018.przyklad.klucze]]
+klucz = "cit.kapital_wlasny_dodatek"
+
+[[G018.przyklad.klucze]]
+klucz = "cit.kapital_wlasny_lata"
+
+[[G018.przyklad.klucze]]
+klucz = "cit.stawka_obnizona"
+
+[[G018.przyklad.klucze]]
+klucz = "cit.stawka_podstawowa"
+
+[G020]
+nazwa = "Umorzenie udziałów za wynagrodzeniem"
+werdykt = "DZIALA_WARUNKOWO"
+dotyczy = []
+dotyczy_opis = "Wspólnik, który drogo kupił lub objął udziały (koszt nabycia istotny wobec wynagrodzenia), np. wychodzący ze spółki."
+zdanie = "19% płacisz tylko od nadwyżki nad kosztem udziałów, więc ma sens przy wysokim koszcie, a przy udziałach po nominale prawie nic nie daje."
+warunki = ["Umowa spółki przewiduje umorzenie i jest uchwała z wysokością wynagrodzenia.", "Spółka ma środki i przestrzega przepisów o kapitale (art. 189 i 199 KSH).", "Koszt nabycia udokumentowany.", "Dobrowolne (spółka odkupuje udział): to odpłatne zbycie, rozliczasz sam w PIT-38 i kwota liczy się do daniny solidarnościowej ponad 1 mln zł. Przymusowe lub automatyczne: dochód z udziału w zyskach, podatek pobiera spółka.", "Na estońskim CIT wynagrodzenie z zysku to ukryty zysk."]
+kroki = ["Sprawdź umowę spółki i zbierz dowody kosztu udziałów.", "Wybierz tryb umorzenia i podejmij uchwałę.", "Zawrzyj umowę nabycia udziału (dobrowolne) i sprawdź PCC po stronie spółki.", "Rozlicz 19% od nadwyżki i zaktualizuj KRS."]
+ile_daje = "Udziały za 50 000 zł, wynagrodzenie 150 000 zł: podatek 19 000 zł, na rękę 131 000 zł wobec 121 500 zł z dywidendy 150 000 zł. Kupione za 1 mln i umorzone za 1,5 mln: podatek 95 000 zł zamiast 285 000 zł. Tracisz udział w spółce."
+co_moze_pojsc_zle = "Wadliwe umorzenie z braku zapisu w umowie, spór o wartość, PCC przy odkupie, klauzula obejścia przy sztucznym podnoszeniu kosztu."
+co_mowia_zle = "Zasada o nadwyżce nad kosztem jest poprawna, ale źródła nie rozróżniają trybu dobrowolnego i przymusowego, a to zmienia deklarację i daninę."
+na_2027 = "Od 01.01.2027 (DU 2026 poz. 1585, art. 1 pkt 12) art. 24 ust. 5d PIT: dochodem z umorzenia udziałów jest nadwyżka przychodu nad kosztami. Koszty ustala się proporcjonalnie do zmniejszenia wartości nominalnej albo do wypłaconej części wynagrodzenia. Zasada opodatkowania nadwyżki zostaje."
+dlaczego = ""
+za = []
+przeciw = []
+orzeczenia = []
+karty = ["N01"]
+wartosc = []
+sprawdzono = 2027-01-02
+koniec_wedlug = "KALENDARZ"
+po_koncu = ""
+kroki_po_koncu = []
+wstrzymane = ""
+
+[[G020.podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 24 ust. 5 pkt 1"
+cytat = "1) przychody z umorzenia udziałów (akcji) lub ze zmniejszenia ich wartości;"
+sha256 = []
+
+[[G020.podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 17 ust. 1 pkt 6 lit. a"
+cytat = "a) odpłatnego zbycia udziałów (akcji), udziałów w spółdzielni oraz papierów wartościowych,"
+sha256 = []
+
+[[G020.podstawa]]
+eli = "DU/2000/1037"
+jednostka = "art. 199 § 1"
+cytat = "Udział może być umorzony jedynie po wpisie spółki do rejestru i tylko w przypadku,"
+sha256 = []
+
+[[G020.podstawa]]
+eli = "DU/2026/1585"
+jednostka = "art. 1 pkt 12"
+cytat = "12) w art. 24 ust. 5d i 5e otrzymują brzmienie:"
+sha256 = []
+
+[[G020.podstawa]]
+eli = "DU/2026/1585"
+jednostka = "art. 4 ust. 1"
+cytat = "Przepisy ustaw zmienianych w art. 1 i art. 3, w brzmieniu nadanym niniejszą ustawą, stosuje się do dochodów (przychodów) uzyskanych od dnia 1 stycznia 2027 r."
+sha256 = ["30148f5c4a8a8c1609dbfffb5818d5d27f653ea13adb628aceb78380ba1074a3"]
+
+[G020.przyklad]
+dzien = 2026-12-31
+
+[[G020.przyklad.klucze]]
+klucz = "pit.liniowy_stawka"
+
+[[G020.przyklad.klucze]]
 klucz = "pit.dywidenda_stawka"
 
 [G021]
@@ -938,6 +1230,56 @@ dzien = 2027-01-02
 [[G021.przyklad.klucze]]
 klucz = "pit.liniowy_stawka"
 
+[G022]
+nazwa = "Agio przy wpłacie do spółki"
+werdykt = "DZIALA"
+dotyczy_opis = "Sp. z o.o. przy zakładaniu lub podwyższaniu kapitału z dużym wkładem."
+zdanie = "Nadwyżka ponad wartość nominalną udziałów idzie na kapitał zapasowy, nie jest przychodem spółki i nie wchodzi do podstawy PCC."
+warunki = ["Umowa spółki lub uchwała mówi, że udziały obejmowane są powyżej wartości nominalnej", "Nadwyżka trafia na kapitał zapasowy", "Kapitał zakładowy co najmniej 5 000 zł"]
+kroki = ["Ustal nominał udziałów i cenę objęcia", "Wpisz je do aktu notarialnego lub uchwały", "Zapłać PCC od kapitału zakładowego", "Zaksięguj nadwyżkę na kapitale zapasowym"]
+ile_daje = "Wpłata 500 000 zł: przy całości w kapitale PCC ok. 2 500 zł, przy kapitale 5 000 i agio 495 000 ok. 25 zł. Oszczędność ok. 2 475 zł jednorazowo (przed odliczeniem opłat od podstawy)."
+co_moze_pojsc_zle = "Agio nie jest zyskiem, więc nie wypłacisz go jako dywidendy; wyjęcie z powrotem jest trudne. Niski kapitał może źle wyglądać dla kontrahentów i banku."
+co_mowia_zle = "Liczba 0,5% się zgadza."
+na_2027 = "BEZ ZMIAN"
+dlaczego = ""
+za = []
+przeciw = []
+orzeczenia = []
+karty = ["N07"]
+wartosc = []
+sprawdzono = 2027-01-02
+koniec_wedlug = "KALENDARZ"
+po_koncu = ""
+kroki_po_koncu = []
+wstrzymane = ""
+
+[[G022.dotyczy]]
+forma = ["SPOLKA_ZOO"]
+
+[[G022.podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 12 ust. 4 pkt 11"
+cytat = "kwot i wartości stanowiących nadwyżkę ponad wartość nominalną udziałów (akcji), otrzymanych przy ich wydaniu i przekazanych na kapitał zapasowy"
+sha256 = []
+
+[[G022.podstawa]]
+eli = "DU/2000/959"
+jednostka = "art. 6 ust. 1 pkt 8 lit. a"
+cytat = "a) przy zawarciu umowy – wartość wkładów do spółki osobowej albo wartość kapitału zakładowego,"
+sha256 = ["dfc5500102307a575fc16134e9c28dfda24b1876818d5e7f77a179844a497058"]
+
+[[G022.podstawa]]
+eli = "DU/2000/1037"
+jednostka = "art. 154 § 3"
+cytat = "Jeżeli udział jest obejmowany po cenie wyższej od wartości nominalnej, nadwyżkę przelewa się do kapitału zapasowego."
+sha256 = ["9292185c67cd6b11c520084be971ee10a74091a3ed75fb3a19ae48c19c8fb6cc"]
+
+[G022.przyklad]
+dzien = 2026-12-31
+
+[[G022.przyklad.klucze]]
+klucz = "pcc.umowa_spolki_stawka"
+
 [G026]
 nazwa = "Płatne poręczenie za spółkę"
 werdykt = "DZIALA_WARUNKOWO"
@@ -995,6 +1337,512 @@ klucz = "cit.stawka_obnizona"
 [[G026.przyklad.klucze]]
 klucz = "cit.stawka_podstawowa"
 
+[G027]
+nazwa = "Wynajem prywatnej nieruchomości, auta lub sprzętu własnej spółce"
+werdykt = "DZIALA_WARUNKOWO"
+dotyczy_opis = "Wspólnik z majątkiem prywatnym potrzebnym spółce. Spółka na CIT 9% lub 19%."
+zdanie = "Rynkowy czynsz za rzecz, której spółka naprawdę używa, kosztuje tylko ryczałt 8,5% lub 12,5% i nie ma ZUS ani zdrowotnej."
+warunki = ["Rzecz prywatna, nie z twojej JDG, i faktycznie potrzebna spółce.", "Czynsz rynkowy, zależny od rzeczy, nie od zysku spółki.", "Umowa z art. 210 KSH, przy jedynym wspólniku i zarządzie akt notarialny.", "Najem prywatny to działalność dla VAT: pilnuj limitu zwolnienia 240 000 zł albo rozliczaj VAT.", "Auto: ograniczenia kosztów i VAT po stronie spółki.", "Estoński CIT: przy użytku prywatnym połowa wydatków to ukryty zysk, możliwy spór o sam czynsz."]
+kroki = ["Zbierz oferty porównawcze i ustal czynsz.", "Podpisz umowę przed wydaniem rzeczy.", "Spisz protokół wydania, płać przelewem.", "Płać ryczałt do 20. następnego miesiąca i złóż PIT-28."]
+ile_daje = "Czynsz 60 000 zł: na rękę 54 900 zł wobec 44 226 zł z tego samego zysku jako dywidenda (CIT 9%), czyli ok. 10 700 zł więcej (ok. 15 500 zł przy CIT 19%). 200 000 zł od spółki powiązanej w 2026: 179 000 zł, w 2027: 176 500 zł. Ponosisz zużycie rzeczy."
+co_moze_pojsc_zle = "Doszacowanie przy zawyżonym czynszu (tanie auto za wysoki czynsz), odmowa kosztu przy pozornym celu (ogródek pod rzekomy parking), ukryty zysk w estońskim CIT."
+co_mowia_zle = "Próg VAT 200 000 zł z filmu z 2023 r. jest nieaktualny, od 2026 to 240 000 zł. Limit 200 000 zł ryczałtu 8,5% dla małżonków obowiązuje po spełnieniu warunku oświadczenia, nie jest tylko planem. Amortyzacji prywatnych mieszkań w najmie nie ma."
+na_2027 = "Od 01.01.2027 (DU 2026 poz. 1585, art. 3 pkt 3 lit. a) przy przychodach od podmiotu powiązanego z najmu, dzierżawy i własności intelektualnej (poza prawem autorskim) stawka wynosi 17% (art. 12 ust. 1 pkt 1 lit. b), a od nadwyżki ponad 100 000 zł z tego podmiotu 15% zamiast 12,5% (art. 12 ust. 1 pkt 4). Stawka 8,5% do 100 000 zł nie zmienia się."
+dlaczego = ""
+za = []
+przeciw = []
+orzeczenia = []
+karty = ["H07", "N01", "N04"]
+wartosc = []
+sprawdzono = 2027-01-02
+koniec_wedlug = "KALENDARZ"
+po_koncu = ""
+kroki_po_koncu = []
+wstrzymane = ""
+
+[[G027.dotyczy]]
+opodatkowanie = ["CIT"]
+
+[[G027.podstawa]]
+eli = "DU/1998/930"
+jednostka = "art. 12 ust. 1 pkt 4"
+cytat = "8,5 % przychodów do kwoty 100 000 zł oraz 12,5 % przychodów od nadwyżki ponad kwotę 100 000 zł z tytułu:"
+sha256 = ["4fe0fc1bdffe7abd552e074551d91d161193f550e7d0986f965b0941c072693a"]
+
+[[G027.podstawa]]
+eli = "DU/2026/1585"
+jednostka = "art. 3 pkt 3 lit. a"
+cytat = "albo 15 % przychodów od nadwyżki ponad kwotę 100 000 zł w przypadku przychodów uzyskanych przez"
+sha256 = ["918a24e36e945aa92b352187c61b988471d2e1fdb57a2a828a3a6abb467ca078"]
+
+[[G027.podstawa]]
+eli = "DU/2026/1585"
+jednostka = "art. 3 pkt 3 lit. a"
+cytat = "w pkt 4 wprowadzenie do wyliczenia otrzymuje brzmienie:"
+sha256 = ["918a24e36e945aa92b352187c61b988471d2e1fdb57a2a828a3a6abb467ca078"]
+
+[[G027.podstawa]]
+eli = "DU/2026/1585"
+jednostka = "art. 4 ust. 1"
+cytat = "Przepisy ustaw zmienianych w art. 1 i art. 3, w brzmieniu nadanym niniejszą ustawą, stosuje się do dochodów (przychodów) uzyskanych od dnia 1 stycznia 2027 r."
+sha256 = ["30148f5c4a8a8c1609dbfffb5818d5d27f653ea13adb628aceb78380ba1074a3"]
+
+[G027.przyklad]
+dzien = 2027-01-02
+
+[[G027.przyklad.klucze]]
+klucz = "ryczalt.punkt4_stawka"
+
+[[G027.przyklad.klucze]]
+klucz = "ryczalt.punkt4_limit"
+
+[[G027.przyklad.klucze]]
+klucz = "ryczalt.punkt4_stawka_nadwyzki"
+
+[[G027.przyklad.klucze]]
+klucz = "ryczalt.punkt4_stawka_powiazany"
+
+[[G027.przyklad.klucze]]
+klucz = "cit.stawka_obnizona"
+
+[[G027.przyklad.klucze]]
+klucz = "pit.dywidenda_stawka"
+
+[G028]
+nazwa = "Własny znak towarowy wynajęty spółce"
+werdykt = "SPORNE"
+dotyczy_opis = "Wspólnik, który sam ma prawo do znaku i nigdy nie miała go spółka. Dzierżawa prywatna, spółka na klasycznym CIT."
+zdanie = "NSA pozwala na ryczałt od dzierżawy własnego znaku, urząd wciąż każe płacić według skali, a od 2027 stawka od własnej spółki rośnie do 17%."
+warunki = ["Znak zarejestrowany na osobę przed umową i realnie używany", "Umowa dzierżawy (nie licencja) i cena z wyceny", "Gotowość na spór, możliwa odmowa interpretacji z powodu klauzuli obejścia prawa", "Znak nie może być wcześniej zbyty przez spółkę"]
+kroki = ["Zarejestruj znak i udokumentuj jego wartość", "Zleć wycenę opłaty", "Umowa przez pełnomocnika", "Policz wariant na skali jako bezpieczny, przed ryczałtem weź opinię doradcy"]
+ile_daje = "150 000 zł rocznie: ryczałt 2026 (8,5% i 12,5%) 135 250 zł, ryczałt 2027 (17%) 124 500 zł, skala bez innych dochodów 129 600 zł, dywidenda CIT 9 110 565 zł (CIT 19: 98 415 zł). Od 2027 ryczałt wypada gorzej niż skala w tym przykładzie."
+co_moze_pojsc_zle = "Dopłata PIT do skali z odsetkami, zakwestionowanie ceny, klauzula przeciw unikaniu opodatkowania. Koszty wyceny i rejestracji."
+co_mowia_zle = "\"Jak jest dzierżawa, to 8,5%\" pomija spór i stanowisko KIS. Liczby z 8,5% są nieaktualne od 1.01.2027."
+na_2027 = "Od 01.01.2027 (DU 2026 poz. 1585, art. 3 pkt 3 lit. a) ryczałt 17% dotyczy przychodów z własności intelektualnej z umowy najmu, dzierżawy lub podobnej zawartej z podmiotem powiązanym, z wyłączeniem prac chronionych prawem autorskim (art. 12 ust. 1 pkt 1 lit. b ustawy o ryczałcie)."
+dlaczego = "Spór jest realny i świeży. NSA w ostatnich wyrokach (II FSK 796/22 z 13.02.2024, II FSK 1023/23 z 18.06.2026) pozwala opodatkować dzierżawę prywatnego znaku ryczałtem. KIS 24.03.2026 nadal uznała taki czynsz za prawa majątkowe na skali. W sądzie szanse są dobre, ale trzeba liczyć się ze sporem. Od 1.01.2027 ryczałt od spółki powiązanej wynosi 17% od pierwszej złotówki, więc korzyść często znika."
+karty = ["H07", "N01", "N04"]
+wartosc = []
+sprawdzono = 2027-01-02
+koniec_wedlug = "KALENDARZ"
+po_koncu = ""
+kroki_po_koncu = []
+wstrzymane = ""
+
+[[G028.dotyczy]]
+opodatkowanie = ["CIT"]
+
+[[G028.za]]
+zrodlo = "NSA II FSK 1023/23, 18.06.2026, omówienie: https://ksiegowosc.infor.pl/podatki/7618807,nsa-przychody-z-dzierzawy-znaku-towarowego-moga-byc-opodatkowane-rycz.html"
+teza = "O źródle przychodu decyduje charakter umowy, więc dzierżawa znaku z majątku prywatnego może być na ryczałcie."
+
+[[G028.za]]
+zrodlo = "NSA II FSK 796/22, 13.02.2024, omówienie: https://www.axelo.pl/aktualnosci/podatki/-nsa-czynsz-za-dzierzawe-znaku-towarowego-opodatkowany-ryczaltem"
+teza = "Czynsz wspólnika za dzierżawę znaków jego spółce jawnej może być opodatkowany ryczałtem."
+
+[[G028.przeciw]]
+zrodlo = "0115-KDWT.4011.10.2026.2.AK, 24.03.2026: https://www.inforlex.pl/dok/tresc,FOB0000000000007550434,Interpretacja-indywidualna-z-dnia-24-marca-2026-r-Dyrektor-Krajowej-Informacji-Skarbowej-sygn-0115-KDWT-4011-10-2026-2-AK.html"
+teza = "Dzierżawa prywatnego znaku spółce to prawa majątkowe opodatkowane według skali. Stanowisko podatnika nieprawidłowe."
+
+[[G028.przeciw]]
+zrodlo = "WSA w Warszawie III SA/Wa 18/24, 28.02.2024, za kartą H07 (baza lokalna)"
+teza = "Utrzymano odmowę interpretacji dla dzierżawy znaków własnej spółce na estońskim CIT z powodu podejrzenia unikania opodatkowania."
+
+[[G028.orzeczenia]]
+sygnatura = "III SA/Wa 405/23"
+teza = "WSA uchylił interpretację: czynsz z dzierżawy własnego znaku to źródło z art. 10 ust. 1 pkt 6, więc można go opodatkować ryczałtem; licencja to prawa majątkowe. Prawomocność niesprawdzona."
+
+[[G028.orzeczenia]]
+sygnatura = "I SA/Gd 619/22"
+teza = "Kierunek przeciwny (przeczytany tylko fragment): udostępnianie znaku to przychód z praw majątkowych."
+
+[[G028.orzeczenia]]
+sygnatura = "III SA/Wa 18/24"
+teza = "Skargę na odmowę wydania interpretacji dla dzierżawy znaku własnej spółce oddalono (podejrzenie unikania opodatkowania). Przeczytane fragmenty."
+
+[[G028.podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 10 ust. 1 pkt 6"
+cytat = "najem, podnajem, dzierżawa, poddzierżawa oraz inne umowy o podobnym charakterze"
+sha256 = []
+
+[[G028.podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 18"
+cytat = "Za przychód z praw majątkowych uważa się w szczególności przychody z praw autorskich i praw pokrewnych"
+sha256 = ["5e1abcb5626c0d20faeb56caedc5f9b8a083f72ec44f93a1931205c5c81112ba"]
+
+[[G028.podstawa]]
+eli = "DU/2026/1585"
+jednostka = "art. 3 pkt 3"
+cytat = "z tytułu umowy najmu, dzierżawy lub umowy o podobnym charakterze, własności intelektualnej i podobnych produktów, z wyłączeniem prac chronionych prawem autorskim, zawartej z podmiotem powiązanym"
+sha256 = ["918a24e36e945aa92b352187c61b988471d2e1fdb57a2a828a3a6abb467ca078"]
+
+[[G028.podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 18"
+cytat = "Za przychód z praw majątkowych uważa się w szczególności przychody z praw autorskich i praw pokrewnych"
+sha256 = ["5e1abcb5626c0d20faeb56caedc5f9b8a083f72ec44f93a1931205c5c81112ba"]
+
+[[G028.podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 10 ust. 1 pkt 6"
+cytat = "6) najem, podnajem, dzierżawa, poddzierżawa oraz inne umowy o podobnym charakterze"
+sha256 = []
+
+[[G028.podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 16 ust. 1 pkt 73"
+cytat = "73) wszelkiego rodzaju opłat i należności za korzystanie lub prawo do korzystania z praw lub wartości"
+sha256 = []
+
+[[G028.podstawa]]
+eli = "DU/2026/1585"
+jednostka = "art. 3 pkt 3"
+cytat = "b) z tytułu umowy najmu, dzierżawy lub umowy o podobnym charakterze, własności intelektualnej i podobnych produktów"
+sha256 = ["918a24e36e945aa92b352187c61b988471d2e1fdb57a2a828a3a6abb467ca078"]
+
+[[G028.podstawa]]
+eli = "DU/2026/1585"
+jednostka = "art. 3 pkt 3 lit. a"
+cytat = "„1) 17 % przychodów:"
+sha256 = ["918a24e36e945aa92b352187c61b988471d2e1fdb57a2a828a3a6abb467ca078"]
+
+[[G028.podstawa]]
+eli = "DU/2026/1585"
+jednostka = "art. 4 ust. 1"
+cytat = "Przepisy ustaw zmienianych w art. 1 i art. 3, w brzmieniu nadanym niniejszą ustawą, stosuje się do dochodów (przychodów) uzyskanych od dnia 1 stycznia 2027 r."
+sha256 = ["30148f5c4a8a8c1609dbfffb5818d5d27f653ea13adb628aceb78380ba1074a3"]
+
+[G028.przyklad]
+dzien = 2027-01-02
+
+[[G028.przyklad.klucze]]
+klucz = "ryczalt.punkt4_stawka"
+
+[[G028.przyklad.klucze]]
+klucz = "ryczalt.punkt4_stawka_nadwyzki"
+
+[[G028.przyklad.klucze]]
+klucz = "ryczalt.stawka_1b"
+
+[[G028.przyklad.klucze]]
+klucz = "pit.skala_stawka_i"
+
+[[G028.przyklad.klucze]]
+klucz = "pit.skala_stawka_ii"
+
+[[G028.przyklad.klucze]]
+klucz = "pit.skala_prog"
+
+[[G028.przyklad.klucze]]
+klucz = "pit.skala_kwota_zmniejszajaca"
+
+[[G028.przyklad.klucze]]
+klucz = "cit.stawka_obnizona"
+
+[[G028.przyklad.klucze]]
+klucz = "pit.dywidenda_stawka"
+
+[G029]
+nazwa = "Sprzedaż prywatnych rzeczy spółce po 6 miesiącach"
+werdykt = "DZIALA_WARUNKOWO"
+dotyczy_opis = "Wspólnik z prywatnym autem lub sprzętem, którego spółka naprawdę potrzebuje."
+zdanie = "Sprzedaż prywatnej rzeczy ruchomej po pół roku nie ma PIT, ale oddajesz rzecz, więc to zamiana majątku na gotówkę, a nie tania wypłata zysku."
+warunki = ["Minęło pół roku od końca miesiąca nabycia (nieruchomości: 5 lat).", "Sprzedaż nie w ramach działalności; rzecz wycofana z twojej JDG ma 6-letnią karencję.", "Cena rynkowa, przy odchyleniu bez przyczyny urząd określa przychód i cenę transferową.", "Skupowanie, naprawianie i sprzedawanie to działalność gospodarcza, nie sprzedaż prywatna.", "Umowa z art. 210 KSH."]
+kroki = ["Wycena i uzasadnienie potrzeby zakupu.", "Umowa sprzedaży przez właściwą osobę, przelew.", "Spółka składa PCC-3 (2%, 14 dni), gdy sprzedaż nie jest objęta VAT i wartość przekracza 1 000 zł.", "Spółka przyjmuje środek trwały i amortyzuje (używane auto co najmniej 30 miesięcy, z limitem wartości dla osobowego)."]
+ile_daje = "Rzecz warta 50 000 zł: dostajesz 50 000 zł bez PIT, spółka płaci 1 000 zł PCC. Tę samą gotówkę z dywidendy przy CIT 9% dałoby dopiero ok. 67 800 zł zysku, ale przy sprzedaży tracisz własność rzeczy. Spółce z odpisów wraca ok. 9% lub 19% ceny w CIT, rozłożone w czasie."
+co_moze_pojsc_zle = "Doszacowanie zawyżonej ceny, opodatkowanie jako działalności, limit kosztów dla auta, klauzula przeciwko unikaniu opodatkowania."
+co_mowia_zle = "Historyczny schemat z autem naprawionym i sprzedanym szwagrowi za wielokrotność ceny nie jest zwykłą sprzedażą prywatną: to ryzyko działalności i zawyżonej ceny. Limit 100 000 zł dotyczy kosztów drogiego auta, a nie 6 miesięcy."
+na_2027 = "Zasada pół roku bez zmian. Dochodzi art. 19 ust. 2a PIT dla zbycia w celu spłaty długu, który zmienia przychód, a przy rzeczach poza tym okresem nie ma znaczenia. Limity kosztów aut wg CO2 obowiązują od 2026."
+dlaczego = ""
+za = []
+przeciw = []
+orzeczenia = []
+karty = ["H07", "N01"]
+wartosc = []
+sprawdzono = 2027-01-02
+koniec_wedlug = "KALENDARZ"
+po_koncu = ""
+kroki_po_koncu = []
+wstrzymane = ""
+
+[[G029.dotyczy]]
+opodatkowanie = ["CIT"]
+
+[[G029.podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 10 ust. 1 pkt 8"
+cytat = "a innych rzeczy – przed upływem pół roku, licząc od końca miesiąca, w którym nastąpiło nabycie"
+sha256 = []
+
+[[G029.podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 10 ust. 2 pkt 3"
+cytat = "składników majątku, o których mowa w art. 14 ust. 2 pkt 1, z zastrzeżeniem ust. 3, nawet jeżeli przed zbyciem zostały wycofane z działalności gospodarczej"
+sha256 = []
+
+[[G029.podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 16j ust. 1 pkt 2"
+cytat = "dla środków transportu, w tym samochodów osobowych – 30 miesięcy;"
+sha256 = []
+
+[G029.przyklad]
+dzien = 2027-01-02
+
+[[G029.przyklad.klucze]]
+klucz = "pcc.ruchomosci_stawka"
+
+[[G029.przyklad.klucze]]
+klucz = "cit.stawka_obnizona"
+
+[[G029.przyklad.klucze]]
+klucz = "pit.dywidenda_stawka"
+
+[G030]
+nazwa = "Sprzedaż całej JDG własnej spółce na raty"
+werdykt = "NIE_OPLACA_SIE"
+dotyczy_opis = "Właściciel JDG z majątkiem lub marką i własna spółka. Ma sens wyjątkowo, gdy składniki mają wysoką niezamortyzowaną wartość podatkową, więc dochód ze sprzedaży jest mały."
+zdanie = "Sprzedaż jest legalna i spółka może amortyzować kupione składniki i wartość firmy, ale PIT i zdrowotną od całej ceny płacisz od razu, także przy ratach, a spółka odzyskuje mniej i przez lata."
+warunki = ["Cena rynkowa i dokumentacja cen transferowych, gdy przekroczone są progi.", "Realny powód gospodarczy inny niż sam podatek (art. 119a Ordynacji).", "Spółka ma z czego płacić raty.", "Wartość firmy powstaje tylko, gdy cena przewyższa wartość rynkową składników, i amortyzuje się ją co najmniej 60 miesięcy."]
+kroki = ["Zamów wycenę przedsiębiorstwa i spis składników z wartościami podatkowymi.", "Policz PIT, zdrowotną, daninę i PCC, a obok oszczędność CIT z amortyzacji rozłożoną na lata.", "Porównaj z aportem i przekształceniem, które nie dają podatku przy wejściu.", "Jeśli mimo to sprzedajesz: umowa w wymaganej formie, PCC płaci spółka, zgody na przejście umów i koncesji."]
+ile_daje = "Marka i wartość firmy warte 1 000 000 zł, koszt podatkowy 0, sprzedający na liniowym: PIT ok. 187 000 zł + zdrowotna 4,9 % ok. 49 000 zł + PCC 10 000 do 20 000 zł, razem 246 000 do 256 000 zł od razu. Spółka odzyska z amortyzacji 90 000 zł (CIT 9 %) albo 190 000 zł (19 %), po 1/5 rocznie. Strata 56 000 do 166 000 zł. Aport: 0 PIT i 0 VAT przy wniesieniu, ale bez nowej, wyższej amortyzacji."
+co_moze_pojsc_zle = "Urząd zakwestionuje cenę lub uzna sztuczność. PIT należny mimo niezapłaconych rat. Stawka PCC 2 % od całości, jeśli nie wyodrębnisz wartości składników. Licencje i zezwolenia nie przechodzą same z kupnem."
+co_mowia_zle = "Źródło nie liczy, że raty nie odraczają PIT: przychodem z działalności są kwoty należne, choćby nieotrzymane."
+na_2027 = "Od 2027 wartość firmy amortyzuje się tylko po kupnie (uchylone przyjęcie do odpłatnego korzystania), więc kupno nadal ją daje. Rozszerzenie daniny solidarnościowej w DU 2026 poz. 1585 dotyczy terminu od 2028 r."
+dlaczego = ""
+za = []
+przeciw = []
+orzeczenia = []
+karty = ["K03", "N08"]
+wartosc = []
+sprawdzono = 2027-01-02
+koniec_wedlug = "KALENDARZ"
+po_koncu = ""
+kroki_po_koncu = []
+wstrzymane = ""
+
+[[G030.dotyczy]]
+forma = ["JDG"]
+
+[[G030.podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 14 ust. 1"
+cytat = "uważa się kwoty należne, choćby nie zostały faktycznie otrzymane"
+sha256 = ["ac5102a843735cfab0497f0aea29860285d040310cf3bd27c20ea77f95e0fca9"]
+
+[[G030.podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 16g ust. 2"
+cytat = "Wartość początkową firmy stanowi dodatnia różnica między ceną nabycia przedsiębiorstwa lub jego zorganizowanej części"
+sha256 = []
+
+[[G030.podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 6 pkt 1"
+cytat = "transakcji zbycia przedsiębiorstwa lub zorganizowanej części przedsiębiorstwa;"
+sha256 = []
+
+[G030.przyklad]
+dzien = 2027-01-02
+
+[[G030.przyklad.klucze]]
+klucz = "pit.liniowy_stawka"
+
+[[G030.przyklad.klucze]]
+klucz = "zus.zdrowotna_stawka_liniowa"
+
+[[G030.przyklad.klucze]]
+klucz = "pcc.prawa_stawka"
+
+[[G030.przyklad.klucze]]
+klucz = "pcc.ruchomosci_stawka"
+
+[[G030.przyklad.klucze]]
+klucz = "cit.stawka_obnizona"
+
+[[G030.przyklad.klucze]]
+klucz = "cit.stawka_podstawowa"
+
+[G031]
+nazwa = "Sprzedaż sprzętu z JDG spółce po przejściu na ryczałt"
+werdykt = "DZIALA_WARUNKOWO"
+dotyczy_opis = "JDG na liniowym lub skali, która może od nowego roku przejść na ryczałt i ma sprzęt o niskiej wartości niezamortyzowanej."
+zdanie = "Ruchomy środek trwały sprzedany na ryczałcie ma stawkę 3% od ceny, a prawa majątkowe i nieruchomości używane w firmie co do zasady 10%."
+warunki = ["Ryczałt wybrany w terminie na cały rok sprzedaży i działalność się do niego kwalifikuje", "Sprzedaż po przejściu na ryczałt, nie w ciągu roku liniowego", "Cena rynkowa (podmioty powiązane)", "Ryczałt opłaca się też dla reszty przychodów tego roku", "VAT: zwykle 23%, chyba że zwolnienie podmiotowe albo towar używany tylko do sprzedaży zwolnionej bez prawa do odliczenia", "Mieszkaniowe nieruchomości mają osobne zasady (art. 12 ust. 10a)"]
+kroki = ["Spisz sprzęt z wartością niezamortyzowaną i ceną rynkową", "Policz cały rok na ryczałcie i na liniowym", "Złóż oświadczenie o ryczałcie do 20. dnia miesiąca po pierwszym przychodzie w roku", "Sprzedaj na fakturę z wyceną i protokołem", "Spółka płaci z rachunku i wprowadza sprzęt do swojej ewidencji"]
+ile_daje = "Sprzedaż za 100 000 zł netto, wartość niezamortyzowana 20 000: liniowy z 4,9% zdrowotnej ok. 19 120 zł, ryczałt 3 000 zł. Przy zerowej wartości 23 900 zł wobec 3 000. Przy wartości 70 000: 7 170 wobec 3 000. Bez wpływu reszty roku, który może przesądzić inaczej."
+co_moze_pojsc_zle = "Wyższy ryczałt od bieżącej sprzedaży niż liniowy przy dużych kosztach, doszacowanie ceny, klauzula przy zmianie formy tylko po to. Sprzedaż zwiększa przychód liczony do progów zdrowotnej na ryczałcie. Sprzedawca zwolniony z VAT: spółka może płacić PCC 2%."
+co_mowia_zle = "Porównanie 3% z 24% jest mylące: 3% idzie od całej ceny, a 19% i 4,9% od ceny minus wartość niezamortyzowana."
+na_2027 = "Stawki 3% i 10% bez zmian. Przejście na ryczałt na 2027 jest jeszcze możliwe."
+dlaczego = ""
+za = []
+przeciw = []
+orzeczenia = []
+karty = ["F09", "N04", "N08"]
+wartosc = []
+sprawdzono = 2027-01-02
+koniec_wedlug = "KALENDARZ"
+po_koncu = ""
+kroki_po_koncu = []
+wstrzymane = ""
+
+[[G031.dotyczy]]
+forma = ["JDG"]
+opodatkowanie = ["SKALA"]
+
+[[G031.dotyczy]]
+forma = ["JDG"]
+opodatkowanie = ["LINIOWY"]
+
+[[G031.podstawa]]
+eli = "DU/1998/930"
+jednostka = "art. 12 ust. 1 pkt 7 lit. f"
+cytat = "f) z odpłatnego zbycia ruchomych składników majątku wykorzystywanych w pozarolniczej działalności gospodarczej, nawet jeżeli przed zbyciem zostały wycofane z tej działalności gospodarczej"
+sha256 = ["2fc526615c626698a7fd18e262660ae06bc7e51be7b810c7251e1c52e733078b"]
+
+[[G031.podstawa]]
+eli = "DU/1998/930"
+jednostka = "art. 12 ust. 10"
+cytat = "– bez względu na okres ich nabycia – ryczałt od przychodów ewidencjonowanych wynosi 10 % uzyskanego przychodu"
+sha256 = ["7d7feebfac614dc0c1a21c23c0ea8ca6fc6491317a199ff2b9e48eb487a07c2d"]
+
+[[G031.podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 43 ust. 1 pkt 2"
+cytat = "2) dostawę towarów wykorzystywanych wyłącznie na cele działalności zwolnionej od podatku, jeżeli z tytułu nabycia, importu lub wytworzenia tych towarów nie przysługiwało dokonującemu ich dostawy prawo do obniżenia kwoty podatku należnego"
+sha256 = []
+
+[G031.przyklad]
+dzien = 2027-01-02
+
+[[G031.przyklad.klucze]]
+klucz = "pit.liniowy_stawka"
+
+[[G031.przyklad.klucze]]
+klucz = "zus.zdrowotna_stawka_liniowa"
+
+[[G031.przyklad.klucze]]
+klucz = "ryczalt.stawka_7"
+
+[G032]
+nazwa = "Aport JDG (przedsiębiorstwa lub ZCP) do spółki"
+werdykt = "DZIALA_WARUNKOWO"
+dotyczy_opis = "JDG na skali, liniowym lub ryczałcie z majątkiem, którego sprzedaż dałaby duży dochód; vatowiec i zwolniony."
+zdanie = "Wniesienie całego przedsiębiorstwa lub ZCP za udziały nie daje PIT ani VAT przy wejściu, jeżeli spółka przejmie wartości podatkowe z twoich ksiąg, ale jest PCC, dwa lata bez 9 % CIT i bez estońskiego CIT."
+warunki = ["Przedmiotem jest naprawdę przedsiębiorstwo albo organizacyjnie i finansowo wyodrębniona ZCP, a nie zbiór wybranych rzeczy.", "Spółka przyjmuje składniki w wartościach z ksiąg podatkowych wnoszącego i kontynuuje amortyzację.", "Spółka opodatkowana od całości dochodów w UE lub EOG.", "PCC 0,5 % od kapitału zakładowego (wyłączenie z art. 2 pkt 6 dotyczy przedsiębiorstwa spółki kapitałowej, nie JDG).", "Brak 9 % CIT w roku rozpoczęcia i następnym, brak estońskiego CIT co najmniej 24 miesiące.", "Przy sprzedaży udziałów kosztem jest wartość podatkowa majątku, więc podatek jest odroczony, nie znika.", "Zezwolenia i licencje nie przechodzą automatycznie jak przy przekształceniu."]
+kroki = ["Spisz składniki, umowy, długi i pracowników; dla ZCP udokumentuj wyodrębnienie przed aportem.", "Rozważ interpretację indywidualną.", "Załóż spółkę i wnieś aport umową w wymaganej formie (przy nieruchomości akt notarialny).", "Zapłać PCC i przenieś wartości początkowe i dotychczasowe odpisy do ewidencji spółki.", "Porównaj z przekształceniem i z estońskim CIT."]
+ile_daje = "Majątek o wartości podatkowej 200 000 zł i rynkowej 1 000 000 zł: sprzedaż dałaby ok. 152 000 zł PIT (19 % od 800 000 zł, bez zdrowotnej), aport 0 zł PIT i VAT i ok. 5 000 zł PCC przy kapitale ok. 1 mln zł. Koszt ukryty: przy 200 000 zł zysku CIT 19 % zamiast 9 % to 20 000 zł rocznie przez dwa lata."
+co_moze_pojsc_zle = "Urząd uzna, że to nie przedsiębiorstwo ani ZCP: powstaje PIT od wartości wkładu i VAT od towarów."
+co_mowia_zle = "'Brak zobowiązań podatkowych' jest niepełne: jest PCC i utrata 9 % oraz estońskiego CIT na starcie."
+na_2027 = "Zwolnienie z art. 21 ust. 1 pkt 109 PIT i wyłączenie VAT bez zmian."
+dlaczego = ""
+za = []
+przeciw = []
+orzeczenia = []
+karty = ["K03", "N08"]
+wartosc = []
+sprawdzono = 2027-01-02
+koniec_wedlug = "KALENDARZ"
+po_koncu = ""
+kroki_po_koncu = []
+wstrzymane = ""
+
+[[G032.dotyczy]]
+forma = ["JDG"]
+opodatkowanie = ["SKALA"]
+
+[[G032.dotyczy]]
+forma = ["JDG"]
+opodatkowanie = ["LINIOWY"]
+
+[[G032.dotyczy]]
+forma = ["JDG"]
+opodatkowanie = ["RYCZALT"]
+
+[[G032.podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 21 ust. 1 pkt 109"
+cytat = "jeżeli przedmiotem wkładu niepieniężnego jest przedsiębiorstwo lub jego zorganizowana część i spółka lub spółdzielnia otrzymująca wkład przyjęła dla celów podatkowych składniki majątku"
+sha256 = ["3a00a993e4ae53626d4abeafc70f5af1263105e93bc62156aa55305fb25bd4cb"]
+
+[[G032.podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 6 pkt 1"
+cytat = "transakcji zbycia przedsiębiorstwa lub zorganizowanej części przedsiębiorstwa;"
+sha256 = []
+
+[[G032.podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 19 ust. 1a pkt 3"
+cytat = "które wniosły na poczet kapitału podatnika uprzednio prowadzone przez siebie przedsiębiorstwo, zorganizowaną część przedsiębiorstwa"
+sha256 = []
+
+[G032.przyklad]
+dzien = 2027-01-02
+
+[[G032.przyklad.klucze]]
+klucz = "pit.liniowy_stawka"
+
+[[G032.przyklad.klucze]]
+klucz = "pcc.umowa_spolki_stawka"
+
+[[G032.przyklad.klucze]]
+klucz = "cit.stawka_obnizona"
+
+[[G032.przyklad.klucze]]
+klucz = "cit.stawka_podstawowa"
+
+[G033]
+nazwa = "Nowa spółka lub aport zamiast przekształcenia, by mieć CIT 9%"
+werdykt = "DZIALA_WARUNKOWO"
+dotyczy_opis = "JDG lub spółka cywilna przechodząca do sp. z o.o. z przychodami do 2 mln euro."
+zdanie = "Nowa spółka założona za gotówkę może mieć 9% od startu, ale przekształcenie i aport firmy lub jej majątku powyżej 10 000 euro dają 19% w roku rozpoczęcia i następnym."
+warunki = ["Bez aportu firmy, ZCP ani jej składników o wartości ponad 10 000 euro w roku utworzenia i następnym", "Przychody bieżącego roku do 2 mln euro, a po roku startu także status małego podatnika", "Sprzedaż lub najem majątku z JDG do nowej spółki po cenach rynkowych", "Licencje, zezwolenia i umowy da się uzyskać od nowa"]
+kroki = ["Wypisz umowy, koncesje, leasingi i majątek", "Porównaj trzy drogi: przekształcenie (ciągłość, 19% przez 2 lata), aport (też 19% przez 2 lata), nowa spółka (9%, ale wszystko od nowa)", "Jeśli nowa spółka: załóż ją za pieniądze, przenieś umowy, majątek sprzedaj lub wynajmij", "Zamknij albo ogranicz JDG"]
+ile_daje = "Przy dochodzie 300 000 zł CIT 27 000 zamiast 57 000, czyli do 30 000 zł rocznie, maksymalnie przez 2 lata przewagi. Od tego odejmij koszty nowych licencji i PIT od sprzedaży majątku."
+co_moze_pojsc_zle = "Utrata ciągłości zezwoleń i kontraktów, PIT i VAT od sprzedaży majątku, klauzula przy sztucznym obejściu."
+co_mowia_zle = "Film stawia aport obok nowej spółki, a aport przedsiębiorstwa odbiera 9% tak samo jak przekształcenie."
+na_2027 = "BEZ ZMIAN w art. 19 (DU 2026 poz. 1585 go nie zmienia)."
+dlaczego = ""
+za = []
+przeciw = []
+orzeczenia = []
+karty = ["N08"]
+wartosc = []
+sprawdzono = 2027-01-02
+koniec_wedlug = "KALENDARZ"
+po_koncu = ""
+kroki_po_koncu = []
+wstrzymane = ""
+
+[[G033.dotyczy]]
+forma = ["JDG"]
+
+[[G033.dotyczy]]
+forma = ["SPOLKA_CYWILNA"]
+
+[[G033.podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 19 ust. 1a pkt 2"
+cytat = "2) w wyniku przekształcenia przedsiębiorcy będącego osobą fizyczną wykonującą we własnym imieniu działalność gospodarczą lub spółki niebędącej osobą prawną, albo"
+sha256 = []
+
+[[G033.podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 19 ust. 1a"
+cytat = "– nie stosuje przepisu ust. 1 pkt 2 w roku podatkowym, w którym rozpoczął działalność, oraz w roku podatkowym bezpośrednio po nim następującym."
+sha256 = []
+
+[G033.przyklad]
+dzien = 2027-01-02
+
+[[G033.przyklad.klucze]]
+klucz = "cit.stawka_obnizona"
+
+[[G033.przyklad.klucze]]
+klucz = "cit.stawka_podstawowa"
+
 [G034]
 nazwa = "Przekształcenie firmy transportowej z przeniesieniem licencji"
 werdykt = "DZIALA_WARUNKOWO"
@@ -1041,6 +1889,321 @@ klucz = "cit.stawka_obnizona"
 
 [[G034.przyklad.klucze]]
 klucz = "cit.stawka_podstawowa"
+
+[G035]
+nazwa = "Prywatne zakupy kartą spółki poza kosztami"
+werdykt = "NIELEGALNE"
+dotyczy = []
+dotyczy_opis = "Nikt. Legalne są tylko prawdziwe wydatki firmowe, w tym reprezentacja bez kosztu CIT."
+zdanie = "Niezaliczenie do kosztów nie usuwa przychodu wspólnika, więc prywatny zakup bez wykazania PIT to ukryta wypłata."
+warunki = ["Wydatek prawdziwie firmowy (reprezentacja) można ponieść, ale nie jest kosztem", "Prywatny wydatek trzeba zwrócić spółce albo opodatkować jako świadczenie dla wspólnika", "Na estońskim CIT reprezentacja i świadczenia dla wspólnika są opodatkowane od razu"]
+kroki = []
+ile_daje = "Żeby mieć 10 000 zł na zakup z dywidendy, spółka CIT 9 potrzebuje ok. 13 567 zł zysku, a na zakup z karty bez kosztu ok. 10 989 zł. Różnica to po prostu niezapłacone 19% PIT, a nie legalna oszczędność. VAT od rzeczy prywatnej nie jest do odliczenia."
+co_moze_pojsc_zle = "Dopłata PIT z odsetkami, odpowiedzialność karna skarbowa, obowiązek zwrotu wypłaty spółce, odpowiedzialność zarządu."
+co_mowia_zle = "\"Spółka kupuje za nas, więc nie ma podatku\" jest fałszem. Reprezentacja nie jest kosztem i nie obejmuje prywatnego garnituru, perfum ani zegarka."
+na_2027 = "Od 01.01.2027 (DU 2026 poz. 1585, art. 1 pkt 2) zmienia się art. 11 ust. 1 PIT, który określa przychody, i dodaje wyłączenia. Przed użyciem sprawdź nowe brzmienie tego przepisu przy prywatnym korzystaniu z rzeczy spółki."
+dlaczego = ""
+za = []
+przeciw = []
+orzeczenia = []
+karty = ["H02", "N01"]
+wartosc = []
+sprawdzono = 2027-01-02
+koniec_wedlug = "KALENDARZ"
+po_koncu = ""
+kroki_po_koncu = []
+wstrzymane = ""
+
+[[G035.podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 11 ust. 1"
+cytat = "są otrzymane lub postawione do dyspozycji podatnika w roku kalendarzowym pieniądze i wartości pieniężne oraz wartość otrzymanych świadczeń w naturze i innych nieodpłatnych świadczeń."
+sha256 = []
+
+[[G035.podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 16 ust. 1 pkt 28"
+cytat = "28) kosztów reprezentacji, w szczególności poniesionych na usługi gastronomiczne, zakup żywności oraz napojów, w tym alkoholowych;"
+sha256 = []
+
+[[G035.podstawa]]
+eli = "DU/2000/1037"
+jednostka = "art. 198 § 1"
+cytat = "Wspólnik, który wbrew przepisom prawa lub postanowieniom umowy spółki otrzymał wypłatę"
+sha256 = []
+
+[[G035.podstawa]]
+eli = "DU/2026/1585"
+jednostka = "art. 1 pkt 2"
+cytat = "2) w art. 11 w ust. 1"
+sha256 = []
+
+[[G035.podstawa]]
+eli = "DU/2026/1585"
+jednostka = "art. 4 ust. 1"
+cytat = "Przepisy ustaw zmienianych w art. 1 i art. 3, w brzmieniu nadanym niniejszą ustawą, stosuje się do dochodów (przychodów) uzyskanych od dnia 1 stycznia 2027 r."
+sha256 = ["30148f5c4a8a8c1609dbfffb5818d5d27f653ea13adb628aceb78380ba1074a3"]
+
+[G035.przyklad]
+dzien = 2027-01-02
+
+[[G035.przyklad.klucze]]
+klucz = "cit.stawka_obnizona"
+
+[[G035.przyklad.klucze]]
+klucz = "pit.dywidenda_stawka"
+
+[G036]
+nazwa = "Spółka kupuje sprzęt i rzeczy codzienne potrzebne w firmie"
+werdykt = "DZIALA_WARUNKOWO"
+dotyczy_opis = "Sp. z o.o. (CIT klasyczny lub estoński). VAT odzyska tylko czynny podatnik i tylko w części służącej sprzedaży opodatkowanej."
+zdanie = "Spółka może mieć w kosztach rzeczy naprawdę potrzebne firmie, ale prywatne zakupy i prywatne używanie nie są darmowym sposobem na wyjęcie pieniędzy."
+warunki = ["Rzecz służy działalności spółki i da się to pokazać.", "Zakup prywatny wspólnika (jedzenie, sprzęt do domu, apartament dla siebie, obiady) nie jest kosztem.", "Prywatne korzystanie przez prezesa, pracownika lub wspólnika może być jego przychodem (PIT), a przy odliczonym VAT także usługą opodatkowaną VAT.", "Na estońskim CIT od składników używanych też prywatnie 50 % wydatków jest ukrytym zyskiem.", "Auto osobowe i telefon mają własne limity i zasady (karty o samochodzie)."]
+kroki = ["Przed zakupem zapisz, do czego rzecz posłuży w spółce i kto jej używa.", "Weź fakturę na spółkę i zapłać z jej konta.", "Wprowadź regulamin używania sprzętu i zakaz lub zasady użytku prywatnego.", "Jeśli dopuszczasz użytek prywatny, ustal odpłatność albo dolicz przychód i rozlicz VAT.", "Nie kupuj rzeczy, których bez podatku byś nie potrzebował."]
+ile_daje = "Przykład: laptop 5 000 zł netto, czynny VAT. Wraca VAT 1 150 zł i CIT 450 zł (9 %) albo 950 zł (19 %). Gdybyś kupował prywatnie za 6 150 zł z dywidendy, spółka musiałaby wypracować 8 343,51 zł zysku (CIT 9 %) albo 9 373,57 zł (CIT 19 %), a tak zużywa 5 000 zł. Ta przewaga istnieje tylko wtedy, gdy rzecz naprawdę jest firmowa. Sam koszt CIT zwraca 9 lub 19 gr z każdej złotówki."
+co_moze_pojsc_zle = "Urząd usunie koszt i VAT, doliczy przychód wspólnikowi albo ukryty zysk, z odsetkami. Przy świadomym wpisywaniu prywatnych zakupów grozi odpowiedzialność karnoskarbowa."
+co_mowia_zle = "„Większość rzeczy, które kupujesz prywatnie, mogłaby kupić spółka, jeśli może ich użyć” to za mało. Liczy się faktyczne użycie w działalności, nie sama możliwość. Jednorazowy limit 10 000 zł nie zmienia tego warunku."
+na_2027 = "Od 01.01.2027 (DU 2026 poz. 1585, art. 1 pkt 2) zmienia się art. 11 ust. 1 PIT, który określa przychody wspólnika z prywatnego korzystania. Od tej samej daty w estońskim CIT zmienia się definicja ukrytego zysku (art. 28m ust. 3). Przed zakupem sprawdź nowe brzmienie obu przepisów."
+dlaczego = ""
+za = []
+przeciw = []
+orzeczenia = []
+karty = ["N01"]
+wartosc = []
+sprawdzono = 2027-01-02
+koniec_wedlug = "KALENDARZ"
+po_koncu = ""
+kroki_po_koncu = []
+wstrzymane = ""
+
+[[G036.dotyczy]]
+forma = ["SPOLKA_ZOO"]
+
+[[G036.podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 16 ust. 1 pkt 38"
+cytat = "wydatków związanych z dokonywaniem jednostronnych świadczeń na rzecz wspólników lub członków spółdzielni niebędących pracownikami w rozumieniu odrębnych przepisów"
+sha256 = []
+
+[[G036.podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 28m ust. 4 pkt 2 lit. b"
+cytat = "w wysokości 50 % – w przypadku składników majątku, które nie są wykorzystywane wyłącznie na cele działalności gospodarczej"
+sha256 = []
+
+[[G036.podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 8 ust. 2 pkt 2"
+cytat = "nieodpłatne świadczenie usług na cele osobiste podatnika lub jego pracowników, w tym byłych pracowników, wspólników, udziałowców"
+sha256 = ["c3158a2474ade485902c55d5f3554cc38b26bf67eecce115bc07ceb074407084"]
+
+[[G036.podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 11 ust. 1"
+cytat = "oraz wartość otrzymanych świadczeń w naturze i innych nieodpłatnych świadczeń."
+sha256 = []
+
+[[G036.podstawa]]
+eli = "DU/2026/1585"
+jednostka = "art. 1 pkt 2"
+cytat = "2) w art. 11 w ust. 1"
+sha256 = []
+
+[[G036.podstawa]]
+eli = "DU/2026/1585"
+jednostka = "art. 4 ust. 1"
+cytat = "Przepisy ustaw zmienianych w art. 1 i art. 3, w brzmieniu nadanym niniejszą ustawą, stosuje się do dochodów (przychodów) uzyskanych od dnia 1 stycznia 2027 r."
+sha256 = ["30148f5c4a8a8c1609dbfffb5818d5d27f653ea13adb628aceb78380ba1074a3"]
+
+[G036.przyklad]
+dzien = 2027-01-02
+
+[[G036.przyklad.klucze]]
+klucz = "vat.stawka_podstawowa"
+
+[[G036.przyklad.klucze]]
+klucz = "cit.stawka_obnizona"
+
+[[G036.przyklad.klucze]]
+klucz = "cit.stawka_podstawowa"
+
+[[G036.przyklad.klucze]]
+klucz = "pit.dywidenda_stawka"
+
+[G037]
+nazwa = "Auto kupione lub leasingowane na spółkę"
+werdykt = "DZIALA_WARUNKOWO"
+dotyczy_opis = "Sp. z o.o. na CIT, czynna w VAT lub zwolniona. W estońskim CIT zasady są inne (patrz warunki)."
+zdanie = "Spółka płaci za auto ze swoich pieniędzy i ma z tego koszt oraz VAT, ale przy jazdach prywatnych tylko 50% VAT i 75% kosztów używania, a korzystający prywatnie ma z tego przychód."
+warunki = ["Auto jest naprawdę potrzebne w działalności spółki", "Przy użytku mieszanym: 50% VAT i 75% kosztów używania (paliwo, serwis); pełne odliczenie wymaga zasad używania, ewidencji przebiegu i VAT-26", "Wartość auta w kosztach tylko do 225, 150 albo 100 tys. zł zależnie od napędu i emisji; ubezpieczenie zależne od wartości do 150 tys. zł", "Brak ewidencji VAT oznacza, że ustawa uznaje auto za używane także prywatnie", "Prywatne jazdy pracownika: przychód 250 albo 400 zł miesięcznie. Ten ryczałt z ustawy dotyczy pracownika; dla wspólnika lub członka zarządu bez etatu ustal osobno podstawę i wartość świadczenia", "Estoński CIT: przy użytku mieszanym połowa wydatków i odpisów na auto jest traktowana jak wydatek niezwiązany z działalnością"]
+kroki = ["Ustal, kto i do czego będzie jeździł", "Sprawdź emisję CO2 i napęd przed podpisaniem umowy", "Zawrzyj zakup albo leasing na spółkę", "Spisz zasady używania i uchwałę lub umowę o prywatnym użytku", "Rozliczaj 50% VAT i 75% kosztów albo prowadź ewidencję i złóż VAT-26", "Wykazuj przychód osoby, która jeździ prywatnie"]
+ile_daje = "Przykład: eksploatacja 20 000 zł netto rocznie, CIT 9%, użytek mieszany. Spółka potrzebuje ok. 22 851 zł zysku przed CIT, żeby za to zapłacić. Prywatnie, z dywidendy (CIT 9% i PIT 19%), trzeba ok. 33 374 zł zysku. Różnica ok. 10 523 zł zysku, czyli ok. 7 756 zł w kieszeni wspólnika. Od tego odejmij podatek od przychodu za prywatne jazdy, którego ten rachunek nie obejmuje. To nadal wydatek: opłaca się tylko, gdy i tak byś te koszty ponosił."
+co_moze_pojsc_zle = "Urząd uzna drugie auto lub auto dla rodziny za niezwiązane z działalnością, doliczy przychód za prywatne używanie, zakwestionuje 100% VAT bez ewidencji."
+co_mowia_zle = "Hasło, że nie trzeba płacić z dywidendy, pomija przychód osoby jeżdżącej prywatnie i limit wartości auta."
+na_2027 = "Progi bez zmian. Niską emisję (poniżej 50 g/km) można udowodnić także świadectwem zgodności i innymi dokumentami, nie tylko danymi z CEPiK; ta zmiana działa już od 1.01.2026."
+dlaczego = ""
+za = []
+przeciw = []
+orzeczenia = []
+karty = ["F05", "N05"]
+wartosc = []
+sprawdzono = 2027-01-02
+koniec_wedlug = "KALENDARZ"
+po_koncu = ""
+kroki_po_koncu = []
+wstrzymane = ""
+
+[[G037.dotyczy]]
+forma = ["SPOLKA_ZOO"]
+opodatkowanie = ["CIT"]
+
+[[G037.podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 16 ust. 1 pkt 51"
+cytat = "25 % poniesionych wydatków, z zastrzeżeniem pkt 30, z tytułu kosztów używania samochodu osobowego na potrzeby działalności gospodarczej – jeżeli samochód osobowy jest wykorzystywany również do celów niezwiązanych z działalnością gospodarczą"
+sha256 = ["a203aeb481c36b7d608f4053984d5cceaf2760a0d63796c15ae7599fab0f2a18"]
+
+[[G037.podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 86a ust. 1"
+cytat = "W przypadku wydatków związanych z pojazdami samochodowymi kwotę podatku naliczonego, o której mowa w art. 86 ust. 2, stanowi 50 % kwoty podatku:"
+sha256 = ["7ea8ea09fd2e5954a66be0b72852bee8eb909ee275ebaeb58c86928af25d61ef"]
+
+[G037.przyklad]
+dzien = 2027-01-02
+
+[[G037.przyklad.klucze]]
+klucz = "cit.stawka_obnizona"
+
+[[G037.przyklad.klucze]]
+klucz = "pit.dywidenda_stawka"
+
+[[G037.przyklad.klucze]]
+klucz = "vat.pojazd_odliczenie_udzial"
+
+[G038]
+nazwa = "9% CIT i zysk zostaje w spółce"
+werdykt = "DZIALA_WARUNKOWO"
+dotyczy_opis = "Sp. z o.o. będąca małym podatnikiem, której właściciel nie potrzebuje wypłat."
+zdanie = "9% działa dla przychodów innych niż kapitałowe do 2 mln euro, a drugi podatek przychodzi dopiero przy wypłacie."
+warunki = ["Przychody netto bieżącego roku do 2 mln euro (2026: 8 431 000 zł)", "Status małego podatnika: sprzedaż z VAT poprzedniego roku do 2 mln euro (na 2027: do 8 754 000 zł za 2026); nie dotyczy roku rozpoczęcia", "Brak wyłączenia po przekształceniu lub aporcie", "Zyski kapitałowe (akcje, kryptowaluty, udziały) są na 19%, nie 9%", "Majątek służy spółce, nie prywatnie wspólnikowi"]
+kroki = ["Sprawdź oba limity i historię spółki", "Zostaw zysk na kapitale zapasowym", "Inwestuj w imieniu spółki", "Zaplanuj, jak i kiedy wyjdziesz z pieniędzy"]
+ile_daje = "Dochód 300 000 zł: CIT 27 000 zł. Z dywidendą łącznie 78 870 zł (26,3%). JDG liniowa płaci od 300 000 ok. 69 000 zł ze zdrowotną. Spółka wygrywa tylko, gdy pieniądze w niej zostają; do tego dochodzi pełna księgowość i ZUS jedynego wspólnika."
+co_moze_pojsc_zle = "Po przekroczeniu 2 mln euro przychodu 19% za cały rok. Kawalerka lub auto używane prywatnie to dodatkowy przychód i ryzyko. Wypłata bez tytułu może być opodatkowana."
+co_mowia_zle = "Zakup majątku nie zmniejsza CIT od razu (najwyżej amortyzacja; lokale mieszkalne nie są amortyzowane). Akcje i bitcoin nie korzystają z 9%."
+na_2027 = "Stawki w art. 19 bez zmian w DU 2026 poz. 1585. Kwota bieżącego limitu na 2027 zależy od kursu z pierwszego dnia roboczego 2027."
+dlaczego = ""
+za = []
+przeciw = []
+orzeczenia = []
+karty = ["N08"]
+wartosc = []
+sprawdzono = 2027-01-02
+koniec_wedlug = "KALENDARZ"
+po_koncu = ""
+kroki_po_koncu = []
+wstrzymane = ""
+
+[[G038.dotyczy]]
+forma = ["SPOLKA_ZOO"]
+opodatkowanie = ["CIT"]
+
+[[G038.podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 19 ust. 1 pkt 2"
+cytat = "2) 9 % podstawy opodatkowania od przychodów (dochodów) innych niż z zysków kapitałowych – w przypadku podatników, u których przychody osiągnięte w roku podatkowym nie przekroczyły wyrażonej w złotych kwoty odpowiadającej równowartości 2 000 000 euro"
+sha256 = ["caf65dd1ab8661777bd76e40058ef62986483b8c1d06e4a09397d27c42f9f5a7"]
+
+[[G038.podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 19 ust. 1d"
+cytat = "Podatnicy, o których mowa w ust. 1 pkt 2, stosują stawkę podatku, o której mowa w tym przepisie, jeżeli posiadają status małego podatnika."
+sha256 = []
+
+[G038.przyklad]
+dzien = 2026-12-31
+
+[[G038.przyklad.klucze]]
+klucz = "cit.stawka_obnizona"
+
+[[G038.przyklad.klucze]]
+klucz = "cit.stawka_podstawowa"
+
+[[G038.przyklad.klucze]]
+klucz = "pit.dywidenda_stawka"
+
+[[G038.przyklad.klucze]]
+klucz = "pit.liniowy_stawka"
+
+[[G038.przyklad.klucze]]
+klucz = "zus.zdrowotna_stawka_liniowa"
+
+[[G038.przyklad.klucze]]
+klucz = "pit.zdrowotna_limit_odliczenia"
+
+[G039]
+nazwa = "Przejście z JDG na spółkę z o.o."
+werdykt = "DZIALA_WARUNKOWO"
+dotyczy_opis = "JDG na skali lub liniowym z dużym dochodem, który w części zostaje w firmie, albo dwóch realnych wspólników. Przy niskim ryczałcie zwykle nie."
+zdanie = "Spółka wygrywa, gdy zysk zostaje w niej albo wychodzi tytułami bez drugiego podatku; przy wypłacie całego zysku dywidendą zwykle przegrywa z liniowym lub jest na remis dopiero przy milionach."
+warunki = ["9 % CIT tylko przy przychodach do 2 mln euro, bez zysków kapitałowych i nie przez dwa pierwsze lata po przekształceniu lub aporcie.", "Jedyny wspólnik płaci ZUS jak przedsiębiorca; bez ZUS dopiero przy realnym drugim wspólniku.", "Każda wypłata musi mieć tytuł i rynkową wartość.", "Pełne księgi.", "Nowa spółka przejmująca przychody tylko po to, by ominąć daninę, to ryzyko klauzuli obejścia prawa."]
+kroki = ["Weź roczny dochód i kwotę, którą naprawdę wydajesz prywatnie.", "Policz trzy wypłaty: cała dywidenda, pensja z powołania plus dywidenda, zysk zostaje.", "Dolicz koszt księgowości i przekształcenia.", "Sprawdź estoński CIT.", "Dopiero potem przekształcaj albo załóż spółkę."]
+ile_daje = "Stawki 2026, bez składek społecznych, liniowy ze zdrowotną 4,9 % i odliczeniem do 14 100 zł kontra spółka 9 % z całą dywidendą: dochód 200 000: 45 938 kontra 52 580 zł; 500 000: 116 821 kontra 131 450; 1 000 000: 236 321 kontra 262 900; 2 000 000: 514 757 (z daniną) kontra 525 800; 3 000 000: 793 757 kontra 788 700. Zysk zostaje w spółce (9 %): 45 000 zł od 500 000, czyli ok. 72 000 zł mniej niż na liniowym, ale podatek od wypłaty przyjdzie później. Przy CIT 19 % z pełną dywidendą: 171 950 zł od 500 000."
+co_moze_pojsc_zle = "Utrata 9 %, ukryta dywidenda, odpowiedzialność zarządu (art. 299 KSH), brak swobody w braniu pieniędzy, wyższe koszty obsługi."
+co_mowia_zle = "'89 720 zł od 500 000 przy pełnej wypłacie' wymaga dodatkowych tytułów wypłat (np. pensja, świadczenia), sama dywidenda daje 131 450 zł. 'Przy 6 mln liniówka lepsza' zależy od CIT 9 % lub 19 % i sposobu wypłaty."
+na_2027 = "Od 2027 ryczałt u wspólnika fakturującego własną spółkę bywa droższy (17 % dla części najmu i IP, 15 % od nadwyżki ponad 100 000 zł od podmiotu powiązanego). Danina od 2028 liczona według nowego ust. 2, nadal bez dywidend. Stawki CIT bez zmian."
+dlaczego = ""
+za = []
+przeciw = []
+orzeczenia = []
+karty = ["N07"]
+wartosc = []
+sprawdzono = 2027-01-02
+koniec_wedlug = "KALENDARZ"
+po_koncu = ""
+kroki_po_koncu = []
+wstrzymane = ""
+
+[[G039.dotyczy]]
+forma = ["JDG"]
+opodatkowanie = ["SKALA"]
+
+[[G039.dotyczy]]
+forma = ["JDG"]
+opodatkowanie = ["LINIOWY"]
+
+[[G039.podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 19 ust. 1 pkt 2"
+cytat = "9 % podstawy opodatkowania od przychodów (dochodów) innych niż z zysków kapitałowych"
+sha256 = ["caf65dd1ab8661777bd76e40058ef62986483b8c1d06e4a09397d27c42f9f5a7"]
+
+[[G039.podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 30h ust. 1"
+cytat = "Osoby fizyczne są obowiązane do zapłaty daniny solidarnościowej w wysokości 4 % podstawy obliczenia tej daniny."
+sha256 = ["aae891c407b8808b6aa37969fdbf615cd78c1c7be9a14744802ecaf2417bb0cd"]
+
+[G039.przyklad]
+dzien = 2026-12-31
+
+[[G039.przyklad.klucze]]
+klucz = "cit.stawka_obnizona"
+
+[[G039.przyklad.klucze]]
+klucz = "cit.stawka_podstawowa"
+
+[[G039.przyklad.klucze]]
+klucz = "pit.dywidenda_stawka"
+
+[[G039.przyklad.klucze]]
+klucz = "pit.liniowy_stawka"
+
+[[G039.przyklad.klucze]]
+klucz = "zus.zdrowotna_stawka_liniowa"
+
+[[G039.przyklad.klucze]]
+klucz = "pit.zdrowotna_limit_odliczenia"
 
 [G041]
 nazwa = "Drugi wspólnik, żeby nie płacić ZUS"
@@ -1167,6 +2330,65 @@ klucz = "rdzen.fp_stawka"
 
 [[G043.przyklad.klucze]]
 klucz = "rdzen.fgsp_stawka"
+
+[G045]
+nazwa = "Spółka jawna, jeden poziom podatku"
+werdykt = "DZIALA_WARUNKOWO"
+dotyczy_opis = "Wspólnicy będący wyłącznie osobami fizycznymi, na skali, liniowym lub ryczałcie."
+zdanie = "Jawna samych osób fizycznych nie płaci CIT i wypłata nie ma osobnego podatku, ale wspólnicy płacą PIT, zdrowotną i ZUS oraz odpowiadają całym majątkiem."
+warunki = ["Wspólnikami są wyłącznie osoby fizyczne, inaczej trzeba złożyć i aktualizować informację CIT-15J w terminie", "Żadnym wspólnikiem nie jest fundacja rodzinna", "Akceptacja odpowiedzialności bez ograniczeń"]
+kroki = ["Zawrzyj umowę jawnej i określ udziały w zysku", "Wybierz formę PIT", "Przy każdej zmianie wspólników sprawdź obowiązek CIT-15J", "Rozliczaj dochód proporcjonalnie do udziału"]
+ile_daje = "Dochód 300 000 zł na dwóch wspólników na liniowym: ok. 68 900 zł PIT i zdrowotnej. Sp. z o.o. 9% z pełną wypłatą: 78 870 zł. Różnica ok. 10 000 zł przed ZUS i księgowością. Gdy zysk zostaje w firmie, wygrywa sp. z o.o."
+co_moze_pojsc_zle = "Przeoczony CIT-15J robi ze spółki podatnika CIT. Długi spółki mogą obciążyć prywatny majątek. Pełny ZUS każdego wspólnika."
+co_mowia_zle = "Brak CIT nie znaczy 19%: na skali bywa inaczej, a do tego dochodzi zdrowotna i danina."
+na_2027 = "BEZ ZMIAN dla warunków jawnej poza CIT."
+dlaczego = ""
+za = []
+przeciw = []
+orzeczenia = []
+karty = ["N07"]
+wartosc = []
+sprawdzono = 2027-01-02
+koniec_wedlug = "KALENDARZ"
+po_koncu = ""
+kroki_po_koncu = []
+wstrzymane = ""
+
+[[G045.dotyczy]]
+opodatkowanie = ["SKALA", "LINIOWY", "RYCZALT"]
+
+[[G045.podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 1 ust. 3 pkt 1a"
+cytat = "spółek jawnych mających siedzibę lub zarząd na terytorium Rzeczypospolitej Polskiej, jeżeli wspólnikami spółki jawnej nie są wyłącznie osoby fizyczne oraz spółka jawna nie złoży:"
+sha256 = []
+
+[[G045.podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 5b ust. 2"
+cytat = "Jeżeli pozarolniczą działalność gospodarczą prowadzi spółka niebędąca osobą prawną, przychody wspólnika z udziału w takiej spółce, określone na podstawie art. 8 ust. 1, uznaje się za przychody ze źródła"
+sha256 = []
+
+[G045.przyklad]
+dzien = 2026-12-31
+
+[[G045.przyklad.klucze]]
+klucz = "pit.liniowy_stawka"
+
+[[G045.przyklad.klucze]]
+klucz = "zus.zdrowotna_stawka_liniowa"
+
+[[G045.przyklad.klucze]]
+klucz = "pit.zdrowotna_limit_odliczenia"
+
+[[G045.przyklad.klucze]]
+klucz = "cit.stawka_obnizona"
+
+[[G045.przyklad.klucze]]
+klucz = "cit.stawka_podstawowa"
+
+[[G045.przyklad.klucze]]
+klucz = "pit.dywidenda_stawka"
 
 [G073]
 nazwa = "Używane auto amortyzowane w 30 miesięcy"

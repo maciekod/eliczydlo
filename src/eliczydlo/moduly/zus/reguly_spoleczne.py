@@ -15,7 +15,7 @@ from eliczydlo.moduly.zus.dane_spoleczne import (
 )
 from eliczydlo.moduly.zus.dane_tytul import RodzajTytulu
 from eliczydlo.moduly.zus.podstawy import (
-    DU_2022_1771_5_2,
+    DU_2017_1831_5_2,
     RWYP_6_2,
     SUS_16_4,
     SUS_16_5A,
@@ -35,7 +35,6 @@ from eliczydlo.moduly.zus.podstawy import (
     SUS_22_1_PKT3,
     SUS_22_1_PKT4,
     WYP_28_1,
-    WYP_32_1,
 )
 from eliczydlo.silnik.kwoty import Jednostka, Zaokraglenie, kwota_tekst
 from eliczydlo.silnik.odmowa import Odmowa
@@ -157,8 +156,9 @@ def podstawa_miesiaca(r: Rachunek, d: DanePodstawy) -> Obliczenie:
             WYBOR_CZESCI_MIESIACA,
             DaneCzesciMiesiaca(najnizsza_pelna.wartosc, dni_miesiaca, dni_podstawy),
         )
-        najnizsza = r.z_obliczenia(
-            "najnizsza_podstawa", "Najniższa podstawa za część miesiąca", czesc, "podstawa_czesci",
+        najnizsza = r.suma(
+            "najnizsza_podstawa", "Najniższa podstawa za część miesiąca", czesc.kwota("podstawa_czesci"),
+            przepisy=(SUS_18_9,),
         )
     else:
         najnizsza = r.suma("najnizsza_podstawa", "Najniższa podstawa za cały miesiąc", najnizsza_pelna)
@@ -167,7 +167,12 @@ def podstawa_miesiaca(r: Rachunek, d: DanePodstawy) -> Obliczenie:
         podstawa = r.suma("podstawa_er", "Podstawa składek, najniższa", najnizsza)
         return r.wynik(podstawa, najnizsza)
 
-    przepis = SUS_18C_8 if d.rodzaj is RodzajPodstawy.MZP else SUS_18_8A
+    if d.rodzaj is RodzajPodstawy.MZP:
+        przepis = SUS_18C_8
+    elif d.rodzaj is RodzajPodstawy.PREFERENCYJNA:
+        przepis = SUS_18A_1
+    else:
+        przepis = SUS_18_8A
     zadeklarowana = r.dana("podstawa_zadeklarowana", "Podstawa zadeklarowana", d.podstawa_zadeklarowana, Jednostka.ZL)
     if r.porownaj(
         "za_niska", "Zadeklarowana podstawa niższa od najniższej", zadeklarowana, Relacja.MNIEJSZE, najnizsza,
@@ -264,10 +269,10 @@ def skladki_miesiaca(r: Rachunek, d: DaneSkladek) -> Obliczenie:
             "podstawa_chorobowa", "Podstawa chorobowej", "Za ten miesiąc nie ma chorobowego.", (SUS_20_1,),
         )
     if d.wypadkowe:
-        podstawa_wypadkowa = r.suma("podstawa_wypadkowa", "Podstawa wypadkowej", podstawa_er, przepisy=(WYP_32_1,))
+        podstawa_wypadkowa = r.suma("podstawa_wypadkowa", "Podstawa wypadkowej", podstawa_er, przepisy=(SUS_20_1,))
     else:
         podstawa_wypadkowa = r.zero(
-            "podstawa_wypadkowa", "Podstawa wypadkowej", "Za ten miesiąc nie ma wypadkowego.", (WYP_32_1,),
+            "podstawa_wypadkowa", "Podstawa wypadkowej", "Za ten miesiąc nie ma wypadkowego.", (SUS_20_1,),
         )
 
     # Każda składka zaokrąglana osobno, a klucze zaokrągleń zostają literałami, bo kontrola pokrycia je czyta.
@@ -276,28 +281,28 @@ def skladki_miesiaca(r: Rachunek, d: DaneSkladek) -> Obliczenie:
         r.przepis("rdzen.stawka_emerytalna"), przepisy=(SUS_22_1_PKT1,),
     )
     emerytalna = r.zaokraglij(
-        "emerytalna", "Składka emerytalna", emerytalna_surowa, Zaokraglenie.GROSZ_OD_POLOWY, (DU_2022_1771_5_2,),
+        "emerytalna", "Składka emerytalna", emerytalna_surowa, Zaokraglenie.GROSZ_OD_POLOWY, (DU_2017_1831_5_2,),
     )
     rentowa_surowa = r.iloczyn(
         "rentowa_surowa", "Składka rentowa przed zaokrągleniem", podstawa_do_limitu,
         r.przepis("rdzen.stawka_rentowa"), przepisy=(SUS_22_1_PKT2,),
     )
     rentowa = r.zaokraglij(
-        "rentowa", "Składka rentowa", rentowa_surowa, Zaokraglenie.GROSZ_OD_POLOWY, (DU_2022_1771_5_2,),
+        "rentowa", "Składka rentowa", rentowa_surowa, Zaokraglenie.GROSZ_OD_POLOWY, (DU_2017_1831_5_2,),
     )
     chorobowa_surowa = r.iloczyn(
         "chorobowa_surowa", "Składka chorobowa przed zaokrągleniem", podstawa_chorobowa,
         r.przepis("rdzen.stawka_chorobowa"), przepisy=(SUS_22_1_PKT3,),
     )
     chorobowa = r.zaokraglij(
-        "chorobowa", "Składka chorobowa", chorobowa_surowa, Zaokraglenie.GROSZ_OD_POLOWY, (DU_2022_1771_5_2,),
+        "chorobowa", "Składka chorobowa", chorobowa_surowa, Zaokraglenie.GROSZ_OD_POLOWY, (DU_2017_1831_5_2,),
     )
     wypadkowa_surowa = r.iloczyn(
         "wypadkowa_surowa", "Składka wypadkowa przed zaokrągleniem", podstawa_wypadkowa, stopa,
         przepisy=(WYP_28_1,),
     )
     wypadkowa = r.zaokraglij(
-        "wypadkowa", "Składka wypadkowa", wypadkowa_surowa, Zaokraglenie.GROSZ_OD_POLOWY, (DU_2022_1771_5_2,),
+        "wypadkowa", "Składka wypadkowa", wypadkowa_surowa, Zaokraglenie.GROSZ_OD_POLOWY, (DU_2017_1831_5_2,),
     )
 
     if d.tytul is RodzajTytulu.OSOBA_WSPOLPRACUJACA:

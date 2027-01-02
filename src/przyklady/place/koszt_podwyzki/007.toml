@@ -1,0 +1,118 @@
+opis = "Podwyżka z 5000 na 6000 zł w pierwszym dniu 2026 r.: najstarszy rok tabeli, te same kwoty co w przykładzie 001, koszt 1204,80 zł."
+na_dzien = 2026-01-02
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+stare = "5000"
+nowe = "6000"
+stopa_wypadkowa = "0.0167"
+dni_miesiaca = "31"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 22 ust. 1 pkt 1"
+cytat = "19,52% podstawy wymiaru – na ubezpieczenie emerytalne, z zastrzeżeniem ust. 3 i 4;"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 22 ust. 1 pkt 2"
+cytat = "8,00% podstawy wymiaru – na ubezpieczenia rentowe;"
+
+[[podstawa]]
+eli = "DU/2026/62"
+jednostka = "art. 27"
+cytat = "wynosi 0,10 % podstawy wymiaru składek na ubezpieczenia emerytalne i rentowe"
+
+[[rachunek]]
+krok = "nizsza_placa"
+dzialanie = "porownaj:MNIEJSZE"
+z = ["nowe", "stare"]
+wynik = false
+podstawy = []
+
+[[rachunek]]
+krok = "stare.skladki_platnika"
+dzialanie = "z_obliczenia"
+z = ["składki płatnika przy 5000: 488,00 + 325,00 + 83,50 + 0"]
+wynik = "896.50"
+podstawy = [1, 2]
+
+[[rachunek]]
+krok = "stare.fp_fs"
+dzialanie = "z_obliczenia"
+z = ["Fundusz Pracy i FS przy 5000: 2,45 % = 122,50"]
+wynik = "122.50"
+podstawy = []
+
+[[rachunek]]
+krok = "stare.fgsp"
+dzialanie = "z_obliczenia"
+z = ["FGŚP przy 5000: 0,1 % = 5,00"]
+wynik = "5.00"
+podstawy = [3]
+
+[[rachunek]]
+krok = "koszt_stary"
+dzialanie = "suma"
+z = ["stare", "stare.skladki_platnika", "stare.fp_fs", "stare.fgsp"]
+wynik = "6024.00"
+podstawy = []
+
+[[rachunek]]
+krok = "nowe.skladki_platnika"
+dzialanie = "z_obliczenia"
+z = ["składki płatnika przy 6000: 585,60 + 390,00 + 100,20 + 0"]
+wynik = "1075.80"
+podstawy = [1, 2]
+
+[[rachunek]]
+krok = "nowe.fp_fs"
+dzialanie = "z_obliczenia"
+z = ["Fundusz Pracy i FS przy 6000: 2,45 % = 147,00"]
+wynik = "147.00"
+podstawy = []
+
+[[rachunek]]
+krok = "nowe.fgsp"
+dzialanie = "z_obliczenia"
+z = ["FGŚP przy 6000: 0,1 % = 6,00"]
+wynik = "6.00"
+podstawy = [3]
+
+[[rachunek]]
+krok = "koszt_nowy"
+dzialanie = "suma"
+z = ["nowe", "nowe.skladki_platnika", "nowe.fp_fs", "nowe.fgsp"]
+wynik = "7228.80"
+podstawy = []
+
+[[rachunek]]
+krok = "wzrost_placy"
+dzialanie = "roznica"
+z = ["nowe", "stare"]
+wynik = "1000.00"
+podstawy = []
+
+[[rachunek]]
+krok = "koszt_podwyzki"
+dzialanie = "roznica"
+z = ["koszt_nowy", "koszt_stary"]
+wynik = "1204.80"
+podstawy = []
+
+[wynik]
+koszt_podwyzki = "1204.80"
+wzrost_placy = "1000.00"
+koszt_nowy = "7228.80"
+
+[ustalenia]
+zalozenia = "Pełny etat, bez PPK, bez przekroczenia rocznego limitu składek i bez zwolnienia z Funduszu Pracy."
+
+[autor]
+sesja = "265-P3-N06-3-14"
+dzien = 2027-01-02

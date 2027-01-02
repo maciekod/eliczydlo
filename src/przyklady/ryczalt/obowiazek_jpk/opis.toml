@@ -1,0 +1,20 @@
+pytanie = "Czy JPK_EWP trzeba przesłać za rok, do którego urzędu, i czy wykaz środków trwałych jest zwolniony?"
+dzien = "koniec_roku_podatkowego"
+
+[pola]
+rok = "rok podatkowy: od i do jako daty"
+vat_miesieczny = "czy w roku podatnik rozliczał VAT miesięcznie, czyli JPK_V7M"
+miejsca = "tylko spółka: liczba miejsc prowadzenia ewidencji"
+miejsce_ustalone = "tylko spółka: czy pierwsze zdanie ustępu 13 wskazuje urząd"
+
+[kwoty]
+
+[ustalenia]
+obowiazek = "czy JPK_EWP trzeba przesłać za ten rok"
+wykaz_st_zwolniony = "czy wykaz środków trwałych jest zwolniony z przesyłania"
+urzad_jpk = "urząd właściwy do przesłania JPK_EWP: ZAMIESZKANIE, MIEJSCE_PROWADZENIA, SIEDZIBA albo ZAMIESZKANIE_WSPOLNIKA"
+
+[odmowy]
+"ryczalt.inna_forma" = "JDG rozlicza się inaczej niż ryczałtem w ewidencji"
+"ryczalt.spolka_zoo" = "spółka z o.o. nie płaci ryczałtu od przychodów ewidencjonowanych"
+"ryczalt.brak_odpowiedzi" = "spółka bez odpowiedzi o miejscu ustalenia urzędu"

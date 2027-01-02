@@ -10,7 +10,7 @@ from eliczydlo.silnik.okres import Okres
 
 @dataclass(frozen=True, slots=True)
 class RozniceKsiag:
-    """Osiem różnic między wynikiem ksiąg a podatkiem. Kwoty w złotych, każda jak wpisano, bez znaku."""
+    """Osiem różnic między wynikiem ksiąg a podatkiem, w złotych. Każda kwota jest dodatnia, jak wpisano."""
 
     przychody_zwolnione: Decimal
     przychody_nieopodatkowane_w_roku: Decimal
@@ -24,7 +24,7 @@ class RozniceKsiag:
 
 @dataclass(frozen=True, slots=True)
 class ZapiszRozniceKsiag:
-    """Różnice za jeden miesiąc i kwoty tylko dla przychodów i kosztów, które nie są ujęte w wyniku ksiąg."""
+    """Różnice podatkowe za jeden miesiąc i kwoty zbycia środków trwałych oraz składek właściciela."""
 
     miesiac: Okres
     roznice: RozniceKsiag
@@ -36,7 +36,7 @@ class ZapiszRozniceKsiag:
 
 @dataclass(frozen=True, slots=True)
 class DaneDochoduKsiag:
-    """Sumy okresu: przychody i koszty z ksiąg oraz różnice z miesięcy. Kwoty dotyczą całej firmy."""
+    """Sumy okresu z ksiąg i różnic. Kwoty dotyczą całej firmy, udział wspólnika liczy podatek."""
 
     przychody_ksiag: Decimal
     koszty_ksiag: Decimal

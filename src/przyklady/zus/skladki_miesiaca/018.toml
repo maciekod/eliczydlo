@@ -1,6 +1,5 @@
 opis = "Grudzień 2026, zadeklarowana podstawa 5651,00 zł, o grosz poniżej najniższej 5652,00 zł: program odmawia."
 na_dzien = 2026-12-31
-
 [cechy]
 forma = "JDG"
 ksiega = "KPIR"
@@ -96,7 +95,7 @@ jednostka = "§ 6 ust. 2"
 cytat = "zaokrągla się zgodnie z zasadą matematyczną"
 
 [[podstawa]]
-eli = "DU/2022/1771"
+eli = "DU/2017/1831"
 jednostka = "§ 5 ust. 2"
 cytat = "podlegają zaokrągleniu do pełnych groszy w górę, jeżeli końcówka jest równa lub wyższa od 0,50 grosza"
 
@@ -107,7 +106,7 @@ cytat = "Podstawę wymiaru składek na ubezpieczenie chorobowe oraz ubezpieczeni
 
 [[podstawa]]
 eli = "DU/1998/887"
-jednostka = "art. 16 ust. 4 pkt 1"
+jednostka = "art. 16 ust. 4"
 cytat = "finansują w całości, z własnych środków, sami ubezpieczeni"
 
 [[podstawa]]
@@ -228,7 +227,7 @@ podstawy = [22]
 
 [odmowa]
 kod = "zus.podstawa_ponizej_minimum"
-pole = "podstawa.podstawa_zadeklarowana"
+pole = "podstawa_zadeklarowana"
 z = ["dane.podstawa.podstawa_zadeklarowana", "krok.najnizsza_podstawa"]
 podstawy = [22]
 

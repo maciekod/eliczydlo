@@ -378,6 +378,16 @@ def bez_platnika_w_miesiacu(conn: sqlite3.Connection, miesiac: Okres) -> bool:
     return wiersz is not None
 
 
+def podstawa_zdrowotnej_okresu(conn: sqlite3.Connection, okres_id: int) -> PodstawaZdrowotnej | None:
+    # Zmiana etapu bierze podstawę z poprzedniego okresu, gdy nowa nie jest podana. Brak wartości to `None`.
+    wiersz: tuple[str | None] | None = conn.execute(
+        "SELECT podstawa_zdrowotnej FROM okres_ubezpieczenia WHERE id = ?", (okres_id,)
+    ).fetchone()
+    if wiersz is None or wiersz[0] is None:
+        return None
+    return PodstawaZdrowotnej(wiersz[0])
+
+
 def podstawa_etatu_gr(conn: sqlite3.Connection, osoba_id: int, dzien: date) -> int | None:
     wiersz: tuple[int] | None = conn.execute(
         "SELECT kwota_gr FROM podstawa_etatu WHERE osoba_id = ? AND wycofano IS NULL AND od <= ? "

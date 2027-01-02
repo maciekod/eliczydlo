@@ -24,9 +24,9 @@ from eliczydlo.silnik.wybor import Gdy, Wiersz, Wybor
 
 # Podwyżka liczona od przepisów składek i funduszy obowiązujących od 2026 r.
 OD_PODWYZKI = date(2026, 1, 1)
-# Ograniczenia potrąceń z art. 87 § 3 Kodeksu pracy w brzmieniu z DU/2026/1245 obowiązują od 5.11.2026.
-OD_POTRACENIA = date(2026, 11, 5)
-# Składki i koszty z powołania liczą się od tej daty, bo najmłodszy z przepisów kosztów zaczyna się 1.01.2026.
+# Brzmienie art. 87 § 3 KP jest takie samo w stanie 13.06.2023 i 27.08.2026, więc reguła sięga najwcześniejszego sprawdzonego stanu.
+OD_POTRACENIA = date(2023, 6, 13)
+# Składka zdrowotna i koszty z powołania liczą się od przepisów z 2026 r., tak jak reszta składek.
 OD_POWOLANIA = date(2026, 1, 1)
 
 ZALOZENIA = "Pełny etat, bez PPK, bez przekroczenia rocznego limitu składek i bez zwolnienia z Funduszu Pracy."

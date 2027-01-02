@@ -26,6 +26,8 @@ dochod_dzialalnosci = "dochód z działalności z podstawy, przechodzi bez zmian
 strata_do_odliczenia = "strata z działalności do odliczenia w kolejnych latach"
 saldo_zeznania = "saldo zeznania po zaokrągleniu do pełnych złotych, dodatnie to dopłata, ujemne to zwrot"
 
+[ustalenia]
+
 [odmowy]
 "pit.dzieci_ponad_podatek" = "ulga na dzieci jest wyższa niż podatek po ulgach"
 "pit.zeznanie_inna_forma" = "JDG rozlicza się liniowo, więc nie składa PIT-36"

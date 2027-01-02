@@ -177,6 +177,14 @@ PIT_41_9A = Podstawa("DU/1991/350", "art. 41 ust. 9a")
 PIT_41_12 = Podstawa("DU/1991/350", "art. 41 ust. 12")
 OP_63_1 = Podstawa("DU/1997/926", "art. 63 § 1")
 
+# Ustawa o rehabilitacji (DU/1997/776): wpłata na PFRON, jej odliczenia i obniżki.
+REH_21_1 = Podstawa("DU/1997/776", "art. 21 ust. 1")
+REH_21_2 = Podstawa("DU/1997/776", "art. 21 ust. 2")
+REH_21_3 = Podstawa("DU/1997/776", "art. 21 ust. 3")
+REH_21_5 = Podstawa("DU/1997/776", "art. 21 ust. 5")
+REH_21_8 = Podstawa("DU/1997/776", "art. 21 ust. 8")
+REH_49_1 = Podstawa("DU/1997/776", "art. 49 ust. 1")
+
 # Składka zdrowotna pracownika, zleceniobiorcy i osoby powołanej: podstawa, obniżenie do zaliczki z 2021 r.
 ZDR_79_1 = Podstawa("DU/2004/2135", "art. 79 ust. 1")
 ZDR_81_6 = Podstawa("DU/2004/2135", "art. 81 ust. 6")

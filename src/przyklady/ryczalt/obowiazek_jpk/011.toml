@@ -1,0 +1,36 @@
+opis = "Spółka cywilna na ewidencji, bez odpowiedzi o miejscu prowadzenia ewidencji: odmowa, bo bez tej odpowiedzi nie da się ustalić urzędu."
+na_dzien = 2026-12-31
+brak = ["miejsca", "miejsce_ustalone"]
+
+[cechy]
+forma = "SPOLKA_CYWILNA"
+ksiega = "EWIDENCJA_RYCZALTU"
+opodatkowanie = "RYCZALT"
+vat = "CZYNNY"
+
+[dane]
+vat_miesieczny = true
+
+[dane.rok]
+od = 2026-01-01
+do = 2026-12-31
+
+[[pominiete]]
+pole = "rok"
+powod = "Pole wpływa na ustalenie obowiązku, nie na rachunek kwot."
+podstawy = []
+
+[[pominiete]]
+pole = "vat_miesieczny"
+powod = "Pole wpływa na ustalenie obowiązku, nie na rachunek kwot."
+podstawy = []
+
+[odmowa]
+kod = "ryczalt.brak_odpowiedzi"
+pole = "miejsce_ustalone"
+z = []
+podstawy = []
+
+[autor]
+sesja = "256-P3-PrzykladyPit"
+dzien = 2027-01-02

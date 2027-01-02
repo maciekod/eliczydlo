@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from eliczydlo.moduly.pit.dane_dochod import DaneDochoduKpir, DaneZlychDlugow
+from eliczydlo.moduly.pit.dane_dochod import DaneDochoduKpir, DaneZlychDlugowZaliczki
 from eliczydlo.moduly.pit.dane_zle_dlugi import Strona
 from eliczydlo.moduly.pit.podstawy import (
     PIT_24_1,
@@ -68,7 +68,7 @@ def _dochod(r: Rachunek, d: DaneDochoduKpir, podstawy: tuple[Podstawa, ...]) -> 
     return r.wynik(przychod_udzialu, koszty_udzialu, dochod)
 
 
-def zle_dlugi_zaliczka(r: Rachunek, d: DaneZlychDlugow) -> Obliczenie:
+def zle_dlugi_zaliczka(r: Rachunek, d: DaneZlychDlugowZaliczki) -> Obliczenie:
     zmniejszenia: list[Kwota] = []
     zwiekszenia: list[Kwota] = []
     for p in d.pozycje:
@@ -130,7 +130,7 @@ DOCHOD_KPIR = Wybor[DaneDochoduKpir](
     dotyczy=(Podmiot.FIRMA, Podmiot.WSPOLNIK),
 )
 
-ZLE_DLUGI_ZALICZKA = Wybor[DaneZlychDlugow](
+ZLE_DLUGI_ZALICZKA = Wybor[DaneZlychDlugowZaliczki](
     klucz="pit.zle_dlugi_zaliczka",
     od=OD,
     wiersze=(
@@ -142,7 +142,7 @@ ZLE_DLUGI_ZALICZKA = Wybor[DaneZlychDlugow](
     dotyczy=(Podmiot.FIRMA, Podmiot.WSPOLNIK),
 )
 
-WYBORY: tuple[Wybor[DaneDochoduKpir] | Wybor[DaneZlychDlugow], ...] = (
+WYBORY: tuple[Wybor[DaneDochoduKpir] | Wybor[DaneZlychDlugowZaliczki], ...] = (
     DOCHOD_KPIR,
     ZLE_DLUGI_ZALICZKA,
 )

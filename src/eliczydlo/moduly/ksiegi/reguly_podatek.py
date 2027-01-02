@@ -18,21 +18,14 @@ OD = date(2026, 1, 1)
 
 KOD_NIE_PROWADZI_KSIAG = "ksiegi.nie_prowadzi_ksiag"
 KOD_LICZY_CIT = "ksiegi.dochod_liczy_cit"
-KOD_BRAK_ROZNIC = "ksiegi.brak_roznic_podatkowych"
-KOD_ROZNICE_NIE_DOTYCZA = "ksiegi.roznice_nie_dotycza"
-KOD_KONTO_NIE_WYNIKOWE = "ksiegi.konto_nie_wynikowe"
 
-# Różnice wpisuje się w formach, które rozliczają dochód z ksiąg w PIT, spółka z o.o. liczy CIT.
+# Dochód z ksiąg liczy się w JDG i spółce cywilnej. Spółka z o.o. rozlicza dochód w CIT, a firma na KPiR albo
+# ryczałcie nie prowadzi ksiąg rachunkowych.
 FORMY_ROZNIC = (Forma.JDG, Forma.SPOLKA_CYWILNA)
 
 PODSTAWY: tuple[Podstawa, ...] = (PIT_24_1,)
 
-KODY_ODMOW: tuple[str, ...] = (
-    KOD_LICZY_CIT,
-    KOD_BRAK_ROZNIC,
-    KOD_ROZNICE_NIE_DOTYCZA,
-    KOD_KONTO_NIE_WYNIKOWE,
-)
+KODY_ODMOW: tuple[str, ...] = (KOD_NIE_PROWADZI_KSIAG, KOD_LICZY_CIT)
 
 
 def dochod_ksiag(r: Rachunek, d: DaneDochoduKsiag) -> Obliczenie:
@@ -80,7 +73,11 @@ def dochod_ksiag(r: Rachunek, d: DaneDochoduKsiag) -> Obliczenie:
         przepisy=PODSTAWY,
     )
     przychod = r.suma(
-        "przychod", "Przychód z działalności", przychod_po_zwolnieniach, przychody_lat, przychody_spoza,
+        "przychod",
+        "Przychód z działalności",
+        przychod_po_zwolnieniach,
+        przychody_lat,
+        przychody_spoza,
         przepisy=PODSTAWY,
     )
     koszty_po_nkup = r.roznica(
@@ -91,9 +88,7 @@ def dochod_ksiag(r: Rachunek, d: DaneDochoduKsiag) -> Obliczenie:
         nkup,
         przepisy=PODSTAWY,
     )
-    koszty = r.suma(
-        "koszty", "Koszty uzyskania przychodów", koszty_po_nkup, koszty_lat, koszty_spoza, przepisy=PODSTAWY
-    )
+    koszty = r.suma("koszty", "Koszty uzyskania przychodów", koszty_po_nkup, koszty_lat, koszty_spoza, przepisy=PODSTAWY)
     dochod = r.roznica("dochod", "Dochód z działalności", przychod, koszty, przepisy=PODSTAWY)
     return r.wynik(przychod, koszty, dochod)
 
@@ -103,7 +98,7 @@ WYBOR_DOCHOD = Wybor[DaneDochoduKsiag](
     od=OD,
     wiersze=(
         Wiersz(
-            gdy=Gdy(forma=(Forma.JDG, Forma.SPOLKA_CYWILNA), ksiega=(Ksiega.KSIEGI_RACHUNKOWE,)),
+            gdy=Gdy(forma=FORMY_ROZNIC, ksiega=(Ksiega.KSIEGI_RACHUNKOWE,)),
             regula=dochod_ksiag,
             okno=Okno(OD, None),
         ),

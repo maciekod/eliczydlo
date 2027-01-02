@@ -44,7 +44,7 @@ _KWOTOWE = frozenset((TypKolumny.KWOTA, TypKolumny.KWOTA_GR, TypKolumny.KWOTA_WA
 _MAPA_ID = "przeniesienie_id"
 
 _POLA_PLIKU = frozenset(("tabela", "kontrola", "blokada_cofniecia"))
-_POLA_TABELI = frozenset(("stara", "nowe", "klucz", "odtworzenie", "kolumny", "chwile", "nieodtworzone"))
+_POLA_TABELI = frozenset(("stara", "nowe", "klucz", "odtworzenie", "kolumny", "chwile", "nieodtworzone", "przeniesione_gdzie_indziej"))
 _POLA_KONTROLI = frozenset(("nazwa", "kolumny", "stary", "nowy"))
 _POLA_BLOKADY = frozenset(("tabela", "warunek", "opis"))
 
@@ -64,6 +64,9 @@ class OpisTabeli:
     chwile: Mapping[str, str]
     # Kolumny, których odtworzenie nie zwraca, z powodem przy każdej. Brak takiego wpisu przy kolumnie to błąd dowodu.
     nieodtworzone: Mapping[str, str] = field(default_factory=dict)
+    # Warunek SQL na wiersze starej tabeli, które przeniesienie zapisało w innej tabeli (np. wakacje w `oswiadczenie`).
+    # Dowód pomija je po obu stronach, bo nowa tabela ich nie ma i nie są to brakujące wiersze.
+    przeniesione_gdzie_indziej: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -275,6 +278,7 @@ def _tabela(dane: Mapping[str, object], miejsce: str) -> OpisTabeli:
         kolumny=kolumny,
         chwile=_slownik_tekstow(dane.get("chwile", {}), miejsce, "chwile"),
         nieodtworzone=nieodtworzone,
+        przeniesione_gdzie_indziej=_tekst_opcjonalny(dane.get("przeniesione_gdzie_indziej"), miejsce, "przeniesione_gdzie_indziej"),
     )
 
 
@@ -305,6 +309,12 @@ def _tekst(wartosc: object, miejsce: str, pole: str) -> str:
     if not isinstance(wartosc, str):
         raise ValueError(f"{miejsce}: pole {pole} musi być tekstem")
     return wartosc
+
+
+def _tekst_opcjonalny(wartosc: object, miejsce: str, pole: str) -> str | None:
+    if wartosc is None:
+        return None
+    return _tekst(wartosc, miejsce, pole)
 
 
 def _teksty(wartosc: object, miejsce: str, pole: str) -> tuple[str, ...]:

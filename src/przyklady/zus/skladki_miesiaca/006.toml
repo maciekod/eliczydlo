@@ -1,6 +1,5 @@
 opis = "Październik 2026, zadeklarowana podstawa 30000,00 zł, wcześniej w roku 270000,00 zł: do limitu 12600,00 zł, składki 2459,52 + 1008,00 + 576,98 + 501,00 = 4545,50 zł."
 na_dzien = 2026-10-31
-
 [cechy]
 forma = "JDG"
 ksiega = "KPIR"
@@ -144,7 +143,7 @@ jednostka = "§ 6 ust. 2"
 cytat = "zaokrągla się zgodnie z zasadą matematyczną"
 
 [[podstawa]]
-eli = "DU/2022/1771"
+eli = "DU/2017/1831"
 jednostka = "§ 5 ust. 2"
 cytat = "podlegają zaokrągleniu do pełnych groszy w górę, jeżeli końcówka jest równa lub wyższa od 0,50 grosza"
 
@@ -155,7 +154,7 @@ cytat = "Podstawę wymiaru składek na ubezpieczenie chorobowe oraz ubezpieczeni
 
 [[podstawa]]
 eli = "DU/1998/887"
-jednostka = "art. 16 ust. 4 pkt 1"
+jednostka = "art. 16 ust. 4"
 cytat = "finansują w całości, z własnych środków, sami ubezpieczeni"
 
 [[podstawa]]
@@ -228,19 +227,29 @@ pole = "podstawa.zwolniony"
 powod = "Miesiąc nie jest zwolniony, więc gałąź zwolnienia się nie stosuje."
 podstawy = []
 
+[[pominiete]]
+pole = "chorobowe"
+powod = "Flaga chorobowe wybiera gałąź rachunku chorobowej; nie wchodzi do kwot."
+podstawy = []
+
+[[pominiete]]
+pole = "wypadkowe"
+powod = "Flaga wypadkowe wybiera gałąź rachunku wypadkowej; nie wchodzi do kwot."
+podstawy = []
+
 [[rachunek]]
 krok = "najnizsza_pelna"
 dzialanie = "iloczyn"
 z = ["fakt.prognoza", "fakt.udzial"]
 wynik = "5652.00"
-podstawy = [1]
+podstawy = []
 
 [[rachunek]]
 krok = "najnizsza_podstawa"
 dzialanie = "suma"
 z = ["krok.najnizsza_pelna"]
 wynik = "5652.00"
-podstawy = [1]
+podstawy = []
 
 [[rachunek]]
 krok = "zadeklarowana"
@@ -254,14 +263,14 @@ krok = "za_niska"
 dzialanie = "porownaj:MNIEJSZE"
 z = ["krok.zadeklarowana", "krok.najnizsza_podstawa"]
 wynik = false
-podstawy = [22]
+podstawy = []
 
 [[rachunek]]
 krok = "podstawa_er"
 dzialanie = "suma"
 z = ["krok.zadeklarowana"]
 wynik = "30000.00"
-podstawy = [22]
+podstawy = []
 
 [[rachunek]]
 krok = "podstawy_er_od_poczatku_roku"
@@ -337,7 +346,7 @@ podstawy = [13]
 krok = "emerytalna_surowa"
 dzialanie = "iloczyn"
 z = ["krok.podstawa_er_do_limitu", "fakt.st_er"]
-wynik = "2459.5200"
+wynik = "2459.520000"
 podstawy = [6]
 
 [[rachunek]]
@@ -365,7 +374,7 @@ podstawy = [12]
 krok = "chorobowa_surowa"
 dzialanie = "iloczyn"
 z = ["krok.podstawa_chorobowa", "fakt.st_chor"]
-wynik = "576.9750"
+wynik = "576.975000"
 podstawy = [8]
 
 [[rachunek]]
@@ -387,20 +396,20 @@ krok = "stopa_surowa"
 dzialanie = "iloczyn"
 z = ["fakt.najwyzsza", "fakt.udzial_mala"]
 wynik = "0.01665"
-podstawy = [9, 10]
+podstawy = [10]
 
 [[rachunek]]
 krok = "stopa"
 dzialanie = "zaokraglij:SETNA_PROCENTA_OD_POLOWY"
 z = ["krok.stopa_surowa"]
 wynik = "0.0167"
-podstawy = [11]
+podstawy = []
 
 [[rachunek]]
 krok = "wypadkowa_surowa"
 dzialanie = "iloczyn"
 z = ["krok.podstawa_wypadkowa", "krok.stopa"]
-wynik = "501.0000"
+wynik = "501.000000"
 podstawy = [10]
 
 [[rachunek]]
@@ -421,7 +430,7 @@ podstawy = []
 krok = "finansuje"
 dzialanie = "ustal"
 z = ["dane.tytul"]
-wynik = "UBEZPIECZONY"
+wynik = "ubezpieczony"
 podstawy = [14]
 
 [wynik]
@@ -438,7 +447,7 @@ razem = "4545.50"
 
 [ustalenia]
 limit_przekroczony = true
-finansuje = "UBEZPIECZONY"
+finansuje = "ubezpieczony"
 
 [autor]
 sesja = "254-P3-PrzykladyZus"

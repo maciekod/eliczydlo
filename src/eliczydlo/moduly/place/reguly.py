@@ -36,6 +36,7 @@ from eliczydlo.moduly.place.reguly_podroz import (
 )
 from eliczydlo.moduly.place.reguly_podstawa_zasilku import WYBOR_PODSTAWY_ZASILKU
 from eliczydlo.moduly.place.reguly_pozycja import WYBOR_MINIMUM_GODZINOWE, WYBOR_MINIMUM_MIESIECZNE, WYBOR_POZYCJI
+from eliczydlo.moduly.place.reguly_pfron import WYBOR_PFRON
 from eliczydlo.moduly.place.reguly_ppk import WYBOR_STANU_PPK, WYBOR_UMOWY_PPK, WYBOR_WPLAT_PPK
 from eliczydlo.moduly.place.reguly_przychod import WYBOR_KOSZTOW, WYBOR_SAMOCHODU, WYBOR_ZWOLNIENIA_ART21
 from eliczydlo.moduly.place.reguly_skladki import SKLADKI_SPOLECZNE
@@ -158,6 +159,8 @@ KODY_ODMOW: tuple[str, ...] = (
     "place.godziny_ujemne",
     "place.podwyzka_nizsza",
     "place.potracenie_kwoty",
+    "place.pfron_wylaczenia",
+    "place.pfron_bez_odpowiedzi",
 )
 
 WYBORY: tuple[Wybor[Never], ...] = (
@@ -204,4 +207,5 @@ WYBORY: tuple[Wybor[Never], ...] = (
     WYBOR_POTRACENIA,
     WYBOR_POWOLANIE_ZDROWOTNA_ROCZNA,
     WYBOR_POWOLANIE_KOSZTY_ROCZNE,
+    WYBOR_PFRON,
 )

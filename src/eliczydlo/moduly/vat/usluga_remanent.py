@@ -10,7 +10,7 @@ from decimal import Decimal
 
 from eliczydlo.moduly.kpir import usluga_dochod as kpir_dochod
 from eliczydlo.moduly.kpir.dane_dochod import PozycjaZeSpisu
-from eliczydlo.moduly.rdzen import usluga as rdzen_usluga
+from eliczydlo.moduly.rdzen.usluga_dzialalnosc import zawieszenia
 from eliczydlo.moduly.vat import baza_remanent as baza
 from eliczydlo.moduly.vat import usluga_wpis
 from eliczydlo.moduly.vat.dane_remanent import (
@@ -90,7 +90,7 @@ def _pozycje(k: Kontekst, p: RozliczRemanent) -> tuple[PozycjaSpisu, ...]:
 
 
 def _zawieszona(k: Kontekst, dzien: date) -> bool:
-    return any(okno.zawiera(dzien) for okno in rdzen_usluga.zawieszenia(k, Okres(dzien, dzien)))
+    return any(okno.zawiera(dzien) for okno in zawieszenia(k, Okres(dzien, dzien)))
 
 
 def _dane(k: Kontekst, p: RozliczRemanent) -> DaneSpisu:

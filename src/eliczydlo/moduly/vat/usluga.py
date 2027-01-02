@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from eliczydlo.moduly.vat.reguly_import import KODY_ODMOW as KODY_ODMOW_IMPORTU
+from eliczydlo.moduly.vat.usluga_faktura import termin_wplaty as termin_wplaty
 from eliczydlo.moduly.vat.usluga_import import sprawdz_import, wymagaj_importu
 from eliczydlo.moduly.vat.usluga_kasowa import (
     KODY_ODMOW as KODY_ODMOW_KASOWA,
@@ -99,6 +100,7 @@ __all__ = [
     "zmien_status_vat",
     "zobowiazania_vat_r",
     "stan_informacji_ue",
+    "termin_wplaty",
     "termin_informacji_ue",
     "wymagaj_importu",
     "wyjasnij_ue",

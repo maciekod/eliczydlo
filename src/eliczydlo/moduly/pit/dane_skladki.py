@@ -48,7 +48,8 @@ class DaneZdrowotnej:
 @dataclass(frozen=True, slots=True)
 class ZapiszSkladki:
     kod: KodSkladki
-    miesiac: Okres
+    # Miesiąc zapłaty w formacie RRRR-MM, tak jak w innych formularzach programu.
+    miesiac: str
     kwota: Decimal
     wspolnik_id: str | None
 
@@ -58,6 +59,18 @@ class ZapiszWymiane:
     rok: int
     odpowiedz: bool
     wspolnik_id: str | None
+
+
+@dataclass(frozen=True, slots=True)
+class CofnijSkladke:
+    id: int
+    powod: str
+
+
+@dataclass(frozen=True, slots=True)
+class CofnijWymiane:
+    id: int
+    powod: str
 
 
 @dataclass(frozen=True, slots=True)

@@ -1,0 +1,145 @@
+opis = "Reszta dłużnika 4 000 zł z roku 2025. Dłużnik odlicza całą resztę, bez względu na zapłatę."
+na_dzien = 2026-12-31
+
+[cechy]
+forma = "SPOLKA_ZOO"
+ksiega = "KSIEGI_RACHUNKOWE"
+opodatkowanie = "CIT"
+vat = "CZYNNY"
+
+[dane]
+poczatek_roku = 2026-01-01
+koniec_okresu = 2026-12-31
+dzien_oceny = 2027-03-31
+pozycje = []
+powroty = []
+
+[[dane.reszty]]
+rozrachunek_id = "2"
+strona = "DLUZNIK"
+koniec_roku_powstania = 2025-12-31
+reszta = "4000"
+podstawa_korekty = "10000"
+nieuregulowane = "0"
+
+[[fakt]]
+id = "lata_od_faktury"
+klucz = "cit.zle_dlugi_lat_od_faktury"
+wartosc = "2"
+podstawy = [6]
+
+[[fakt]]
+id = "lata_odliczenia"
+klucz = "cit.zle_dlugi_lata_odliczenia"
+wartosc = "3"
+podstawy = [3]
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 18f ust. 1 pkt 1"
+cytat = "w którym upłynęło 90 dni od dnia upływu terminu zapłaty określonego na fakturze (rachunku) lub w umowie"
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 18f ust. 1 pkt 2"
+cytat = "podlega zwiększeniu o zaliczaną do kosztów uzyskania przychodów wartość zobowiązania do zapłaty"
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 18f ust. 3"
+cytat = "niedłużej jednak niż przez okres 3 lat, licząc od końca roku podatkowego, za który powstało prawo do zmniejszenia"
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 18f ust. 8"
+cytat = "zmniejszenia podstawy opodatkowania o nieodliczoną wartość dokonuje się w kolejnych latach podatkowych"
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 18f ust. 10 pkt 1"
+cytat = "dłużnik na ostatni dzień miesiąca poprzedzającego dzień złożenia zeznania podatkowego nie jest w trakcie postępowania restrukturyzacyjnego"
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 18f ust. 10 pkt 2"
+cytat = "od daty wystawienia faktury (rachunku) lub zawarcia umowy dokumentującej wierzytelność nie upłynęły 2 lata"
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 18f ust. 10 pkt 3"
+cytat = "transakcja handlowa zawarta jest w ramach działalności wierzyciela oraz działalności dłużnika"
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 18f ust. 11"
+cytat = "liczy się począwszy od pierwszego dnia następującego po określonym na fakturze (rachunku) lub w umowie upływie terminu do uregulowania zobowiązania"
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 18f ust. 13"
+cytat = "nie podlegają odliczeniu od podstawy opodatkowania ani nie zwiększają straty"
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 18f ust. 17"
+cytat = "w przypadku uregulowania lub zbycia części wierzytelności"
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 18f ust. 18"
+cytat = "Przepisów ust. 1 i 2 nie stosuje się do transakcji handlowych dokonywanych między podmiotami powiązanymi"
+
+[[rachunek]]
+krok = "granica_reszty.0"
+dzialanie = "przesun:LATA"
+z = ["dane.reszty.0.koniec_roku_powstania", "fakt.lata_odliczenia"]
+wynik = 2028-12-31
+podstawy = [3]
+
+[[rachunek]]
+krok = "reszta_czynna.0"
+dzialanie = "porownaj_dni:NIE_MNIEJSZE"
+z = ["krok.granica_reszty.0", "dane.koniec_okresu"]
+wynik = true
+podstawy = [3]
+
+[[rachunek]]
+krok = "reszta_z_lat.0"
+dzialanie = "suma"
+z = ["dane.reszty.0.reszta"]
+wynik = "4000"
+podstawy = [4]
+
+[[rachunek]]
+krok = "zmniejszenie_z_lat"
+dzialanie = "suma"
+z = ["krok.reszta_z_lat.0"]
+wynik = "4000"
+podstawy = []
+
+[[pominiete]]
+pole = "poczatek_roku"
+powod = "Początek roku nie wchodzi do rachunku tego przykładu."
+podstawy = []
+
+[[pominiete]]
+pole = "dzien_oceny"
+powod = "Dzień oceny nie wchodzi do rachunku tego przykładu."
+podstawy = []
+
+[[pominiete]]
+pole = "pozycje"
+powod = "W tym przykładzie nie ma pozycji rozrachunków."
+podstawy = []
+
+[[pominiete]]
+pole = "powroty"
+powod = "W tym przykładzie nie ma powrotów."
+podstawy = []
+
+[wynik]
+zmniejszenie_z_lat = "4000"
+
+[autor]
+sesja = "261-P3-N09-3-1Testy"
+dzien = 2027-01-02

@@ -38,6 +38,7 @@ from eliczydlo.moduly.pit import (
     reguly_wydatki,
     reguly_zagranica_opp,
     reguly_zeznanie_wybory,
+    reguly_zaliczka,
     reguly_zle_dlugi,
     reguly_zwolnienia,
     reguly_zwolnienie,
@@ -115,6 +116,7 @@ KODY_ODMOW: tuple[str, ...] = (
     *reguly_przychod.KODY_ODMOW,
     *reguly_zagranica_opp.KODY_ODMOW,
     *reguly_zeznanie_wybory.KODY_ODMOW,
+    *reguly_zaliczka.KODY_ODMOW,
     *reguly_zle_dlugi.KODY_ODMOW,
     *reguly_zwolnienia.KODY_ODMOW,
     *reguly_zwolnienie.KODY_ODMOW,
@@ -214,7 +216,7 @@ WYBORY: tuple[
     | Wybor[DaneSpolecznych]
     | Wybor[DaneZdrowotnej]
     | Wybor[dane_dochod.DaneDochoduKpir]
-    | Wybor[dane_dochod.DaneZlychDlugow],
+    | Wybor[dane_dochod.DaneZlychDlugowZaliczki],
     ...,
 ] = (
     PODATEK_ROCZNY,
@@ -233,6 +235,7 @@ WYBORY: tuple[
     *reguly_data_przychodu.WYBORY,
     *reguly_przychod.WYBORY,
     *reguly_zagranica_opp.WYBORY,
+    *reguly_zaliczka.WYBORY,
     *reguly_zle_dlugi.WYBORY,
     *reguly_zwolnienia.WYBORY,
     *reguly_zwolnienie.WYBORY,

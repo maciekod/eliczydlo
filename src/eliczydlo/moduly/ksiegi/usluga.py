@@ -46,10 +46,17 @@ from eliczydlo.moduly.ksiegi.usluga_dekretacja import (
     cofnij_dekret_listy_plac,
     cofnij_dekret_sprzedazy,
     dekrety_sprzedazy,
-    dekrety_zakupow,
     zadekretuj_liste_plac_w_transakcji,
     zadekretuj_sprzedaz,
     zadekretuj_zaliczke,
+)
+from eliczydlo.moduly.ksiegi.usluga_dekret_zakupu import (
+    KODY_ODMOW as KODY_ODMOW_ZAKUPU,
+    cofnij_dekret_zakupu,
+    dekrety_zakupow,
+    otwarte_zaliczki_zakupu,
+    zadekretuj_zakup,
+    zadekretuj_zaliczke_zakupu,
 )
 from eliczydlo.moduly.ksiegi.reguly_dekret import KODY_ODMOW as KODY_ODMOW_REGUL_DEKRETU
 from eliczydlo.moduly.ksiegi.usluga_pozycje import (
@@ -148,6 +155,7 @@ KODY_ODMOW: tuple[str, ...] = (
     *KODY_ODMOW_POZYCJI,
     *KODY_ODMOW_DEKRETU,
     *KODY_ODMOW_DEKRETACJI,
+    *KODY_ODMOW_ZAKUPU,
     *KODY_ODMOW_REGUL_DEKRETU,
     *KODY_ODMOW_ROZLICZENIA,
     *KODY_ODMOW_ROZRACHUNKOW,
@@ -185,6 +193,10 @@ __all__ = [
     "zapisz_dekret",
     "cofnij_dekret_listy_plac",
     "cofnij_dekret_sprzedazy",
+    "cofnij_dekret_zakupu",
+    "otwarte_zaliczki_zakupu",
+    "zadekretuj_zakup",
+    "zadekretuj_zaliczke_zakupu",
     "dekrety_sprzedazy",
     "dekrety_zakupow",
     "zadekretuj_liste_plac_w_transakcji",

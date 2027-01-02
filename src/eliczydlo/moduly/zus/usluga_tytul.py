@@ -250,13 +250,20 @@ def _swiadczenie(k: Kontekst, osoba_id: int, dzien: date) -> Swiadczenie:
     if not statusy:
         raise brak_prawa_do_swiadczenia()
     wartosc = statusy[0].wartosc
+    rodzaj = (
+        usluga_zapisy.oswiadczenie_na_dzien(k, RODZAJ_RENTY_OSWIADCZENIE, osoba_id, dzien) if wartosc == "2" else None
+    )
+    return swiadczenie_z_odpowiedzi(wartosc, rodzaj)
+
+
+def swiadczenie_z_odpowiedzi(wartosc: str, rodzaj: str | None) -> Swiadczenie:
+    # Wynik zależy tylko od wartości statusu i rodzaju renty, więc zmiana etapu sprawdza też odpowiedź z formularza.
     match wartosc:
         case "0":
             return Swiadczenie.BRAK
         case "1":
             return Swiadczenie.EMERYTURA
         case "2":
-            rodzaj = usluga_zapisy.oswiadczenie_na_dzien(k, RODZAJ_RENTY_OSWIADCZENIE, osoba_id, dzien)
             match rodzaj:
                 case None:
                     raise brak_rodzaju_renty()

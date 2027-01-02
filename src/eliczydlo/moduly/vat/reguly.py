@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from eliczydlo.moduly.vat import (
+    reguly_faktura,
     reguly_import,
     reguly_kasowa,
     reguly_korekta_roczna,
@@ -37,6 +38,7 @@ WYBORY = (
     *reguly_przelew.WYBORY,
     *reguly_proporcja.WYBORY,
     *reguly_rejestracja.WYBORY,
+    *reguly_faktura.WYBORY,
     *reguly_import.WYBORY,
     *reguly_kasowa.WYBORY,
     *reguly_korekta_roczna.WYBORY,

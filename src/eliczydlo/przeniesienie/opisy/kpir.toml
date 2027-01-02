@@ -1,0 +1,201 @@
+# Los tabel KPiR ze starej bazy (N03-1-13). Wpis KPiR i jego kwoty idą do `kpir_wpis` i `kpir_wpis_kwota`.
+#
+# Stara księga ma kolumny 9 do 18 jako osobne pola, a nowa trzyma kwoty w `kpir_wpis_kwota` (jeden wiersz na kolumnę).
+# Kolumny 11 i 16 to sumy, więc się nie przenoszą. Kolumna 17 jest wolna i też się nie przenosi.
+#
+# Spisy: `remanent` dostaje typ rozpoznany z dnia, a pozycje idą do `remanent_pozycja`. Spis z natury i spis miesięczny
+# zachowują dzień i wartość; kwota pozycji przechodzi w groszach.
+#
+# Kartoteka środka trwałego (`srodek_trwaly`) i jego odpisy są w N03-2-1. Ten krok ich nie przenosi. Wiersze wyłączenia
+# ze składki, które wskazują środek albo wpis zbycia, czekają na tamten krok i zgłasza je odmowa przy budowie.
+
+[[tabela]]
+stara = "kpir_wpis"
+nowe = ["kpir_wpis"]
+klucz = ["id"]
+odtworzenie = """SELECT CAST(m.stare_id AS INTEGER) AS id, k.rok, k.lp,
+  k.miesiac AS miesiac_zamkniety_od, k.data_zdarzenia AS data_ujecia,
+  k.kol3_nr_ksef AS nr_ksef, k.kol4_nr_dowodu AS numer_dowodu,
+  k.kol5_id_podatkowy_kraj AS kontrahent_identyfikator, k.kol6_nazwa AS kontrahent_nazwa,
+  k.kol7_adres AS kontrahent_adres, k.kol8_opis AS opis, k.kol18_koszty_br AS opis_br,
+  k.kol19_uwagi AS uwagi, k.zrodlo_typ, k.zrodlo_id, k.miesiac_zamkniety,
+  k.storno_faktury_zakupu_id, k.utworzono AS utworzono_ts
+  FROM kpir_wpis k
+  JOIN przeniesienie_id m ON m.nowa_tabela = 'kpir_wpis' AND m.nowe_id = k.id AND m.stara_tabela = 'kpir_wpis'"""
+nieodtworzone = { kol9_wartosc_sprzedanych_towarow = "kwoty kolumn 9 do 15 idą do kpir_wpis_kwota i kontroluje je suma", kol10_pozostale_przychody = "kwota idzie do kpir_wpis_kwota i kontroluje ją suma", kol12_zakup_towarow = "kwota idzie do kpir_wpis_kwota i kontroluje ją suma", kol13_koszty_uboczne_zakupu = "kwota idzie do kpir_wpis_kwota i kontroluje ją suma", kol14_wynagrodzenia = "kwota idzie do kpir_wpis_kwota i kontroluje ją suma", kol15_pozostale_wydatki = "kwota idzie do kpir_wpis_kwota i kontroluje ją suma", kol17_wolna = "kolumna 17 jest wolna, nowy program jej nie zna i nie przenosi jej", samochod_rodzaj = "rodzaj samochodu idzie przez `samochod_srodka`, nie przez wpis", samochod_wartosc_ubezpieczenia = "wartość ubezpieczenia idzie przez `samochod_srodka`, nie przez wpis" }
+[tabela.kolumny]
+id = "CALKOWITA"
+rok = "CALKOWITA"
+lp = "CALKOWITA"
+miesiac_zamkniety_od = "TEKST"
+data_ujecia = "DATA"
+nr_ksef = "TEKST"
+numer_dowodu = "TEKST"
+kontrahent_identyfikator = "TEKST"
+kontrahent_nazwa = "TEKST"
+kontrahent_adres = "TEKST"
+opis = "TEKST"
+opis_br = "TEKST"
+uwagi = "TEKST"
+zrodlo_typ = "TEKST"
+zrodlo_id = "CALKOWITA"
+miesiac_zamkniety = "CALKOWITA"
+storno_faktury_zakupu_id = "CALKOWITA"
+utworzono_ts = "CHWILA"
+entity_id = "ENTITY_ID"
+kol9_wartosc_sprzedanych_towarow = "KWOTA"
+kol10_pozostale_przychody = "KWOTA"
+kol12_zakup_towarow = "KWOTA"
+kol13_koszty_uboczne_zakupu = "KWOTA"
+kol14_wynagrodzenia = "KWOTA"
+kol15_pozostale_wydatki = "KWOTA"
+kol17_wolna = "TEKST"
+samochod_rodzaj = "TEKST"
+samochod_wartosc_ubezpieczenia = "TEKST"
+
+[[tabela]]
+stara = "poprawa_kosztu_zakupu"
+nowe = ["kpir_wpis"]
+klucz = ["id"]
+odtworzenie = """SELECT CAST(m.stare_id AS INTEGER) AS id, p.kpir_wpis_id, p.faktura_zakupu_id, p.miesiac_pierwotny, p.kwota
+  FROM kpir_wpis p
+  JOIN przeniesienie_id m ON m.nowa_tabela = 'kpir_wpis' AND m.nowe_id = p.id AND m.stara_tabela = 'poprawa_kosztu_zakupu'"""
+[tabela.kolumny]
+id = "CALKOWITA"
+kpir_wpis_id = "CALKOWITA"
+faktura_zakupu_id = "CALKOWITA"
+miesiac_pierwotny = "TEKST"
+kwota = "KWOTA"
+entity_id = "ENTITY_ID"
+
+[[tabela]]
+stara = "remanent"
+nowe = ["remanent"]
+klucz = ["id"]
+odtworzenie = """SELECT CAST(m.stare_id AS INTEGER) AS id, r.rok, r.typ, r.data AS dzien,
+  r.wartosc AS wartosc_gr, r.sciezka_dokumentu, r.kpir_wpis_id, r.utworzono AS utworzono_ts
+  FROM remanent r
+  JOIN przeniesienie_id m ON m.nowa_tabela = 'remanent' AND m.nowe_id = r.id AND m.stara_tabela = 'remanent'"""
+nieodtworzone = { wartosc_gr = "wartość spisu przechodzi przez pozycje spisu, a nie przez tę kolumnę", kpir_wpis_id = "wpis spisu dopisuje usługa, nie przenosi się z tej kolumny" }
+[tabela.kolumny]
+id = "CALKOWITA"
+rok = "CALKOWITA"
+typ = "TEKST"
+dzien = "DATA"
+wartosc_gr = "CALKOWITA"
+sciezka_dokumentu = "TEKST"
+kpir_wpis_id = "CALKOWITA"
+utworzono_ts = "CHWILA"
+entity_id = "ENTITY_ID"
+
+[[tabela]]
+stara = "pozycja_remanentu"
+nowe = ["remanent_pozycja"]
+klucz = ["id"]
+odtworzenie = """SELECT CAST(m.stare_id AS INTEGER) AS id,
+  (SELECT CAST(m2.stare_id AS INTEGER) FROM przeniesienie_id m2
+    WHERE m2.stara_tabela = 'remanent' AND m2.nowa_tabela = 'remanent' AND m2.nowe_id = p.remanent_id) AS remanent_id,
+  p.lp AS numer, p.nazwa, p.ilosc, p.jm AS jednostka_miary, p.cena_jednostkowa,
+  p.wartosc AS wartosc_gr, p.stawka_vat, p.zbior, p.utworzono AS utworzono_ts
+  FROM remanent_pozycja p
+  JOIN przeniesienie_id m ON m.nowa_tabela = 'remanent_pozycja' AND m.nowe_id = p.id AND m.stara_tabela = 'pozycja_remanentu'"""
+nieodtworzone = { wartosc_gr = "wartość pozycji idzie w groszach i zgadza się z kolumną starego programu przez kontrolę sumy" }
+[tabela.kolumny]
+id = "CALKOWITA"
+remanent_id = "CALKOWITA"
+numer = "CALKOWITA"
+nazwa = "TEKST"
+ilosc = "LICZBA"
+jednostka_miary = "TEKST"
+cena_jednostkowa = "KWOTA"
+wartosc_gr = "CALKOWITA"
+stawka_vat = "TEKST"
+zbior = "TEKST"
+utworzono_ts = "CHWILA"
+entity_id = "ENTITY_ID"
+
+[[tabela]]
+stara = "remanent_miesieczny"
+nowe = ["remanent"]
+klucz = ["id"]
+odtworzenie = """SELECT CAST(m.stare_id AS INTEGER) AS id, substr(r.dzien, 1, 7) AS miesiac, r.wartosc AS wartosc_gr, r.dzien AS data
+  FROM remanent r
+  JOIN przeniesienie_id m ON m.nowa_tabela = 'remanent' AND m.nowe_id = r.id AND m.stara_tabela = 'remanent_miesieczny'
+  WHERE r.rodzaj = 'miesieczny'"""
+nieodtworzone = { wartosc_gr = "wartość spisu miesięcznego przechodzi przez pozycje, nie przez tę kolumnę" }
+[tabela.kolumny]
+id = "CALKOWITA"
+miesiac = "TEKST"
+wartosc_gr = "CALKOWITA"
+data = "DATA"
+entity_id = "ENTITY_ID"
+
+[[tabela]]
+stara = "wynagrodzenie_natura"
+nowe = ["kpir_wpis"]
+klucz = ["id"]
+odtworzenie = """SELECT CAST(m.stare_id AS INTEGER) AS id, k.id AS kpir_wpis_id, k.w_tym_natura_gr AS kwota,
+  k.utworzono AS utworzono_ts
+  FROM kpir_wpis k
+  JOIN przeniesienie_id m ON m.nowa_tabela = 'kpir_wpis' AND m.nowe_id = k.id AND m.stara_tabela = 'wynagrodzenie_natura'
+  WHERE k.w_tym_natura_gr IS NOT NULL"""
+[tabela.kolumny]
+id = "CALKOWITA"
+kpir_wpis_id = "CALKOWITA"
+kwota = "KWOTA"
+utworzono_ts = "CHWILA"
+entity_id = "ENTITY_ID"
+
+[[tabela]]
+stara = "wylaczenie_ze_skladki"
+nowe = ["kwota_wpisana"]
+klucz = ["id"]
+odtworzenie = """SELECT CAST(m.stare_id AS INTEGER) AS id, k.rok, k.miesiac, k.przychod, k.koszt, k.podstawa_prawna,
+  k.opis, k.utworzono AS utworzono_ts
+  FROM kwota_wpisana k
+  JOIN przeniesienie_id m ON m.nowa_tabela = 'kwota_wpisana' AND m.nowe_id = k.id AND m.stara_tabela = 'wylaczenie_ze_skladki'
+  WHERE k.rodzaj LIKE 'zus.zbycie_%'"""
+nieodtworzone = { srodek_trwaly_id = "wskazanie środka idzie przez `srodek_trwaly_id` w N03-2-1, którego jeszcze nie ma", kpir_wpis_id = "wskazanie wpisu zbycia idzie przez oznaczenie wpisu, nie przez tę kolumnę" }
+[tabela.kolumny]
+id = "CALKOWITA"
+rok = "CALKOWITA"
+miesiac = "TEKST"
+przychod = "KWOTA"
+koszt = "KWOTA"
+podstawa_prawna = "TEKST"
+opis = "TEKST"
+utworzono_ts = "CHWILA"
+entity_id = "ENTITY_ID"
+srodek_trwaly_id = "CALKOWITA"
+kpir_wpis_id = "CALKOWITA"
+
+# Kontrola liczby i sumy po obu stronach, bo przenoszenie mogło zgubić grosz bez żadnego błędu.
+[[kontrola]]
+nazwa = "KPiR: liczba wpisów"
+kolumny = ["kpir_wpis.id"]
+stary = "SELECT CAST(COUNT(*) AS TEXT) FROM kpir_wpis"
+nowy = "SELECT CAST(COUNT(*) AS TEXT) FROM kpir_wpis"
+
+[[kontrola]]
+nazwa = "remanenty: liczba"
+kolumny = ["remanent.id"]
+stary = "SELECT CAST(COUNT(*) AS TEXT) FROM remanent"
+nowy = "SELECT CAST(COUNT(*) AS TEXT) FROM remanent"
+
+[[kontrola]]
+nazwa = "pozycje remanentu: suma wartości"
+kolumny = ["pozycja_remanentu.wartosc"]
+stary = "SELECT kwota_tekst(SUM(grosze(wartosc))) FROM pozycja_remanentu"
+nowy = "SELECT kwota_tekst(SUM(wartosc_gr)) FROM remanent_pozycja"
+
+[[kontrola]]
+nazwa = "wynagrodzenia w naturze: suma"
+kolumny = ["wynagrodzenie_natura.kwota"]
+stary = "SELECT kwota_tekst(SUM(grosze(kwota))) FROM wynagrodzenie_natura"
+nowy = "SELECT kwota_tekst(SUM(w_tym_natura_gr)) FROM kpir_wpis"
+
+# Wpis dopisany w nowym programie po przełączeniu nie był w przeniesieniu, więc cofnięcie go blokuje.
+[[blokada_cofniecia]]
+tabela = "kpir_wpis"
+warunek = "id > 0"
+opis = "wpis KPiR dopisany w nowym programie"

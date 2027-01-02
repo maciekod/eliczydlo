@@ -1,0 +1,130 @@
+opis = "Styczeń 2026, pełna podstawa, 10 z 31 dni podlegania: 5652,00 zł × 10 / 31 = 1823,23 zł."
+na_dzien = 2026-01-31
+brak = ["podstawa_zadeklarowana", "podstawa_mzp"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+rodzaj = "PELNA"
+dni_podlegania = "10"
+dni_niezdolnosci = "0"
+zwolniony = false
+
+[dane.miesiac]
+od = 2026-01-01
+do = 2026-01-31
+
+[[fakt]]
+id = "prognoza"
+klucz = "rdzen.prognozowane_wynagrodzenie"
+wartosc = "9420"
+podstawy = [3, 4]
+
+[[fakt]]
+id = "udzial"
+klucz = "zus.pelna_podstawa_udzial"
+wartosc = "0.60"
+podstawy = [1]
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 18 ust. 8"
+cytat = "nieniższa jednak niż 60 % prognozowanego przeciętnego wynagrodzenia miesięcznego"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 18 ust. 9"
+cytat = "kwotę najniższej podstawy wymiaru składek zmniejsza się proporcjonalnie, dzieląc ją przez liczbę dni kalendarzowych tego miesiąca i mnożąc przez liczbę dni podlegania ubezpieczeniu"
+
+[[podstawa]]
+eli = "MP/2025/1206"
+jednostka = "poz. 1206"
+cytat = "w roku 2026 wynosi 282 600 zł, a przyjęta do jej ustalenia kwota prognozowanego przeciętnego wynagrodzenia wynosi 9420 zł"
+
+[[podstawa]]
+eli = "DU/2026/62"
+jednostka = "art. 24"
+cytat = "Prognozowane przeciętne miesięczne wynagrodzenie brutto w gospodarce narodowej wynosi 9 420 zł."
+
+[[pominiete]]
+pole = "rodzaj"
+powod = "Rodzaj wybiera sposób ustalenia najniższej podstawy; w tej gałęzi pełnej nie wchodzi do kwot."
+podstawy = []
+
+[[pominiete]]
+pole = "zwolniony"
+powod = "Miesiąc nie jest zwolniony, więc gałąź zwolnienia się nie stosuje."
+podstawy = []
+
+[[pominiete]]
+pole = "miesiac"
+powod = "Zakres miesiąca wchodzi tylko przez dni miesiąca w kroku dni, nie jako kwota."
+podstawy = []
+
+[[rachunek]]
+krok = "najnizsza_pelna"
+dzialanie = "iloczyn"
+z = ["fakt.prognoza", "fakt.udzial"]
+wynik = "5652.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "dni_podstawy"
+dzialanie = "roznica"
+z = ["dane.dni_podlegania", "dane.dni_niezdolnosci"]
+wynik = "10"
+podstawy = []
+
+[[rachunek]]
+krok = "dni_miesiaca"
+dzialanie = "dni"
+z = ["dane.miesiac.od", "dane.miesiac.do"]
+wynik = "31"
+podstawy = []
+
+[[rachunek]]
+krok = "podstawa_za_dni"
+dzialanie = "iloczyn"
+z = ["krok.najnizsza_pelna", "krok.dni_podstawy"]
+wynik = "56520.00"
+podstawy = [2]
+
+[[rachunek]]
+krok = "podstawa_czesci_surowa"
+dzialanie = "iloraz"
+z = ["krok.podstawa_za_dni", "krok.dni_miesiaca"]
+wynik = "1823.225806451612903225806452"
+podstawy = [2]
+
+[[rachunek]]
+krok = "podstawa_czesci"
+dzialanie = "zaokraglij:GROSZ_OD_POLOWY"
+z = ["krok.podstawa_czesci_surowa"]
+wynik = "1823.23"
+podstawy = []
+
+[[rachunek]]
+krok = "najnizsza_podstawa"
+dzialanie = "przyjmij"
+z = ["krok.podstawa_czesci"]
+wynik = "1823.23"
+podstawy = [2]
+
+[[rachunek]]
+krok = "podstawa_er"
+dzialanie = "suma"
+z = ["krok.najnizsza_podstawa"]
+wynik = "1823.23"
+podstawy = []
+
+[wynik]
+podstawa_er = "1823.23"
+najnizsza_podstawa = "1823.23"
+
+[autor]
+sesja = "254-P3-PrzykladyZus"
+dzien = 2027-01-02

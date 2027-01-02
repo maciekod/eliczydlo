@@ -1,0 +1,76 @@
+opis = "Grosz ponad kwotę wolną: płaca 3605,01 zł przy innej należności, potrąca się 0,01 zł, zostaje 3605,00 zł. Połowa nie jest zaokrąglana, więc pokazuje się 1802,505 zł."
+na_dzien = 2026-12-15
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+netto = "3605.01"
+minimalne_netto = "3605"
+alimenty = false
+
+[[podstawa]]
+eli = "DU/1974/141"
+jednostka = "art. 87 § 3 pkt 2"
+cytat = "w razie egzekucji innych należności lub potrącania zaliczek pieniężnych – do wysokości połowy wynagrodzenia."
+
+[[podstawa]]
+eli = "DU/1974/141"
+jednostka = "art. 87(1) § 1 pkt 1"
+cytat = "Wolna od potrąceń jest kwota wynagrodzenia za pracę w wysokości: 1) minimalnego wynagrodzenia za pracę […] – przy potrącaniu sum egzekwowanych na mocy tytułów wykonawczych na pokrycie należności innych niż świadczenia alimentacyjne;"
+
+[[rachunek]]
+krok = "netto"
+dzialanie = "przyjmij"
+z = ["dane.netto"]
+wynik = "3605.01"
+podstawy = []
+
+[[rachunek]]
+krok = "polowa"
+dzialanie = "iloczyn"
+z = ["netto", "0,5 z place.potracenie_inne"]
+wynik = "1802.505"
+podstawy = [1]
+
+[[rachunek]]
+krok = "ponad_kwote_wolna"
+dzialanie = "porownaj:WIEKSZE"
+z = ["netto", "minimalne_netto"]
+wynik = true
+podstawy = [2]
+
+[[rachunek]]
+krok = "nadwyzka"
+dzialanie = "roznica"
+z = ["netto", "minimalne_netto"]
+wynik = "0.01"
+podstawy = [2]
+
+[[rachunek]]
+krok = "najwyzej"
+dzialanie = "mniejsza"
+z = ["polowa", "nadwyzka"]
+wynik = "0.01"
+podstawy = [1]
+
+[[rachunek]]
+krok = "zostaje"
+dzialanie = "roznica"
+z = ["netto", "najwyzej"]
+wynik = "3605.00"
+podstawy = []
+
+[wynik]
+najwyzej = "0.01"
+zostaje = "3605.00"
+
+[ustalenia]
+ponad_kwote_wolna = true
+
+[autor]
+sesja = "265-P3-N06-3-14"
+dzien = 2027-01-02

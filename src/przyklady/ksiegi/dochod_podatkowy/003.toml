@@ -1,0 +1,67 @@
+opis = "Spółka cywilna na księgach rachunkowych, wspólnik z udziałem: dochód liczy się dla całej firmy"
+na_dzien = 2027-01-31
+
+[cechy]
+forma = "SPOLKA_CYWILNA"
+ksiega = "KSIEGI_RACHUNKOWE"
+opodatkowanie = "U_WSPOLNIKOW"
+vat = "CZYNNY"
+
+[dane]
+przychody_ksiag = "100000.00"
+koszty_ksiag = "60000.00"
+
+[dane.roznice]
+przychody_zwolnione = "1000.00"
+przychody_nieopodatkowane_w_roku = "2000.00"
+przychody_z_ksiag_lat_ubieglych = "500.00"
+przychody_spoza_ksiag = "300.00"
+koszty_trwale_nkup = "4000.00"
+koszty_nkup_w_roku = "1500.00"
+koszty_z_ksiag_lat_ubieglych = "700.00"
+koszty_spoza_ksiag = "200.00"
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 24 ust. 1"
+cytat = "dochód wykazany na podstawie prawidłowo prowadzonych ksiąg, zmniejszony o dochody wolne od podatku i zwiększony o wydatki niestanowiące kosztów uzyskania przychodów"
+
+[[rachunek]]
+krok = "przychod_po_zwolnieniach"
+dzialanie = "przychody ksiąg minus dochody wolne minus przychody nieopodatkowane w roku"
+z = ["dane.przychody_ksiag", "dane.roznice.przychody_zwolnione", "dane.roznice.przychody_nieopodatkowane_w_roku"]
+wynik = "97000.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "przychod"
+dzialanie = "przychód po zwolnieniach plus przychody z ksiąg lat ubiegłych plus przychody spoza ksiąg"
+z = ["krok.przychod_po_zwolnieniach", "dane.roznice.przychody_z_ksiag_lat_ubieglych", "dane.roznice.przychody_spoza_ksiag"]
+wynik = "97800.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "koszty_po_nkup"
+dzialanie = "koszty ksiąg minus trwałe wydatki niestanowiące kosztów minus wydatki niestanowiące kosztów w roku"
+z = ["dane.koszty_ksiag", "dane.roznice.koszty_trwale_nkup", "dane.roznice.koszty_nkup_w_roku"]
+wynik = "54500.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "koszty"
+dzialanie = "koszty po wydatkach plus koszty z ksiąg lat ubiegłych plus koszty spoza ksiąg"
+z = ["krok.koszty_po_nkup", "dane.roznice.koszty_z_ksiag_lat_ubieglych", "dane.roznice.koszty_spoza_ksiag"]
+wynik = "55400.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "dochod"
+dzialanie = "przychód minus koszty"
+z = ["krok.przychod", "krok.koszty"]
+wynik = "42400.00"
+podstawy = [1]
+
+[wynik]
+przychod = "97800.00"
+koszty = "55400.00"
+dochod = "42400.00"

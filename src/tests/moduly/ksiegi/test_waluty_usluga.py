@@ -47,7 +47,8 @@ from tests.atrapy.kontekst import baza_testowa, kontekst_testowy
 from tests.atrapy.porty import AtrapaNbp, atrapy_portow
 
 PRZEPISY = wczytaj()
-_ZEGAR = datetime(2027, 3, 10, 12, 0, tzinfo=UTC)
+# Zegar po 15.11.2027, bo test poniedziałku pyta o tabelę z tego dnia, a NBP nie podaje kursu z przyszłości.
+_ZEGAR = datetime(2027, 12, 1, 12, 0, tzinfo=UTC)
 SPOLKA_ZOO = Cechy(
     forma=Forma.SPOLKA_ZOO,
     ksiega=Ksiega.KSIEGI_RACHUNKOWE,

@@ -429,10 +429,6 @@ def dekrety_sprzedazy(k: Kontekst, faktury: tuple[int, ...]) -> tuple[tuple[int,
     return _pary(k, SPRZEDAZ, faktury)
 
 
-def dekrety_zakupow(k: Kontekst, faktury: tuple[int, ...]) -> tuple[tuple[int, int], ...]:
-    return _pary(k, ZAKUP, faktury)
-
-
 def _pary(k: Kontekst, kolumna: str, faktury: tuple[int, ...]) -> tuple[tuple[int, int], ...]:
     wynik: list[tuple[int, int]] = []
     for faktura_id in faktury:

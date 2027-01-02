@@ -21,7 +21,7 @@ class DaneDochoduKpir:
 
 
 @dataclass(frozen=True, slots=True)
-class DaneZlychDlugow:
+class DaneZlychDlugowZaliczki:
     # Pozycje należności i zobowiązań z programu złych długów, już po sprawdzeniu 90 dni i warunków.
     pozycje: tuple[PozycjaZaliczki, ...]
     # Termin zaliczki po przesunięciu, od którego zapłata jest już spóźniona.

@@ -34,6 +34,7 @@ from eliczydlo.moduly.kpir.usluga_pojazd import (
     zakoncz_ewidencje,
     zapisz_licznik,
 )
+from eliczydlo.moduly.kpir import usluga_spis_podglad
 from eliczydlo.moduly.kpir.usluga_spis import spisy_roku
 from eliczydlo.moduly.kpir.usluga_srodki_odczyt import srodek_z_faktury
 
@@ -44,6 +45,7 @@ KODY_ODMOW: tuple[str, ...] = (
     *usluga_reczny.KODY_ODMOW,
     *usluga_pojazd.KODY_ODMOW,
     *usluga_spis.KODY_ODMOW,
+    *usluga_spis_podglad.KODY_ODMOW,
     *usluga_dochod.KODY_ODMOW,
 )
 

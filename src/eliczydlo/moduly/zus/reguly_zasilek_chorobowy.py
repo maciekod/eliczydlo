@@ -150,7 +150,7 @@ def _zadluzenie(r: Rachunek, zadluzenie: Decimal | None, prawo_od: date) -> bool
             KOD_BRAK_ZADLUZENIA,
             "Nie wiadomo, czy w dniu powstania prawa były zaległe składki.",
             "Wpisz kwotę zaległości, także gdy wynosi zero.",
-            pole="zadluzenie",
+            pole="odpowiedzi.zadluzenie",
         )
     kwota = r.dana("zadluzenie", "Zadłużenie składek w dniu powstania prawa", zadluzenie, Jednostka.ZL)
     minimalne = r.przepis("rdzen.minimalne_wynagrodzenie", prawo_od)
@@ -165,13 +165,16 @@ def _zadluzenie(r: Rachunek, zadluzenie: Decimal | None, prawo_od: date) -> bool
 def _podstawa(r: Rachunek, d: DaneZasilkuWlasciciela) -> Kwota:
     o = d.odpowiedzi
     if o.poprzednia_podstawa is not None:
-        return r.dana("podstawa_wymiaru", "Podstawa wymiaru: z poprzedniego zasiłku", o.poprzednia_podstawa, Jednostka.ZL)
+        # Art. 43: podstawa z poprzedniego zasiłku zostaje, gdy przerwa była krótsza niż miesiąc, więc nie przelicza się jej ponownie.
+        poprzednia = r.dana("poprzednia_podstawa", "Podstawa z poprzedniego zasiłku", o.poprzednia_podstawa, Jednostka.ZL)
+        jeden = r.dana("jeden", "Jeden", Decimal(1), Jednostka.ULAMEK)
+        return r.iloczyn("podstawa_wymiaru", "Podstawa wymiaru: z poprzedniego zasiłku", poprzednia, jeden, przepisy=(ZAS_43,))
     if o.poprzednie_dni_ubezpieczenia > 0 and len(d.miesiace) < PELNYCH_MIESIECY:
         raise Odmowa(
             KOD_POPRZEDNI_TYTUL,
             "Podstawa zależy od składek z poprzedniego tytułu, których program nie zna.",
             "Kwotę ustali ZUS.",
-            pole="poprzednie_dni_ubezpieczenia",
+            pole="odpowiedzi.poprzednie_dni_ubezpieczenia",
         )
     wspolczynnik = _wspolczynnik_odliczenia(r)
     if not d.miesiace:
@@ -198,7 +201,7 @@ def _wspolczynnik_odliczenia(r: Rachunek) -> Kwota:
 
 
 def _po_art_50(miesiace: tuple[MiesiacZasilku, ...]) -> tuple[MiesiacZasilku, ...]:
-    # Miesiąc, w którym niezdolność trwała dłużej niż połowę dni, nie wchodzi do podstawy. Gdyby wypadły wszystkie, zostają wszystkie.
+    # Art. 50 ust. 1 pkt 1: miesiąc, w którym ubezpieczony pracował przez mniej niż połowę miesiąca, nie wchodzi do podstawy. Niezdolność zajmuje te dni, więc pracy nie liczy się inaczej niż jako dni poza niezdolnością (założenie). Gdyby wypadły wszystkie, zostają wszystkie.
     zostaja = tuple(m for m in miesiace if 2 * m.dni_niezdolnosci <= _dni_miesiaca(m))
     return zostaja if zostaja else miesiace
 
@@ -262,7 +265,7 @@ def _podstawa_krotsza(r: Rachunek, d: DaneZasilkuWlasciciela, miesiace: tuple[Mi
     czesc = r.proporcja(
         "nadwyzka_za_miesiace", "Nadwyżka za miesiące ubezpieczenia", nadwyzka, liczba, dwanascie, (ZAS_48A_1,),
     )
-    return r.suma("podstawa_wymiaru", "Podstawa wymiaru zasiłku", srednia_najnizsza, czesc, przepisy=(ZAS_48A_1, ZAS_43))
+    return r.suma("podstawa_wymiaru", "Podstawa wymiaru zasiłku", srednia_najnizsza, czesc, przepisy=(ZAS_48A_1,))
 
 
 def _po_odliczeniu(

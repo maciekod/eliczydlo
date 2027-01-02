@@ -31,6 +31,8 @@ podstawa_er_z_etatu = "Kwota nie ma kolumny w nowej kartotece. Gdy jest, a nie m
 stara = "ulga_skladkowa"
 nowe = ["ulga_skladkowa"]
 klucz = ["id"]
+# Wakacje składkowe idą do `oswiadczenie` (moduly/zus.py), więc ulga ich nie ma i nie są brakiem.
+przeniesione_gdzie_indziej = "rodzaj = 'wakacje_skladkowe'"
 odtworzenie = """SELECT CAST(m.stare_id AS INTEGER) AS id,
   (SELECT CAST(m2.stare_id AS INTEGER) FROM przeniesienie_id m2
     WHERE m2.stara_tabela = 'okres_ubezpieczenia' AND m2.nowa_tabela = 'okres_ubezpieczenia'

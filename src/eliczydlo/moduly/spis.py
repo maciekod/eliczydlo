@@ -39,6 +39,7 @@ from eliczydlo.moduly.kpir import usluga_obowiazek as kpir_usluga_obowiazek
 from eliczydlo.moduly.kpir import usluga_reczny as kpir_usluga_reczny
 from eliczydlo.moduly.kpir import usluga_wpis as kpir_usluga_wpis
 from eliczydlo.moduly.kpir import usluga_spis as kpir_usluga_spis
+from eliczydlo.moduly.kpir import usluga_spis_podglad as kpir_usluga_spis_podglad
 from eliczydlo.moduly.kpir import usluga_dochod as kpir_usluga_dochod
 from eliczydlo.moduly.ksiegi import usluga as ksiegi_usluga
 from eliczydlo.moduly.pcc import operacje as pcc_operacje
@@ -214,6 +215,7 @@ ZRODLA_TERMINOW_MODULOW: tuple[tuple[ZrodloTerminow, ...], ...] = (
 ZRODLA_SPRAW_MODULOW: tuple[tuple[ZrodloSpraw, ...], ...] = (
     (ZrodloSpraw("rdzen", rdzen_usluga_wysylki.sprawy_wysylek),),
     (ZrodloSpraw("rdzen.umowy", rdzen_usluga_umowy.sprawy_umow),),
+    (ZrodloSpraw("kpir", kpir_usluga_spis_podglad.sprawy),),
 )
 # Moduł z operacjami wchodzi do rejestru tylko przez ten spis.
 MODULY_OPERACJI: tuple[ModuleType, ...] = (

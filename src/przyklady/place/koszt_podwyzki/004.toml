@@ -1,0 +1,29 @@
+opis = "Nowa płaca 4999 przy obecnej 5000: podwyżka w dół, program odmawia i nie liczy kosztu."
+na_dzien = 2026-12-15
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+stare = "5000"
+nowe = "4999"
+stopa_wypadkowa = "0.0167"
+dni_miesiaca = "31"
+
+[[rachunek]]
+krok = "nizsza_placa"
+dzialanie = "porownaj:MNIEJSZE"
+z = ["nowe", "stare"]
+wynik = true
+podstawy = []
+
+[odmowa]
+kod = "place.podwyzka_nizsza"
+pole = "nowe"
+
+[autor]
+sesja = "265-P3-N06-3-14"
+dzien = 2027-01-02

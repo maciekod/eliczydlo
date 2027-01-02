@@ -14,6 +14,7 @@ from eliczydlo.moduly.place.usluga_podroz import (
     termin_rozliczenia,
     zapisz_kilometrowke,
 )
+from eliczydlo.moduly.place.usluga_pfron import wplata_pfron_za, wplata_pfron_zapisana, zapisz_odpowiedzi_pfron
 from eliczydlo.moduly.place.usluga_zwolnienie import podglad_zapisz_zwolnienie, zapisz_zwolnienie
 
 __all__ = [
@@ -30,6 +31,9 @@ __all__ = [
     "pozycje_zatwierdzone",
     "termin_rozliczenia",
     "termin_wyplaty_dzien",
+    "wplata_pfron_za",
+    "wplata_pfron_zapisana",
     "zapisz_kilometrowke",
+    "zapisz_odpowiedzi_pfron",
     "zapisz_zwolnienie",
 ]

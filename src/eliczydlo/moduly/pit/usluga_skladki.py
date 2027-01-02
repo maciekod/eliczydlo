@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import calendar
 from collections.abc import Iterable
 from datetime import date
 from decimal import Decimal
@@ -9,7 +10,15 @@ from decimal import Decimal
 from eliczydlo.moduly.kpir import usluga_dochod
 from eliczydlo.moduly.kpir.dane_dochod import PrzychodyIKoszty
 from eliczydlo.moduly.ksiegi import usluga_podatek
-from eliczydlo.moduly.pit.dane_skladki import DaneSpolecznych, DaneZdrowotnej, KodSkladki, ZapiszSkladki, ZapiszWymiane
+from eliczydlo.moduly.pit.dane_skladki import (
+    CofnijSkladke,
+    CofnijWymiane,
+    DaneSpolecznych,
+    DaneZdrowotnej,
+    KodSkladki,
+    ZapiszSkladki,
+    ZapiszWymiane,
+)
 from eliczydlo.moduly.rdzen import usluga_osoby, usluga_zapisy
 from eliczydlo.moduly.rdzen.dane_zapisy import KwotaWpisana
 from eliczydlo.moduly.zus.dane_kartoteka import RodzajSkladki
@@ -67,6 +76,20 @@ def dane_skladek(k: Kontekst, okres: Okres, wspolnik_id: str | None) -> tuple[Da
     return spoleczne, zdrowotne
 
 
+def miesiac_okres(miesiac: str) -> Okres:
+    try:
+        poczatek = date.fromisoformat(f"{miesiac}-01")
+    except ValueError as blad:
+        raise Odmowa(
+            kod="pit.miesiac_zly",
+            komunikat="Miesiąc wpisz w formacie RRRR-MM.",
+            co_dalej="Wpisz miesiąc, np. 2026-03.",
+            pole="miesiac",
+        ) from blad
+    koniec = calendar.monthrange(poczatek.year, poczatek.month)[1]
+    return Okres(poczatek, date(poczatek.year, poczatek.month, koniec))
+
+
 def zapisz_skladke(k: Kontekst, p: ZapiszSkladki) -> int:
     if p.kwota < 0:
         raise Odmowa(
@@ -76,8 +99,16 @@ def zapisz_skladke(k: Kontekst, p: ZapiszSkladki) -> int:
             pole="kwota",
         )
     return usluga_zapisy.wpisz_kwote(
-        k, RODZAJ_KWOT, p.kod.value, p.miesiac, p.kwota, ZRODLO_WPISU, _osoba(k, p.wspolnik_id)
+        k, RODZAJ_KWOT, p.kod.value, miesiac_okres(p.miesiac), p.kwota, ZRODLO_WPISU, _osoba(k, p.wspolnik_id)
     )
+
+
+def cofnij_skladke(k: Kontekst, p: CofnijSkladke) -> None:
+    usluga_zapisy.cofnij_kwote(k, p.id, p.powod)
+
+
+def cofnij_wymiane(k: Kontekst, p: CofnijWymiane) -> None:
+    usluga_zapisy.cofnij_oswiadczenie(k, p.id, p.powod)
 
 
 def zapisz_wymiane(k: Kontekst, p: ZapiszWymiane) -> int:

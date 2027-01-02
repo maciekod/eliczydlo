@@ -1,0 +1,20 @@
+opis = "Alimenty z 100 zł w dniu 12.06.2023, przed najstarszym sprawdzonym stanem tekstu art. 87 § 3: program nie zna przepisu na ten dzień i odmawia."
+na_dzien = 2023-06-12
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+netto = "100"
+minimalne_netto = "3605"
+alimenty = true
+
+[odmowa]
+kod = "przepisy.brak_reguly"
+
+[autor]
+sesja = "265-P3-N06-3-14"
+dzien = 2027-01-02

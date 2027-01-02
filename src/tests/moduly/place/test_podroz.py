@@ -34,11 +34,11 @@ from eliczydlo.moduly.place.reguly_podroz import (
     WYBOR_TERMIN_ROZLICZENIA_PODROZY,
 )
 from eliczydlo.przepisy.zbior import wczytaj
-from eliczydlo.silnik.firma import Cechy, Forma, Ksiega, Opodatkowanie, StatusVat
+from eliczydlo.silnik.firma import Cechy, Firma, Forma, Ksiega, OkresCech, Opodatkowanie, StatusVat
 from eliczydlo.silnik.kontekst import Kontekst
 from eliczydlo.silnik.licz import policz
 from eliczydlo.silnik.odmowa import Odmowa
-from eliczydlo.silnik.okres import Okres
+from eliczydlo.silnik.okres import Okno, Okres
 from tests.atrapy.kontekst import baza_testowa, kontekst_testowy
 
 KPIR = Cechy(forma=Forma.JDG, ksiega=Ksiega.KPIR, opodatkowanie=Opodatkowanie.SKALA, vat=StatusVat.CZYNNY)
@@ -331,6 +331,36 @@ def test_33_zapis_bez_ewidencji_nie_ma_wpisu_i_ma_uwage(k: Kontekst) -> None:
     assert wynik.zwrot == Decimal("115.00")
     assert wynik.wpis_id is None
     assert wynik.uwaga == "Bez pełnej ewidencji przebiegu ten zwrot nie jest kosztem podatkowym."
+
+
+def test_34_zapis_przy_ryczalcie_bez_wpisu_i_uwagi_odmawia_bez_stawek(k: Kontekst) -> None:
+    # Przykład 34 oczekuje zwrotu 115,00 bez wpisu i bez uwagi. Na firmie ryczałtowej zwrot liczy się ze stawek KM,
+    # które nie mają wersji w zbiorze, więc dochodzi do odmowy loadera. Asercje o wpisie i uwadze są do
+    # dodania, gdy opiekun aktów dobierze stawki.
+    ryczalt = Cechy(Forma.JDG, Ksiega.EWIDENCJA_RYCZALTU, Opodatkowanie.RYCZALT, StatusVat.ZWOLNIONY)
+    firma = Firma(
+        id="firma-testowa",
+        nazwa="Firma testowa",
+        okresy=(OkresCech(okno=Okno(date(2026, 1, 1), None), cechy=ryczalt),),
+    )
+    k_ryczalt = replace(k, firma=firma)
+    _odmowa(
+        "przepisy.brak_wartosci",
+        lambda: usluga.zapisz_kilometrowke(
+            k_ryczalt,
+            ZapiszKilometrowke(
+                osoba_id=3,
+                miesiac=Okres.miesiac(2027, 5),
+                dzien_wyplaty=date(2027, 6, 10),
+                dane=DaneKilometrowkiPracownika(
+                    rodzaj=RodzajPojazduPracownika.SAMOCHOD_PONAD_900, kilometry=Decimal("100"), stawka_umowna=None,
+                ),
+                ewidencja_jest=True,
+                pola_ust_7=True,
+                potwierdzono=date(2027, 5, 31),
+            ),
+        ),
+    )
 
 
 def test_35_drugi_zapis_tej_samej_osoby_i_miesiaca_odmawia(k: Kontekst) -> None:

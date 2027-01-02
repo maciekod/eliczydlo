@@ -105,15 +105,37 @@ def test_przyklad_potracenia_inne_od_kwoty_wolnej(netto: str, wynik: str) -> Non
     assert o.kwota("najwyzej").wartosc == Decimal(wynik)
 
 
-def test_przyklad_14_11_przed_dniem_wejscia_w_zycie_odmowa() -> None:
+def test_przyklad_14_11_przed_najstarszym_stanem_odmowa() -> None:
     with pytest.raises(Odmowa) as blad:
-        _potracenie("100", "3605", alimenty=True, dzien=date(2026, 11, 4))
+        _potracenie("100", "3605", alimenty=True, dzien=date(2023, 6, 12))
     assert blad.value.kod == "przepisy.brak_reguly"
 
 
-def test_przyklad_14_11_najstarszy_dzien_alimenty_60() -> None:
-    o = _potracenie("100", "3605", alimenty=True, dzien=date(2026, 11, 5))
+@pytest.mark.parametrize("dzien", [date(2023, 6, 13), date(2026, 11, 4)], ids=["najstarszy", "2026-11-04"])
+def test_przyklad_14_11_alimenty_60(dzien: date) -> None:
+    o = _potracenie("100", "3605", alimenty=True, dzien=dzien)
     assert o.kwota("najwyzej").wartosc == Decimal("60")
+
+
+def test_grosz_ponad_kwota_wolna_potraca_grosz() -> None:
+    # Grosz ponad kwotę wolną potrąca się w całości, bo połowa nie jest zaokrąglana.
+    o = _potracenie("3605.01", "3605", alimenty=False)
+    assert o.kwota("najwyzej").wartosc == Decimal("0.01")
+    assert o.kwota("zostaje").wartosc == Decimal("3605.00")
+
+
+def test_alimenty_nie_maja_kwoty_wolnej() -> None:
+    # Kwota wolna z art. 87(1) § 1 pkt 1 nie dotyczy świadczeń alimentacyjnych: 3605 × 0,6 = 2163.
+    o = _potracenie("3605", "3605", alimenty=True)
+    assert o.kwota("najwyzej").wartosc == Decimal("2163.00")
+    assert o.kwota("zostaje").wartosc == Decimal("1442.00")
+
+
+def test_czesc_etatu_kwota_wolna_ze_zmniejszonej_kwoty() -> None:
+    # Minimalne netto 1802,50 podaje wołający dla połowy etatu (art. 87(1) § 2). 1803 − 1802,50 = 0,50.
+    o = _potracenie("1803", "1802.50", alimenty=False)
+    assert o.kwota("najwyzej").wartosc == Decimal("0.50")
+    assert o.kwota("zostaje").wartosc == Decimal("1802.50")
 
 
 @pytest.mark.parametrize(

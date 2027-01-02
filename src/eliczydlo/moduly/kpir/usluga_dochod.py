@@ -23,7 +23,7 @@ from eliczydlo.moduly.kpir.dane_dochod import (
     WierszBezOznaczenia,
     WynikBezOznaczenia,
 )
-from eliczydlo.moduly.kpir.dane_spis import RodzajSpisu
+from eliczydlo.moduly.kpir.dane_spis import RodzajSpisu, Spis
 from eliczydlo.moduly.kpir.dane_wpis import KolumnaKpir, OznaczenieWpisu, RodzajDowodu
 from eliczydlo.moduly.kpir.reguly_dochod import WYBOR_DOCHODU_ROCZNEGO
 from eliczydlo.silnik import dziennik
@@ -88,10 +88,24 @@ def roznica_spisow(k: Kontekst, okres: Okres) -> Decimal:
     Dla każdego spisu z dniem w okresie różnica to jego wartość minus wartość poprzedniego spisu tego roku.
     Spis z przed okresu tylko ustawia poprzednika, żeby pierwszy spis okresu miał od czego liczyć.
     """
+    return roznica_spisow_z_podgladem(k, okres, None)
+
+
+def roznica_spisow_z_podgladem(k: Kontekst, okres: Okres, niezapisany: Spis | None) -> Decimal:
+    """Jak `roznica_spisow`, ale z jeszcze niezapisanym spisem. Podgląd spisu liczy różnicę tą drogą, żeby
+    nie rozjechać się z zapisem. Pole `id` niezapisanego spisu jest ignorowane.
+    """
     wynik = Decimal(0)
     for rok in range(okres.od.year, okres.do.year + 1):
         poprzedni: Decimal | None = None
-        for spis in usluga_spis.spisy_roku(k, rok):
+        spisy = list(usluga_spis.spisy_roku(k, rok))
+        if niezapisany is not None and niezapisany.dzien.year == rok:
+            # Niezapisany spis dostaje numer po wszystkich zapisanych, więc idzie za nimi w tym samym dniu.
+            nowy_id = max((s.id for s in spisy), default=0) + 1
+            spisy.append(Spis(id=nowy_id, dzien=niezapisany.dzien, rodzaj=niezapisany.rodzaj,
+                              wartosc=niezapisany.wartosc))
+            spisy.sort(key=lambda s: (s.dzien, s.id))
+        for spis in spisy:
             if spis.dzien < okres.od or spis.dzien > okres.do:
                 poprzedni = spis.wartosc
                 continue
