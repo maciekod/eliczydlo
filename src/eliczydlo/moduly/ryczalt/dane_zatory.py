@@ -76,7 +76,7 @@ class PozycjaZatoru:
     # Tylko wierzytelność.
     w_kosztach_pit: bool | None
     przychod_kasowy: bool | None
-    # Dzień przychodu kasowego z art. 14c ust. 2 pkt 1 albo 2 ustawy o PIT. None oznacza przychód przy zapłacie.
+    # Dzień przychodu kasowego według ustawy o PIT. None oznacza przychód przy zapłacie.
     dzien_przychodu_kasowego: date | None
     # None oznacza, że pozycji nie ujęto w okresie sprzed tego okresu.
     stan: StanZatoru | None
@@ -85,7 +85,8 @@ class PozycjaZatoru:
 @dataclass(frozen=True, slots=True)
 class DaneZatorow:
     okres: Okres
-    # Zeznanie: dzień pierwszego złożenia. Wpłata: termin wpłaty okresu.
+    # Zeznanie: dzień złożenia zeznania albo jego korekty, od którego zależy, czy prawo w tym zeznaniu już powstało
+    # (art. 11 ust. 13). Wpłata: termin wpłaty okresu.
     dzien_zlozenia: date
     # 31 grudnia roku likwidacji albo roku przed zmianą formy. None oznacza, że rozliczenia trwają.
     koniec_rozliczen: date | None

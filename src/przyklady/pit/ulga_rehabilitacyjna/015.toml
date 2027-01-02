@@ -29,3 +29,17 @@ podstawy = []
 [autor]
 sesja = "264-E12-Pit-Ulgi"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B191"
+dzien = 2027-01-02
+skrot = "d9100b861fdb121d5604ce66ba8656fd90e6ebf9e149c1645e12a01ba96c0900"
+podstawy = ["DU/1991/350 art. 30c ust. 2"]
+rachunek = "Opodatkowanie LINIOWY: ulgi rehabilitacyjnej program nie liczy, odmowa wg kodu wydruku."
+
+[sprawdzenie.odmowa]
+kod = "pit.odliczenie_nie_dla_liniowego"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 30c ust. 2."

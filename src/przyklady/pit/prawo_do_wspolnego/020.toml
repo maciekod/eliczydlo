@@ -92,3 +92,17 @@ przysluguje = true
 [autor]
 sesja = "265-E13-Pit-Wspolne"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B208"
+dzien = 2027-01-02
+skrot = "229fbf07bcc9d3790feebb70545ae3138287b7d95754ab8413cc01a6441f9dc4"
+podstawy = ["DU/1991/350 art. 6 ust. 2", "DU/1991/350 art. 6 ust. 8 pkt 1"]
+rachunek = "Dana liczy się: brak przychodów z art. 30c u małżonka."
+
+[sprawdzenie.ustalenia]
+"przysluguje" = true
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 6 ust. 8 pkt 2."

@@ -20,6 +20,8 @@ from eliczydlo.moduly.pit.podstawy import (
     PIT_26E_5,
     PIT_26E_6,
     PIT_26E_7,
+    PIT_26E_7_1,
+    PIT_26E_7_2,
     PIT_26E_8,
     PIT_26EA_1,
     PIT_26EA_1_1,
@@ -87,7 +89,7 @@ def koszty_kwalifikowane(r: Rachunek, d: KosztyBr) -> Obliczenie:
     grupa_zwykla_cbr = r.suma("grupa_zwykla_cbr", "Koszty zwykłe centrum po udziale", *zwykle_cbr)
     grupa_patent = r.suma("grupa_patent", "Koszty patentu po udziale", *patenty)
     grupa_patent_cbr = r.suma("grupa_patent_cbr", "Koszty patentu centrum po udziale", *patenty_cbr)
-    grupa_cbr = r.suma("grupa_cbr", "Budynki i usługi centrum po udziale", *cbr)
+    grupa_cbr = r.suma("grupa_cbr", "Budynki i usługi centrum po udziale", *cbr, przepisy=(PIT_26E_3A,))
 
     if d.pomoc_wykluczona:
         r.ustal(
@@ -232,7 +234,7 @@ def _mnoznik_patentu_cbr(d: KosztyBr, grupa_patent_cbr: Kwota, podwyzszony: Kwot
                 "Nie wiadomo, czy firma jest mała lub średnia.",
                 "Uzupełnij odpowiedzi do ulgi B+R za ten rok.",
                 pole="msp",
-                przepisy=(PIT_26E_7,),
+                przepisy=(PIT_26E_7_1, PIT_26E_7_2),
             )
         # Bez kosztów patentu centrum mnożnik nie wpływa na wynik, więc brak odpowiedzi tu nie blokuje liczenia.
         return podstawowy
@@ -306,7 +308,9 @@ def odlicz_br(r: Rachunek, d: UlgaBr) -> Obliczenie:
     mniejszy = r.mniejsza("dochod_mniejszy", "Mniejszy z dochodów", dochod, dostepny, przepisy=(PIT_26E_1,))
     zero = r.zero("zero_limitu", "Zero", "Limit nie może być ujemny.", (PIT_26E_1,))
     limit_surowy = r.wieksza("limit_surowy", "Limit przed zaokrągleniem", mniejszy, zero, przepisy=(PIT_26E_1,))
-    limit = r.zaokraglij("limit", "Dochód do odliczenia", limit_surowy, Zaokraglenie.GROSZ_OD_POLOWY, (PIT_26E_1,))
+    # Limit w dół do grosza: odliczenie nie może przekroczyć dochodu (art. 26e ust. 1),
+    # a zaokrąglenie w górę by go przekroczyło.
+    limit = r.zaokraglij("limit", "Dochód do odliczenia", limit_surowy, Zaokraglenie.GROSZ_W_DOL, (PIT_26E_1,))
     wolny = limit
     uzyte: list[Kwota] = []
     for reszta in d.reszty:
@@ -337,8 +341,8 @@ def zwrot_br(r: Rachunek, d: ZwrotBr) -> Obliczenie:
     if not _przysluguje_zwrot(r, d):
         return r.wynik(r.zero("zwrot", "Zwrot ulgi", "Zwrot nie przysługuje za ten rok.", (PIT_26EA_1,)))
     stawka, przepisy = _stawka_zwrotu(r)
-    surowy = r.iloczyn("zwrot_surowy", "Zwrot przed zaokrągleniem", nieodliczone, stawka, przepisy=przepisy)
-    zwrot = r.zaokraglij("zwrot", "Zwrot ulgi", surowy, Zaokraglenie.GROSZ_OD_POLOWY, przepisy)
+    # Ani art. 26ea ust. 1 pkt 1, ani pkt 2 nie każe zaokrąglać zwrotu, więc kwota zostaje bez zaokrąglenia.
+    zwrot = r.iloczyn("zwrot", "Zwrot ulgi", nieodliczone, stawka, przepisy=przepisy)
     return r.wynik(zwrot)
 
 

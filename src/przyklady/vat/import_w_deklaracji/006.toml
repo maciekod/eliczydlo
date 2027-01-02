@@ -12,6 +12,7 @@ oswiadczenie = true
 dokumenty_u_naczelnika = false
 przedstawiciel = true
 aeo_lub_uproszczenie = false
+przedstawiciel_uzupelnienie_lub_zamkniecie = false
 [[podstawa]]
 eli = "DU/2004/535"
 jednostka = "art. 33a ust. 1"
@@ -33,6 +34,11 @@ pole = "dokumenty_u_naczelnika"
 powod = "Przy zwolnieniu dokumenty u naczelnika nie mają znaczenia."
 podstawy = [1]
 [[pominiete]]
+pole = "przedstawiciel_uzupelnienie_lub_zamkniecie"
+powod = "Przy zwolnieniu zgłoszenie uzupełniające ani rozliczenie zamknięcia nie ma znaczenia."
+podstawy = [1]
+
+[[pominiete]]
 pole = "przedstawiciel"
 powod = "Przy zwolnieniu przedstawiciel nie ma znaczenia."
 podstawy = [1]
@@ -47,3 +53,13 @@ podstawy = [1]
 [autor]
 sesja = "320-E31-VatC"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B219"
+dzien = 2027-01-02
+skrot = "f8f348dc5f5433d48fad9f112e2243d5d136e62cf841e7a2981646d5b1416af0"
+podstawy = ["DU/2004/535 art. 33a ust. 1"]
+rachunek = "VAT ZWOLNIONY: firma zwolniona, art. 33a ust. 1 nie dotyczy"
+
+[sprawdzenie.odmowa]
+kod = "vat.import_zwolniony"

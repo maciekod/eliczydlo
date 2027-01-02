@@ -25,8 +25,8 @@ data_uzyskania = 2026-03-05
 
 [[podstawa]]
 eli = "DU/2025/1294"
-jednostka = "§ 10 ust. 1 pkt 1"
-cytat = "dotyczących danego środka trwałego lub danej wartości niematerialnej i prawnej wprowadzonych do wykazu przed dniem 1 stycznia 2026 r."
+jednostka = "§ 10 ust. 1"
+cytat = "Wykaz może nie zawierać danych, o których mowa w § 8 ust. 1 pkt 2:"
 
 [[podstawa]]
 eli = "DU/2025/1294"
@@ -112,3 +112,18 @@ podstawy = [3]
 [autor]
 sesja = "304-E24-RyczaltA"
 dzien = 2027-01-02
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2025/1294 § 10 ust. 1; DU/2025/1294 § 8 ust. 2."
+
+[sprawdzenie]
+sesja = "B170"
+dzien = 2027-01-02
+skrot = "a1442268f2d086a904c614526814bfbd1003fc30c36565515bb4d49312a35619"
+podstawy = ["DU/1998/930 art. 15 ust. 1", "DU/2025/1294 § 8 ust. 1"]
+rachunek = "Brak pola stawka_amortyzacji, wymaganego wg DU/2025/1294 dla wpisu z 2026-03-31 (sposób NABYCIE); pierwsze brakujące w kolejności z opisu kodu."
+
+[sprawdzenie.odmowa]
+kod = "ryczalt.wykaz_brak_danych"
+pole = "stawka_amortyzacji"

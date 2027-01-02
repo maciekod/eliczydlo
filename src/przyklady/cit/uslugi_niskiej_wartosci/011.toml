@@ -41,3 +41,14 @@ podstawy = [1]
 [autor]
 sesja = "94-W5-PrzykladyA"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B231"
+dzien = 2027-01-02
+skrot = "88d115271b3ef1f23fa6f24959fcbde4df3829d2a9e5f3a1219908fb9b6c1ff6"
+podstawy = ["DU/1992/86 art. 11f ust. 1 pkt 2"]
+rachunek = "Brak danej uslugodawca_z_raju: nie wiadomo, czy usługodawca jest z kraju szkodliwej konkurencji; odmowa cit.tp_brak_kraju."
+
+[sprawdzenie.odmowa]
+kod = "cit.tp_brak_kraju"
+pole = "uslugodawca_z_raju"

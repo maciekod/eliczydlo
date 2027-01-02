@@ -1,0 +1,54 @@
+opis = "F6 wspólnik, KPiR, liniowy, VAT zwolniony"
+na_dzien = 2026-06-15
+brak = []
+
+[cechy]
+forma = "SPOLKA_CYWILNA"
+ksiega = "KPIR"
+opodatkowanie = "LINIOWY"
+vat = "ZWOLNIONY"
+
+[dane]
+od_dochodu = "200.00"
+od_podatku = "40.00"
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 45 ust. 3a"
+cytat = "w zeznaniu podatkowym składanym za rok podatkowy, w którym otrzymał ten zwrot, dolicza odpowiednio kwoty poprzednio odliczone"
+tekst = "DU-1991-350.tj-2026-592.txt:4087"
+
+[[rachunek]]
+krok = "do_dochodu"
+dzialanie = "przyjmij"
+z = ["dane.od_dochodu"]
+wynik = "200.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "do_podatku"
+dzialanie = "przyjmij"
+z = ["dane.od_podatku"]
+wynik = "40.00"
+podstawy = [1]
+
+[wynik]
+do_dochodu = "200.00"
+do_podatku = "40.00"
+
+[ustalenia]
+
+[autor]
+sesja = "333-E42-PitKwoty"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B190"
+dzien = 2027-01-02
+skrot = "57271249b3c8f28f2ecb614fc9d6e54f62d9ca1ed6fe82c5e01ce5fcedc214a1"
+podstawy = ["DU/1991/350 art. 45 ust. 3a"]
+rachunek = "zwrot kwot odliczonych od dochodu 200,00 zł i od podatku 40,00 zł, doliczany w zeznaniu za rok otrzymania zwrotu (2026) bez zmian kwot."
+
+[sprawdzenie.wynik]
+"do_dochodu" = "200.00"
+"do_podatku" = "40.00"

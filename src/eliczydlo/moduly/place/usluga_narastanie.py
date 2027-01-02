@@ -74,7 +74,7 @@ def stan_osoby(
     pozycje = tuple(p for p, _ in zatwierdzone) + wczesniejsze
     return stan_z_pozycji(
         pozycje=pozycje,
-        zatwierdzone_ppk=tuple((p, miesiac) for p, miesiac in zatwierdzone),
+        zatwierdzone_ppk=zatwierdzone,
         umowa_id=umowa_id,
         kod_tytulu=kod_tytulu,
         wyplata=wyplata,

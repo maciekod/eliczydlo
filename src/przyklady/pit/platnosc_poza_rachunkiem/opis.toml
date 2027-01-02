@@ -16,7 +16,7 @@ adnotacja_podzielonej = "czy faktura ma wyrazy mechanizmu podzielonej płatnośc
 zaplacono_podzielona = "czy zapłacono w mechanizmie podzielonej płatności, może być brak"
 pierwszy_przelew = "data pierwszego przelewu na rachunek spoza wykazu, może być brak"
 zawiadomienie = "data zawiadomienia o rachunku, może być brak"
-rachunek_banku = "czy przelew na rachunek banku, tak albo nie"
+rachunek_banku = "rachunek banku albo SKOK z art. 22p ust. 4 pkt 2 lit. a-c, potwierdzony informacją banku albo wystawcy faktury, tak albo nie"
 rozlicza_nabywca = "czy dostawę rozlicza nabywca, tak albo nie"
 po_platnosci = "co się stało po płatności: NIC, LIKWIDACJA albo ZMIANA_FORMY"
 dzien_zdarzenia = "dzień likwidacji albo zmiany formy, może być brak"
@@ -27,14 +27,19 @@ zmniejszenie_kosztow = "Zmniejszenie kosztów"
 zwiekszenie_przychodu = "Zwiększenie przychodu"
 
 [ustalenia]
-naruszenie = "Rodzaj naruszenia art. 22p"
+naruszenie = "Rodzaj naruszenia art. 22p: BRAK, BEZ_RACHUNKU (zapłata bez rachunku), INNY_RACHUNEK (rachunek spoza wykazu), BEZ_PODZIELONEJ (bez mechanizmu podzielonej płatności)"
 
 [odmowy]
 "pit.platnosc_bledna_kwota" = "płatność zero albo większa niż wartość transakcji"
 "pit.platnosc_brak_adnotacji" = "nie wiadomo, czy faktura ma wyrazy mechanizmu podzielonej płatności"
-"pit.platnosc_brak_dnia_zdarzenia" = "likwidacja albo zmiana formy bez dnia zdarzenia"
+"pit.platnosc_brak_dnia_zdarzenia" = "likwidacja albo zmiana formy bez dnia zdarzenia; program potrzebuje tego dnia zawsze, bo od niego zależy, za który okres idzie korekta"
 "pit.platnosc_brak_sposobu" = "nie wiadomo, czy zapłacono w mechanizmie podzielonej płatności"
 "pit.platnosc_brak_statusu_strony" = "nie wiadomo, czy druga strona jest przedsiębiorcą"
 "pit.platnosc_brak_wykazu" = "nie wiadomo, czy sprzedawca albo rachunek jest w wykazie VAT"
-"pit.podatnik_nie_osoba" = "podatnik to spółka z o.o., PIT się tu nie liczy"
+"pit.podatnik_nie_osoba" = "podatnik to spółka z o.o., PIT się tu nie liczy; spółka cywilna nie dostaje tej odmowy, kwoty liczy się wtedy dla całej spółki"
 "pit.ryczalt_bez_kosztow" = "ryczałt: nie ustala się kosztów podatkowych"
+
+[[watpliwosc]]
+pole = "data_faktury"
+jednostka = "DU/2026/1371 art. 3 ust. 2"
+opis = "Cytat: „Do płatności wynikającej z faktury wystawionej przed dniem 1 stycznia 2027 r. mają zastosowanie przepisy art. 22p ustawy zmienianej w art. 1, w brzmieniu dotychczasowym”. Przykład 016: płatność 30.12.2026, faktura 4.01.2027, bez zawiadomienia. Odczyt programu (ostrożniejszy, korekta 20 000 zł za grudzień 2026): decyduje wcześniejsza z dat, czyli płatność przed 1.01.2027, więc dawne brzmienie art. 22p ust. 1 pkt 2 i ust. 2. Drugi odczyt: przepis mówi o fakturze sprzed 2027 r., a faktura z 4.01.2027 tego nie spełnia, więc a contrario nowe brzmienie (od 1.01.2027, DU/2026/1371 art. 6) obejmuje tę płatność i sankcji nie ma (0 zł). Ordynacja podatkowa art. 2a (DU/1997/926) rozstrzyga nieusuwalne wątpliwości na korzyść podatnika, co przemawia za drugim odczytem. Do decyzji właściciela."

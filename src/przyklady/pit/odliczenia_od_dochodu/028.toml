@@ -42,3 +42,17 @@ podstawy = []
 [autor]
 sesja = "264-E12-Pit-Ulgi"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B230"
+dzien = 2027-01-02
+skrot = "d9c41937c80c0acf33bc789472e95932827213ac2390470bbcc2e58ade3808ed"
+podstawy = ["DU/1991/350 opis kodu pit.podatnik_nie_osoba z wydruku (sp. z o.o., CIT)"]
+rachunek = "Forma SPOLKA_ZOO, opodatkowanie CIT: podatnik płaci CIT, nie PIT; odmowa pit.podatnik_nie_osoba, wynik pusty."
+
+[sprawdzenie.odmowa]
+kod = "pit.podatnik_nie_osoba"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 opis kodu pit.podatnik_nie_osoba z wydruku (sp. z o.o., CIT)."

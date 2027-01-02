@@ -1,0 +1,79 @@
+opis = "Faktura do paragonu bez numeru z podatkiem 230 zł, nabywca nie odpowiada karnie: dodatkowe zobowiązanie 230 zł."
+na_dzien = 2027-01-05
+brak = []
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+naruszenie = true
+podatek = "230.00"
+odpowiada_karnie = false
+
+[[podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 109a"
+cytat = "organ podatkowy ustala temu podatnikowi dodatkowe zobowiązanie podatkowe w wysokości odpowiadającej 100 % kwoty podatku wykazanego na tej fakturze."
+
+
+[[rachunek]]
+krok = "obowiazek"
+dzialanie = "ustal"
+z = ["dane.naruszenie", "dane.odpowiada_karnie"]
+wynik = true
+podstawy = [1]
+
+[[rachunek]]
+krok = "podatek"
+dzialanie = "przyjmij"
+z = ["dane.podatek"]
+wynik = "230.00"
+podstawy = []
+
+[[rachunek]]
+krok = "dodatkowe_surowe"
+dzialanie = "iloczyn"
+z = ["krok.podatek", "fakt.dodatkowe"]
+wynik = "230.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "dodatkowe_zobowiazanie"
+dzialanie = "zaokraglij:GROSZ_OD_POLOWY"
+z = ["krok.dodatkowe_surowe"]
+wynik = "230.00"
+podstawy = [1]
+
+[[fakt]]
+id = "dodatkowe"
+klucz = "faktury.dodatkowe_zobowiazanie_nabywcy"
+wartosc = "1"
+podstawy = [1]
+
+[wynik]
+podatek = "230.00"
+dodatkowe_surowe = "230.00"
+dodatkowe_zobowiazanie = "230.00"
+
+[autor]
+sesja = "335-E44-Faktury"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B18"
+dzien = 2027-01-02
+skrot = "898cbe53792c450529ba3b60a231aafcaceb9dbd502f36aafed00d389d376183"
+podstawy = ["DU/2004/535 art. 109a", "DU/2004/535 art. 109 ust. 3"]
+rachunek = "230.00 x 100 % = 230.00 (art. 109a); paragon bez numeru, faktura ujeta w ewidencji; osoba fizyczna bez odpowiedzialnosci karnej (odpowiada_karnie = false)"
+
+[sprawdzenie.wynik]
+"podatek" = "230.00"
+"dodatkowe_surowe" = "230.00"
+"dodatkowe_zobowiazanie" = "230.00"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2004/535 art. 109 ust. 3."

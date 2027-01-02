@@ -1,0 +1,77 @@
+opis = "Dział specjalny, oświadczenie o ryczałcie: odmowa, ryczałt nie dotyczy działów specjalnych."
+na_dzien = 2026-12-31
+brak = ["forma_poprzedniego_roku", "usluga_dla_pracodawcy"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+rok = "2026"
+zrodlo = "DZIALY_SPECJALNE"
+pierwszy_przychod = 2026-01-15
+[[dane.oswiadczenia]]
+rodzaj = "RYCZALT"
+zlozono = 2026-02-20
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 9a ust. 2"
+cytat = "Podatnicy mogą wybrać sposób opodatkowania dochodów z pozarolniczej działalności gospodarczej na zasadach określonych w art. 30c. W tym przypadku są obowiązani do złożenia właściwemu naczelnikowi urzędu skarbowego sporządzonego na piśmie oświadczenia o wyborze tego sposobu opodatkowania do 20. dnia miesiąca następującego po miesiącu, w którym został osiągnięty pierwszy przychód z tego tytułu w roku podatkowym, albo do końca roku podatkowego, jeżeli pierwszy taki przychód został osiągnięty w grudniu tego roku podatkowego."
+
+[[podstawa]]
+eli = "DU/1997/926"
+jednostka = "art. 12 § 5"
+cytat = "za ostatni dzień terminu uważa się następny dzień po dniu lub dniach wolnych od pracy"
+
+[[podstawa]]
+eli = "DU/1998/930"
+jednostka = "art. 9 ust. 1"
+cytat = "do 20. dnia miesiąca następującego po miesiącu, w którym osiągnął pierwszy przychód z tego tytułu w roku podatkowym, albo do końca roku podatkowego, jeżeli pierwszy taki przychód osiągnął w grudniu roku podatkowego."
+
+[[podstawa]]
+eli = "DU/1998/930"
+jednostka = "art. 9 ust. 1a"
+cytat = "Podatnik może złożyć oświadczenie, na piśmie, właściwemu naczelnikowi urzędu skarbowego o rezygnacji z opodatkowania ryczałtem od przychodów ewidencjonowanych lub złożyć oświadczenie o wyborze opodatkowania na zasadach określonych w art. 30c ustawy o podatku dochodowym, przed upływem terminu, o którym mowa w ust. 1."
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 9a ust. 1"
+cytat = "Dochody osiągnięte przez podatników ze źródła, o którym mowa w art. 10 ust. 1 pkt 3, są opodatkowane na zasadach określonych w art. 27, z zastrzeżeniem ust. 2 i 3, chyba że podatnicy złożą właściwemu naczelnikowi urzędu skarbowego sporządzone na piśmie oświadczenie o zastosowaniu opodatkowania w formie ryczałtu od przychodów ewidencjonowanych określonego w ustawie o zryczałtowanym podatku dochodowym."
+
+[[pominiete]]
+pole = "rok"
+powod = "w odmowie nie wchodzi do wyniku"
+podstawy = []
+
+[[pominiete]]
+pole = "pierwszy_przychod"
+powod = "w odmowie nie wchodzi do wyniku"
+podstawy = []
+
+[odmowa]
+kod = "pit.dzialy_bez_ryczaltu"
+pole = "oswiadczenia"
+z = ["dane.zrodlo", "dane.oswiadczenia.0.rodzaj"]
+podstawy = [5]
+
+[autor]
+sesja = "331-E40-PitWaluty"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B206"
+dzien = 2027-01-02
+skrot = "ba52a9a32f4b45381fefed9a13c8676c2605b4e9ba5f91a5ffe466e4bbc9cf52"
+podstawy = ["DU/1991/350 art. 9a ust. 2, 2a, 2b, 3, 7", "DU/1998/930 art. 9 ust. 1, 1a, 1b", "DU/1997/926 art. 12 § 5"]
+rachunek = "Dział specjalny z oświadczeniem o ryczałcie – odmowa."
+
+[sprawdzenie.odmowa]
+kod = "pit.dzialy_bez_ryczaltu"
+pole = "oswiadczenia"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 9a ust. 1; DU/1991/350 art. 9a ust. 2; DU/1998/930 art. 9 ust. 1; DU/1998/930 art. 9 ust. 1a. Tylko drugi rachunek podaje: DU/1991/350 art. 9a ust. 2, 2a, 2b, 3, 7; DU/1998/930 art. 9 ust. 1, 1a, 1b."

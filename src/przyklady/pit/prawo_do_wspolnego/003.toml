@@ -92,3 +92,17 @@ przysluguje = false
 [autor]
 sesja = "265-E13-Pit-Wspolne"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B208"
+dzien = 2027-01-02
+skrot = "cb3889cbdcc1a0bb368ecd4ad8aaf43202f875fa4f15ba5b477d95eb21a2ae64"
+podstawy = ["DU/1991/350 art. 6 ust. 2"]
+rachunek = "Art. 6 ust. 2 wymaga wspólności majątkowej."
+
+[sprawdzenie.ustalenia]
+"przysluguje" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 6 ust. 8 pkt 1; DU/1991/350 art. 6 ust. 8 pkt 2."

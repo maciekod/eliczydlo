@@ -67,3 +67,14 @@ eli = "DU/1998/930"
 jednostka = "art. 6 ust. 1e"
 cytat = "Jeżeli w okresie rozliczeniowym, w którym podatnik ma obowiązek dokonać zmniejszenia przychodów na podstawie art. 14 ust. 1m ustawy o podatku dochodowym, podatnik nie osiągnął przychodów lub osiągnięte przychody są niższe od kwoty zmniejszenia, podatnik dokonuje zmniejszenia w kolejnych okresach rozliczeniowych."
 
+[sprawdzenie]
+sesja = "B219"
+dzien = 2027-01-02
+skrot = "eeb03a19f0249c845d47db996b9a2a63b4721f09ddc7a83fc55900e66a9ad4ad"
+podstawy = ["DU/1998/930 art. 6 ust. 1e", "DU/1991/350 art. 14 ust. 1m"]
+rachunek = "z_punktu=min(Z=999;P=1000)=999; reszty brak, R=0; do_przeniesienia=0"
+
+[sprawdzenie.wynik]
+"z_punktu" = "999"
+"z_punktu_reszty" = "0"
+"do_przeniesienia" = "0"

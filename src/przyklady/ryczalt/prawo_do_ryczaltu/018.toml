@@ -111,3 +111,16 @@ spolka_miesci_sie = true
 [autor]
 sesja = "208-R1-PrzykladyRyczalt"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B215"
+dzien = 2027-01-02
+skrot = "43cd51826d3074c7ab9ced6c189a3a75845033a7fd2701e68dd285978b9c7af8"
+podstawy = ["DU/1998/930 art. 6 ust. 4 pkt 1 lit. b", "DU/1998/930 art. 4 ust. 2"]
+rachunek = "przychod spolki 100,00 zl <= 8 600 000,00 zl"
+
+[sprawdzenie.wynik]
+"limit" = "8600000.00"
+
+[sprawdzenie.ustalenia]
+"spolka_miesci_sie" = true

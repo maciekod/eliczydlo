@@ -1,6 +1,31 @@
 opis = "Wiersz formy: spółka z o.o. na CIT."
 na_dzien = 2026-01-31
 
+[[pominiete]]
+pole = "zwolnione_narastajaco"
+powod = "Odmowa przychodzi przed liczeniem zwolnienia, więc ta kwota nie wchodzi do rachunku."
+podstawy = []
+
+[[pominiete]]
+pole = "zwolnione_wczesniej"
+powod = "Odmowa przychodzi przed liczeniem zwolnienia, więc ta kwota nie wchodzi do rachunku."
+podstawy = []
+
+[[pominiete]]
+pole = "wagi"
+powod = "Odmowa przychodzi przed liczeniem zwolnienia, więc ta kwota nie wchodzi do rachunku."
+podstawy = []
+
+[[pominiete]]
+pole = "okres"
+powod = "Odmowa przychodzi przed liczeniem zwolnienia, więc ta kwota nie wchodzi do rachunku."
+podstawy = []
+
+[[pominiete]]
+pole = "czesci"
+powod = "Odmowa przychodzi przed liczeniem zwolnienia, więc ta kwota nie wchodzi do rachunku."
+podstawy = []
+
 [cechy]
 forma = "SPOLKA_ZOO"
 ksiega = "KSIEGI_RACHUNKOWE"
@@ -30,3 +55,17 @@ podstawy = []
 [autor]
 sesja = "306-E26-RyczaltC"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B219"
+dzien = 2027-01-02
+skrot = "5d916b2fa77d6adef5b2a572dea8f7826893c8b7900fc39999e2283349ab6150"
+podstawy = ["DU/1998/930 art. 6 ust. 1"]
+rachunek = "spolka z o.o. na CIT: ryczaltu nie liczy sie, odmowa"
+
+[sprawdzenie.odmowa]
+kod = "ryczalt.spolka_zoo"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 6 ust. 1."

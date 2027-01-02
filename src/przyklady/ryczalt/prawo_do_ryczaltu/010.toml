@@ -64,3 +64,15 @@ ryczalt_od = 2027-05-10
 [autor]
 sesja = "208-R1-PrzykladyRyczalt"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B215"
+dzien = 2027-01-02
+skrot = "127d539e719255bba8924f6945971103e60ae3978a3e69021259ce0afc953d8b"
+podstawy = ["DU/1998/930 art. 6 ust. 4 pkt 2", "DU/1998/930 art. 7 ust. 1"]
+rachunek = "rozpoczecie dzialalnosci w roku wyboru, bez wzgledu na wysokosc przychodow; ryczalt od dnia pierwszego przychodu 2027-05-10"
+
+[sprawdzenie.ustalenia]
+"bez_limitu" = true
+"przysluguje" = true
+"ryczalt_od" = 2027-05-10

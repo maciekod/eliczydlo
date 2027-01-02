@@ -150,3 +150,17 @@ przysluguje = true
 [autor]
 sesja = "265-E13-Pit-Wspolne"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B208"
+dzien = 2027-01-02
+skrot = "38ea5b3ad636414bef1b6dbe49126a0eae9aa31e9bcf84a2cafcf59bd6c85ea8"
+podstawy = ["DU/1991/350 art. 6 ust. 4c pkt 3", "DU/1991/350 art. 6 ust. 4e", "DU/1991/350 art. 6 ust. 4d"]
+rachunek = "Renta socjalna 2026 = 1978.49 zł (MP/2026/220, najniższa renta całkowitej niezdolności); 12 × 1978.49 = 23741.88 zł (art. 6 ust. 4e)"
+
+[sprawdzenie.ustalenia]
+"przysluguje" = true
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 6 ust. 4c; DU/1991/350 art. 6 ust. 4f; DU/2003/1268 art. 6 ust. 1; MP/2026/220 pkt 1 lit. a. Tylko drugi rachunek podaje: DU/1991/350 art. 6 ust. 4d."

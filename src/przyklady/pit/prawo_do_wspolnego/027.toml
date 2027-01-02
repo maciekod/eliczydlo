@@ -67,3 +67,17 @@ podstawy = []
 [autor]
 sesja = "265-E13-Pit-Wspolne"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B208"
+dzien = 2027-01-02
+skrot = "24c5e846dca3150392c33e831c687182748de38d589a4aca1b7f2044e3c77b22"
+podstawy = ["DU/1991/350 art. 1 (zakres PIT)"]
+rachunek = "Spółka z o.o. (CIT): PIT się tu nie liczy."
+
+[sprawdzenie.odmowa]
+kod = "pit.podatnik_nie_osoba"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 1 (zakres PIT)."

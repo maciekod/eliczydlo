@@ -1,6 +1,6 @@
 opis = "Pozostałe rzeczy używane, utrata 1.01.2029 po granicy: korekty nie ma."
 na_dzien = 2029-01-01
-brak = ["wartosc_poczatkowa", "rok_oddania", "rok_pierwszej_korekty", "proporcja_roku_zmiany", "niewykorzystany"]
+brak = ["wartosc_poczatkowa", "rok_oddania", "proporcja_roku_zmiany", "niewykorzystany"]
 
 [cechy]
 forma = "JDG"
@@ -9,10 +9,11 @@ opodatkowanie = "SKALA"
 vat = "CZYNNY"
 
 [dane]
+rok_pierwszej_korekty = "2029"
 rodzaj = "POZOSTALE_UZYWANE"
 kierunek = "UTRATA_PRAWA"
 podatek = "2300.00"
-odliczono_przy_zakupie = true
+odliczono_przed_zmiana = true
 koniec_okresu_oddania = 2027-12-31
 jednorazowo = false
 
@@ -73,7 +74,7 @@ powod = "wybiera gałąź przepisu, kwota tej danej nie wchodzi do rachunku"
 podstawy = []
 
 [[pominiete]]
-pole = "odliczono_przy_zakupie"
+pole = "odliczono_przed_zmiana"
 powod = "wybiera gałąź przepisu, kwota tej danej nie wchodzi do rachunku"
 podstawy = []
 
@@ -91,3 +92,25 @@ korekta = false
 [autor]
 sesja = "207-V3-PrzykladyVat"
 dzien = 2027-01-02
+
+[[pominiete]]
+pole = "rok_pierwszej_korekty"
+powod = "rok zmiany to rok dnia zdarzenia, ta gałąź reguły go nie czyta, więc nie wchodzi do rachunku"
+podstawy = []
+
+[sprawdzenie]
+sesja = "B220"
+dzien = 2027-01-02
+skrot = "0b9e6820ce39f57cda1d6057a26f34420c4a1d1b750b350916acd99b5eaf66b9"
+podstawy = ["DU/2004/535 art. 91 ust. 7, 7b, 7c"]
+rachunek = "koniec okresu oddania 2027-12-31, limit 12 miesięcy 2028-12-31, zmiana 2029-01-01 po limicie: brak korekty; kwota 0.00"
+
+[sprawdzenie.wynik]
+"kwota_razem" = "0.00"
+
+[sprawdzenie.ustalenia]
+"korekta" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 91 ust. 7c. Tylko drugi rachunek podaje: DU/2004/535 art. 91 ust. 7, 7b, 7c."

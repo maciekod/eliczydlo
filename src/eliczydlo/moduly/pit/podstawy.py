@@ -5,6 +5,7 @@ from __future__ import annotations
 from eliczydlo.silnik.podstawa import Podstawa
 
 PIT_9_1A = Podstawa("DU/1991/350", "art. 9 ust. 1a")
+PIT_8_1A = Podstawa("DU/1991/350", "art. 8 ust. 1a")
 PIT_9_2 = Podstawa("DU/1991/350", "art. 9 ust. 2")
 PIT_9_3 = Podstawa("DU/1991/350", "art. 9 ust. 3")
 PIT_27_1 = Podstawa("DU/1991/350", "art. 27 ust. 1")
@@ -48,6 +49,9 @@ PIT_26E_4 = Podstawa("DU/1991/350", "art. 26e ust. 4")
 PIT_26E_5 = Podstawa("DU/1991/350", "art. 26e ust. 5")
 PIT_26E_6 = Podstawa("DU/1991/350", "art. 26e ust. 6")
 PIT_26E_7 = Podstawa("DU/1991/350", "art. 26e ust. 7")
+# Art. 26e ust. 7 pkt 1 (mikro, małe i średnie firmy: 200 %) i pkt 2 (pozostali z ust. 3a: 100 % kosztów patentu).
+PIT_26E_7_1 = Podstawa("DU/1991/350", "art. 26e ust. 7 pkt 1")
+PIT_26E_7_2 = Podstawa("DU/1991/350", "art. 26e ust. 7 pkt 2")
 PIT_26E_8 = Podstawa("DU/1991/350", "art. 26e ust. 8")
 PIT_26EA_1 = Podstawa("DU/1991/350", "art. 26ea ust. 1")
 PIT_26EA_1_1 = Podstawa("DU/1991/350", "art. 26ea ust. 1 pkt 1")
@@ -92,10 +96,13 @@ PIT_26_7E = Podstawa("DU/1991/350", "art. 26 ust. 7e")
 PIT_23_1_15 = Podstawa("DU/1991/350", "art. 23 ust. 1 pkt 15")
 PIT_23_1_19 = Podstawa("DU/1991/350", "art. 23 ust. 1 pkt 19")
 PIT_23_1_23 = Podstawa("DU/1991/350", "art. 23 ust. 1 pkt 23")
+PIT_23_1_31 = Podstawa("DU/1991/350", "art. 23 ust. 1 pkt 31")
 PIT_23_1_33 = Podstawa("DU/1991/350", "art. 23 ust. 1 pkt 33")
 PIT_23_1_37 = Podstawa("DU/1991/350", "art. 23 ust. 1 pkt 37")
 PIT_23_1_38 = Podstawa("DU/1991/350", "art. 23 ust. 1 pkt 38")
 PIT_23_1_44 = Podstawa("DU/1991/350", "art. 23 ust. 1 pkt 44")
+# Art. 23 ust. 10: przepis ust. 1 pkt 31 nie dotyczy kosztów przychodów zwolnionych z pkt 152–154.
+PIT_23_10 = Podstawa("DU/1991/350", "art. 23 ust. 10")
 PIT_22_1 = Podstawa("DU/1991/350", "art. 22 ust. 1")
 PIT_22_4 = Podstawa("DU/1991/350", "art. 22 ust. 4")
 PIT_22_5 = Podstawa("DU/1991/350", "art. 22 ust. 5")
@@ -122,6 +129,19 @@ PIT_11A_3 = Podstawa("DU/1991/350", "art. 11a ust. 3")
 PIT_24C_1 = Podstawa("DU/1991/350", "art. 24c ust. 1")
 PIT_24C_5 = Podstawa("DU/1991/350", "art. 24c ust. 5")
 PIT_24C_10 = Podstawa("DU/1991/350", "art. 24c ust. 10")
+# Art. 24c ust. 2 i 3: znak różnicy; pkt 1–5 to rodzaje przychodu, kosztu, środków i kredytów z ust. 2 i 3.
+PIT_24C_2 = Podstawa("DU/1991/350", "art. 24c ust. 2")
+PIT_24C_2_1 = Podstawa("DU/1991/350", "art. 24c ust. 2 pkt 1")
+PIT_24C_2_2 = Podstawa("DU/1991/350", "art. 24c ust. 2 pkt 2")
+PIT_24C_2_3 = Podstawa("DU/1991/350", "art. 24c ust. 2 pkt 3")
+PIT_24C_2_4 = Podstawa("DU/1991/350", "art. 24c ust. 2 pkt 4")
+PIT_24C_2_5 = Podstawa("DU/1991/350", "art. 24c ust. 2 pkt 5")
+PIT_24C_3 = Podstawa("DU/1991/350", "art. 24c ust. 3")
+PIT_24C_3_1 = Podstawa("DU/1991/350", "art. 24c ust. 3 pkt 1")
+PIT_24C_3_2 = Podstawa("DU/1991/350", "art. 24c ust. 3 pkt 2")
+PIT_24C_3_3 = Podstawa("DU/1991/350", "art. 24c ust. 3 pkt 3")
+PIT_24C_3_4 = Podstawa("DU/1991/350", "art. 24c ust. 3 pkt 4")
+PIT_24C_3_5 = Podstawa("DU/1991/350", "art. 24c ust. 3 pkt 5")
 # Art. 24e: pakiet wierzytelności (ust. 1, 2 i 4) i pojedyncza wierzytelność (ust. 5).
 PIT_24E_1 = Podstawa("DU/1991/350", "art. 24e ust. 1")
 PIT_24E_2 = Podstawa("DU/1991/350", "art. 24e ust. 2")
@@ -180,11 +200,14 @@ PIT_45_1C = Podstawa("DU/1991/350", "art. 45 ust. 1c")
 # Wpłata podatku w terminie zeznania (ust. 4) i wcześniejszy termin przed wyjazdem za granicę (ust. 7).
 PIT_45_4 = Podstawa("DU/1991/350", "art. 45 ust. 4")
 PIT_45_7 = Podstawa("DU/1991/350", "art. 45 ust. 7")
+# Wybór zwykłego terminu mimo wyjazdu (ust. 7a) dla osoby z ograniczonym obowiązkiem.
+PIT_45_7A = Podstawa("DU/1991/350", "art. 45 ust. 7a")
 PIT_45_3A = Podstawa("DU/1991/350", "art. 45 ust. 3a")
 # Wpłata przed terminem zeznania: różnica między podatkiem należnym z zeznania a sumą zapłaconych zaliczek.
 PIT_45_4_1 = Podstawa("DU/1991/350", "art. 45 ust. 4 pkt 1")
 PIT_27F_1 = Podstawa("DU/1991/350", "art. 27f ust. 1")
 PIT_27F_2 = Podstawa("DU/1991/350", "art. 27f ust. 2")
+PIT_27F_2B = Podstawa("DU/1991/350", "art. 27f ust. 2b")
 PIT_27F_2_1A = Podstawa("DU/1991/350", "art. 27f ust. 2 pkt 1 lit. a")
 PIT_27F_2_1B = Podstawa("DU/1991/350", "art. 27f ust. 2 pkt 1 lit. b")
 PIT_27F_2E = Podstawa("DU/1991/350", "art. 27f ust. 2e")
@@ -211,6 +234,8 @@ PIT_22P_4_1 = Podstawa("DU/1991/350", "art. 22p ust. 4 pkt 1")
 PIT_22P_4_2 = Podstawa("DU/1991/350", "art. 22p ust. 4 pkt 2")
 PIT_22P_4_3 = Podstawa("DU/1991/350", "art. 22p ust. 4 pkt 3")
 PIT_22P_4_4 = Podstawa("DU/1991/350", "art. 22p ust. 4 pkt 4")
+# Ustawa zmieniająca: płatność z faktury sprzed 1.01.2027 r. zostaje przy dawnym brzmieniu art. 22p.
+PIT_22P_DAWNE_BRZMIENIE = Podstawa("DU/2026/1371", "art. 3 ust. 2")
 # Próg 15 000 zł i przedsiębiorca jako druga strona z Prawa przedsiębiorców.
 PP_19_1 = Podstawa("DU/2018/646", "art. 19 pkt 1")
 PP_19_2 = Podstawa("DU/2018/646", "art. 19 pkt 2")
@@ -298,9 +323,11 @@ PIT_44_22 = Podstawa("DU/1991/350", "art. 44 ust. 22")
 # Art. 5a pkt 20: mały podatnik, limit 2 000 000 euro przeliczany kursem z początku października. Art. 22k ust. 11: rozpoczęcie działalności.
 PIT_5A_20 = Podstawa("DU/1991/350", "art. 5a pkt 20")
 PIT_22K_11 = Podstawa("DU/1991/350", "art. 22k ust. 11")
-# Art. 9a: ryczałt tylko dla działalności (ust. 1), termin wyboru skali albo liniowego (ust. 2) i utrata liniowego przy przychodach od pracodawcy (ust. 3).
+# Art. 9a: ryczzałt tylko dla działalności (ust. 1), termin wyboru skali albo liniowego (ust. 2) i utrata liniowego przy przychodach od pracodawcy (ust. 3).
 PIT_9A_1 = Podstawa("DU/1991/350", "art. 9a ust. 1")
 PIT_9A_2 = Podstawa("DU/1991/350", "art. 9a ust. 2")
+# Art. 9a ust. 2a: rezygnacja z opodatkowania na zasadach art. 30c (podatku liniowego) przed upływem terminu z ust. 2.
+PIT_9A_2A = Podstawa("DU/1991/350", "art. 9a ust. 2a")
 PIT_9A_3 = Podstawa("DU/1991/350", "art. 9a ust. 3")
 # Art. 26ga: ulga na prototyp. Ust. 1 daje 30 % kosztów i limit 10 % dochodu, ust. 3 i 4 produkt z prac B+R, ust. 5 i 6 koszty, ust. 9 pkt 2 i ust. 10 wyłączenia, ust. 11 lata odliczenia.
 PIT_26GA_1 = Podstawa("DU/1991/350", "art. 26ga ust. 1")

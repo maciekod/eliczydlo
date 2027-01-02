@@ -307,3 +307,63 @@ def test_e20_dodaj_w_transakcji_bez_transakcji_to_blad_programu(conn: sqlite3.Co
         dodaj_przychod_w_transakcji(k, _wpis(_poz(Punkt.P5, "12300", "2300")))
     assert _wiersze(conn) == []
 
+
+
+# Spółka cywilna: dwóch wspólników na ryczałcie z tymi samymi cechami daje ten sam wynik, więc zapis idzie.
+def test_spolka_cywilna_dwoch_wspolnikow_na_ryczalcie_z_tym_samym_wynikiem_zapisuje(conn: sqlite3.Connection) -> None:
+    drugi = replace(WSPOLNIK_NA_RYCZALCIE, id="wspolnik-2", udzial_licznik=1, udzial_mianownik=2)
+    k = _kontekst(conn, _firma(SPOLKA_CYWILNA_EWIDENCJA, (WSPOLNIK_NA_RYCZALCIE, drugi)))
+    wynik = dodaj_przychod(k, _wpis(_poz(Punkt.P5, "100")))
+    assert len(wynik.wpisy) == 1
+    assert _wiersze(conn) == [(10000, "5", "dzialalnosc", "2027-06-15")]
+
+
+# Spółka cywilna: gdy wspólnicy na ryczałcie dają różne cechy, zapis odmawia i nie zapisuje nic.
+# Model tego nie tworzy z danych (cechy wspólnika na ryczałcie są stałe), więc różnicę wstrzykuje się tu na metodzie firmy.
+def test_spolka_cywilna_rozne_stawki_wspolnikow_odmawia_bez_zapisu(
+    conn: sqlite3.Connection, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    oryginalna = Firma.cechy_wspolnika
+
+    def rozne(self: Firma, id: str, dzien: date) -> Cechy:
+        if id == "wspolnik-2":
+            return Cechy(Forma.SPOLKA_CYWILNA, Ksiega.EWIDENCJA_RYCZALTU, Opodatkowanie.RYCZALT, StatusVat.CZYNNY)
+        return oryginalna(self, id, dzien)
+
+    monkeypatch.setattr(Firma, "cechy_wspolnika", rozne)
+    drugi = replace(WSPOLNIK_NA_RYCZALCIE, id="wspolnik-2", udzial_licznik=1, udzial_mianownik=2)
+    k = _kontekst(conn, _firma(SPOLKA_CYWILNA_EWIDENCJA, (WSPOLNIK_NA_RYCZALCIE, drugi)))
+    odmowa = _odmowa(k, _wpis(_poz(Punkt.P5, "100")))
+    assert odmowa.kod == "ryczalt.wspolnik_wymagany"
+    assert _wiersze(conn) == []
+
+
+# N1: najem prywatny od podmiotu powiązanego w 2027 r. w punkcie 4 odmawia i wskazuje punkt 1b, bez zapisu.
+def test_n1_najem_powiazany_punkt_4_w_2027_odmawia_bez_zapisu(conn: sqlite3.Connection) -> None:
+    k = _kontekst(conn, _firma(JDG_RYCZALT_ZWOLNIONY))
+    odmowa = _odmowa(
+        k,
+        _wpis(_poz(Punkt.P4, "50000", powiazany=True), zrodlo=ZrodloPrzychodu.NAJEM_PRYWATNY),
+    )
+    assert odmowa.kod == "ryczalt.najem_powiazany_punkt_1b"
+    assert _wiersze(conn) == []
+
+
+# N2: ten sam najem od podmiotu powiązanego w punkcie 1b zapisuje się, a jego kwota nie zużywa limitu punktu 4.
+def test_n2_najem_powiazany_punkt_1b_w_2027_zapisuje_sie(conn: sqlite3.Connection) -> None:
+    k = _kontekst(conn, _firma(JDG_RYCZALT_ZWOLNIONY))
+    dodaj_przychod(
+        k,
+        _wpis(_poz(Punkt.P1B, "50000", powiazany=True), zrodlo=ZrodloPrzychodu.NAJEM_PRYWATNY),
+    )
+    assert _wiersze(conn) == [(5000000, "1B", "najem_prywatny", "2027-06-15")]
+
+
+# N3: najem niepowiązany w punkcie 4 w 2027 r. zostaje bez zmian i zapisuje się.
+def test_n3_najem_niepowiazany_punkt_4_w_2027_zapisuje_sie(conn: sqlite3.Connection) -> None:
+    k = _kontekst(conn, _firma(JDG_RYCZALT_ZWOLNIONY))
+    dodaj_przychod(
+        k,
+        _wpis(_poz(Punkt.P4, "50000", powiazany=False), zrodlo=ZrodloPrzychodu.NAJEM_PRYWATNY),
+    )
+    assert len(_wiersze(conn)) == 1

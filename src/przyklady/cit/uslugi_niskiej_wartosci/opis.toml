@@ -18,7 +18,7 @@ rok = "rok podatkowy, którego dotyczy transakcja, progi czyta się na 31.12 teg
 [kwoty]
 
 [ustalenia]
-uproszczenie = "czy usługa spełnia warunki uproszczenia"
+uproszczenie = "czy usługa spełnia warunki uproszczenia z art. 11f ustawy o CIT; prawda tylko wtedy, gdy spełnione są wszystkie pozostałe ustalenia, także narzut i kraj usługodawcy"
 narzut_w_granicy = "czy narzut mieści się w granicy z art. 11f ust. 1 pkt 1"
 udzial_obcych_w_granicy = "czy udział usług dla podmiotów niepowiązanych nie przekracza 2 %"
 metoda_dopuszczalna = "czy narzut ustalono metodą z art. 11d ust. 1 pkt 3 albo 4"
@@ -30,5 +30,6 @@ nie_glowna_dzialalnosc_grupy = "czy usługa nie jest głównym przedmiotem dzia�
 nie_odsprzedaz = "czy usługa nie jest odsprzedawana dalej"
 
 [odmowy]
+"cit.nie_podatnik" = "firma nie jest spółką kapitałową, tylko JDG albo spółką cywilną, CIT się nie płaci"
 "cit.tp_brak_kraju" = "nie wiadomo, czy usługodawca jest z kraju stosującego szkodliwą konkurencję podatkową"
 "cit.tp_uslugi_brak_wartosci" = "łączna wartość usług wynosi 0"

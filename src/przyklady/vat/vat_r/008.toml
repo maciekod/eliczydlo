@@ -1,4 +1,4 @@
-opis = "Podatnik jest już czynny 14.06.2027: VAT-R z tytułu zwolnienia się nie składa, bo zwolnienia nie ma."
+opis = "Zarejestrowany jako podatnik czynny 14.06.2027: VAT-R z tytułu zwolnienia się nie składa, bo firma nie jest zwolniona."
 na_dzien = 2027-06-14
 
 [cechy]
@@ -18,9 +18,23 @@ cytat = "u których sprzedaż jest zwolniona od podatku na podstawie art. 113 us
 
 [odmowa]
 kod = "vat.juz_czynny"
-z = ["dane.zdarzenie"]
+z = ["dane.zdarzenie", "dane.zarejestrowany"]
 podstawy = [1]
 
 [autor]
 sesja = "318-E30-VatB"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B221"
+dzien = 2027-01-02
+skrot = "95c277c114635cd4800c6e1493aa0d926cc6b0f57f78f889bf398e542563d97b"
+podstawy = []
+rachunek = "odmowa: vat.juz_czynny"
+
+[sprawdzenie.odmowa]
+kod = "vat.juz_czynny"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 96 ust. 3."

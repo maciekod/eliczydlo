@@ -19,3 +19,18 @@ podstawy = []
 [autor]
 sesja = "308-E28-RdzenB"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B214"
+dzien = 2027-01-02
+skrot = "72d37edbc57e94a28bc47c8523336dfe46fa4a52e8bd05f4346eee04230148f9"
+podstawy = ["DU/2018/647 art. 5 ust. 1 pkt 5"]
+rachunek = "Obywatelstwo dotyczy osoby, a nie spółki z o.o.: program odmawia, wynik pusty."
+
+[sprawdzenie.odmowa]
+kod = "rdzen.zmiana_nie_dotyczy_spolki"
+pole = "zmiana"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2018/647 art. 5 ust. 1 pkt 5."

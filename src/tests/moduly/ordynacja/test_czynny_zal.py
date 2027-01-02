@@ -19,6 +19,7 @@ from eliczydlo.moduly.ordynacja.reguly_czynny_zal import CZYNNY_ZAL, PROG_WYKROC
 from eliczydlo.operacje.deklaracja import WynikKarta
 from eliczydlo.przepisy.zbior import wczytaj
 from eliczydlo.silnik.firma import Cechy, Forma, Ksiega, Opodatkowanie, StatusVat
+from eliczydlo.silnik.kwoty import kwota_tekst
 from eliczydlo.silnik.licz import policz
 from eliczydlo.silnik.odmowa import Odmowa
 from eliczydlo.silnik.slad import Obliczenie
@@ -43,6 +44,7 @@ def _zal(
     organ_finansowy: bool = False,
     uszczuplenie: Decimal = Decimal("0"),
     zaplacono: bool = False,
+    termin_minal: bool = True,
     wylaczony: bool = False,
     dzien: date = DZIEN,
 ) -> DaneCzynnegoZalu:
@@ -61,6 +63,7 @@ def _zal(
         organ_finansowy=organ_finansowy,
         uszczuplenie=uszczuplenie,
         zaplacono_w_terminie_organu=zaplacono,
+        termin_organu_minal=termin_minal,
         wylaczony_sprawca=wylaczony,
     )
 
@@ -87,13 +90,14 @@ def _korekta(*, korekta_skuteczna: bool = True, wszczeto: bool = False, ujawnion
     )
 
 
-def _korekta_z_uszczupleniem(*, zaplacono: bool) -> DaneCzynnegoZalu:
+def _korekta_z_uszczupleniem(*, zaplacono: bool, termin_minal: bool = True) -> DaneCzynnegoZalu:
     return _zal(
         czyn=CzynZabroniony.DEKLARACJA_LUB_KSIEGA,
         zlozono_korekte=True,
         korekta_skuteczna=True,
         uszczuplenie=Decimal("1"),
         zaplacono=zaplacono,
+        termin_minal=termin_minal,
         forma=None,
     )
 
@@ -105,7 +109,16 @@ def test_przyklad_8_01_korekta_bez_uszczuplenia_jest_skuteczna() -> None:
 
 
 def test_przyklad_8_02_wszczete_postepowanie_z_brakiem_formy_jest_nieskuteczne() -> None:
-    assert _skuteczne(_korekta(wszczeto=True)) is False
+    wynik = _czynny(_korekta(wszczeto=True))
+    assert wynik.ustalenie("droga").wartosc == "korekta"
+    assert wynik.ustalenie("skuteczne").wartosc is False
+    assert wynik.ustalenie("powod_brak_formy").wartosc is True
+
+
+def test_korekta_z_zawiadomieniem_zostaje_droga_zawiadomienia() -> None:
+    wynik = _czynny(_zal(zlozono_korekte=True, korekta_skuteczna=False))
+    assert wynik.ustalenie("droga").wartosc == "zawiadomienie"
+    assert wynik.ustalenie("skuteczne").wartosc is True
 
 
 def test_przyklad_8_03_zawiadomienie_pismem_ze_wszystkimi_warunkami_jest_skuteczne() -> None:
@@ -210,11 +223,17 @@ def test_przyklad_8_11_zawiadomienie_4_04_2025_jest_skuteczne() -> None:
 
 
 def test_przyklad_8_12_korekta_w_czasie_kontroli_nie_wystarcza() -> None:
-    assert _skuteczne(_korekta(korekta_skuteczna=False)) is False
+    wynik = _czynny(_korekta(korekta_skuteczna=False))
+    assert wynik.ustalenie("droga").wartosc == "korekta"
+    assert wynik.ustalenie("skuteczne").wartosc is False
+    assert wynik.ustalenie("powod_brak_formy").wartosc is True
 
 
 def test_przyklad_8_13_korekta_po_ujawnieniu_w_postepowaniu_jest_nieskuteczna() -> None:
-    assert _skuteczne(_korekta(ujawniono=True)) is False
+    wynik = _czynny(_korekta(ujawniono=True))
+    assert wynik.ustalenie("droga").wartosc == "korekta"
+    assert wynik.ustalenie("skuteczne").wartosc is False
+    assert wynik.ustalenie("powod_brak_formy").wartosc is True
 
 
 def test_przyklad_8_14_korekta_z_uszczupleniem_zaplacone_jest_skuteczna_korekta() -> None:
@@ -224,7 +243,11 @@ def test_przyklad_8_14_korekta_z_uszczupleniem_zaplacone_jest_skuteczna_korekta(
 
 
 def test_przyklad_8_14_korekta_z_uszczupleniem_niezaplacone_jest_nieskuteczna() -> None:
-    assert _skuteczne(_korekta_z_uszczupleniem(zaplacono=False)) is False
+    wynik = _czynny(_korekta_z_uszczupleniem(zaplacono=False))
+    assert wynik.ustalenie("droga").wartosc == "korekta"
+    assert wynik.ustalenie("skuteczne").wartosc is False
+    assert wynik.ustalenie("powod_brak_formy").wartosc is True
+    assert wynik.ustalenie("powod_nieuiszczone_uszczuplenie").wartosc is True
 
 
 def test_przyklad_8_15_uszczuplenie_ujemne_odmawia() -> None:
@@ -283,3 +306,55 @@ def test_operacja_widelki_opisuje_wynik_uwaga_o_organie() -> None:
     assert isinstance(operacja.wynik, WynikKarta)
     zdanie = operacja.wynik.zdanie(_widelki(date(2027, 1, 15)))
     assert "Wysokość kary ustala organ albo sąd." in zdanie
+
+
+def _zdanie_zalu(d: DaneCzynnegoZalu) -> str:
+    operacja = next(o for o in OPERACJE_CZYNNY_ZAL if o.klucz == "ordynacja.czynny_zal")
+    assert isinstance(operacja.wynik, WynikKarta)
+    return operacja.wynik.zdanie(_czynny(d))
+
+
+# Przykład z recenzji r018 W2: zawiadomienie pismem 2.01.2027, uszczuplenie 5000 zł, nie zapłacono, termin organu
+# jeszcze nie minął. Czynny żal zależy od zapłaty w terminie, więc zdanie ma to powiedzieć.
+def test_uszczuplenie_przed_terminem_organu_daje_warunek_zaplaty() -> None:
+    d = _zal(uszczuplenie=Decimal("5000"), zaplacono=False, termin_minal=False, dzien=date(2027, 1, 2))
+    wynik = _czynny(d)
+    assert wynik.ustalenie("oczekuje_zaplaty").wartosc is True
+    assert wynik.ustalenie("skuteczne").wartosc is True
+    assert wynik.ustalenie("powod_nieuiszczone_uszczuplenie").wartosc is False
+    assert _zdanie_zalu(d).startswith(
+        "Czynny żal skuteczny, jeśli zapłacisz całość w terminie wyznaczonym przez organ, droga: zawiadomienie."
+    )
+
+
+# Ten sam przypadek po upływie terminu organu: brak zapłaty jest już przeszkodą, więc czynny żal nie działa.
+def test_uszczuplenie_po_terminie_organu_bez_zaplaty_jest_nieskuteczne() -> None:
+    d = _zal(uszczuplenie=Decimal("5000"), zaplacono=False, termin_minal=True, dzien=date(2027, 1, 2))
+    wynik = _czynny(d)
+    assert wynik.ustalenie("oczekuje_zaplaty").wartosc is False
+    assert wynik.ustalenie("skuteczne").wartosc is False
+    assert wynik.ustalenie("powod_nieuiszczone_uszczuplenie").wartosc is True
+    assert _zdanie_zalu(d).startswith("Czynny żal nieskuteczny, droga: zawiadomienie.")
+
+
+# Korekta z nieułąconym uszczupleniem przed terminem organu: art. 16a § 2 wymaga zapłaty niezwłocznie.
+def test_korekta_przed_terminem_organu_wymaga_zaplaty_niezwlocznie() -> None:
+    d = _korekta_z_uszczupleniem(zaplacono=False, termin_minal=False)
+    wynik = _czynny(d)
+    assert wynik.ustalenie("droga").wartosc == "korekta"
+    assert wynik.ustalenie("skuteczne").wartosc is True
+    assert "niezwłocznie, nie później jednak niż w terminie wyznaczonym przez organ" in _zdanie_zalu(d)
+
+
+# Przykład z recenzji r018 W1: widełki 2.01.2027, płaca minimalna 4950 zł. Grzywna od 1/10 (art. 48 § 1),
+# najniższa wpłata za wykroczenie 1/10 (art. 143 § 1 pkt 2), za przestępstwo 1/3 tej samej płacy.
+def test_widelki_zdanie_podaje_najnizsze_wplaty_a_nie_progi_kary() -> None:
+    operacja = next(o for o in OPERACJE_CZYNNY_ZAL if o.klucz == "ordynacja.widelki_kary")
+    assert isinstance(operacja.wynik, WynikKarta)
+    zdanie = operacja.wynik.zdanie(_widelki(date(2027, 1, 2)))
+    assert (
+        f"Przy dobrowolnym poddaniu się odpowiedzialności wpłacisz co najmniej {kwota_tekst(Decimal('495.00'))} zł "
+        f"za wykroczenie albo {kwota_tekst(Decimal('1650.00'))} zł za przestępstwo."
+    ) in zdanie
+    assert "Wykroczenie od" not in zdanie
+    assert "Przestępstwo od" not in zdanie

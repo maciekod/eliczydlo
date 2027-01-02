@@ -1,0 +1,46 @@
+opis = "F5 spółka z o.o., CIT"
+na_dzien = 2026-06-15
+brak = []
+
+[cechy]
+forma = "SPOLKA_ZOO"
+ksiega = "KSIEGI_RACHUNKOWE"
+opodatkowanie = "CIT"
+vat = "CZYNNY"
+
+[dane]
+od_dochodu = "200.00"
+od_podatku = "40.00"
+
+[[pominiete]]
+pole = "od_dochodu"
+powod = "odmowa zapada przed rachunkiem, więc pole nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "od_podatku"
+powod = "odmowa zapada przed rachunkiem, więc pole nie wchodzi do rachunku"
+podstawy = []
+
+[odmowa]
+kod = "pit.podatnik_nie_osoba"
+z = []
+podstawy = []
+
+[autor]
+sesja = "333-E42-PitKwoty"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B30"
+dzien = 2027-01-02
+skrot = "24700c6fab33fc6f2930b134c07abe6833e0ad41bd1514010673f0693f7149cc"
+podstawy = ["DU/1991/350 art. 45 ust. 3a"]
+rachunek = "spółka z o.o. na CIT: poza PIT."
+
+[sprawdzenie.odmowa]
+kod = "pit.podatnik_nie_osoba"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 45 ust. 3a."

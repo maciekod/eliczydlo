@@ -1,0 +1,51 @@
+opis = "Spółka cywilna nie jest osobą fizyczną: odpowiedzialność karna wspólnika nie wyłącza sankcji dla spółki."
+na_dzien = 2027-01-05
+brak = []
+
+[cechy]
+forma = "SPOLKA_CYWILNA"
+ksiega = "KPIR"
+opodatkowanie = "U_WSPOLNIKOW"
+vat = "CZYNNY"
+
+[dane]
+naruszenie = true
+podatek = "230.00"
+odpowiada_karnie = true
+
+[[podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 109a"
+cytat = "organ podatkowy ustala temu podatnikowi dodatkowe zobowiązanie podatkowe w wysokości odpowiadającej 100 % kwoty podatku wykazanego na tej fakturze."
+
+
+[odmowa]
+kod = "faktury.nie_osoba_fizyczna"
+pole = "odpowiada_karnie"
+z = ["dane.odpowiada_karnie"]
+podstawy = [1]
+
+[[pominiete]]
+pole = "naruszenie"
+powod = "do odmowy nie wchodzi, odmowa zapada na formie"
+podstawy = []
+
+[[pominiete]]
+pole = "podatek"
+powod = "do odmowy nie wchodzi, odmowa zapada na formie"
+podstawy = []
+
+[autor]
+sesja = "335-E44-Faktury"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B190"
+dzien = 2027-01-02
+skrot = "d9028694d46cad44a5fd93a574eab5c5254a6fd9f0611679d51f2c804fd0b170"
+podstawy = ["DU/2004/535 art. 109a"]
+rachunek = "cechy SPOLKA_CYWILNA z opodatkowaniem U_WSPOLNIKOW to sama spółka, bez wspólnika; spółka nie jest osobą fizyczną, a wydruk podaje odpowiada_karnie = true (sprzeczne z opisem „brak dla spółki”); odmowa, kod faktury.nie_osoba_fizyczna."
+
+[sprawdzenie.odmowa]
+kod = "faktury.nie_osoba_fizyczna"
+pole = "odpowiada_karnie"

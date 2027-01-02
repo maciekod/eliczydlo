@@ -48,3 +48,18 @@ podstawy = [1]
 [autor]
 sesja = "208-R1-PrzykladyRyczalt"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B215"
+dzien = 2027-01-02
+skrot = "c7d89eed814a6976c7b2235c681e008f4a8dd2b5b02833b861c5e1bd7e5c130b"
+podstawy = ["DU/1998/930 art. 7 ust. 1", "DU/1998/930 art. 6 ust. 4 pkt 2"]
+rachunek = "rozpoczecie dzialalnosci bez limitu; brak dnia pierwszego przychodu, wiec nie ustala sie dnia, od ktorego ryczalt sie stosuje"
+
+[sprawdzenie.odmowa]
+kod = "ryczalt.brak_pierwszego_przychodu"
+pole = "pierwszy_przychod"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 6 ust. 4 pkt 2."

@@ -108,3 +108,21 @@ zeznanie = "PIT-38"
 [autor]
 sesja = "270-E18-Rdzen"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B213"
+dzien = 2027-01-02
+skrot = "72c693ddbdd9b729f86ec7565c911b51126c82419c7481327824ff92be484d81"
+podstawy = ["DU/1991/350 art. 17 ust. 1 pkt 9", "DU/1991/350 art. 21 ust. 1 pkt 109 i ust. 23", "DU/1991/350 art. 22 ust. 1e pkt 6", "DU/1991/350 art. 30b ust. 1 pkt 4"]
+rachunek = "przychod 300000; koszt min(200000; 300000) = 200000; dochod 100000; spolka poza UE/EOG -> pkt 109 nie dziala"
+
+[sprawdzenie.wynik]
+"dochod" = "100000.00"
+
+[sprawdzenie.ustalenia]
+"zwolnienie" = false
+"zeznanie" = "PIT-38"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 21 ust. 1 pkt 109; DU/1991/350 art. 22 ust. 1e pkt 1; DU/1991/350 art. 24 ust. 19; DU/1991/350 art. 24 ust. 20; DU/1991/350 art. 24 ust. 23; DU/1991/350 art. 30b ust. 2 pkt 5. Tylko drugi rachunek podaje: DU/1991/350 art. 21 ust. 1 pkt 109 i ust. 23; DU/1991/350 art. 30b ust. 1 pkt 4."

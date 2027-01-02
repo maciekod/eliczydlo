@@ -1,0 +1,52 @@
+opis = "spółka z o.o., CIT"
+na_dzien = 2026-03-31
+brak = ["liczba_miesiecy", "data_zakonczenia"]
+
+[cechy]
+forma = "SPOLKA_ZOO"
+ksiega = "KSIEGI_RACHUNKOWE"
+opodatkowanie = "CIT"
+vat = "CZYNNY"
+
+[dane]
+sposob = "W_MIESIACU"
+kwota = "12000.00"
+data_poniesienia = 2026-03-10
+
+[[pominiete]]
+pole = "sposob"
+powod = "wybiera gałąź, nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "kwota"
+powod = "odmowa zapada przed rachunkiem, więc pole nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "data_poniesienia"
+powod = "odmowa zapada przed rachunkiem, więc pole nie wchodzi do rachunku"
+podstawy = []
+
+[odmowa]
+kod = "pit.podatnik_nie_osoba"
+z = []
+podstawy = []
+
+[autor]
+sesja = "333-E42-PitKwoty"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B207"
+dzien = 2027-01-02
+skrot = "bacc2f38b90a86695efda645ee4b99f8cc7671e6b0d65b877c309f6597e1a37c"
+podstawy = ["DU/1991/350 art. 22 ust. 7b pkt 1 (w miesiącu poniesienia albo w równych częściach do 12 miesięcy)"]
+rachunek = "SPOLKA_ZOO płaci CIT; art. 22 ust. 7b PIT nie dotyczy spółki."
+
+[sprawdzenie.odmowa]
+kod = "pit.podatnik_nie_osoba"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 22 ust. 7b pkt 1 (w miesiącu poniesienia albo w równych częściach do 12 miesięcy)."

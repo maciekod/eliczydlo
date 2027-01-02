@@ -467,7 +467,12 @@ TABELE: dict[str, OpisTabeli] = {
     ),
     "vat_pojazd_faktura": OpisTabeli(Klasa.KARTOTEKA, "vat", klucze=(Klucz(("faktura_zakupu_id",)),)),
     "vat_zmiana_przeznaczenia": OpisTabeli(Klasa.DECYZJA, "vat", klucze=(Klucz(("cofa_id",)),)),
-    "vat_sprzedaz_rodzaj": OpisTabeli(Klasa.DECYZJA, "vat", klucze=(Klucz(("cofa_id",)),)),
+    "vat_sprzedaz_rodzaj": OpisTabeli(
+        Klasa.DECYZJA,
+        "vat",
+        klucz_czynny=("faktura_sprzedazy_id", "vat_wpis_id", "pole"),
+        klucze=(Klucz(("cofa_id",)),),
+    ),
     # Okna procedur SME, OSS i IOSS: numer i państwa mają własne okna, a nakładania pilnuje wzorzec 4.
     "vat_procedura": OpisTabeli(Klasa.OKNO, "vat", klucz_okna=("procedura",)),
     "vat_procedura_panstwo": OpisTabeli(Klasa.OKNO, "vat", klucz_okna=("procedura_id", "panstwo")),

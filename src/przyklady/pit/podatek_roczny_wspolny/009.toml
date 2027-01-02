@@ -68,3 +68,17 @@ podstawy = []
 [autor]
 sesja = "265-E13-Pit-Wspolne"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B227"
+dzien = 2027-01-02
+skrot = "b6395db21cea96883f705219ab61de12971d1b0263b757c77e6b78c849492183"
+podstawy = ["DU/1991/350 art. 6 ust. 2 (samotny rodzic: ust. 4c-4d); art. 27 ust. 1", "DU/1997/926 art. 63 § 1 (zaokrąglenie do pełnych złotych)"]
+rachunek = "odmowa: pit.licz_dla_wspolnika"
+
+[sprawdzenie.odmowa]
+kod = "pit.licz_dla_wspolnika"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 27 ust. 1; DU/1991/350 art. 6 ust. 2; DU/1997/926 art. 63 § 1. Tylko drugi rachunek podaje: DU/1991/350 art. 6 ust. 2 (samotny rodzic: ust. 4c-4d); art. 27 ust. 1; DU/1997/926 art. 63 § 1 (zaokrąglenie do pełnych złotych)."

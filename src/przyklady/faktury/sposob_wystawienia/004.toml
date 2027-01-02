@@ -174,3 +174,24 @@ mozna_offline = true
 [autor]
 sesja = "54-K1-N05-1-1"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B200"
+dzien = 2027-01-02
+skrot = "6a209ba5678901e028239060bd0f8dc68d9f349cd4672f36ba1ca44b783d59ac"
+podstawy = ["DU/2004/535 art. 106ga ust. 1", "DU/2004/535 art. 145m ust. 1", "DU/2004/535 art. 106nda ust. 1"]
+rachunek = "Na 1.04.2026 art. 145l już nie działa (sprzedaż 2024 = 200 000 001 zł i tak przekracza limit). Art. 145m od 1.04.2026: suma miesiąca 0 + 1 000 = 1 000 ≤ 10 000 zł, więc zwolnienie z KSeF."
+
+[sprawdzenie.ustalenia]
+"faktury.obowiazek_ksef" = true
+"faktury.poza_ksef_145l" = false
+"faktury.poza_ksef_145m" = true
+"limit_miesiaca" = true
+"obowiazek" = false
+"mozna_poza_ksef" = true
+"mozna_w_ksef" = true
+"mozna_offline" = true
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 145l; DU/2004/535 art. 145m ust. 2."

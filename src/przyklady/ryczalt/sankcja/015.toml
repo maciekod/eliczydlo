@@ -1,0 +1,57 @@
+opis = "Spółka z o.o. na CIT: ryczałtu od przychodu określonego przez organ nie liczy się, więc program odmawia."
+na_dzien = 2026-12-31
+
+[cechy]
+forma = "SPOLKA_ZOO"
+ksiega = "KSIEGI_RACHUNKOWE"
+opodatkowanie = "CIT"
+vat = "ZWOLNIONY"
+
+[dane]
+dzien = 2026-12-31
+przychod = "1000"
+stawka = "0.085"
+sprzedaz_rolna = false
+
+[[pominiete]]
+pole = "dzien"
+powod = "Odmowa przychodzi przed wyborem stawki, więc dzień nie wchodzi do rachunku."
+podstawy = []
+
+[[pominiete]]
+pole = "przychod"
+powod = "Odmowa przychodzi przed wyborem stawki, więc kwota nie wchodzi do rachunku."
+podstawy = []
+
+[[pominiete]]
+pole = "stawka"
+powod = "Odmowa przychodzi przed wyborem stawki, więc stawka nie wchodzi do rachunku."
+podstawy = []
+
+[[pominiete]]
+pole = "sprzedaz_rolna"
+powod = "Odmowa przychodzi przed wyborem stawki, więc sprzedaż rolna nie wchodzi do rachunku."
+podstawy = []
+
+[odmowa]
+kod = "ryczalt.spolka_zoo"
+z = []
+podstawy = []
+
+[autor]
+sesja = "618-618-G11-RyczOpis"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B229"
+dzien = 2027-01-02
+skrot = "74412c4a7c256d0f2fae8d74ff7e81015249e89099ccdf0dbbb095647a3fc9e2"
+podstawy = ["DU/1998/930 art. 1"]
+rachunek = "cechy: SPOLKA_ZOO, ksiegi rachunkowe, CIT; ryczalt tej formy nie dotyczy"
+
+[sprawdzenie.odmowa]
+kod = "ryczalt.spolka_zoo"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 1."

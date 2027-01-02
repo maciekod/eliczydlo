@@ -58,3 +58,18 @@ rok_do = 2027-12-31
 [autor]
 sesja = "302-E22-CitEst3"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B230"
+dzien = 2027-01-02
+skrot = "30337ac9b0d5a2b8f3ae9f42a5d6943f377995a99b635a2a21cfb8c027eb3276"
+podstawy = ["DU/1992/86 art. 28e ust. 1 (rok podatkowy = rok obrotowy)", "DU/2026/1585 art. 2 pkt 15 lit. b (uchylenie art. 28j ust. 5 od 2027-01-01)"]
+rachunek = "Wybór od pierwszego dnia roku obrotowego 2027-01-01 (nie w trakcie roku); pierwszy rok ryczałtu 2027-01-01 do 2027-12-31."
+
+[sprawdzenie.ustalenia]
+"rok_od" = 2027-01-01
+"rok_do" = 2027-12-31
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1992/86 art. 28e ust. 1. Tylko drugi rachunek podaje: DU/1992/86 art. 28e ust. 1 (rok podatkowy = rok obrotowy); DU/2026/1585 art. 2 pkt 15 lit. b (uchylenie art. 28j ust. 5 od 2027-01-01)."

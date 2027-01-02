@@ -1,0 +1,121 @@
+opis = "Zeznanie 31.03.2026 bez zwrotu: podany tylko termin 30.06.2026 (plan 4-17)."
+na_dzien = 2026-06-30
+brak = ["wniosek", "decyzja", "uchylenie", "poczatek_terminu", "publikacja_orzeczenia", "zwrot", "rok_zeznania"]
+
+[cechy]
+forma = "SPOLKA_ZOO"
+ksiega = "KSIEGI_RACHUNKOWE"
+opodatkowanie = "CIT"
+vat = "CZYNNY"
+
+[dane]
+zrodlo = "ZEZNANIE"
+kwota = "10000"
+powstanie = 2026-03-31
+podatek_dochodowy = false
+zeznanie = 2026-03-31
+zeznanie_elektroniczne_pit = false
+opoznil_podatnik = false
+przyczynil_sie_organ = false
+
+[[fakt]]
+id = "liczba_termin_zwrotu"
+klucz = "ordynacja.zwrot_zeznania"
+wartosc = "3"
+dzien = 2026-03-31
+czesc = "liczba"
+podstawy = [1, 2, 3, 4]
+
+[[podstawa]]
+eli = "DU/1997/926"
+jednostka = "art. 77 § 1 pkt 5"
+cytat = "3 miesięcy od dnia złożenia zeznania lub deklaracji, o których mowa w art. 73 § 2 pkt 1–3"
+
+[[podstawa]]
+eli = "DU/1997/926"
+jednostka = "art. 12 § 3"
+cytat = "Terminy określone w miesiącach kończą się z upływem tego dnia w ostatnim miesiącu, który odpowiada początkowemu dniowi terminu"
+
+[[podstawa]]
+eli = "DU/1997/926"
+jednostka = "art. 12 § 5"
+cytat = "przypada na sobotę lub dzień ustawowo wolny od pracy, za ostatni dzień terminu uważa się następny dzień po dniu lub dniach wolnych od pracy"
+
+[[podstawa]]
+eli = "DU/1997/926"
+jednostka = "art. 73 § 2 pkt 1"
+cytat = "zeznania rocznego – dla podatników podatku dochodowego"
+
+[[rachunek]]
+krok = "klucz_terminu"
+dzialanie = "ustal"
+z = ["dane.zrodlo"]
+wynik = "ordynacja.zwrot_zeznania"
+podstawy = [1]
+
+[[rachunek]]
+krok = "termin_zwrotu.ustawowy"
+dzialanie = "przesun:MIESIACE"
+z = ["dane.zeznanie", "fakt.liczba_termin_zwrotu"]
+wynik = 2026-06-30
+podstawy = [1, 2, 3, 4]
+
+[[rachunek]]
+krok = "termin_zwrotu"
+dzialanie = "nastepny_roboczy"
+z = ["krok.termin_zwrotu.ustawowy"]
+wynik = 2026-06-30
+podstawy = [1, 2, 3, 4]
+
+[[pominiete]]
+pole = "kwota"
+powod = "w tym źródle nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "powstanie"
+powod = "w tym źródle start oprocentowania wynika z innej daty albo nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "podatek_dochodowy"
+powod = "w tym źródle nie zmienia terminu, bo nie dotyczy zeznania rocznego"
+podstawy = []
+
+[[pominiete]]
+pole = "zeznanie_elektroniczne_pit"
+powod = "w tym źródle nie wybiera klucza terminu"
+podstawy = []
+
+[[pominiete]]
+pole = "opoznil_podatnik"
+powod = "wpływa tylko na przysługiwanie, gdy zwrot jest w tym źródle po terminie"
+podstawy = []
+
+[[pominiete]]
+pole = "przyczynil_sie_organ"
+powod = "wybiera start oprocentowania tylko przy uchyleniu decyzji"
+podstawy = []
+
+[wynik]
+
+[ustalenia]
+termin_zwrotu = 2026-06-30
+
+[autor]
+sesja = "645-645-R13-OrdPitPrzyklady"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B226"
+dzien = 2027-01-02
+skrot = "eee590d8fb44e529b62329185ed3a92b5ab7841e36a1e8e4da8b862ba6c47ae2"
+podstawy = ["DU/1997/926 art. 77 § 1 pkt 5", "DU/1997/926 art. 78 § 3 pkt 4", "DU/2026/846 art. 35 pkt 1 (wejście 1.10.2026) i art. 22", "DU/1997/926 art. 78 § 1, art. 56 § 1, art. 56c"]
+rachunek = "kwota 10000 zł, źródło ZEZNANIE: termin 2026-06-30, koniec naliczania 2026-06-30 (termin); przysługuje false; surowe 0.000000 zł, próg nie."
+
+[sprawdzenie.ustalenia]
+"termin_zwrotu" = 2026-06-30
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 12 § 3; DU/1997/926 art. 12 § 5; DU/1997/926 art. 73 § 2 pkt 1. Tylko drugi rachunek podaje: DU/1997/926 art. 78 § 1, art. 56 § 1, art. 56c; DU/1997/926 art. 78 § 3 pkt 4; DU/2026/846 art. 35 pkt 1 (wejście 1.10.2026) i art. 22."

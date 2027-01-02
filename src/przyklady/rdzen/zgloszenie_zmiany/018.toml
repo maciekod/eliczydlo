@@ -34,7 +34,7 @@ podstawy = [1]
 [[podstawa]]
 eli = "DU/1997/769"
 jednostka = "art. 22"
-cytat = "Wniosek o wpis do Rejestru powinien być złożony niepóźniej niż w terminie 7 dni od dnia zdarzenia uzasadniającego dokonanie wpisu"
+cytat = "Wniosek o wpis do Rejestru powinien być złożony nie później niż w terminie 7 dni od dnia zdarzenia"
 
 [ustalenia]
 "gdzie" = "KRS"
@@ -43,3 +43,18 @@ cytat = "Wniosek o wpis do Rejestru powinien być złożony niepóźniej niż w 
 [autor]
 sesja = "308-E28-RdzenB"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B214"
+dzien = 2027-01-02
+skrot = "c0c81913fc424efc53222206416af291903cbbbb1dd60533a8dd4ea361615837"
+podstawy = ["DU/1997/769 art. 22 ust. 1"]
+rachunek = "PKD spółki z o.o.: wniosek do KRS w 7 dni od 2025-01-02, czyli 2025-01-09 (czwartek)."
+
+[sprawdzenie.ustalenia]
+"gdzie" = "KRS"
+"ksiegi.termin_wniosku_krs" = 2025-01-09
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/769 art. 22. Tylko drugi rachunek podaje: DU/1997/769 art. 22 ust. 1."

@@ -48,3 +48,17 @@ podstawy = []
 [autor]
 sesja = "262-E10-Pit-Daty"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B206"
+dzien = 2027-01-02
+skrot = "5e11eec6a4ac9707ffb22751044b5909089c582153219060fa06929a7c9531e8"
+podstawy = ["DU/1991/350 art. 14 ust. 1c, 1e, 1i, 1j, 3 pkt 1"]
+rachunek = "Dzień powstania przychodu 2025-12-20 jest przed 1.01.2026."
+
+[sprawdzenie.odmowa]
+kod = "przepisy.brak_reguly"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 14 ust. 1c, 1e, 1i, 1j, 3 pkt 1."

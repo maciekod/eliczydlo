@@ -108,3 +108,17 @@ przysluguje = false
 [autor]
 sesja = "265-E13-Pit-Wspolne"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B208"
+dzien = 2027-01-02
+skrot = "9e91b979891e4c9150dda6946ab0b7cf9a81f4437ea635d05b18f9b1f68e39c0"
+podstawy = ["DU/1991/350 art. 6a ust. 1"]
+rachunek = "Zeznanie złożone przed zgonem."
+
+[sprawdzenie.ustalenia]
+"przysluguje" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 6 ust. 2; DU/1991/350 art. 6 ust. 8 pkt 1; DU/1991/350 art. 6 ust. 8 pkt 2; DU/1991/350 art. 6a. Tylko drugi rachunek podaje: DU/1991/350 art. 6a ust. 1."

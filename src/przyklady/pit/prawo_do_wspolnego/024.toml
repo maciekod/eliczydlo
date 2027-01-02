@@ -96,3 +96,18 @@ podstawy = [2]
 [autor]
 sesja = "265-E13-Pit-Wspolne"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B208"
+dzien = 2027-01-02
+skrot = "ce2c762697517516273c75506515cf9c9b7c753153984fbf2836863cb48e347f"
+podstawy = ["DU/1991/350 art. 6a ust. 1"]
+rachunek = "Przy zgonie małżonka brakuje dnia złożenia zeznania."
+
+[sprawdzenie.odmowa]
+kod = "pit.wspolne_brak_daty"
+pole = "zeznanie"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 6 ust. 2; DU/1991/350 art. 6 ust. 8 pkt 1; DU/1991/350 art. 6 ust. 8 pkt 2; DU/1991/350 art. 6a. Tylko drugi rachunek podaje: DU/1991/350 art. 6a ust. 1."

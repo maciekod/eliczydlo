@@ -75,3 +75,15 @@ stawka = "0.10"
 [autor]
 sesja = "208-R1-PrzykladyRyczalt"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B216"
+dzien = 2027-01-02
+skrot = "c39cf3f7ce71e7822e8f204ea6ec716937b0d015f269a22040b7be10d663715c"
+podstawy = ["DU/1998/930 art. 12 ust. 10"]
+rachunek = "Zbycie praw (punkt ZBYCIE_PRAW), bez wzgledu na okres nabycia: 100 x 10 %."
+
+[sprawdzenie.wynik]
+"przychod_podstawowy" = "100.00"
+"przychod_nadwyzka" = "0.00"
+"stawka" = "0.10"

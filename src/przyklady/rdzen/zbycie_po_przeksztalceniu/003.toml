@@ -1,6 +1,5 @@
 opis = "Zbywanych udziałów jest więcej niż objętych: odmowa."
 na_dzien = 2027-03-01
-brak = ["przychod", "wartosc_podatkowa_majatku", "wartosc_z_objecia"]
 
 [cechy]
 forma = "SPOLKA_ZOO"
@@ -9,8 +8,31 @@ opodatkowanie = "CIT"
 vat = "CZYNNY"
 
 [dane]
+przychod = "70000.00"
+wartosc_podatkowa_majatku = "120000.00"
+wartosc_z_objecia = "100000.00"
 udzialy_zbywane = "101"
 udzialy_razem = "100"
+
+[[pominiete]]
+pole = "przychod"
+powod = "kwota czytana przed sprawdzeniem udziałów, nie wchodzi do odmowy"
+podstawy = [1]
+
+[[pominiete]]
+pole = "wartosc_podatkowa_majatku"
+powod = "kwota czytana przed sprawdzeniem udziałów, nie wchodzi do odmowy"
+podstawy = [2]
+
+[[pominiete]]
+pole = "wartosc_z_objecia"
+powod = "kwota czytana przed sprawdzeniem udziałów, nie wchodzi do odmowy"
+podstawy = [2]
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 30b ust. 2 pkt 6"
+cytat = "różnica między przychodem uzyskanym z odpłatnego zbycia udziałów (akcji) spółki kapitałowej powstałej w wyniku przekształcenia przedsiębiorcy będącego osobą fizyczną w jednoosobową spółkę kapitałową"
 
 [[podstawa]]
 eli = "DU/1991/350"
@@ -26,9 +48,25 @@ podstawy = [1]
 
 [odmowa]
 kod = "rdzen.zbycie_za_duzo"
+pole = "udzialy_zbywane"
 z = ["dane.udzialy_zbywane", "dane.udzialy_razem"]
 podstawy = [1]
 
 [autor]
 sesja = "270-E18-Rdzen"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B214"
+dzien = 2027-01-02
+skrot = "7b9df5f3919aafc9bf682020dad8ca53b69ae6a5c7a4c0c7eae31d7e87e1939b"
+podstawy = ["DU/1991/350 art. 30b ust. 1 pkt 2"]
+rachunek = "Zbywane udziały 101 są więcej niż objęte 100, wynik pusty."
+
+[sprawdzenie.odmowa]
+kod = "rdzen.zbycie_za_duzo"
+pole = "udzialy_zbywane"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 22 ust. 1ł; DU/1991/350 art. 30b ust. 2 pkt 6. Tylko drugi rachunek podaje: DU/1991/350 art. 30b ust. 1 pkt 2."

@@ -1,5 +1,5 @@
-opis = "Firma wraca do zasad dochodowych po rezygnacji z 1 lutego 2028 r. i wybiera je ponownie 1 lutego 2029 r.; nowa zasada obowiązuje po upływie 12 miesięcy od obecnej."
-na_dzien = 2029-02-01
+opis = "Firma wraca do zasad dochodowych po rezygnacji z 1 lutego 2028 r., która działa od 1 marca 2028 r., i wybiera je ponownie 1 marca 2029 r.; wybór działa od 1 marca 2029 r., a wiązanie po rezygnacji kończy się 28 lutego 2029 r."
+na_dzien = 2029-03-01
 
 [cechy]
 forma = "JDG"
@@ -10,15 +10,15 @@ vat = "CZYNNY"
 [dane]
 obecna = "NBP"
 nowa = "PODATEK_DOCHODOWY"
-obecna_od = 2028-02-01
-byla_dochodowa = true
-wniosek = 2029-02-01
+obecna_od = 2028-03-01
+poczatek_po_dochodowej = 2028-03-01
+wniosek = 2029-03-01
 
 [[fakt]]
 id = "minimum"
 klucz = "vat.kurs_zasada_minimum"
 wartosc = "12"
-podstawy = [2]
+podstawy = [3]
 
 [[podstawa]]
 eli = "DU/2004/535"
@@ -30,10 +30,15 @@ eli = "DU/2004/535"
 jednostka = "art. 31a ust. 2b"
 cytat = "Podatnik, który wybrał zasady przeliczania, o których mowa w ust. 2a, jest obowiązany do ich stosowania przez co najmniej 12 kolejnych miesięcy, licząc od miesiąca, w którym je wybrał."
 
+[[podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 31a ust. 2c"
+cytat = "W przypadku rezygnacji z zasad przeliczania, o których mowa w ust. 2a, podatnik jest obowiązany do stosowania zasad przeliczania, o których mowa w ust. 1 lub 2, przez co najmniej 12 kolejnych miesięcy, licząc od miesiąca następującego po miesiącu, w którym zrezygnował z zasad przeliczania, o których mowa w ust. 2a."
+
 [[rachunek]]
 krok = "tryb"
 dzialanie = "ustal"
-z = ["dane.obecna", "dane.nowa", "dane.obecna_od", "dane.byla_dochodowa"]
+z = ["dane.obecna", "dane.nowa", "dane.obecna_od", "dane.poczatek_po_dochodowej"]
 wynik = "WYBOR"
 podstawy = [1]
 
@@ -41,27 +46,42 @@ podstawy = [1]
 krok = "obowiazuje_od"
 dzialanie = "ustal"
 z = ["dane.wniosek"]
-wynik = 2029-02-01
+wynik = 2029-03-01
 podstawy = [2]
 
 [[rachunek]]
-krok = "najwczesniejsza"
-dzialanie = "przesun:MIESIACE"
-z = ["dane.obecna_od", "fakt.minimum"]
-wynik = 2029-02-01
-podstawy = [2]
+krok = "najwczesniejsza_zmiana"
+dzialanie = "ustal"
+z = ["dane.poczatek_po_dochodowej", "fakt.minimum"]
+wynik = 2029-03-01
+podstawy = [3]
 
 [[rachunek]]
 krok = "wiaze"
 dzialanie = "porownaj_dni:MNIEJSZE"
-z = ["krok.obowiazuje_od", "krok.najwczesniejsza"]
+z = ["krok.obowiazuje_od", "krok.najwczesniejsza_zmiana"]
 wynik = false
-podstawy = [2]
+podstawy = [3]
 
 [ustalenia]
-obowiazuje_od = 2029-02-01
-najwczesniejsza_zmiana = 2029-02-01
+obowiazuje_od = 2029-03-01
+najwczesniejsza_zmiana = 2029-03-01
 
 [autor]
 sesja = "317-E29-VatA"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B179"
+dzien = 2027-01-02
+skrot = "15bb4d2c0d643e8806f7870b27c2dbad9d43317025a15fd15832440fe91a124f"
+podstawy = ["DU/2004/535 art. 31a ust. 2a-2c"]
+rachunek = "Ponowny wybór PIT od miesiąca wniosku 2029-03-01; najwcześniejsza zmiana po 12 miesiącach od 2028-03-01: 2029-03-01"
+
+[sprawdzenie.ustalenia]
+"obowiazuje_od" = 2029-03-01
+"najwczesniejsza_zmiana" = 2029-03-01
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 31a ust. 2a; DU/2004/535 art. 31a ust. 2b; DU/2004/535 art. 31a ust. 2c. Tylko drugi rachunek podaje: DU/2004/535 art. 31a ust. 2a-2c."

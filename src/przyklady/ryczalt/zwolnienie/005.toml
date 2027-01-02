@@ -1,6 +1,11 @@
 opis = "Narastająco zero: brak prawa do zwolnienia, cały przychód zostaje."
 na_dzien = 2026-01-31
 
+[[pominiete]]
+pole = "okres"
+powod = "Okres wyznacza na_dzien, a nie wchodzi do kwoty."
+podstawy = []
+
 [cechy]
 forma = "JDG"
 ksiega = "EWIDENCJA_RYCZALTU"
@@ -28,16 +33,73 @@ jednostka = "art. 21 ust. 44"
 cytat = "nie może w roku podatkowym przekroczyć kwoty 85 528 zł"
 
 [[rachunek]]
+krok = "zero"
+dzialanie = "zero"
+z = ["dane.zwolnione_narastajaco"]
+wynik = "0.00"
+podstawy = [1]
+
+[[rachunek]]
 krok = "roznica_okresu"
 dzialanie = "roznica"
 z = ["dane.zwolnione_narastajaco", "dane.zwolnione_wczesniej"]
 wynik = "0.00"
 podstawy = []
 
+[[rachunek]]
+krok = "kwota_okresu"
+dzialanie = "wieksza"
+z = ["krok.roznica_okresu", "krok.zero"]
+wynik = "0.00"
+podstawy = []
+
+[[rachunek]]
+krok = "suma_wag"
+dzialanie = "suma"
+z = ["dane.wagi.0"]
+wynik = "1000.00"
+podstawy = []
+
+[[rachunek]]
+krok = "zwolnione"
+dzialanie = "mniejsza"
+z = ["krok.kwota_okresu", "krok.suma_wag"]
+wynik = "0.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "zwolnione.D_170"
+dzialanie = "zero"
+z = ["krok.zwolnione"]
+wynik = "0.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "po_zwolnieniu.D_170"
+dzialanie = "roznica"
+z = ["dane.czesci.0.przychod", "krok.zwolnione.D_170"]
+wynik = "1000.00"
+podstawy = []
+
 [wynik]
-"zwolnione" = "0.00"
 "po_zwolnieniu.D_170" = "1000.00"
+"zwolnione" = "0.00"
 
 [autor]
 sesja = "306-E26-RyczaltC"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B219"
+dzien = 2027-01-02
+skrot = "d2ca07d190898928d9132c3fafeab4179c8e755895eaebc08cec2f4ba633d6ee"
+podstawy = ["DU/1991/350 art. 21 ust. 1 pkt 152-154 i ust. 44"]
+rachunek = "zwolnienie = min(narastajaco 0.00 - wczesniej 0.00 = 0.00; wagi 1000.00; limit 85528 - 0.00) = 0.00; podzial wg wag: D_170: udzial=0.000000 -> zwolnione 0.00, po=1000.00"
+
+[sprawdzenie.wynik]
+"po_zwolnieniu.D_170" = "1000.00"
+"zwolnione" = "0.00"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 21 ust. 44. Tylko drugi rachunek podaje: DU/1991/350 art. 21 ust. 1 pkt 152-154 i ust. 44."

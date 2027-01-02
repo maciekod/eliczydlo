@@ -1,6 +1,6 @@
 opis = "Ujawnione w kontroli, VAT, zaniżenie 24 030,01 zł przy należnej 50 000 zł, ale z dodatkowym zobowiązaniem VAT (art. 112b/112c): art. 56b nie stosuje się, stawka podstawowa."
 na_dzien = 2026-01-26
-brak = ["termin_deklaracji", "korekta"]
+brak = ["termin_deklaracji", "korekta", "podzielona_platnosc"]
 
 [cechy]
 forma = "JDG"
@@ -10,6 +10,7 @@ vat = "CZYNNY"
 
 [dane]
 podatek_vat = true
+podatek_akcyzowy = false
 ujawnienie = "UJAWNIONE_W_KONTROLI"
 zaplata = 2026-01-26
 zanizenie = "24030.01"
@@ -54,9 +55,28 @@ pole = "zanizenie"
 powod = "przy sankcji VAT próg nie jest czytany"
 podstawy = []
 
+[[pominiete]]
+pole = "podatek_akcyzowy"
+powod = "zaleglosc dotyczy VAT, wiec regula nie czyta pola akcyzy"
+podstawy = []
+
 [autor]
 sesja = "266-E14-Ord-Ulgi"
 dzien = 2027-01-02
 
 [ustalenia]
 rodzaj = "PODSTAWOWA"
+
+[sprawdzenie]
+sesja = "B204"
+dzien = 2027-01-02
+skrot = "c119ea94a8e25bcad0b553a22cd1983f9ca256dfb830ccfeb5affa337d474c50"
+podstawy = ["DU/1997/926 art. 56ba", "DU/1997/926 art. 56a § 1 pkt 1", "DU/1997/926 art. 56 § 1"]
+rachunek = "VAT, sankcja_vat=true: ustalono dodatkowe zobowiązanie z art. 112b/112c VAT, więc art. 56b nie stosuje się (art. 56ba). Brak korekty, więc 56a nie ma zastosowania. Wynik: PODSTAWOWA."
+
+[sprawdzenie.ustalenia]
+"rodzaj" = "PODSTAWOWA"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1997/926 art. 56 § 1; DU/1997/926 art. 56a § 1 pkt 1."

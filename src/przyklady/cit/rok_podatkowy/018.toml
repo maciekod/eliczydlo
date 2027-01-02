@@ -1,0 +1,55 @@
+opis = "Pierwszy rok od 2 lipca 2027 kończy się 30 grudnia 2028, jeden dzień przed 31 grudnia następnego roku: odmowa, bo nie kończy się ostatnim dniem miesiąca."
+na_dzien = 2028-12-30
+
+[cechy]
+forma = "SPOLKA_ZOO"
+ksiega = "KSIEGI_RACHUNKOWE"
+opodatkowanie = "CIT"
+vat = "CZYNNY"
+
+[dane]
+rodzaj = "PIERWSZY"
+
+[dane.okres]
+od = 2027-07-02
+do = 2028-12-30
+
+[[pominiete]]
+pole = "rodzaj"
+powod = "rodzaj wybiera regułę, do rachunku nie wchodzi"
+podstawy = []
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 8 ust. 2"
+cytat = "niedłużej jednak niż dwanaście kolejnych miesięcy kalendarzowych"
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 8 ust. 2a"
+cytat = "W przypadku podjęcia po raz pierwszy działalności w drugiej połowie roku kalendarzowego i wybrania roku podatkowego pokrywającego się z rokiem kalendarzowym, pierwszy rok podatkowy może trwać od dnia rozpoczęcia działalności do końca roku kalendarzowego następującego po roku, w którym rozpoczęto działalność."
+
+[odmowa]
+kod = "cit.rok_podatkowy_niedozwolony"
+pole = "okres"
+z = []
+podstawy = [1, 2]
+
+[autor]
+sesja = "575-G8-Firma"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B199"
+dzien = 2027-01-02
+skrot = "44e83aa221aefb92f0ea147142d225672a599f87e07d54bc5611110709086733"
+podstawy = ["DU/1992/86 art. 8 ust. 2"]
+rachunek = "PIERWSZY, 2027-07-02..2028-12-30 = 18 miesięcy, ponad 12 (ust. 2)."
+
+[sprawdzenie.odmowa]
+kod = "cit.rok_podatkowy_niedozwolony"
+pole = "okres"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1992/86 art. 8 ust. 2a."

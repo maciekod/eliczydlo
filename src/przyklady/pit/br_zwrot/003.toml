@@ -1,0 +1,79 @@
+opis = "Podatek liniowy, rozpoczęcie w 2025 roku, firma mała w 2026 roku: zwrot za rok następny przysługuje, 1 000 zł po 19 % daje 190,00 zł."
+na_dzien = 2026-12-31
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "LINIOWY"
+vat = "CZYNNY"
+
+[dane]
+nieodliczone = "1000.00"
+rok_rozpoczecia = "2025"
+msp = true
+wczesniejsza_dzialalnosc = false
+
+[[fakt]]
+id = "stawka"
+klucz = "pit.br_zwrot_stawka_liniowy"
+wartosc = "0.19"
+podstawy = [3]
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 26ea ust. 2"
+cytat = "Przepis ust. 1 stosuje się również w roku następującym bezpośrednio po roku rozpoczęcia działalności gospodarczej, jeżeli w tym roku podatnik, o którym mowa w ust. 1, jest mikroprzedsiębiorcą, małym lub średnim przedsiębiorcą"
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 26ea ust. 1 pkt 2"
+cytat = "19 % nieodliczonego na podstawie art. 26e ust. 1 odliczenia – w przypadku podatnika opodatkowanego według zasad określonych w art. 30c"
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 30c ust. 1"
+cytat = "wynosi 19 % podstawy obliczenia podatku"
+
+[[rachunek]]
+krok = "przysluguje"
+dzialanie = "ustal"
+z = ["dane.rok_rozpoczecia", "dane.msp", "dane.wczesniejsza_dzialalnosc", "na_dzien"]
+wynik = true
+podstawy = [1]
+
+[[rachunek]]
+krok = "stawka"
+dzialanie = "przyjmij"
+z = ["fakt.stawka"]
+wynik = "0.19"
+podstawy = [2]
+
+[[rachunek]]
+krok = "zwrot"
+dzialanie = "iloczyn"
+z = ["dane.nieodliczone", "krok.stawka"]
+wynik = "190.00"
+podstawy = [2]
+
+[wynik]
+zwrot = "190.00"
+
+[ustalenia]
+przysluguje = true
+
+[autor]
+sesja = "330-E39-PitBR"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B205"
+dzien = 2027-01-02
+skrot = "f5b81943878ab2770e6d945532168d08d3d84ce56b20f8144da803e1ae03669f"
+podstawy = ["DU/1991/350 art. 26ea ust. 2", "DU/1991/350 art. 26ea ust. 1 pkt 2", "DU/1991/350 art. 30c ust. 1"]
+rachunek = "1000.00 × 19 % = 190.00 (rok następny, msp = tak)"
+
+[sprawdzenie.wynik]
+"zwrot" = "190.00"
+
+[sprawdzenie.ustalenia]
+"przysluguje" = true

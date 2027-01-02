@@ -109,3 +109,21 @@ mozna_offline = false
 [autor]
 sesja = "132-P4-PrzykladyVat"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B200"
+dzien = 2027-01-02
+skrot = "abbcf64ecdc05f622dc69b2505bdb3b8b1c85b94059130dd9ef99b97b5d25a79"
+podstawy = ["DU/2004/535 art. 106ga ust. 1", "DU/2004/535 art. 106ne ust. 3; art. 106ng; art. 106nha pkt 2"]
+rachunek = "Awaria całkowita KSeF (art. 106ne ust. 3): art. 106ng – faktura papierowa lub elektroniczna, bez przesyłania (art. 106nha pkt 2). Obowiązku przesłania nie ma, poza KSeF tak; w KSeF nie wystawisz, bo system nie działa."
+
+[sprawdzenie.ustalenia]
+"faktury.obowiazek_ksef" = true
+"obowiazek" = false
+"mozna_poza_ksef" = true
+"mozna_w_ksef" = false
+"mozna_offline" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 106ng. Tylko drugi rachunek podaje: DU/2004/535 art. 106ne ust. 3; art. 106ng; art. 106nha pkt 2."

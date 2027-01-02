@@ -44,3 +44,18 @@ podstawy = []
 [autor]
 sesja = "208-R1-PrzykladyRyczalt"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B216"
+dzien = 2027-01-02
+skrot = "8c7174ac685a9402778dc1bbdf8a8be7002dc3dbbe18625d1c68654eca902ab5"
+podstawy = ["DU/1998/930 art. 12 ust. 1 pkt 2a"]
+rachunek = "Przychod 0.00 nie jest dodatni; odmowa ryczalt.kwota_niedodatnia."
+
+[sprawdzenie.odmowa]
+kod = "ryczalt.kwota_niedodatnia"
+pole = "przychod"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 12 ust. 1 pkt 2a."

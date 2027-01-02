@@ -1,0 +1,51 @@
+opis = "Awaria 4.01.2027 trwa, a kolejny komunikat 13.01.2027 nie ma końca, więc termin się nie liczy."
+na_dzien = 2027-01-04
+brak = []
+dni_wolne = [2027-01-06]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+tryb = "AWARIA"
+koniec_przyczyny = 2027-01-04
+kolejne = [ { zamieszczono = 2027-01-13, srodki_przekazu = false } ]
+
+[[podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 106nf ust. 4"
+cytat = "W terminie 7 dni roboczych od dnia zakończenia awarii Krajowego Systemu e-Faktur, o której mowa w ust. 1, wskazanego w komunikacie o zakończeniu tej awarii, podatnik jest obowiązany do przesłania do Krajowego Systemu e-Faktur faktur, o których mowa w ust. 1"
+
+[[podstawa]]
+eli = "DU/1997/926"
+jednostka = "art. 12 § 1"
+cytat = "Jeżeli początkiem terminu określonego w dniach jest pewne zdarzenie, przy obliczaniu tego terminu nie uwzględnia się dnia, w którym zdarzenie nastąpiło. Upływ ostatniego z wyznaczonej liczby dni uważa się za koniec terminu."
+
+
+[odmowa]
+kod = "faktury.przyczyna_trwa"
+pole = "koniec_przyczyny"
+z = ["dane.tryb", "dane.koniec_przyczyny", "dane.kolejne.0.zamieszczono"]
+podstawy = [1]
+
+[autor]
+sesja = "335-E44-Faktury"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B200"
+dzien = 2027-01-02
+skrot = "c1b89cdcc12768d4d5670abcfeefb25e7f7dae94482034d88bbdbbb786a923db"
+podstawy = ["DU/2004/535 art. 106nf ust. 4"]
+rachunek = "Awaria do 4.01 → termin 14.01. Komunikat o awarii 13.01 w terminie → art. 106nf ust. 5: termin od końca kolejnej awarii, a ta nie ma podanego końca → termin nieznany → odmowa faktury.przyczyna_trwa."
+
+[sprawdzenie.odmowa]
+kod = "faktury.przyczyna_trwa"
+pole = "koniec_przyczyny"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 12 § 1."

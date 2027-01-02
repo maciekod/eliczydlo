@@ -1,0 +1,98 @@
+opis = "Użycie towaru z firmy na cele firmowe z odliczonym VAT: nie podlega opodatkowaniu, bo art. 8 ust. 2 pkt 1 obejmuje tylko cele inne niż działalność gospodarcza."
+na_dzien = 2026-04-10
+brak = ["suma_roku_osoby", "cena_jednostkowa", "probka_spelnia_warunki"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+rodzaj = "UZYCIE_TOWARU"
+cel_firmowy = true
+prawo_do_odliczenia = true
+podstawa = "1000.00"
+stawka = "PODSTAWOWA"
+w_ewidencji_osob = false
+pojazd_50 = false
+
+[[podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 7 ust. 2"
+cytat = "jeżeli podatnikowi przysługiwało, w całości lub w części, prawo do obniżenia kwoty podatku należnego o kwotę podatku naliczonego"
+
+[[podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 8 ust. 2"
+cytat = "użycie towarów stanowiących część przedsiębiorstwa podatnika do celów innych niż działalność gospodarcza podatnika"
+
+[[podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 29a ust. 5"
+cytat = "W przypadku świadczenia usług, o którym mowa w art. 8 ust. 2, podstawą opodatkowania jest koszt świadczenia tych usług poniesiony przez podatnika."
+
+[[rachunek]]
+krok = "opodatkowane"
+dzialanie = "ustal"
+z = ["dane.rodzaj", "dane.prawo_do_odliczenia", "dane.cel_firmowy", "dane.pojazd_50"]
+wynik = false
+podstawy = [1, 2, 3]
+
+[[rachunek]]
+krok = "podstawa"
+dzialanie = "zero"
+z = ["krok.opodatkowane"]
+wynik = "0.00"
+podstawy = [1, 2, 3]
+
+[[rachunek]]
+krok = "podatek"
+dzialanie = "zero"
+z = ["krok.opodatkowane"]
+wynik = "0.00"
+podstawy = [1, 2, 3]
+
+[[pominiete]]
+pole = "podstawa"
+powod = "Przy tym stanie faktycznym dana nie wchodzi do rachunku."
+podstawy = [1]
+
+[[pominiete]]
+pole = "stawka"
+powod = "Przy tym stanie faktycznym dana nie wchodzi do rachunku."
+podstawy = [1]
+
+[[pominiete]]
+pole = "w_ewidencji_osob"
+powod = "Przy tym stanie faktycznym dana nie wchodzi do rachunku."
+podstawy = [1]
+
+[wynik]
+podstawa = "0.00"
+podatek = "0.00"
+
+[ustalenia]
+opodatkowane = false
+
+[autor]
+sesja = "170-U1-Vat"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B179"
+dzien = 2027-01-02
+skrot = "319a39553c84c453ff6acc90aee7882e26717611ccefaf86e11db00b0065282b"
+podstawy = ["DU/2004/535 art. 8 ust. 2 pkt 1 i ust. 5"]
+rachunek = "nie podlega: podstawa 0.00, podatek 0.00 (użycie towaru na cele firmowe: nie jest czynnością (art. 8 ust. 2 pkt 1))"
+
+[sprawdzenie.wynik]
+"podstawa" = "0.00"
+"podatek" = "0.00"
+
+[sprawdzenie.ustalenia]
+"opodatkowane" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 29a ust. 5; DU/2004/535 art. 7 ust. 2; DU/2004/535 art. 8 ust. 2. Tylko drugi rachunek podaje: DU/2004/535 art. 8 ust. 2 pkt 1 i ust. 5."

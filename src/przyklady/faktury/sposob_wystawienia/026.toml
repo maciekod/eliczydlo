@@ -119,3 +119,21 @@ mozna_offline = false
 [autor]
 sesja = "132-P4-PrzykladyVat"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B200"
+dzien = 2027-01-02
+skrot = "1c84759af9e9160444d8108890f21041bae74932add99bff23347add6336faf2"
+podstawy = ["DU/2004/535 art. 106ga ust. 1", "DU/2004/535 art. 106ga ust. 2 pkt 5", "DU/2025/1740 § 2 pkt 6", "DU/2004/535 art. 106ga ust. 3"]
+rachunek = "Rozporządzenie DU/2025/1740 § 2 pkt 6 (sprzedawca bez NIP). Flaga WDT dotyczy tylko pkt 5 (§ 3), więc nie ma opcji KSeF."
+
+[sprawdzenie.ustalenia]
+"faktury.obowiazek_ksef" = true
+"obowiazek" = false
+"mozna_poza_ksef" = true
+"mozna_w_ksef" = false
+"mozna_offline" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 106ga ust. 4; DU/2025/1740 § 2; DU/2025/1740 § 3. Tylko drugi rachunek podaje: DU/2004/535 art. 106ga ust. 2 pkt 5; DU/2004/535 art. 106ga ust. 3."

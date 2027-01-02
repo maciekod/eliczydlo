@@ -215,3 +215,21 @@ cytat = "a w przypadku gdy rokiem podatkowym nie jest okres kolejnych dwunastu m
 eli = "DU/1992/86"
 jednostka = "art. 28j ust. 3 pkt 1"
 cytat = "uznaje się za spełniony, jeżeli mały podatnik zatrudnia na podstawie umowy o pracę co najmniej 1 osobę w przeliczeniu na pełne etaty"
+
+[sprawdzenie]
+sesja = "B198"
+dzien = 2027-01-02
+skrot = "33197896bed041013b4f407a963335fabf817f1c8b88a083d8285ef4e0e426cf"
+podstawy = ["DU/1992/86 art. 28j ust. 1 pkt 3 lit. a i b, ust. 2 pkt 2, ust. 3", "DU/2026/1585 art. 2 pkt 15 lit. a"]
+rachunek = "mały podatnik w pierwszym roku: dni z 1 etatem 300 ≥ 300 (próg małego podatnika spełniony, brak wpisu wydatków i osób)"
+
+[sprawdzenie.ustalenia]
+"start_dzialalnosci" = false
+"dwanascie_miesiecy" = true
+"dni_etatow" = true
+"spelniony" = true
+"sposob" = "etaty"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1992/86 art. 28j ust. 1 pkt 3 lit. a; DU/1992/86 art. 28j ust. 2 pkt 2; DU/1992/86 art. 28j ust. 3 pkt 1. Tylko drugi rachunek podaje: DU/1992/86 art. 28j ust. 1 pkt 3 lit. a i b, ust. 2 pkt 2, ust. 3; DU/2026/1585 art. 2 pkt 15 lit. a."

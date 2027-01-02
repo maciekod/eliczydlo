@@ -51,3 +51,18 @@ podstawy = []
 [autor]
 sesja = "94-W5-PrzykladyA"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B231"
+dzien = 2027-01-02
+skrot = "8afba24b94806e71f84d621498315e948be9f56a0b5c220f93c5ef15a4933b50"
+podstawy = ["DU/2013/403 art. 9 ust. 1"]
+rachunek = "Badanie kończy się 2027-03-10, przed otrzymaniem 2027-03-11: odmowa badanie_przed_otrzymaniem."
+
+[sprawdzenie.odmowa]
+kod = "ordynacja.badanie_przed_otrzymaniem"
+pole = "badanie_zakonczone"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2013/403 art. 9 ust. 1."

@@ -80,6 +80,8 @@ class FaktPrzykladu:
     dzien: date | None
     czesc: str | None
     podstawy: tuple[int, ...]
+    # Dla tabeli bez kolumn: `False` potwierdza, że wiersz z kodem na dzień przykładu w tabeli nie ma.
+    obecny: bool = True
 
 
 @dataclass(frozen=True, slots=True)
@@ -238,8 +240,9 @@ def wczytaj(plik: Path) -> Przyklad:
     )
     # Fakt i okres dzielą jedną przestrzeń id, bo w `z` obie nazwy są źródłami `fakt.<id>` i `okres.<id>`.
     _unikalne(id, "fakt.id", [*(f.id for f in fakty), *(o.id for o in okresy)])
+    napisowe = _ustalenia_napisowe(tab.get("ustalenia", {}))
     rachunek = tuple(
-        _krok(id, f"rachunek.{n}", t, liczba)
+        _krok(id, f"rachunek.{n}", t, liczba, napisowe)
         for n, t in enumerate(_tablice(id, "rachunek", tab.get("rachunek", [])), start=1)
     )
     _unikalne(id, "rachunek.krok", [k.krok for k in rachunek])
@@ -406,16 +409,35 @@ def _fakt(id: str, pole: str, t: Mapping[str, object], liczba: int) -> FaktPrzyk
         pole,
         t,
         frozenset({"id", "klucz", "wartosc", "podstawy"}),
-        frozenset({"dzien", "czesc"}),
+        frozenset({"dzien", "czesc", "obecny"}),
     )
+    obecny = _obecny(id, pole, t)
+    klucz = _napis(id, f"{pole}.klucz", t["klucz"])
+    wartosc = _skalar(id, f"{pole}.wartosc", t["wartosc"])
+    if "obecny" in t:
+        # `obecny` dotyczy tylko tabeli bez kolumn: kod wiersza jest wtedy napisem, a klucz nie wskazuje komórki ani terminu.
+        if "/" in klucz or "czesc" in t:
+            raise BladPrzykladu(id, f"{pole}.obecny", "obecny dotyczy tabeli bez kolumn, a nie komórki ani terminu")
+        if not obecny and not isinstance(wartosc, str):
+            raise BladPrzykladu(id, f"{pole}.wartosc", "przy obecny = false wartością jest kod wiersza, napis")
     return FaktPrzykladu(
         id=_napis(id, f"{pole}.id", t["id"]),
-        klucz=_napis(id, f"{pole}.klucz", t["klucz"]),
-        wartosc=_skalar(id, f"{pole}.wartosc", t["wartosc"]),
+        klucz=klucz,
+        wartosc=wartosc,
         dzien=_data(id, f"{pole}.dzien", t["dzien"]) if "dzien" in t else None,
         czesc=_napis(id, f"{pole}.czesc", t["czesc"]) if "czesc" in t else None,
         podstawy=_numery_podstaw(id, f"{pole}.podstawy", t["podstawy"], liczba),
+        obecny=obecny,
     )
+
+
+def _obecny(id: str, pole: str, t: Mapping[str, object]) -> bool:
+    if "obecny" not in t:
+        return True
+    wartosc = t["obecny"]
+    if not isinstance(wartosc, bool):
+        raise BladPrzykladu(id, f"{pole}.obecny", "obecny ma wartość true albo false, np. obecny = false")
+    return wartosc
 
 
 def _okres(id: str, pole: str, t: Mapping[str, object], liczba: int) -> OkresPrzykladu:
@@ -448,18 +470,36 @@ def _podstawa(id: str, pole: str, t: Mapping[str, object]) -> PodstawaPrzykladu:
     )
 
 
-def _krok(id: str, pole: str, t: Mapping[str, object], liczba: int) -> KrokRachunku:
+def _ustalenia_napisowe(ustalenia: object) -> frozenset[str]:
+    """Nazwy ustaleń zapisanych w [ustalenia] jako napis, np. numer rachunku."""
+    if not isinstance(ustalenia, Mapping):
+        return frozenset()
+    return frozenset(k for k, v in ustalenia.items() if isinstance(v, str))
+
+
+def _krok(
+    id: str, pole: str, t: Mapping[str, object], liczba: int, napisowe: frozenset[str]
+) -> KrokRachunku:
     _klucze(
         id,
         pole,
         t,
         frozenset({"krok", "dzialanie", "z", "wynik", "podstawy"}),
     )
+    krok = _napis(id, f"{pole}.krok", t["krok"])
+    dzialanie = _napis(id, f"{pole}.dzialanie", t["dzialanie"])
+    surowy = t["wynik"]
+    # Ustalenie napisowe zostaje napisem, nawet gdy zapisano same cyfry, bo porównuje się je dokładnie jak napis.
+    wynik: WartoscPrzykladu
+    if dzialanie == "ustal" and krok in napisowe and isinstance(surowy, str):
+        wynik = surowy
+    else:
+        wynik = _skalar(id, f"{pole}.wynik", surowy)
     return KrokRachunku(
-        krok=_napis(id, f"{pole}.krok", t["krok"]),
-        dzialanie=_napis(id, f"{pole}.dzialanie", t["dzialanie"]),
+        krok=krok,
+        dzialanie=dzialanie,
         z=_napisy(id, f"{pole}.z", t["z"]),
-        wynik=_skalar(id, f"{pole}.wynik", t["wynik"]),
+        wynik=wynik,
         podstawy=_numery_podstaw(id, f"{pole}.podstawy", t["podstawy"], liczba),
     )
 

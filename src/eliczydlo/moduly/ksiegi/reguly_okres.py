@@ -7,8 +7,15 @@ from datetime import date
 from typing import assert_never
 
 from eliczydlo.moduly.ksiegi.dane_okres import DaneRoku, PodstawaZamkniecia, RodzajOkresu
-from eliczydlo.moduly.ksiegi.podstawy import ROK, ROK_CIT, ROK_KALENDARZOWY, ROK_LACZONY, ROK_LIKWIDACJI
-from eliczydlo.silnik.firma import Forma
+from eliczydlo.moduly.ksiegi.podstawy import (
+    ROK,
+    ROK_CIT,
+    ROK_KALENDARZOWY,
+    ROK_LACZONY_BEZ_CIT,
+    ROK_LACZONY_CIT,
+    ROK_LIKWIDACJI,
+)
+from eliczydlo.silnik.firma import Forma, Opodatkowanie
 from eliczydlo.silnik.odmowa import Odmowa
 from eliczydlo.silnik.okres import dzien_przed
 from eliczydlo.silnik.podstawa import Podstawa
@@ -48,7 +55,7 @@ def granice_roku(r: Rachunek, d: DaneRoku) -> Obliczenie:
             _koniec_ksiag(r, d)
         case _:
             assert_never(d.rodzaj)
-    r.ustal("granice_zgodne", "Granice roku zgodne z przepisem", True, "Granice roku zgadzają się z przepisem.", ROK)
+    r.ustal("granice_zgodne", "Granice roku zgodne z przepisem", True, "Granice roku zgadzają się z przepisem.", (ROK,))
     return r.wynik()
 
 
@@ -72,12 +79,12 @@ def _zwykly(r: Rachunek, d: DaneRoku) -> None:
     od = d.okres.od
     if od.day != 1:
         raise _zle_granice(
-            "od",
+            "okres.od",
             f"Rok obrotowy ma zaczynać się pierwszego dnia miesiąca, a podano {od:%d.%m.%Y}.",
             "Popraw pierwszy dzień roku.",
             (ROK,),
         )
-    _sprawdz_poczatek(r, od, "od", po_zmianie=False)
+    _sprawdz_poczatek(r, od, "okres.od", po_zmianie=False)
     nastepny = r.przesun(
         "rok_nastepny", "Początek roku następnego", od, r.przepis("ksiegi.rok_obrotowy_miesiace"), (ROK,)
     )
@@ -96,7 +103,7 @@ def _pierwszy(r: Rachunek, d: DaneRoku) -> None:
     )
     if not przyjety <= d.okres.od < nastepny:
         raise _zle_granice(
-            "od",
+            "okres.od",
             f"Rok obrotowy ma mieścić się w przyjętym roku od {przyjety:%d.%m.%Y}, a zaczyna się {d.okres.od:%d.%m.%Y}.",
             "Popraw pierwszy dzień albo początek przyjętego roku.",
             (ROK,),
@@ -104,15 +111,23 @@ def _pierwszy(r: Rachunek, d: DaneRoku) -> None:
     _koniec_roku(r, d.okres.do, dzien_przed(nastepny), (ROK,))
 
 
+def _laczenie(r: Rachunek) -> P:
+    # Art. 8 CIT dotyczy tylko podatnika CIT, a spółka cywilna i JDG łączą rok według ustawy o rachunkowości.
+    if r.cechy.opodatkowanie in (Opodatkowanie.CIT, Opodatkowanie.CIT_ESTONSKI):
+        return ROK_LACZONY_CIT
+    return ROK_LACZONY_BEZ_CIT
+
+
 def _pierwszy_polaczony(r: Rachunek, d: DaneRoku) -> None:
     przyjety = _przyjety(d)
+    laczenie = _laczenie(r)
     if (przyjety.month, przyjety.day) != (1, 1):
         raise Odmowa(
             "ksiegi.laczenie_tylko_kalendarzowy",
             "Pierwszy rok wolno połączyć z następnym tylko przy roku kalendarzowym.",
             "Wybierz pierwszy rok bez łączenia.",
             pole="przyjety_od",
-            przepisy=ROK_LACZONY,
+            przepisy=laczenie,
         )
     rok_miesiace = r.przepis("ksiegi.rok_obrotowy_miesiace")
     druga_polowa = r.przesun(
@@ -120,7 +135,7 @@ def _pierwszy_polaczony(r: Rachunek, d: DaneRoku) -> None:
         "Początek drugiej połowy przyjętego roku",
         przyjety,
         r.przepis("ksiegi.polowa_roku_miesiace"),
-        ROK_LACZONY,
+        laczenie,
     )
     koniec_przyjetego = r.przesun(
         "przyjety_rok_nastepny", "Początek roku następnego po przyjętym", przyjety, rok_miesiace, (ROK,)
@@ -131,7 +146,7 @@ def _pierwszy_polaczony(r: Rachunek, d: DaneRoku) -> None:
         "Początek roku następnego po roku łączonym",
         koniec_przyjetego,
         rok_miesiace,
-        ROK_LACZONY,
+        laczenie,
     )
     if not druga_polowa <= d.okres.od < koniec_przyjetego:
         raise Odmowa(
@@ -139,25 +154,25 @@ def _pierwszy_polaczony(r: Rachunek, d: DaneRoku) -> None:
             f"Łączyć z następnym rokiem wolno tylko okres rozpoczęty od {druga_polowa:%d.%m.%Y} "
             f"do {dzien_przed(koniec_przyjetego):%d.%m.%Y}.",
             "Wybierz pierwszy rok bez łączenia.",
-            pole="od",
-            przepisy=ROK_LACZONY,
+            pole="okres.od",
+            przepisy=laczenie,
         )
-    _koniec_roku(r, d.okres.do, dzien_przed(nastepny), ROK_LACZONY)
+    _koniec_roku(r, d.okres.do, dzien_przed(nastepny), laczenie)
 
 
 def _po_zmianie(r: Rachunek, d: DaneRoku) -> None:
     od, do = d.okres.od, d.okres.do
-    _sprawdz_poczatek(r, od, "od", po_zmianie=True)
+    _sprawdz_poczatek(r, od, "okres.od", po_zmianie=True)
     if od.day != 1:
         raise _zle_granice(
-            "od",
+            "okres.od",
             f"Rok po zmianie ma zaczynać się pierwszego dnia miesiąca, a podano {od:%d.%m.%Y}.",
             "Popraw pierwszy dzień roku.",
             (ROK_CIT,),
         )
     if do != koniec_miesiaca(do):
         raise _zle_granice(
-            "do",
+            "okres.do",
             f"Rok po zmianie ma kończyć się ostatniego dnia miesiąca, a podano {do:%d.%m.%Y}.",
             "Popraw ostatni dzień roku.",
             (ROK_CIT,),
@@ -178,7 +193,7 @@ def _po_zmianie(r: Rachunek, d: DaneRoku) -> None:
     )
     if not najkrotszy_koniec < do <= najdluzszy_koniec:
         raise _zle_granice(
-            "do",
+            "okres.do",
             f"Rok po zmianie ma być dłuższy niż 12 miesięcy i nie dłuższy niż {najdluzej.wartosc} miesięcy, "
             f"a podano koniec {do:%d.%m.%Y}.",
             "Popraw ostatni dzień roku.",
@@ -194,7 +209,7 @@ def _koniec_ksiag(r: Rachunek, d: DaneRoku) -> None:
     )
     if do < od:
         raise _zle_granice(
-            "do",
+            "okres.do",
             f"Koniec roku nie może być wcześniej niż jego początek {od:%d.%m.%Y}.",
             _CO_DALEJ_KONIEC,
             podstawy,
@@ -203,7 +218,7 @@ def _koniec_ksiag(r: Rachunek, d: DaneRoku) -> None:
         # Skrócony rok może mieć więcej niż 12 miesięcy, bo rok łączony i rok po zmianie bywają dłuższe.
         if do > d.koniec_przed_skroceniem:
             raise _zle_granice(
-                "do",
+                "okres.do",
                 f"Rok obrotowy ma skończyć się {d.koniec_przed_skroceniem:%d.%m.%Y}, a podano {do:%d.%m.%Y}.",
                 _CO_DALEJ_KONIEC,
                 podstawy,
@@ -214,7 +229,7 @@ def _koniec_ksiag(r: Rachunek, d: DaneRoku) -> None:
         )
         if do > najpozniej:
             raise _zle_granice(
-                "do",
+                "okres.do",
                 f"Rok obrotowy ma skończyć się najpóźniej {najpozniej:%d.%m.%Y}, a podano {do:%d.%m.%Y}.",
                 _CO_DALEJ_KONIEC,
                 podstawy,
@@ -245,7 +260,7 @@ def _przyjety(d: DaneRoku) -> date:
 def _koniec_roku(r: Rachunek, do: date, oczekiwany: date, podstawy: P) -> None:
     if do != oczekiwany:
         raise _zle_granice(
-            "do",
+            "okres.do",
             f"Rok obrotowy ma skończyć się {oczekiwany:%d.%m.%Y}, a podano {do:%d.%m.%Y}.",
             _CO_DALEJ_KONIEC,
             podstawy,

@@ -44,3 +44,18 @@ podstawy = []
 [autor]
 sesja = "208-R1-PrzykladyRyczalt"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B216"
+dzien = 2027-01-02
+skrot = "0f8253932b337784520c8cda010ac8a56f7ae5be013db5984e98be37d5851c8f"
+podstawy = ["DU/1998/930 art. 6 ust. 1"]
+rachunek = "Forma SKALA: ryczalt tylko dla najmu prywatnego, a podano dzialalnosc; odmowa ryczalt.tylko_najem."
+
+[sprawdzenie.odmowa]
+kod = "ryczalt.tylko_najem"
+pole = "zrodlo"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 6 ust. 1."

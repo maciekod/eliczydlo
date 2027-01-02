@@ -1,6 +1,6 @@
 opis = "Korekta własna VAT bez daty korekty: ujawnienie KOREKTA_WLASNA wymaga korekty, więc odmowa brak danych stawki."
 na_dzien = 2026-08-03
-brak = ["korekta", "zanizenie", "nalezna"]
+brak = ["korekta", "zanizenie", "nalezna", "podzielona_platnosc"]
 
 [cechy]
 forma = "JDG"
@@ -10,6 +10,7 @@ vat = "CZYNNY"
 
 [dane]
 podatek_vat = true
+podatek_akcyzowy = false
 ujawnienie = "KOREKTA_WLASNA"
 termin_deklaracji = 2026-01-26
 zaplata = 2026-08-03
@@ -37,6 +38,26 @@ pole = "dzien_po_terminie"
 powod = "odmowa przy braku korekty przychodzi przed czytaniem tej daty"
 podstawy = []
 
+[[pominiete]]
+pole = "podatek_akcyzowy"
+powod = "zaleglosc dotyczy VAT, wiec regula nie czyta pola akcyzy"
+podstawy = []
+
 [autor]
 sesja = "266-E14-Ord-Ulgi"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B204"
+dzien = 2027-01-02
+skrot = "bc1ccba578c73eec3b58c8dab3c6d6c4236c7567d15bedf17afe94e577551846"
+podstawy = ["DU/1997/926 art. 56a § 1 pkt 1", "DU/1997/926 art. 12 § 3 i § 5"]
+rachunek = "Ujawnienie KOREKTA_WLASNA, ale brak daty korekty. Art. 56a § 1 pkt 1 wymaga daty korekty względem terminu 6 miesięcy od 2026-01-26 (koniec 2026-07-27). Bez daty nie da się rozstrzygnąć między OBNIZONA a PODSTAWOWA."
+
+[sprawdzenie.odmowa]
+kod = "ordynacja.brak_danych_stawki"
+pole = "korekta"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1997/926 art. 12 § 3 i § 5; DU/1997/926 art. 56a § 1 pkt 1."

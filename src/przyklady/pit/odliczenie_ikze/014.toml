@@ -1,0 +1,45 @@
+opis = "Dzień 31.03.2026 jest przed 1.04.2026, więc program nie zna odliczenia IKZE na ten dzień."
+na_dzien = 2026-03-31
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+wplaty = "5000.00"
+prowadzi_dzialalnosc = true
+
+[[pominiete]]
+pole = "wplaty"
+powod = "odmowa na wejściu, pole nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "prowadzi_dzialalnosc"
+powod = "odmowa na wejściu, pole nie wchodzi do rachunku"
+podstawy = []
+
+[odmowa]
+kod = "przepisy.brak_reguly"
+z = []
+podstawy = []
+
+[autor]
+sesja = "557-G3-PitB"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B207"
+dzien = 2027-01-02
+skrot = "313f81c28b6008cc54c80d777a52361d09838bc2dcbd1b8c201113f7a10cb3a4"
+podstawy = ["DU/1991/350 art. 26 ust. 1 pkt 2b; art. 30c ust. 2 pkt 3"]
+rachunek = "Na_dzien 2026-03-31, przed 1.04.2026 (granica z wydruku)."
+
+[sprawdzenie.odmowa]
+kod = "przepisy.brak_reguly"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 26 ust. 1 pkt 2b; art. 30c ust. 2 pkt 3."

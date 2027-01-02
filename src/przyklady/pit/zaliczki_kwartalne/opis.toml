@@ -1,0 +1,23 @@
+pytanie = "Czy wolno płacić zaliczki kwartalne w roku? Prawo ma mały podatnik, którego sprzedaż z VAT w poprzednim roku nie przekroczyła limitu w złotych przeliczonego z kursu euro, oraz podatnik rozpoczynający działalność bez wcześniejszej działalności."
+dzien = "koniec_roku_podatkowego"
+
+[pola]
+rok = "rok podatkowy, w którym płaci się zaliczki"
+rozpoczecie = "dzień rozpoczęcia działalności"
+wczesniejsza_dzialalnosc = "czy Ty albo małżonek prowadziliście wcześniej działalność, brak gdy nie dotyczy"
+sprzedaz_brutto_poprzedni_rok = "sprzedaż z VAT ze wszystkich działalności w poprzednim roku, brak gdy nie dotyczy"
+kurs_euro = "średni kurs euro NBP z pierwszego dnia roboczego października poprzedniego roku, brak gdy nie dotyczy"
+
+[kwoty]
+
+[ustalenia]
+kwartalne_dozwolone = "czy wolno płacić zaliczki kwartalne"
+wykazac_w_zeznaniu = "czy sposób wpłacania zaliczek trzeba wykazać w zeznaniu"
+
+[odmowy]
+"pit.brak_odpowiedzi_dzialalnosc" = "działalność rozpoczęta w roku rozliczeniowym, a odpowiedź o wcześniejszej działalności nie jest podana"
+"pit.brak_sprzedazy_poprzedniego_roku" = "mały podatnik, a sprzedaż albo kurs euro nie są podane"
+"pit.kwartalne_niedozwolone" = "sprzedaz w poprzednim roku przekracza limit w złotych"
+"pit.licz_dla_wspolnika" = "spółka cywilna: zaliczki kwartalne wybiera wspólnik, nie spółka"
+"pit.podatnik_nie_osoba" = "spółka z o.o. płaci CIT, a nie PIT, więc zaliczek kwartalnych PIT nie ma"
+"pit.przy_ryczalcie" = "JDG na ryczałcie: podatku od dochodu nie ma, więc zaliczek kwartalnych nie ma"

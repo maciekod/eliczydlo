@@ -117,3 +117,17 @@ przysluguje = true
 [autor]
 sesja = "265-E13-Pit-Wspolne"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B208"
+dzien = 2027-01-02
+skrot = "bf487b7017e96c054ae1969ad1d7bbb4fdfd524f711a83a7f9d1a4c3486a4c77"
+podstawy = ["DU/1991/350 art. 6 ust. 4c pkt 1", "DU/1991/350 art. 6 ust. 4e (nie dotyczy pkt 1)"]
+rachunek = "Ust. 4e dotyczy tylko pkt 3."
+
+[sprawdzenie.ustalenia]
+"przysluguje" = true
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 6 ust. 4c; DU/1991/350 art. 6 ust. 4c pkt 3; DU/1991/350 art. 6 ust. 4e; DU/1991/350 art. 6 ust. 4f; DU/2003/1268 art. 6 ust. 1; MP/2026/220 pkt 1 lit. a. Tylko drugi rachunek podaje: DU/1991/350 art. 6 ust. 4c pkt 1; DU/1991/350 art. 6 ust. 4e (nie dotyczy pkt 1)."

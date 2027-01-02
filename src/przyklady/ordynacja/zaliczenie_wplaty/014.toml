@@ -41,3 +41,14 @@ podstawy = []
 [autor]
 sesja = "174-E6-PrzykladyOrdKsiegi"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B205"
+dzien = 2027-01-02
+skrot = "11665338cd0cf80b4cd8a77395b19b61250f75b0d9520f70252191140ee19aac"
+podstawy = []
+rachunek = "Dług A występuje na liście dwa razy (dlugi.0 i dlugi.1); wpłata 525,00 zł nie jest rozdzielana; odmowa ordynacja.dlug_powtorzony (art. 62 § 1 Ordynacji)."
+
+[sprawdzenie.odmowa]
+kod = "ordynacja.dlug_powtorzony"
+pole = "dlugi.1.id"

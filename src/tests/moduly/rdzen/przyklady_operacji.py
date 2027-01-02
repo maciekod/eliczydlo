@@ -19,6 +19,7 @@ from eliczydlo.moduly.rdzen.dane_ksiega_udzialow import ListaWspolnikow
 from eliczydlo.moduly.rdzen.dane_kopie import StanKopii
 from eliczydlo.moduly.rdzen.dane_zapisy import ListaWpisow
 from eliczydlo.przepisy.zbior import AKTY_PLIK
+from eliczydlo.silnik import dziennik
 from eliczydlo.silnik.kontekst import Kontekst
 from eliczydlo.silnik.pliki import Plik
 from eliczydlo.moduly.rdzen.dane_kurs import ListaKursow
@@ -60,8 +61,35 @@ def _bez_stanu(k: Kontekst) -> None:
     """Zakładanie firmy tworzy ją samo, więc przykład nie przygotowuje stanu."""
 
 
+def _zdarzenie_w_dzienniku(k: Kontekst) -> None:
+    """Jeden wpis w dzienniku, żeby eksport miał treść. Dziennik bez wpisów daje pusty plik, a to poprawny wynik dla firmy bez zdarzeń."""
+    dziennik.zapisz(k, "rdzen.firma_zmien", "firma", 1, None, {"nazwa": "Firma przykładowa"})
+
+
+def _bez_configu(klucz: str, teksty: tuple[tuple[str, str], ...]) -> PrzykladOperacji:
+    """Config firmy nie istnieje. Program sprawdza go przed polami, więc odmowa idzie na każdym wejściu tym samym kodem."""
+    return PrzykladOperacji(
+        klucz=klucz,
+        opis="Config firmy nie istnieje, więc operacja odmawia przed wykonaniem.",
+        przygotuj=_bez_stanu,
+        teksty=teksty,
+        wynik=None,
+        kod_odmowy="operacje.brak_configu",
+        bez_firmy=True,
+    )
+
+
 def _cel_do_kopii(k: Kontekst) -> None:
-    """Dopisuje do configu aktywny cel wysyłki, żeby lista pokazała kopię jako możliwą do wysłania."""
+    """Dopisuje do configu aktywny cel wysyłki i katalogi z `[sciezki]`, żeby lista pokazała kopię jako możliwą do wysłania.
+
+    Wysyłka bierze katalogi `biezace` i `eksport`, więc bez nich lista miałaby uwagę o brakującym kluczu.
+    """
+    for nazwa in ("biezace", "eksport"):
+        (k.config.parent / nazwa).mkdir()
+    tresc = k.config.read_text(encoding="utf-8")
+    k.config.write_text(
+        tresc.replace("[sciezki]\n", '[sciezki]\nbiezace = "biezace"\neksport = "eksport"\n', 1), encoding="utf-8"
+    )
     with k.config.open("a", encoding="utf-8") as plik:
         plik.write(
             '\n[[backup.cele]]\nnazwa = "przykladowy"\nsciezka = "zdalny:"\n'
@@ -166,10 +194,15 @@ PRZYKLADY: tuple[PrzykladOperacji, ...] = (
     ),
     PrzykladOperacji(
         klucz="rdzen.kopie",
-        opis="Firma z aktywnym celem wysyłki bez kopii: lista jest pusta, a blokady wysyłki nie ma.",
+        opis="Firma z aktywnym celem wysyłki bez kopii: lista jest pusta, a uwaga mówi, co wysyłka obejmie.",
         przygotuj=_cel_do_kopii,
         teksty=(),
-        wynik=StanKopii(wiersze=(), uwagi=(), ostatnie_odtworzenie=None, powod_blokady_wysylki=""),
+        wynik=StanKopii(
+            wiersze=(),
+            uwagi=("Wysyłka obejmie bazę i katalogi: biezace, eksport. Cel: przykladowy.",),
+            ostatnie_odtworzenie=None,
+            powod_blokady_wysylki="",
+        ),
     ),
     PrzykladOperacji(
         klucz="rdzen.kopia_sprawdz",
@@ -284,8 +317,8 @@ PRZYKLADY: tuple[PrzykladOperacji, ...] = (
     ),
     PrzykladOperacji(
         klucz="rdzen.historia_eksport",
-        opis="Firma z bazą: eksport oddaje dziennik jako plik jsonl o stałej nazwie.",
-        przygotuj=_bez_stanu,
+        opis="Firma z jednym wpisem w dzienniku: eksport oddaje dziennik jako plik jsonl o stałej nazwie.",
+        przygotuj=_zdarzenie_w_dzienniku,
         teksty=(),
         wynik=Plik(nazwa="dziennik.jsonl", typ_mime="application/x-ndjson", tresc=b""),
     ),
@@ -666,5 +699,258 @@ PRZYKLADY: tuple[PrzykladOperacji, ...] = (
         ),
         wynik=None,
         kod_odmowy="rdzen.tylko_spolka_zoo",
+    ),
+    _bez_configu("rdzen.firma_pokaz", (("dzien", "2026-01-01"),)),
+    _bez_configu("rdzen.zmiana_sprawdz", (("zmiana", "NAZWISKO"), ("dzien_zmiany", "2026-01-01"))),
+    _bez_configu(
+        "rdzen.firma_zmien",
+        (
+            ("od", "2026-01-01"),
+            ("nazwa", "Test"),
+            ("regon", "Test"),
+            ("krs", "Test"),
+            ("email", "Test"),
+            ("telefon", "Test"),
+            ("pkd_glowny", "Test"),
+            ("pkd_pozostale.0.kod", "Test"),
+            ("adres_kraj", "Test"),
+            ("adres_wojewodztwo", "Test"),
+            ("adres_powiat", "Test"),
+            ("adres_gmina", "Test"),
+            ("adres_miejscowosc", "Test"),
+            ("adres_ulica", "Test"),
+            ("adres_nr_domu", "Test"),
+            ("adres_nr_lokalu", "Test"),
+            ("adres_kod_pocztowy", "Test"),
+        ),
+    ),
+    _bez_configu("rdzen.urzad_zmien", (("od", "2026-01-01"), ("kod", "Test"))),
+    _bez_configu("rdzen.forma_zmien", (("od", "2026-01-01"), ("forma", "SKALA"), ("ksiega", "KPIR"))),
+    _bez_configu("rdzen.firma_zmiany", ()),
+    _bez_configu("rdzen.firma_zmiane_wycofaj", (("zmiana_id", "1"), ("powod", "Test"))),
+    _bez_configu(
+        "rdzen.wplata_zapisz",
+        (
+            ("rodzaj", "PIT_ZALICZKA"),
+            ("okres", "2026-01"),
+            ("data", "2026-01-01"),
+            ("kwota", "100.00"),
+            ("zwrot", "tak"),
+        ),
+    ),
+    _bez_configu(
+        "rdzen.zlozenie_odnotuj",
+        (("kanal", "URZAD"), ("rodzaj", "Test"), ("dzien", "2026-01-01"), ("status", "WYSLANE")),
+    ),
+    _bez_configu("rdzen.zlozenie_status", (("zlozenie_id", "1"), ("status", "WYSLANE"))),
+    _bez_configu("rdzen.zlozenia", (("rok", "1"),)),
+    _bez_configu("rdzen.zlozenie_cofnij", (("zlozenie_id", "1"), ("powod", "Test"))),
+    _bez_configu("rdzen.zdarzenia", ()),
+    _bez_configu("rdzen.zdarzenie_cofnij", (("zdarzenie_id", "1"), ("powod", "Test"))),
+    _bez_configu("rdzen.wysylki", (("tylko_otwarte", "tak"),)),
+    _bez_configu("rdzen.osoby", ()),
+    _bez_configu("rdzen.osoba_wycofaj", (("osoba_id", "1"),)),
+    _bez_configu("rdzen.osoba_przywroc", (("osoba_id", "1"),)),
+    _bez_configu("rdzen.wspolnicy", (("dzien", "2026-01-01"),)),
+    _bez_configu(
+        "rdzen.wspolnik_zapisz",
+        (
+            ("od", "2026-01-01"),
+            ("wspolnicy.0.osoba_id", "1"),
+            ("wspolnicy.0.licznik", "1"),
+            ("wspolnicy.0.mianownik", "1"),
+            ("wspolnicy.0.forma", "SKALA"),
+        ),
+    ),
+    _bez_configu("rdzen.regon_sprawdz", (("numer", "Test"), ("rodzaj", "PODMIOT"), ("dzien", "2026-01-01"))),
+    _bez_configu(
+        "rdzen.odpad_zapisz",
+        (
+            ("rok", "1"),
+            ("kod", "Test"),
+            ("niebezpieczny", "tak"),
+            ("komunalny", "tak"),
+            ("masa_kg", "100.00"),
+        ),
+    ),
+    _bez_configu("rdzen.odpad_wycofaj", (("id", "1"), ("powod", "Test"))),
+    _bez_configu("rdzen.bdo_sprawdz", (("rok", "1"), ("transport_cudzych", "tak"), ("pozwolenie", "tak"))),
+    _bez_configu("rdzen.bdo_zlozone", (("rok", "1"), ("dzien_zlozenia", "2026-01-01"))),
+    _bez_configu(
+        "rdzen.bdo_zakonczenie",
+        (("dzien", "2026-01-01"), ("ma_wpis", "tak"), ("sklada_sprawozdanie", "tak")),
+    ),
+    _bez_configu(
+        "rdzen.srodowisko_oblicz",
+        (("rok", "1"), ("oplaty.0.rodzaj", "GAZY_I_PYLY"), ("oplaty.0.kwota", "100.00")),
+    ),
+    _bez_configu(
+        "rdzen.gotowka_sprawdz",
+        (("dzien", "2026-01-01"), ("kierunek", "PRZYJETA"), ("kwota", "100.00"), ("za_towar", "tak")),
+    ),
+    _bez_configu("rdzen.pkd_sprawdz", (("dzien", "2026-01-01"),)),
+    _bez_configu(
+        "rdzen.pelnomocnictwo_oplata",
+        (
+            ("dzien", "2026-01-01"),
+            ("rodzaj", "DEKLARACJE_ELEKTRONICZNE"),
+            ("adresat", "URZAD_ALBO_SAD"),
+            ("bliska_osoba", "tak"),
+            ("ubezpieczenia", "tak"),
+            ("stosunki", "1"),
+        ),
+    ),
+    _bez_configu(
+        "rdzen.srodowisko_zapisz",
+        (("rok", "1"), ("oplaty.0.rodzaj", "GAZY_I_PYLY"), ("oplaty.0.kwota", "100.00")),
+    ),
+    _bez_configu("rdzen.srodowisko_zlozone", (("rok", "1"), ("dzien_zlozenia", "2026-01-01"))),
+    _bez_configu("rdzen.haslo_zapisz", (("rodzaj", "P12_TEST"), ("haslo", "Test"))),
+    _bez_configu("rdzen.kontrahenci", (("z_wycofanymi", "tak"),)),
+    _bez_configu(
+        "rdzen.kontrahent_dodaj",
+        (
+            ("nip", "Test"),
+            ("kraj", "Test"),
+            ("numer_zagraniczny", "Test"),
+            ("nazwa", "Test"),
+            ("adres", "Test"),
+            ("powiazany", "tak"),
+            ("bez_numeru", "tak"),
+        ),
+    ),
+    _bez_configu(
+        "rdzen.kontrahent_zmien",
+        (("id", "1"), ("nazwa", "Test"), ("adres", "Test"), ("powiazany", "tak")),
+    ),
+    _bez_configu("rdzen.kontrahent_wycofaj", (("id", "1"),)),
+    _bez_configu("rdzen.kontrahent_przywroc", (("id", "1"),)),
+    _bez_configu("rdzen.kontrahent_pobierz", (("nip", "Test"),)),
+    _bez_configu("rdzen.gus_zrodlo", (("srodowisko", "PRAWDZIWE"),)),
+    _bez_configu(
+        "rdzen.przeksztalcenie_plan",
+        (("uchwala", "2026-01-01"), ("dzieli_majatek_w_likwidacji", "tak"), ("w_upadlosci", "tak")),
+    ),
+    _bez_configu(
+        "rdzen.warunki_przeksztalcenia_jdg",
+        (
+            ("plan", "tak"),
+            ("opinia_bieglego", "tak"),
+            ("oswiadczenie", "tak"),
+            ("organy", "tak"),
+            ("akt_zalozycielski", "tak"),
+            ("planowany_wpis", "2026-01-01"),
+        ),
+    ),
+    _bez_configu(
+        "rdzen.odpowiedzialnosc_po_przeksztalceniu",
+        (("dzien_przeksztalcenia", "2026-01-01"), ("docelowa", "KAPITALOWA")),
+    ),
+    _bez_configu(
+        "rdzen.polaczenie_plan",
+        (
+            ("tryb", "ZWYKLY"),
+            ("zgromadzenie", "2026-01-01"),
+            ("sprzeciw_wspolnika", "tak"),
+            ("plan_na_stronie", "tak"),
+        ),
+    ),
+    _bez_configu(
+        "rdzen.podzial_spolki_plan",
+        (("rodzaj", "PRZEJECIE"), ("uchwala", "2026-01-01"), ("plan_na_stronie", "tak")),
+    ),
+    _bez_configu(
+        "rdzen.aport_dochod",
+        (
+            ("przedmiot", "SRODEK_TRWALY"),
+            ("wartosc_rynkowa", "100.00"),
+            ("podstawa_kosztu", "100.00"),
+            ("odpisy", "100.00"),
+            ("przejete_wartosci_z_ksiag", "tak"),
+            ("spolka_opodatkowana_w_ue", "tak"),
+            ("dzien", "2026-01-01"),
+        ),
+    ),
+    _bez_configu(
+        "rdzen.aport_wyrownanie",
+        (("wartosc_wkladu", "100.00"), ("wartosc_zbywcza", "100.00"), ("dzien", "2026-01-01")),
+    ),
+    _bez_configu(
+        "rdzen.zbycie_po_przeksztalceniu",
+        (
+            ("przychod", "100.00"),
+            ("wartosc_podatkowa_majatku", "100.00"),
+            ("wartosc_z_objecia", "100.00"),
+            ("udzialy_zbywane", "1"),
+            ("udzialy_razem", "1"),
+            ("dzien", "2026-01-01"),
+        ),
+    ),
+    _bez_configu(
+        "rdzen.umowa_spolki_zapisz",
+        (("dzien", "2026-01-01"), ("forma", "S24"), ("kapital", "100.00"), ("udzial", "100.00")),
+    ),
+    _bez_configu("rdzen.wpis_krs_zapisz", (("dzien", "2026-01-01"),)),
+    _bez_configu("rdzen.zdarzenie_spolki_cofnij", (("zdarzenie_id", "1"), ("powod", "Test"))),
+    _bez_configu("rdzen.zawiazanie", ()),
+    _bez_configu(
+        "rdzen.zawiazanie_zapisz",
+        (("umowa_id", "1"), ("siedziba", "Test"), ("przedmiot", "Test"), ("czas_oznaczony", "tak")),
+    ),
+    _bez_configu("rdzen.zawiazanie_wycofaj", (("id", "1"), ("powod", "Test"))),
+    _bez_configu(
+        "rdzen.wycena_likwidacyjna",
+        (
+            ("dzien", "2026-01-01"),
+            ("pozycje.0.nazwa", "Test"),
+            ("pozycje.0.cena_sprzedazy_netto", "100.00"),
+            ("pozycje.0.cena_nabycia", "100.00"),
+            ("pozycje.0.umorzenie", "100.00"),
+            ("pozycje.0.odpisy_utraty", "100.00"),
+            ("rezerwa_na_koszty", "100.00"),
+        ),
+    ),
+    _bez_configu(
+        "rdzen.wspolnik_wystapil",
+        (
+            ("wspolnik_id", "Test"),
+            ("ostatni_dzien", "2026-01-01"),
+            ("dzien_otrzymania", "2026-01-01"),
+            ("jedna_wyplata", "tak"),
+            ("srodki", "100.00"),
+            ("nadwyzka", "100.00"),
+            ("wyplaty", "100.00"),
+            ("wydatki_niekosztowe", "100.00"),
+            ("wydatki_na_udzial", "100.00"),
+            ("pozostali.0.osoba_id", "1"),
+            ("pozostali.0.licznik", "1"),
+            ("pozostali.0.mianownik", "1"),
+            ("pozostali.0.forma", "SKALA"),
+        ),
+    ),
+    _bez_configu("rdzen.wystapienie_cofnij", (("wspolnik_id", "Test"), ("powod", "Test"))),
+    _bez_configu("rdzen.zawieszenia", ()),
+    _bez_configu(
+        "rdzen.zawies",
+        (("od", "2026-01-01"), ("zatrudnienie", "BRAK"), ("opieka", "tak")),
+    ),
+    _bez_configu("rdzen.wznow", (("zawieszenie_id", "1"), ("dzien_wznowienia", "2026-01-01"))),
+    _bez_configu("rdzen.zawieszenie_wycofaj", (("zawieszenie_id", "1"), ("powod", "Test"))),
+    PrzykladOperacji(
+        klucz="rdzen.osoba_zapisz",
+        opis="Osoba współpracująca bez PESEL, z adresem podanym polami adres.<pole>: osoba dostaje numer 1.",
+        przygotuj=_bez_stanu,
+        teksty=(
+            ("imie", "Anna"),
+            ("nazwisko", "Testowa"),
+            ("rola", "OSOBA_WSPOLPRACUJACA"),
+            ("data_urodzenia", "1980-03-10"),
+            ("kobieta", "tak"),
+            ("adres.miejscowosc", "Przykładowo"),
+            ("adres.ulica", "Ulica Testowa"),
+            ("adres.nr_domu", "1"),
+            ("adres.kod_pocztowy", "00-001"),
+        ),
+        wynik=1,
     ),
 )

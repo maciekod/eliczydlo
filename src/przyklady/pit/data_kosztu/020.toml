@@ -54,3 +54,18 @@ podstawy = [1]
 [autor]
 sesja = "262-E10-Pit-Daty"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B205"
+dzien = 2027-01-02
+skrot = "656f4aaf8b0ba463ef02e889ea4f4d4d546e03a31bae5e1f23062f2349d5ab3d"
+podstawy = []
+rachunek = "Koszt bezpośredni, rozliczenie_memorialowe = tak, ale brak rok_przychodu: bez roku przychodu nie ustalę roku potrącenia (art. 22 ust. 5–5b); odmowa pit.koszt_brak_danych, pole rok_przychodu."
+
+[sprawdzenie.odmowa]
+kod = "pit.koszt_brak_danych"
+pole = "rok_przychodu"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 22 ust. 5."

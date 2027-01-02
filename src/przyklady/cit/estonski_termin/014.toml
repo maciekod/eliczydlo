@@ -85,3 +85,17 @@ termin = 2028-03-31
 [autor]
 sesja = "300-E20-CitEst1"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B198"
+dzien = 2027-01-02
+skrot = "d3b8a45af71ffe752f7f6fc1b8e33fb919d0e281eb2f5785adf474905901ffb9"
+podstawy = ["DU/1992/86 art. 28t ust. 1 pkt 2 i ust. 3"]
+rachunek = "ROZDYSPONOWANIE: termin 2028-03-31; zdarzenie 2028-04-01 po terminie → brak przyspieszenia"
+
+[sprawdzenie.ustalenia]
+"termin" = 2028-03-31
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1992/86 art. 28t ust. 1 pkt 2; DU/1992/86 art. 28t ust. 3; DU/1997/926 art. 12 § 5. Tylko drugi rachunek podaje: DU/1992/86 art. 28t ust. 1 pkt 2 i ust. 3."

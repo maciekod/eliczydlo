@@ -78,3 +78,13 @@ cyfra_kontrolna = "nie sprawdzono"
 [autor]
 sesja = "270-E18-Rdzen"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B214"
+dzien = 2027-01-02
+skrot = "1e26ff9ae21a97ef749f0f7180d1b49222784964f35f3655086c01afb81ed0fe"
+podstawy = ["DU/2015/2009 § 12 ust. 3"]
+rachunek = "Numer 123456785 (podmiot): 9 cyfr, wyłącznie cyfry, długość zgodna z § 12 ust. 3; porównania z jednostką brak, odmowy nie ma."
+
+[sprawdzenie.ustalenia]
+"cyfra_kontrolna" = "nie sprawdzono"

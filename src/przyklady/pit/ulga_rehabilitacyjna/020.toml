@@ -19,3 +19,18 @@ podstawy = []
 [autor]
 sesja = "326-E37-PitUlgi"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B191"
+dzien = 2027-01-02
+skrot = "6bddd7e1d2964002fc932fc6d839c8fb17d6199faa8209b10ce22781afe2ddae"
+podstawy = ["DU/1991/350 art. 26 ust. 1 pkt 6"]
+rachunek = "Wydatek BEZ_LIMITU 1000 zl; w danych brak pola dochod_osoby_w_limicie, wiec brak odpowiedzi o dochodzie i odmowa."
+
+[sprawdzenie.odmowa]
+kod = "pit.rehabilitacja_brak_odpowiedzi"
+pole = "wydatki.0.dochod_osoby_w_limicie"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 26 ust. 1 pkt 6."

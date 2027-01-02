@@ -34,7 +34,7 @@ podstawy = [1]
 [[podstawa]]
 eli = "DU/1995/702"
 jednostka = "art. 9 ust. 1"
-cytat = "niepóźniej niż w terminie 7 dni od dnia, w którym nastąpiła zmiana danych"
+cytat = "nie później niż w terminie 7 dni od dnia, w którym nastąpiła zmiana danych"
 
 [ustalenia]
 "gdzie" = "urząd skarbowy, NIP-2"
@@ -43,3 +43,14 @@ cytat = "niepóźniej niż w terminie 7 dni od dnia, w którym nastąpiła zmian
 [autor]
 sesja = "308-E28-RdzenB"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B214"
+dzien = 2027-01-02
+skrot = "b63ff50bbd26d7f1bcdc0f946fc95376403f07cbade8673b78b1556c42815d04"
+podstawy = ["DU/1995/702 art. 9 ust. 1"]
+rachunek = "Adres spółki cywilnej: aktualizacja NIP w 7 dni od 2025-01-02, czyli 2025-01-09 (czwartek)."
+
+[sprawdzenie.ustalenia]
+"gdzie" = "urząd skarbowy, NIP-2"
+"rdzen.termin_aktualizacji_nip" = 2025-01-09

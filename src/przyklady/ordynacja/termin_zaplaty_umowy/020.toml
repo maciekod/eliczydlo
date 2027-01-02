@@ -183,3 +183,24 @@ mozna_odstapic = false
 [autor]
 sesja = "94-W5-PrzykladyA"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B231"
+dzien = 2027-01-02
+skrot = "7de0e0f44b818c0c46bec2564eda1aab3e538ec84d98d781f0addde0e96e5d22"
+podstawy = ["DU/2013/403 art. 9 ust. 2", "DU/2013/403 art. 7 ust. 3"]
+rachunek = "Badanie 2027-03-11..2027-03-18 (7 dni); doręczenie 2027-03-18 w dniu końca badania: od 2027-03-18; termin 2027-05-18 = 61 dni > 60: termin ustawowy."
+
+[sprawdzenie.ustalenia]
+"badanie_za_dlugie" = false
+"faktura_przed_dostawa" = false
+"faktura_przed_koncem_badania" = true
+"poczatek" = 2027-03-18
+"przekracza_limit" = true
+"termin_ustawowy" = true
+"ponad_120_dni" = false
+"mozna_odstapic" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1964/93 art. 115; DU/2013/403 art. 13 ust. 2; DU/2013/403 art. 7 ust. 2; DU/2013/403 art. 7 ust. 3a; DU/2013/403 art. 7 ust. 4; DU/2013/403 art. 9 ust. 1. Tylko drugi rachunek podaje: DU/2013/403 art. 7 ust. 3."

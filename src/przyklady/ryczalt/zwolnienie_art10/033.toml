@@ -29,3 +29,17 @@ podstawy = []
 [autor]
 sesja = "306-E26-RyczaltC"
 dzien = 2027-01-02
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 6 ust. 1."
+
+[sprawdzenie]
+sesja = "B194"
+dzien = 2027-01-02
+skrot = "af338743c26ee89b125e18f0226b7debd3b9e1f593b23dcfab70c8eb783ec138"
+podstawy = ["DU/1998/930 art. 10"]
+rachunek = "Spolka cywilna z opodatkowaniem u wspolnikow; zwolnienie liczy sie u wspolnika, odmowa ryczalt.u_wspolnika."
+
+[sprawdzenie.odmowa]
+kod = "ryczalt.u_wspolnika"

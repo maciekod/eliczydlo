@@ -23,7 +23,6 @@ from eliczydlo.moduly.ksiegi.dane_regula_konta import (
 )
 from eliczydlo.moduly.ksiegi.usluga_konto import konto as konto_planu
 from eliczydlo.silnik import dziennik
-from eliczydlo.silnik.baza.chwila import chwila_utc
 from eliczydlo.silnik.kontekst import Kontekst
 from eliczydlo.silnik.kwoty import z_groszy
 from eliczydlo.silnik.odmowa import Odmowa
@@ -69,10 +68,10 @@ def usun_regule(k: Kontekst, p: UsunReguleKonta) -> RegulaKonta:
 
 def podpowiedz_konta(k: Kontekst, nip: str | None, netto: Decimal) -> PodpowiedzKonta:
     znormalizowany = _nip(nip)
-    regula = baza_regula_konta.reguly_dla_nipow(k.conn, (znormalizowany,))
+    reguly = baza_regula_konta.reguly_dla_nipow(k.conn, (znormalizowany,))
+    regula = next((r for r in reguly if r.nip == znormalizowany), None)
     decyzje = _decyzje(k, (znormalizowany,)).get(znormalizowany, ())
-    reguly_nipu = next((r for r in regula if r.nip == znormalizowany), None)
-    return PodpowiedzKonta(ocena=_ocena(reguly_nipu, decyzje, netto), regula=reguly_nipu, decyzje=decyzje)
+    return PodpowiedzKonta(ocena=_ocena(regula, decyzje, netto), regula=regula, decyzje=decyzje)
 
 
 def podpowiedzi_kont(k: Kontekst, nipy: tuple[str, ...]) -> tuple[tuple[str, PodpowiedzKonta], ...]:

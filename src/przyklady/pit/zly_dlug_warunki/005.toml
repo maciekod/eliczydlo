@@ -104,3 +104,18 @@ cytat = "może być zmniejszona o zaliczaną do przychodów należnych wartość
 [autor]
 sesja = "263-E11-Pit-ZleDlugi"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B211"
+dzien = 2027-01-02
+skrot = "31f3f1b12e210e5c57abe5ea19042a79c29255eaa1a391ccc17eb462493409ba"
+podstawy = ["DU/1991/350 art. 26i ust. 1 pkt 1", "DU/1991/350 art. 26i ust. 17"]
+rachunek = "odmowa: nieuregulowane 12301.00 poza przedziałem 0..12300.00"
+
+[sprawdzenie.odmowa]
+kod = "pit.zly_dlug_bledna_kwota"
+pole = "nieuregulowane"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26i ust. 1. Tylko drugi rachunek podaje: DU/1991/350 art. 26i ust. 1 pkt 1; DU/1991/350 art. 26i ust. 17."

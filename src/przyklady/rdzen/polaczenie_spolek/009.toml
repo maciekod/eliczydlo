@@ -14,6 +14,26 @@ zgromadzenie = 2027-06-10
 sprzeciw_wspolnika = false
 plan_na_stronie = false
 
+[[pominiete]]
+pole = "tryb"
+powod = "tryb wybiera ścieżkę, do rachunku nie wchodzi"
+podstawy = []
+
+[[pominiete]]
+pole = "zgromadzenie"
+powod = "odmowa zapada przed liczeniem terminów, dzień zgromadzenia nie wchodzi do odmowy"
+podstawy = []
+
+[[pominiete]]
+pole = "sprzeciw_wspolnika"
+powod = "sprzeciw wchodzi tylko do małych spółek osób fizycznych"
+podstawy = []
+
+[[pominiete]]
+pole = "plan_na_stronie"
+powod = "sposób jawności planu nie wchodzi do odmowy"
+podstawy = []
+
 [odmowa]
 kod = "rdzen.polaczenie_tylko_spolka"
 z = []
@@ -22,3 +42,17 @@ podstawy = []
 [autor]
 sesja = "133-P5-PrzykladyRdzen"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B214"
+dzien = 2027-01-02
+skrot = "a78bed88d3fb1fa9dcc8d63269748fd422292bfef8c0e4cbee5162685aecd0f7"
+podstawy = ["DU/2000/1037 art. 500 § 2", "DU/2000/1037 art. 504 § 1"]
+rachunek = "Forma JDG: program planuje połączenie tylko dla spółki z o.o., wynik pusty."
+
+[sprawdzenie.odmowa]
+kod = "rdzen.polaczenie_tylko_spolka"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2000/1037 art. 500 § 2; DU/2000/1037 art. 504 § 1."

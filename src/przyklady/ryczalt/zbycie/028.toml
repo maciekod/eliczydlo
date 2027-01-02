@@ -32,3 +32,18 @@ podstawy = [1]
 [autor]
 sesja = "304-E24-RyczaltA"
 dzien = 2027-01-02
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 14 ust. 2 pkt 19. Tylko drugi rachunek podaje: DU/1998/930 art. 12 ust. 10 pkt 1."
+
+[sprawdzenie]
+sesja = "B193"
+dzien = 2027-01-02
+skrot = "624233db78fec457e9f99391e1097ecb3f8654c02dbc06024ece9e30410173a8"
+podstawy = ["DU/1998/930 art. 12 ust. 10"]
+rachunek = "PRAWO_LUB_NIERUCHOMOSC nie pasuje do PO_LEASINGU (PO_LEASINGU pasuje tylko do RUCHOMY)"
+
+[sprawdzenie.odmowa]
+kod = "ryczalt.zbycie_niespojne"
+pole = "grupa"

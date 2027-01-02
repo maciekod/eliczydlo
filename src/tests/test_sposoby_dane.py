@@ -9,7 +9,8 @@ from eliczydlo.przepisy.zbior import wczytaj
 
 ILE_SPOSOBOW = 46
 # Kody sposobów, których klucz daje moduł jeszcze nieobecny w zbiorze przepisów. Raport podaje je jako „czeka na klucz”.
-CZEKAJA: tuple[str, ...] = ("G019", "G023", "G040", "G042", "G044", "G046", "G064", "G066", "G068")
+# G071 nie ma przepisu w zbiorze ustaw: werdykt nie podaje podstawy, a w tekstach aktów nie ma amerykańskiego podatku od spadków.
+CZEKAJA: tuple[str, ...] = ("G019", "G023", "G040", "G042", "G044", "G046", "G064", "G066", "G068", "G071")
 # Pozycje werdykty.json po pominięciu G512 i G513 objęte tą partią, czyli G001 do G081.
 POZYCJE_ZRODLA = 81
 # SHA-256 par kod, nazwa, werdykt ze źródła dla sposobów w katalogu: posortowane po kodzie, pola rozdzielone tabulatorem.

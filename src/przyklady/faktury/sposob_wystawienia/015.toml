@@ -114,3 +114,21 @@ mozna_offline = false
 [autor]
 sesja = "132-P4-PrzykladyVat"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B200"
+dzien = 2027-01-02
+skrot = "c7b28bf9502262ffbe3eeba40200a857af9779d9de31b976ce0cd9c7fac945fc"
+podstawy = ["DU/2004/535 art. 106ga ust. 1", "DU/2004/535 art. 106ga ust. 2 pkt 1", "DU/2004/535 art. 106ga ust. 3", "DU/2004/535 art. 106ga ust. 4"]
+rachunek = "Wyłączenie art. 106ga ust. 2 pkt 1 (brak siedziby i stałego miejsca): obowiązku nie ma, faktura elektroniczna lub papierowa bez przesyłania (ust. 3). Ust. 4 pkt 1 pozwala wystawić ustrukturyzowaną w KSeF, gdy system działa."
+
+[sprawdzenie.ustalenia]
+"faktury.obowiazek_ksef" = true
+"obowiazek" = false
+"mozna_poza_ksef" = true
+"mozna_w_ksef" = true
+"mozna_offline" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2004/535 art. 106ga ust. 3."

@@ -15,7 +15,6 @@ najstarszy_termin = 2026-10-01
 id = "opoznienie"
 klucz = "rdzen.niewyplacalnosc_opoznienie"
 wartosc = "3"
-czesc = "liczba"
 podstawy = [2]
 
 [[fakt]]
@@ -101,3 +100,20 @@ podstawa_od = 2027-01-02
 [autor]
 sesja = "307-E27-RdzenA"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B213"
+dzien = 2027-01-02
+skrot = "af0a88605a8ab40ed01e67304ce017692654fa74cdf2797618f42a4037379683"
+podstawy = ["DU/2003/535 art. 11 ust. 1a", "DU/2003/535 art. 21 ust. 1", "DU/1964/93 art. 115"]
+rachunek = "najstarszy termin 2026-10-01 + 3 miesiace = 2027-01-01 (koniec opoznienia); 2027-01-02 pierwszy dzien domniemania; + 30 dni = 2027-02-01 (poniedzialek)"
+
+[sprawdzenie.ustalenia]
+"niewyplacalny" = true
+"opoznienie_koniec" = 2027-01-01
+"podstawa_od" = 2027-01-02
+"rdzen.termin_wniosku_o_upadlosc" = 2027-02-01
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2003/535 art. 11 ust. 1; DU/2003/535 art. 11 ust. 2; DU/2003/535 art. 21 ust. 2. Tylko drugi rachunek podaje: DU/1964/93 art. 115."

@@ -1,0 +1,60 @@
+opis = "O-17: faktura bez numeru KSeF i bez oznaczenia OFF, BFK albo DI w lutym 2026: odmowa."
+na_dzien = 2026-02-28
+brak = ["nr_ksef", "grupa_gtu"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+strona = "SPRZEDAZ"
+dowod = "FAKTURA"
+poza_ksef = false
+offline = false
+offline_inny = false
+faktura_z_kasy = false
+powiazanie = false
+tylko_skarb_panstwa = false
+metoda_kasowa_sprzedawcy = false
+
+[[pominiete]]
+pole = "powiazanie"
+powod = "nie wchodzi do rachunku przy tym rodzaju dowodu"
+podstawy = []
+
+[[pominiete]]
+pole = "tylko_skarb_panstwa"
+powod = "nie wchodzi do rachunku przy tym rodzaju dowodu"
+podstawy = []
+
+[[pominiete]]
+pole = "metoda_kasowa_sprzedawcy"
+powod = "nie wchodzi do rachunku przy tym rodzaju dowodu"
+podstawy = []
+
+[odmowa]
+kod = "vat.brak_znacznika_ksef"
+pole = "nr_ksef"
+z = ["dane.strona", "dane.dowod", "dane.poza_ksef", "dane.offline", "dane.offline_inny", "dane.faktura_z_kasy"]
+podstawy = []
+
+[autor]
+sesja = "317-E29-VatA"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B227"
+dzien = 2027-01-02
+skrot = "981bc245ab2319f08ebbe9d67a97aba2c8722e127b33c167187b7af28a3587f1"
+podstawy = ["DU/2019/1988 oznaczenia ewidencji (sprzedaż, zakup, TP)", "DU/2025/1800 oznaczenia od 1.02.2026 (ust. 5 sprzedaż, ust. 8 zakup, § 11c)"]
+rachunek = "odmowa: vat.brak_znacznika_ksef"
+
+[sprawdzenie.odmowa]
+kod = "vat.brak_znacznika_ksef"
+pole = "nr_ksef"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2019/1988 oznaczenia ewidencji (sprzedaż, zakup, TP); DU/2025/1800 oznaczenia od 1.02.2026 (ust. 5 sprzedaż, ust. 8 zakup, § 11c)."

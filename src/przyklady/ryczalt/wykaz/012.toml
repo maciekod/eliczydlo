@@ -18,21 +18,11 @@ przyjeto = 2026-03-10
 wprowadzono = 2026-03-31
 okreslenie = "Tokarka"
 kst = "400"
-wartosc_poczatkowa = "20000.00"
+wartosc_poczatkowa = "5000.00"
 stawka_amortyzacji = "0.14"
 numer_dokumentu = "PT 1"
 rodzaj_dokumentu = "faktura"
 data_uzyskania = 2026-03-05
-
-[[podstawa]]
-eli = "DU/2025/1294"
-jednostka = "§ 10 ust. 1 pkt 1"
-cytat = "dotyczących danego środka trwałego lub danej wartości niematerialnej i prawnej wprowadzonych do wykazu przed dniem 1 stycznia 2026 r."
-
-[[podstawa]]
-eli = "DU/2025/1294"
-jednostka = "§ 8 ust. 2"
-cytat = "Za środki trwałe oraz wartości niematerialne i prawne uznaje się składniki majątkowe, o których mowa w art. 22a–22o ustawy o podatku dochodowym."
 
 [[podstawa]]
 eli = "DU/1991/350"
@@ -44,17 +34,17 @@ eli = "DU/1991/350"
 jednostka = "art. 22d ust. 2"
 cytat = "Składniki majątku, o których mowa w art. 22a–22c, z wyłączeniem składników wymienionych w ust. 1, wprowadza się do ewidencji środków trwałych oraz wartości niematerialnych i prawnych zgodnie z art. 22n"
 
-[[okres]]
-id = "pelne"
-klucz = "ryczalt.wykaz_pelne_dane"
-wartosc = true
+[[fakt]]
+id = "prog_niskocenny"
+klucz = "pit.amort_niskocenny_prog_zl"
+wartosc = "10000"
 podstawy = [1]
 
 [[rachunek]]
-krok = "pelne"
-dzialanie = "przyjmij"
-z = ["okres.pelne"]
-wynik = true
+krok = "ponad_prog"
+dzialanie = "porownaj:WIEKSZE"
+z = ["dane.wartosc_poczatkowa", "fakt.prog_niskocenny"]
+wynik = false
 podstawy = [1]
 
 [[rachunek]]
@@ -62,7 +52,7 @@ krok = "podlega"
 dzialanie = "ustal"
 z = ["dane.grupa"]
 wynik = false
-podstawy = [2, 3, 4]
+podstawy = [1, 2]
 
 [[pominiete]]
 pole = "rodzaj"
@@ -135,3 +125,17 @@ podlega = false
 [autor]
 sesja = "304-E24-RyczaltA"
 dzien = 2027-01-02
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2025/1294 § 8 ust. 1 pkt 2–6."
+
+[sprawdzenie]
+sesja = "B170"
+dzien = 2027-01-02
+skrot = "83aa6d1c42714b6ff5a3c4fec5dca993c85e7e8a5af653607d9cc8fb3f8572e6"
+podstawy = ["DU/1998/930 art. 15 ust. 1", "DU/2025/1294 § 8 ust. 1", "DU/1991/350 art. 22d ust. 1-2"]
+rachunek = "NISKOCENNY, wartość początkowa 5000.00 <= 10000.00 zł: składnik poza wykazem (art. 22d ust. 1 PIT, ust. 2 wyłącza składniki z ust. 1)."
+
+[sprawdzenie.ustalenia]
+"podlega" = false

@@ -160,6 +160,34 @@ sha256 = "ecc09c48a09401e90aa45027f97d36d53c6db2aafcca9cdfabcf8b1e57d0b982"
 tresc = "3. Zapisów dotyczących operacji wyrażonych w walutach obcych dokonuje się w sposób umożliwiający ustalenie\nkwoty operacji w walucie polskiej i obcej."
 
 [[jednostka]]
+jednostka = "art. 24 ust. 5 pkt 1"
+
+[[jednostka.wersja]]
+od = 2022-11-02
+eli_tekstu = "DU/2023/120"
+stan_prawny = 2022-11-02
+sha256 = "8f7b5ca13070bb4db3987dd71d4fcbf0fa27e8b9c3201dc3198093b057bff7d0"
+tresc = "1)   pochodzące z nich informacje umożliwiają sporządzenie w terminie obowiązujących jednostkę sprawozdań finansowych i innych, sprawozdań, w tym deklaracji podatkowych oraz dokonanie rozliczeń finansowych;"
+
+[[jednostka]]
+jednostka = "art. 24 ust. 5 pkt 2"
+
+[[jednostka.wersja]]
+od = 2022-11-02
+do = 2026-03-25
+eli_tekstu = "DU/2023/120"
+stan_prawny = 2022-11-02
+sha256 = "ada8c605671a24d6ed53b88d6e173f3570fe041a8d5215067aa8626175c5b153"
+tresc = "2)   zestawienia obrotów i sald kont księgi głównej są sporządzane przynajmniej za poszczególne okresy sprawozdawcze,\nnie rzadziej niż na koniec miesiąca, w terminie, o którym mowa w pkt 1, a za rok obrotowy – nie później niż do 85 dnia\npo dniu bilansowym;"
+
+[[jednostka.wersja]]
+od = 2026-03-26
+eli_tekstu = "DU/2026/522"
+stan_prawny = 2026-03-26
+sha256 = "bae8a5820794ea30456be79ccfc28b5d3f4fcc61a9364f81ddfdcea26a887223"
+tresc = "2) zestawienia obrotów i sald kont księgi głównej są sporządzane przynajmniej za poszczególne okresy sprawozdawcze, nierzadziej niż na koniec miesiąca, w terminie, o którym mowa w pkt 1, a za rok obrotowy – niepóźniej niż do 85 dnia po dniu bilansowym;"
+
+[[jednostka]]
 jednostka = "art. 24 ust. 3"
 
 [[jednostka.wersja]]

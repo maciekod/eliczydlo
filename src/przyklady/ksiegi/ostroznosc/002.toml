@@ -29,3 +29,17 @@ warunkowo = true
 [autor]
 sesja = "337-E46-KsiegiB"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B201"
+dzien = 2027-01-02
+skrot = "74483997db078917ec83ebcc20f4515880d3264ac78c41c9eb4813d57167fe74"
+podstawy = ["DU/1994/591 art. 7 ust. 2b", "DU/1994/591 art. 7 ust. 2c", "DU/1994/591 art. 8 ust. 1"]
+rachunek = "Rezygnacja z zasady ostroznosci (art. 7 ust. 2b) mozliwa tylko dla jednostki mikro lub malej; kategoria nieznana (brak) -> rezygnacja warunkowa do zamkniecia roku."
+
+[sprawdzenie.ustalenia]
+"warunkowo" = true
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1994/591 art. 7 ust. 2c; DU/1994/591 art. 8 ust. 1."

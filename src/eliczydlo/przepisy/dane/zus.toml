@@ -785,7 +785,7 @@ od_rodzaj = "znany_od"
 odczytano_z = "DU/2024/497"
 wzor = { typ = "dzien_miesiaca", miesiecy_po = 1, dzien = 15 }
 przesuniecie = "NASTEPNY_ROBOCZY"
-podstawy = [{ eli = "DU/1998/887", jednostka = "art. 47 ust. 1 pkt 3" }, { eli = "DU/1997/926", jednostka = "art. 12 § 5" }]
+podstawy = [{ eli = "DU/1998/887", jednostka = "art. 47 ust. 1 pkt 3" }, { eli = "DU/1997/926", jednostka = "art. 12 § 5" }, { eli = "DU/1998/887", jednostka = "art. 31" }]
 
 [[termin.wersja]]
 od = 2026-10-04
@@ -793,7 +793,7 @@ od_rodzaj = "znany_od"
 odczytano_z = "DU/2026/1474"
 wzor = { typ = "dzien_miesiaca", miesiecy_po = 1, dzien = 15 }
 przesuniecie = "NASTEPNY_ROBOCZY"
-podstawy = [{ eli = "DU/1998/887", jednostka = "art. 47 ust. 1 pkt 3" }, { eli = "DU/1997/926", jednostka = "art. 12 § 5" }]
+podstawy = [{ eli = "DU/1998/887", jednostka = "art. 47 ust. 1 pkt 3" }, { eli = "DU/1997/926", jednostka = "art. 12 § 5" }, { eli = "DU/1998/887", jednostka = "art. 31" }]
 
 [[termin]]
 klucz = "zus.termin_skladek_pozostali"
@@ -808,7 +808,7 @@ od_rodzaj = "znany_od"
 odczytano_z = "DU/2024/497"
 wzor = { typ = "dzien_miesiaca", miesiecy_po = 1, dzien = 20 }
 przesuniecie = "NASTEPNY_ROBOCZY"
-podstawy = [{ eli = "DU/1998/887", jednostka = "art. 47 ust. 1 pkt 4" }, { eli = "DU/1997/926", jednostka = "art. 12 § 5" }]
+podstawy = [{ eli = "DU/1998/887", jednostka = "art. 47 ust. 1 pkt 4" }, { eli = "DU/1997/926", jednostka = "art. 12 § 5" }, { eli = "DU/1998/887", jednostka = "art. 31" }]
 
 [[termin.wersja]]
 od = 2026-10-04
@@ -816,7 +816,7 @@ od_rodzaj = "znany_od"
 odczytano_z = "DU/2026/1474"
 wzor = { typ = "dzien_miesiaca", miesiecy_po = 1, dzien = 20 }
 przesuniecie = "NASTEPNY_ROBOCZY"
-podstawy = [{ eli = "DU/1998/887", jednostka = "art. 47 ust. 1 pkt 4" }, { eli = "DU/1997/926", jednostka = "art. 12 § 5" }]
+podstawy = [{ eli = "DU/1998/887", jednostka = "art. 47 ust. 1 pkt 4" }, { eli = "DU/1997/926", jednostka = "art. 12 § 5" }, { eli = "DU/1998/887", jednostka = "art. 31" }]
 
 # Próg zadłużenia, od którego zasiłek chorobowy czeka na spłatę: ZAS art. 2a ust. 1.
 [[fakt]]
@@ -874,7 +874,7 @@ od_rodzaj = "znany_od"
 odczytano_z = "DU/2024/497"
 wzor = { typ = "po_dniach", liczba = 7 }
 przesuniecie = "NASTEPNY_ROBOCZY"
-podstawy = [{ eli = "DU/1998/887", jednostka = "art. 36 ust. 4" }, { eli = "DU/1998/887", jednostka = "art. 36 ust. 11" }, { eli = "DU/1998/887", jednostka = "art. 36 ust. 13" }, { eli = "DU/1998/887", jednostka = "art. 43 ust. 1" }, { eli = "DU/1998/887", jednostka = "art. 44 ust. 1" }, { eli = "DU/1998/887", jednostka = "art. 123" }]
+podstawy = [{ eli = "DU/1998/887", jednostka = "art. 36 ust. 4" }, { eli = "DU/1998/887", jednostka = "art. 36 ust. 11" }, { eli = "DU/1998/887", jednostka = "art. 36 ust. 13" }, { eli = "DU/1998/887", jednostka = "art. 43 ust. 1" }, { eli = "DU/1998/887", jednostka = "art. 44 ust. 1" }, { eli = "DU/1998/887", jednostka = "art. 123" }, { eli = "DU/1960/168", jednostka = "art. 57 § 4" }]
 
 [[termin.wersja]]
 od = 2026-10-04
@@ -882,7 +882,7 @@ od_rodzaj = "znany_od"
 odczytano_z = "DU/2026/1474"
 wzor = { typ = "po_dniach", liczba = 7 }
 przesuniecie = "NASTEPNY_ROBOCZY"
-podstawy = [{ eli = "DU/1998/887", jednostka = "art. 36 ust. 4" }, { eli = "DU/1998/887", jednostka = "art. 36 ust. 11" }, { eli = "DU/1998/887", jednostka = "art. 36 ust. 13" }, { eli = "DU/1998/887", jednostka = "art. 43 ust. 1" }, { eli = "DU/1998/887", jednostka = "art. 44 ust. 1" }, { eli = "DU/1998/887", jednostka = "art. 123" }]
+podstawy = [{ eli = "DU/1998/887", jednostka = "art. 36 ust. 4" }, { eli = "DU/1998/887", jednostka = "art. 36 ust. 11" }, { eli = "DU/1998/887", jednostka = "art. 36 ust. 13" }, { eli = "DU/1998/887", jednostka = "art. 43 ust. 1" }, { eli = "DU/1998/887", jednostka = "art. 44 ust. 1" }, { eli = "DU/1998/887", jednostka = "art. 123" }, { eli = "DU/1960/168", jednostka = "art. 57 § 4" }]
 
 [[termin]]
 klucz = "zus.termin_zgloszenia_mzp_styczen"
@@ -897,7 +897,7 @@ od_rodzaj = "znany_od"
 odczytano_z = "DU/2024/497"
 wzor = { typ = "dzien_miesiaca", miesiecy_po = 0, dzien = "ostatni" }
 przesuniecie = "NASTEPNY_ROBOCZY"
-podstawy = [{ eli = "DU/1998/887", jednostka = "art. 36 ust. 14a pkt 1" }, { eli = "DU/1998/887", jednostka = "art. 36 ust. 4b" }, { eli = "DU/1998/887", jednostka = "art. 123" }]
+podstawy = [{ eli = "DU/1998/887", jednostka = "art. 36 ust. 14a pkt 1" }, { eli = "DU/1998/887", jednostka = "art. 36 ust. 4b" }, { eli = "DU/1998/887", jednostka = "art. 123" }, { eli = "DU/1960/168", jednostka = "art. 57 § 4" }]
 
 [[termin.wersja]]
 od = 2026-10-04
@@ -905,7 +905,7 @@ od_rodzaj = "znany_od"
 odczytano_z = "DU/2026/1474"
 wzor = { typ = "dzien_miesiaca", miesiecy_po = 0, dzien = "ostatni" }
 przesuniecie = "NASTEPNY_ROBOCZY"
-podstawy = [{ eli = "DU/1998/887", jednostka = "art. 36 ust. 14a pkt 1" }, { eli = "DU/1998/887", jednostka = "art. 36 ust. 4b" }, { eli = "DU/1998/887", jednostka = "art. 123" }]
+podstawy = [{ eli = "DU/1998/887", jednostka = "art. 36 ust. 14a pkt 1" }, { eli = "DU/1998/887", jednostka = "art. 36 ust. 4b" }, { eli = "DU/1998/887", jednostka = "art. 123" }, { eli = "DU/1960/168", jednostka = "art. 57 § 4" }]
 
 [[termin]]
 klucz = "zus.termin_zgloszenia_mzp"
@@ -920,7 +920,7 @@ od_rodzaj = "znany_od"
 odczytano_z = "DU/2024/497"
 wzor = { typ = "po_dniach", liczba = 7 }
 przesuniecie = "NASTEPNY_ROBOCZY"
-podstawy = [{ eli = "DU/1998/887", jednostka = "art. 36 ust. 14a pkt 2" }, { eli = "DU/1998/887", jednostka = "art. 36 ust. 4b" }, { eli = "DU/1998/887", jednostka = "art. 123" }]
+podstawy = [{ eli = "DU/1998/887", jednostka = "art. 36 ust. 14a pkt 2" }, { eli = "DU/1998/887", jednostka = "art. 36 ust. 4b" }, { eli = "DU/1998/887", jednostka = "art. 123" }, { eli = "DU/1960/168", jednostka = "art. 57 § 4" }]
 
 [[termin.wersja]]
 od = 2026-10-04
@@ -928,7 +928,7 @@ od_rodzaj = "znany_od"
 odczytano_z = "DU/2026/1474"
 wzor = { typ = "po_dniach", liczba = 7 }
 przesuniecie = "NASTEPNY_ROBOCZY"
-podstawy = [{ eli = "DU/1998/887", jednostka = "art. 36 ust. 14a pkt 2" }, { eli = "DU/1998/887", jednostka = "art. 36 ust. 4b" }, { eli = "DU/1998/887", jednostka = "art. 123" }]
+podstawy = [{ eli = "DU/1998/887", jednostka = "art. 36 ust. 14a pkt 2" }, { eli = "DU/1998/887", jednostka = "art. 36 ust. 4b" }, { eli = "DU/1998/887", jednostka = "art. 123" }, { eli = "DU/1960/168", jednostka = "art. 57 § 4" }]
 
 [[termin]]
 klucz = "zus.termin_przechowywania_dokumentow"
@@ -979,7 +979,7 @@ podstawy = [{ eli = "DU/1998/887", jednostka = "art. 41 ust. 8" }]
 [[termin]]
 klucz = "zus.termin_korekty"
 nazwa = "Termin korekty dokumentów, 7 dni"
-gdzie_szukac = "art. 41 ust. 7a i 7b pkt 1 oraz art. 47 ust. 3b ustawy o systemie ubezpieczeń społecznych (DU/1998/887)"
+gdzie_szukac = "art. 41 ust. 7a i 7b pkt 1 oraz art. 47 ust. 3b ustawy o systemie ubezpieczeń społecznych (DU/1998/887), z KPA art. 57 § 4 przez art. 123"
 
 [[termin.wersja]]
 od = 2024-04-03
@@ -988,21 +988,21 @@ koniec = "nastepna_wartosc"
 od_rodzaj = "znany_od"
 odczytano_z = "DU/2024/497"
 wzor = { typ = "po_dniach", liczba = 7 }
-przesuniecie = "BRAK"
-podstawy = [{ eli = "DU/1998/887", jednostka = "art. 41 ust. 7a" }, { eli = "DU/1998/887", jednostka = "art. 41 ust. 7b pkt 1" }]
+przesuniecie = "NASTEPNY_ROBOCZY"
+podstawy = [{ eli = "DU/1998/887", jednostka = "art. 41 ust. 7a" }, { eli = "DU/1998/887", jednostka = "art. 41 ust. 7b pkt 1" }, { eli = "DU/1998/887", jednostka = "art. 123" }, { eli = "DU/1960/168", jednostka = "art. 57 § 4" }]
 
 [[termin.wersja]]
 od = 2026-10-04
 od_rodzaj = "znany_od"
 odczytano_z = "DU/2026/1474"
 wzor = { typ = "po_dniach", liczba = 7 }
-przesuniecie = "BRAK"
-podstawy = [{ eli = "DU/1998/887", jednostka = "art. 41 ust. 7a" }, { eli = "DU/1998/887", jednostka = "art. 41 ust. 7b pkt 1" }]
+przesuniecie = "NASTEPNY_ROBOCZY"
+podstawy = [{ eli = "DU/1998/887", jednostka = "art. 41 ust. 7a" }, { eli = "DU/1998/887", jednostka = "art. 41 ust. 7b pkt 1" }, { eli = "DU/1998/887", jednostka = "art. 123" }, { eli = "DU/1960/168", jednostka = "art. 57 § 4" }]
 
 [[termin]]
 klucz = "zus.termin_korekty_po_kontroli"
 nazwa = "Termin korekty po kontroli, 30 dni"
-gdzie_szukac = "art. 41 ust. 7b pkt 2 ustawy o systemie ubezpieczeń społecznych (DU/1998/887)"
+gdzie_szukac = "art. 41 ust. 7b pkt 2 ustawy o systemie ubezpieczeń społecznych (DU/1998/887), z KPA art. 57 § 4 przez art. 123"
 
 [[termin.wersja]]
 od = 2024-04-03
@@ -1011,16 +1011,16 @@ koniec = "nastepna_wartosc"
 od_rodzaj = "znany_od"
 odczytano_z = "DU/2024/497"
 wzor = { typ = "po_dniach", liczba = 30 }
-przesuniecie = "BRAK"
-podstawy = [{ eli = "DU/1998/887", jednostka = "art. 41 ust. 7b pkt 2" }]
+przesuniecie = "NASTEPNY_ROBOCZY"
+podstawy = [{ eli = "DU/1998/887", jednostka = "art. 41 ust. 7b pkt 2" }, { eli = "DU/1998/887", jednostka = "art. 123" }, { eli = "DU/1960/168", jednostka = "art. 57 § 4" }]
 
 [[termin.wersja]]
 od = 2026-10-04
 od_rodzaj = "znany_od"
 odczytano_z = "DU/2026/1474"
 wzor = { typ = "po_dniach", liczba = 30 }
-przesuniecie = "BRAK"
-podstawy = [{ eli = "DU/1998/887", jednostka = "art. 41 ust. 7b pkt 2" }]
+przesuniecie = "NASTEPNY_ROBOCZY"
+podstawy = [{ eli = "DU/1998/887", jednostka = "art. 41 ust. 7b pkt 2" }, { eli = "DU/1998/887", jednostka = "art. 123" }, { eli = "DU/1960/168", jednostka = "art. 57 § 4" }]
 
 [[termin]]
 klucz = "zus.termin_po_zawiadomieniu"
@@ -1219,6 +1219,16 @@ czytaj_na = "dzien_zdarzenia"
 odnawiane = "nie"
 gdzie_szukac = "art. 24 ust. 4 ustawy o systemie ubezpieczeń społecznych (tekst jednolity Dz.U. 2026 poz. 1474): należności z tytułu składek przedawniają się po 5 latach od dnia, w którym stały się wymagalne"
 
+# Te same 5 lat są w DU/2020/266, DU/2021/423, DU/2022/1009 i DU/2023/1230 (art. 24 ust. 4), więc wersja zaczyna się od stanu najstarszego sprawdzonego tekstu.
+[[fakt.wersja]]
+od = 2020-02-06
+do = 2024-04-02
+koniec = "nastepna_wartosc"
+od_rodzaj = "znany_od"
+odczytano_z = "DU/2020/266"
+wartosc = "5"
+podstawy = [{ eli = "DU/1998/887", jednostka = "art. 24 ust. 4" }]
+
 [[fakt.wersja]]
 od = 2024-04-03
 do = 2026-10-03
@@ -1241,6 +1251,16 @@ nazwa = "Lata przedawnienia prawa do zwrotu składek"
 jednostka = "LATA"
 czytaj_na = "dzien_zdarzenia"
 odnawiane = "nie"
+
+# Te same 5 lat są w DU/2020/266, DU/2021/423, DU/2022/1009 i DU/2023/1230 (art. 24 ust. 6g), więc wersja zaczyna się od stanu najstarszego sprawdzonego tekstu.
+[[fakt.wersja]]
+od = 2020-02-06
+do = 2024-04-02
+koniec = "nastepna_wartosc"
+od_rodzaj = "znany_od"
+odczytano_z = "DU/2020/266"
+wartosc = "5"
+podstawy = [{ eli = "DU/1998/887", jednostka = "art. 24 ust. 6g" }]
 
 [[fakt.wersja]]
 od = 2024-04-03

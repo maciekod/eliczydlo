@@ -40,3 +40,17 @@ podstawy = [1]
 [autor]
 sesja = "306-E26-RyczaltC"
 dzien = 2027-01-02
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 21 ust. 1 pkt 46."
+
+[sprawdzenie]
+sesja = "B194"
+dzien = 2027-01-02
+skrot = "5c9ddbe7d7fb60e481db8edc47ed65bdac6bd332f3d58bd4e4fcf6adfeca3f69"
+podstawy = ["DU/1998/930 art. 10", "DU/1991/350 art. 21 ust. 1 pkt 46"]
+rachunek = "Pkt 46 jest na liscie art. 10; zwolniony 100.00."
+
+[sprawdzenie.wynik]
+"zwolniony" = "100.00"

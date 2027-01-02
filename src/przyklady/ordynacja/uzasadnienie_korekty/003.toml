@@ -82,3 +82,17 @@ wymagane = true
 [autor]
 sesja = "267-E15-Ord-Korekty"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B205"
+dzien = 2027-01-02
+skrot = "77035a4eeb2cf26eb602b0d190af72ed1fee583726887611f04a843932f8b36c"
+podstawy = ["DU/1997/926 art. 81 § 2b"]
+rachunek = "nadpłata z wpłat 10000.01 zł > 10 000 zł; spadek zobowiązania 0.00 nie wlicza się do progu"
+
+[sprawdzenie.wynik]
+"spadek_zobowiazania" = "0.00"
+"nadplata" = "10000.01"
+
+[sprawdzenie.ustalenia]
+"wymagane" = true

@@ -1,0 +1,69 @@
+opis = "Ryczałt od przychodów ewidencjonowanych: podatku od dochodu nie ma, więc dochód dziecka nie wchodzi do rachunku."
+na_dzien = 2026-12-31
+
+[cechy]
+forma = "JDG"
+ksiega = "EWIDENCJA_RYCZALTU"
+opodatkowanie = "RYCZALT"
+vat = "CZYNNY"
+
+[dane]
+dochod_dzieci = "10000.00"
+prawo_pobierania_pozytkow = true
+rozliczenie_wspolne = false
+separacja = false
+jedyny_rodzic = false
+rodzice_sa_malzonkami = true
+
+[[pominiete]]
+pole = "dochod_dzieci"
+powod = "odmowa na wejściu, pole nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "prawo_pobierania_pozytkow"
+powod = "odmowa na wejściu, pole nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "rozliczenie_wspolne"
+powod = "odmowa na wejściu, pole nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "separacja"
+powod = "odmowa na wejściu, pole nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "jedyny_rodzic"
+powod = "odmowa na wejściu, pole nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "rodzice_sa_malzonkami"
+powod = "odmowa na wejściu, pole nie wchodzi do rachunku"
+podstawy = []
+
+[odmowa]
+kod = "pit.przy_ryczalcie"
+z = []
+podstawy = []
+
+[autor]
+sesja = "557-G3-PitB"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B138"
+dzien = 2027-01-02
+skrot = "229e38af406e0897dedad454b6bbdd72a3dce2d69a1e887b7e77a2170d70fb2c"
+podstawy = ["DU/1991/350 art. 7 ust. 1-3"]
+rachunek = "JDG na ryczałcie: PIT skalą się tu nie liczy."
+
+[sprawdzenie.odmowa]
+kod = "pit.przy_ryczalcie"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 7 ust. 1-3."

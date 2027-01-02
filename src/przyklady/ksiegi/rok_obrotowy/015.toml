@@ -1,0 +1,49 @@
+opis = "Firma na KPiR nie prowadzi ksiąg rachunkowych, więc granic roku obrotowego nie sprawdza się: odmowa."
+na_dzien = 2027-01-01
+brak = ["przyjety_od", "podstawa_zamkniecia", "koniec_przed_skroceniem"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[autor]
+sesja = "323-E34-Ksiegi"
+dzien = 2027-01-02
+
+[dane]
+rodzaj = "ZWYKLY"
+
+[dane.okres]
+od = 2027-01-01
+do = 2027-12-31
+
+[[pominiete]]
+pole = "rodzaj"
+powod = "Dla KPiR ta reguła nie czyta tego pola, bo księgi rachunkowe nie dotyczą firmy."
+podstawy = []
+
+[[pominiete]]
+pole = "okres"
+powod = "Dla KPiR ta reguła nie czyta tego pola, bo księgi rachunkowe nie dotyczą firmy."
+podstawy = []
+
+[odmowa]
+kod = "ksiegi.nie_prowadzi_ksiag"
+z = []
+podstawy = []
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1994/591 art. 2 ust. 1 pkt 2."
+
+[sprawdzenie]
+sesja = "B128"
+dzien = 2027-01-02
+skrot = "199d6bf9d53294b6dbebf92685c283e6980e833fb7a80d58b50d2352ac4a4bd7"
+podstawy = ["DU/1994/591 art. 2 ust. 1 pkt 2", "DU/1994/591 art. 2 ust. 2"]
+rachunek = "Cecha ksiega = KPIR: firma nie prowadzi ksiag rachunkowych; zasady UoR dla osoby fizycznej dopiero po zawiadomieniu od nastepnego roku obrotowego (art. 2 ust. 2)."
+
+[sprawdzenie.odmowa]
+kod = "ksiegi.nie_prowadzi_ksiag"

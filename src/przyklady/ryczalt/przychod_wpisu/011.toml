@@ -24,3 +24,17 @@ podstawy = []
 [autor]
 sesja = "173-E5-PrzykladyRyczaltZus"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B215"
+dzien = 2027-01-02
+skrot = "eb5707d37f1aa6e57f4753fc76760c461d727456bf299e34bc2de33003ac4814"
+podstawy = ["DU/1998/930 art. 15 ust. 1"]
+rachunek = "cechy: KPIR, opodatkowanie skala; wpis do ewidencji ryczaltu nie dotyczy tej ksiegi"
+
+[sprawdzenie.odmowa]
+kod = "ryczalt.inna_ksiega"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 15 ust. 1."

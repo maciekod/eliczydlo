@@ -79,3 +79,17 @@ podstawy = []
 [autor]
 sesja = "265-E13-Pit-Wspolne"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B208"
+dzien = 2027-01-02
+skrot = "aee46a2b55bebf48b4946032f8c15400eccafb5ede4b2b9a604de66a85519c5f"
+podstawy = ["DU/1991/350 art. 8 ust. 1"]
+rachunek = "Spółka cywilna z opodatkowaniem U_WSPOLNIKOW: dochód liczy się u wspólników."
+
+[sprawdzenie.odmowa]
+kod = "pit.licz_dla_wspolnika"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 27 ust. 1; DU/1991/350 art. 27 ust. 8; DU/1991/350 art. 27 ust. 9; DU/1991/350 art. 30c ust. 1; DU/1991/350 art. 30c ust. 4; DU/1997/926 art. 63 § 1. Tylko drugi rachunek podaje: DU/1991/350 art. 8 ust. 1."

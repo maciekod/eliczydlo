@@ -236,3 +236,23 @@ dochod_z_zysku_netto = "1"
 [autor]
 sesja = "302-E22-CitEst3"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B198"
+dzien = 2027-01-02
+skrot = "b95824413e8494e41152a7f2e6e829d71b7b8d9225169809699696ace79b4d02"
+podstawy = ["DU/1992/86 art. 28m ust. 1 pkt 1 lit. a i pkt 5"]
+rachunek = "netto 80000 - wypłata 79999 - pokrycie 0 = 1; kapitały 0; straty 0"
+
+[sprawdzenie.wynik]
+"zyski_niepodzielone_sprzed" = "0"
+"zyski_na_kapitalach_sprzed" = "0"
+"straty_niepokryte_sprzed" = "0"
+"zyski_niepodzielone_ryczaltu" = "1"
+"zyski_na_kapitalach_ryczaltu" = "0"
+"straty_niepokryte_ryczaltu" = "0"
+"dochod_z_zysku_netto" = "1"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1992/86 art. 28d ust. 1 pkt 2; DU/1992/86 art. 28d ust. 2; DU/1992/86 art. 28m ust. 1 pkt 5. Tylko drugi rachunek podaje: DU/1992/86 art. 28m ust. 1 pkt 1 lit. a i pkt 5."

@@ -56,3 +56,18 @@ data_przychodu = 2027-03-30
 [autor]
 sesja = "262-E10-Pit-Daty"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B206"
+dzien = 2027-01-02
+skrot = "122c6d16817ddc0292109babcfcb67f99d9b180f7f0e343c5df7c635b8fe0cbe"
+podstawy = ["DU/1991/350 art. 14 ust. 1c, 1e, 1i, 1j, 3 pkt 1"]
+rachunek = "Okres rozliczeniowy kończy się 2027-03-30; przychód z ostatniego dnia okresu (art. 14 ust. 1e); okres od 2026-03-31 nie dłuższy niż rok."
+
+[sprawdzenie.ustalenia]
+"jest_przychodem" = true
+"data_przychodu" = 2027-03-30
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 14 ust. 1e. Tylko drugi rachunek podaje: DU/1991/350 art. 14 ust. 1c, 1e, 1i, 1j, 3 pkt 1."

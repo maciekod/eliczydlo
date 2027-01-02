@@ -53,3 +53,18 @@ ponad_limit = "0.00"
 [autor]
 sesja = "172-E4-PrzykladyPitB"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B207"
+dzien = 2027-01-02
+skrot = "51b55ee538c7bc63413602a5eb28dd175176ce259e48dbb9bf47e325afa9bdef"
+podstawy = ["DU/1991/350 art. 26 ust. 1 pkt 2b; art. 30c ust. 2 pkt 3", "MP/2025/1156 obwieszczenie: limit wpłat IKZE 2026 (ust. 1 11 304 zł; ust. 1a 16 956 zł)", "DU/1998/930 art. 11 ust. 1 (ryczałt odlicza wydatki z art. 26 ust. 1 pkt 2c, 6a, 9)"]
+rachunek = "Ryczałt ewidencyjny, prowadzi działalność → limit 16956,00 zł; wpłaty 5000,00 zł → odliczenie 5000,00 zł, ponad limit 0,00 zł."
+
+[sprawdzenie.wynik]
+"odliczenie" = "5000.00"
+"ponad_limit" = "0.00"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/930 art. 11 ust. 1; MP/2025/1156 pkt 2. Tylko drugi rachunek podaje: DU/1991/350 art. 26 ust. 1 pkt 2b; art. 30c ust. 2 pkt 3; DU/1998/930 art. 11 ust. 1 (ryczałt odlicza wydatki z art. 26 ust. 1 pkt 2c, 6a, 9); MP/2025/1156 obwieszczenie: limit wpłat IKZE 2026 (ust. 1 11 304 zł; ust. 1a 16 956 zł)."

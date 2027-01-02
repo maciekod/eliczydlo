@@ -85,3 +85,21 @@ sposob = "art_30e"
 [autor]
 sesja = "304-E24-RyczaltA"
 dzien = 2027-01-02
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 30e; DU/1997/926 art. 12 § 4."
+
+[sprawdzenie]
+sesja = "B193"
+dzien = 2027-01-02
+skrot = "6dc2fa1728655a1f428ddde18f9754fba035f07e6c95d496f046cd6131a6b9cd"
+podstawy = ["DU/1998/930 art. 12 ust. 10a", "DU/1991/350 art. 14 ust. 2c; art. 30e ust. 1"]
+rachunek = "zbycie 2026-12-31, nabycie 2021-06-10: w ostatnim dniu piatego roku, przed upływem: poza ryczaltem, art. 30e PIT"
+
+[sprawdzenie.wynik]
+"przychod_zbycia" = "0.00"
+
+[sprawdzenie.ustalenia]
+"przed_uplywem" = true
+"sposob" = "art_30e"

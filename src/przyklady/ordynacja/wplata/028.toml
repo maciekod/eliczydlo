@@ -1,0 +1,134 @@
+opis = "PIT-28 za 2026 r., ryczałt bez VAT: symbol PIT-28, identyfikator PESEL."
+na_dzien = 2027-02-20
+brak = ["nip"]
+
+[cechy]
+forma = "JDG"
+ksiega = "EWIDENCJA_RYCZALTU"
+opodatkowanie = "RYCZALT"
+vat = "ZWOLNIONY"
+
+[dane]
+tytul = "PIT_28"
+zaplata = 2027-02-20
+osoba_fizyczna = true
+podatnik_vat = false
+nierejestrowana_z_kasa = false
+pesel = "44051401359"
+
+[dane.okres]
+od = 2026-01-01
+do = 2026-12-31
+
+[[fakt]]
+id = "symbol"
+klucz = "ordynacja.symbol_platnosci"
+wartosc = "pit_28"
+podstawy = [1]
+
+[[fakt]]
+id = "bank"
+klucz = "ordynacja.mikrorachunek_czesci"
+wartosc = "bank"
+podstawy = [3]
+
+[[fakt]]
+id = "uzupelnienie"
+klucz = "ordynacja.mikrorachunek_czesci"
+wartosc = "uzupelnienie"
+podstawy = [3]
+
+[[fakt]]
+id = "typ"
+klucz = "ordynacja.mikrorachunek_czesci"
+wartosc = "pesel"
+podstawy = [5]
+
+[[podstawa]]
+eli = "DU/2026/1510"
+jednostka = "zał. 1"
+cytat = "wynikający z zeznania o wysokości uzyskanego przychodu, wysokości"
+
+[[podstawa]]
+eli = "DU/1997/926"
+jednostka = "art. 61b § 1"
+cytat = "Wpłata podatków, opłat oraz niepodatkowych należności budżetowych dokonywana na rachunek urzędu skarbowego jest realizowana przy użyciu rachunku bankowego urzędu skarbowego albo identyfikującego podatnika, płatnika lub urząd skarbowy indywidualnego rachunku podatkowego (mikrorachunek podatkowy)."
+
+[[podstawa]]
+eli = "DU/1997/926"
+jednostka = "art. 61b § 2"
+cytat = "Struktura mikrorachunku podatkowego jest zgodna z formatem Numeru Rachunku Bankowego i zawiera:"
+
+[[podstawa]]
+eli = "DU/1997/926"
+jednostka = "art. 61b § 2 pkt 3"
+cytat = "numer porządkowy rachunku bankowego, w skład którego wchodzi identyfikator podatkowy podatnika lub płatnika albo kod urzędu skarbowego"
+
+[[podstawa]]
+eli = "DU/2026/537"
+jednostka = "zał. 2"
+cytat = "numer PESEL, to należy wpisać P"
+
+[[rachunek]]
+krok = "symbol"
+dzialanie = "ustal"
+z = ["dane.tytul", "dane.zaplata", "fakt.symbol"]
+wynik = "PIT-28"
+podstawy = [1]
+
+[[rachunek]]
+krok = "okres"
+dzialanie = "ustal"
+z = ["dane.okres.od", "dane.okres.do"]
+wynik = "26R"
+podstawy = [2]
+
+[[rachunek]]
+krok = "typ_identyfikatora"
+dzialanie = "ustal"
+z = ["dane.osoba_fizyczna", "dane.podatnik_vat", "dane.nierejestrowana_z_kasa", "dane.pesel"]
+wynik = "P"
+podstawy = [5]
+
+[[rachunek]]
+krok = "identyfikator"
+dzialanie = "ustal"
+z = ["dane.pesel"]
+wynik = "44051401359"
+podstawy = [5]
+
+[[rachunek]]
+krok = "numer"
+dzialanie = "ustal"
+z = ["fakt.bank", "fakt.uzupelnienie", "fakt.typ", "krok.identyfikator"]
+wynik = "27101000712221440514013590"
+podstawy = [3, 4]
+
+[ustalenia]
+symbol = "PIT-28"
+okres = "26R"
+typ_identyfikatora = "P"
+identyfikator = "44051401359"
+numer = "27101000712221440514013590"
+
+[autor]
+sesja = "349-E49-Wplaty"
+dzien = 2027-01-02
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 61b § 1; DU/1997/926 art. 61b § 2; DU/1997/926 art. 61b § 2 pkt 3; DU/2026/1510 załącznik, część II lp. 5; DU/2026/537 objaśnienie pola 09. Tylko drugi rachunek podaje: DU/1997/926 art. 61b § 1–2; DU/2026/1510 § 1 i załącznik, II poz. 5; DU/2026/537 objaśnienia pola 09 (identyfikator), 10 (typ), 11 (okres)."
+
+[sprawdzenie]
+sesja = "B161"
+dzien = 2027-01-02
+skrot = "b2bf10b56e4cdbf89e15f70d0c2f6a7adf9e1168ab2ecdd533c6f44d3a09ef77"
+podstawy = ["DU/1997/926 art. 61b § 1–2", "DU/2026/1510 § 1 i załącznik, II poz. 5", "DU/2026/537 objaśnienia pola 09 (identyfikator), 10 (typ), 11 (okres)"]
+rachunek = "Tytuł PIT_28 → symbol PIT-28 (II poz. 5); okres 2026-01-01..2026-12-31 = 26R (objaśn. pola 11); identyfikator PESEL 44051401359, kontrola poprawna."
+
+[sprawdzenie.ustalenia]
+"symbol" = "PIT-28"
+"okres" = "26R"
+"typ_identyfikatora" = "P"
+"identyfikator" = "44051401359"
+"numer" = "27101000712221440514013590"

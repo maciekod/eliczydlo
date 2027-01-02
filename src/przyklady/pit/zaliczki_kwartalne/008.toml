@@ -1,0 +1,52 @@
+opis = "Ryczałt od przychodów ewidencjonowanych: podatku od dochodu nie ma, więc zaliczek kwartalnych program nie liczy i odmawia."
+na_dzien = 2026-12-31
+brak = ["sprzedaz_brutto_poprzedni_rok", "kurs_euro"]
+
+[cechy]
+forma = "JDG"
+ksiega = "EWIDENCJA_RYCZALTU"
+opodatkowanie = "RYCZALT"
+vat = "CZYNNY"
+
+[dane]
+rok = "2026"
+rozpoczecie = 2015-03-01
+wczesniejsza_dzialalnosc = false
+
+[[pominiete]]
+pole = "rok"
+powod = "odmowa na wejściu, pole nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "rozpoczecie"
+powod = "odmowa na wejściu, pole nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "wczesniejsza_dzialalnosc"
+powod = "odmowa na wejściu, pole nie wchodzi do rachunku"
+podstawy = []
+
+[odmowa]
+kod = "pit.przy_ryczalcie"
+z = []
+podstawy = []
+
+[autor]
+sesja = "616-616-G10-PitZaliczki"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B144"
+dzien = 2027-01-02
+skrot = "354fdb1102fc7ce731f04308337e30fe65321d79d19327cf1e4bc484474b17eb"
+podstawy = ["DU/1991/350 art. 44 ust. 1 pkt 1"]
+rachunek = "JDG na ryczałcie ewidencjonowanym: zaliczki kwartalne z art. 44 nie dotyczą; brak wyniku"
+
+[sprawdzenie.odmowa]
+kod = "pit.przy_ryczalcie"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 44 ust. 1 pkt 1."

@@ -14,6 +14,7 @@ from pathlib import Path
 import pytest
 
 from eliczydlo.moduly.rdzen import usluga_obowiazki
+from eliczydlo.moduly.rdzen.operacje_obowiazki import _zdanie_gotowki
 from eliczydlo.moduly.rdzen.dane_obowiazki import (
     Adresat,
     Kierunek,
@@ -28,6 +29,7 @@ from eliczydlo.moduly.rdzen.dane_obowiazki import (
 from eliczydlo.silnik.firma import Cechy, Forma, Ksiega, Opodatkowanie, OkresCech, StatusVat
 from eliczydlo.silnik.kontekst import Kontekst
 from eliczydlo.silnik.odmowa import Odmowa
+from eliczydlo.silnik.podstawa import Podstawa
 from eliczydlo.silnik.okres import Okno
 from eliczydlo.silnik.slad import Obliczenie
 from tests.atrapy.kontekst import baza_testowa, firma_testowa, kontekst_testowy
@@ -184,6 +186,30 @@ def test_srodowisko_008_prog_uchwaly_ponad_dozwolony_to_odmowa(k: Kontekst) -> N
     assert blad.value.pole == "prog_uchwaly"
 
 
+def test_srodowisko_010_prog_uchwaly_ponizej_ustawowego_to_odmowa(k: Kontekst) -> None:
+    # Przypadek z recenzji: uchwała z progiem 0 zł przy gazach 500 zł. Sejmik może tylko podnieść próg (art. 289 ust. 2).
+    with pytest.raises(Odmowa) as blad:
+        _srodowisko(k, 2026, _oplata(GAZY, "500"), prog="0")
+    assert blad.value.kod == "rdzen.prog_srodowiska_za_niski"
+    assert blad.value.pole == "prog_uchwaly"
+    assert _pary(blad.value.przepisy) == (("DU/2001/627", "art. 289 ust. 2"),)
+
+
+def test_srodowisko_010_prog_rowny_ustawowemu_jest_dopuszczalny(k: Kontekst) -> None:
+    o = _srodowisko(k, 2026, _oplata(GAZY, "800"), prog="800")
+    assert o.kwota("do_zaplaty").wartosc == Decimal("0")
+
+
+def test_srodowisko_011_bez_uchwaly_500_zl_daje_zero_i_wykaz(k: Kontekst) -> None:
+    # Ta sama kwota bez uchwały: próg ustawowy 800 zł, więc 0 zł, ale wykaz tak, bo 500 zł jest ponad 100 zł.
+    o = _srodowisko(k, 2026, _oplata(GAZY, "500"))
+    assert o.kwota("do_zaplaty").wartosc == Decimal("0")
+    assert o.ustalenie("bez_wykazu").wartosc is False
+    termin = o.termin("rdzen.termin_oplaty_srodowiskowej")
+    assert termin is not None
+    assert termin.dzien == date(2027, 3, 31)
+
+
 def test_srodowisko_009_spolka_cywilna_2025_do_31_marca_2026(k: Kontekst) -> None:
     kontekst = _z_cechami(k, SPOLKA_CYWILNA, date(2025, 1, 1))
     o = _srodowisko(kontekst, 2025, _oplata(GAZY, "1000"))
@@ -216,6 +242,20 @@ def test_gotowka_002_rowno_10000_euro_zgłasza_bo_prog_jest_wlaczny(k: Kontekst)
 def test_gotowka_003_powyzej_progu_zgłasza(k: Kontekst) -> None:
     o = _gotowka(k, date(2026, 6, 1), "42500.01", "4.2500")
     assert o.ustalenie("instytucja_obowiazana").wartosc is True
+
+
+def test_gotowka_zdanie_przy_50_000_zl_mowi_o_instytucji_a_nie_o_zgloszeniu(k: Kontekst) -> None:
+    # Przypadek z recenzji: 50 000 zł przy kursie 4,25 to 11 764,71 euro. Firma jest instytucją obowiązaną,
+    # a do GIIF zgłasza się dopiero wpłatę albo wypłatę ponad 15 000 euro.
+    o = _gotowka(k, date(2026, 6, 1), "50000", "4.25")
+    zdanie = _zdanie_gotowki(o)
+    assert zdanie == (
+        "Firma jest instytucją obowiązaną przy tej płatności i stosuje środki bezpieczeństwa finansowego. "
+        "Zgłoszenie do GIIF dotyczy wpłaty albo wypłaty ponad 15 000 euro i trzeba je złożyć w ciągu 7 dni."
+    )
+    assert o.ustalenie("instytucja_obowiazana").opis == (
+        "Próg jest włączny: od kwoty równej progowi firma jest instytucją obowiązaną i stosuje środki bezpieczeństwa finansowego."
+    )
 
 
 def test_gotowka_004_platnosc_za_usluge_nie_zgłasza_nawet_powyzej_progu(k: Kontekst) -> None:
@@ -282,7 +322,7 @@ def test_pelnomocnictwo_001_deklaracje_elektroniczne_sa_bez_oplaty(k: Kontekst) 
 def test_pelnomocnictwo_002_szczegolne_do_urzedu_17_zl_platne_15_01_2027(k: Kontekst) -> None:
     o = _pelnomocnictwo(k, date(2027, 1, 15), Pelnomocnictwo.INNE)
     assert o.kwota("oplata").wartosc == Decimal("17")
-    assert o.ustalenie("zaplata_dnia").wartosc == date(2027, 1, 15)
+    assert o.ustalenie("termin_zaplaty").wartosc == date(2027, 1, 15)
 
 
 def test_pelnomocnictwo_003_ogolne_podatkowe_sa_bez_oplaty(k: Kontekst) -> None:
@@ -315,3 +355,55 @@ def test_pelnomocnictwo_008_zero_stosunkow_to_odmowa(k: Kontekst) -> None:
         _pelnomocnictwo(k, date(2027, 1, 15), Pelnomocnictwo.INNE, stosunki=0)
     assert blad.value.kod == "rdzen.brak_pelnomocnika"
     assert blad.value.pole == "stosunki"
+    assert _pary(blad.value.przepisy) == (("DU/2006/1635", "zał. 1 cz. IV"),)
+
+
+def _pary(przepisy: tuple[Podstawa, ...]) -> tuple[tuple[str, str], ...]:
+    return tuple((p.eli, p.jednostka) for p in przepisy)
+
+
+# Ślad podstaw: każde ustalenie i kwota cytuje przepis, z którego wynika.
+
+ART_1_PKT_2 = ("DU/2006/1635", "art. 1 ust. 1 pkt 2")
+
+
+def test_gotowka_przeliczenie_na_euro_cytuje_art_5(k: Kontekst) -> None:
+    o = _gotowka(k, date(2026, 6, 1), "42499.99", "4.2500")
+    assert _pary(o.kwota("kwota_euro").przepisy) == (("DU/2018/723", "art. 5"),)
+
+
+def test_pelnomocnictwo_002_platna_i_termin_cytuja_zakres_i_art_6(k: Kontekst) -> None:
+    o = _pelnomocnictwo(k, date(2027, 1, 15), Pelnomocnictwo.INNE)
+    assert _pary(o.ustalenie("platna").przepisy) == (ART_1_PKT_2,)
+    assert _pary(o.ustalenie("termin_zaplaty").przepisy) == (
+        ("DU/2006/1635", "art. 6 ust. 1 pkt 4"),
+        ("DU/2006/1635", "art. 6 ust. 2"),
+    )
+
+
+def test_pelnomocnictwo_001_zwolnienie_deklaracje_cytuje_pkt_5_i_nie_ma_terminu(k: Kontekst) -> None:
+    o = _pelnomocnictwo(k, date(2027, 1, 15), Pelnomocnictwo.DEKLARACJE_ELEKTRONICZNE)
+    assert o.ustalenie("platna").wartosc is False
+    assert _pary(o.ustalenie("platna").przepisy) == (ART_1_PKT_2, ("DU/2006/1635", "zał. 1 cz. IV"))
+    with pytest.raises(KeyError):
+        o.ustalenie("termin_zaplaty")
+
+
+def test_pelnomocnictwo_003_zwolnienie_ogolne_cytuje_pkt_6(k: Kontekst) -> None:
+    o = _pelnomocnictwo(k, date(2027, 1, 15), Pelnomocnictwo.OGOLNE_PODATKOWE)
+    assert _pary(o.ustalenie("platna").przepisy) == (ART_1_PKT_2, ("DU/2006/1635", "zał. 1 cz. IV"))
+
+
+def test_pelnomocnictwo_004_zwolnienie_bliska_osoba_cytuje_pkt_3(k: Kontekst) -> None:
+    o = _pelnomocnictwo(k, date(2027, 1, 15), Pelnomocnictwo.INNE, bliska_osoba=True)
+    assert _pary(o.ustalenie("platna").przepisy) == (ART_1_PKT_2, ("DU/2006/1635", "zał. 1 cz. IV"))
+
+
+def test_pelnomocnictwo_005_zwolnienie_ubezpieczenia_cytuje_lit_b(k: Kontekst) -> None:
+    o = _pelnomocnictwo(k, date(2027, 1, 15), Pelnomocnictwo.INNE, ubezpieczenia=True)
+    assert _pary(o.ustalenie("platna").przepisy) == (ART_1_PKT_2, ("DU/2006/1635", "art. 2 ust. 1 pkt 1 lit. b"))
+
+
+def test_pelnomocnictwo_006_poza_urzedem_cytuje_tylko_zakres(k: Kontekst) -> None:
+    o = _pelnomocnictwo(k, date(2027, 1, 15), Pelnomocnictwo.INNE, Adresat.KSEF_LUB_KONTRAHENT)
+    assert _pary(o.ustalenie("platna").przepisy) == (ART_1_PKT_2,)

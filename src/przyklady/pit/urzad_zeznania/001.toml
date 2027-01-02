@@ -1,0 +1,53 @@
+opis = "Podatnik mieszkający w Polsce składa zeznanie do urzędu właściwego w dniu złożenia, czyli do urzędu A."
+na_dzien = 2027-04-30
+brak = ["urzad_ostatni", "urzad_zagraniczny"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+rezydencja = "POLSKA"
+urzad_w_dniu = "A"
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 45 ust. 1b"
+cytat = "jest urząd skarbowy, przy pomocy którego naczelnik urzędu skarbowego właściwy według miejsca zamieszkania podatnika w dniu składania zeznania wykonuje swoje zadania"
+
+[[rachunek]]
+krok = "zamieszkanie"
+dzialanie = "ustal"
+z = ["dane.rezydencja"]
+wynik = "POLSKA"
+podstawy = [1]
+
+[[rachunek]]
+krok = "urzad"
+dzialanie = "przyjmij"
+z = ["dane.urzad_w_dniu"]
+wynik = "A"
+podstawy = [1]
+
+[ustalenia]
+urzad = "A"
+
+[autor]
+sesja = "334-E43-PitZaliczki"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B210"
+dzien = 2027-01-02
+skrot = "090562346d4604f6778061ad91cbefef8751e7c70caa9c728da78edbf51e117d"
+podstawy = ["DU/1991/350 art. 45 ust. 1b (tekst DU/2026/592)"]
+rachunek = "Rezydencja POLSKA: urząd właściwy według miejsca zamieszkania w dniu złożenia zeznania = A (z wydruku)."
+
+[sprawdzenie.ustalenia]
+"urzad" = "A"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 45 ust. 1b. Tylko drugi rachunek podaje: DU/1991/350 art. 45 ust. 1b (tekst DU/2026/592)."

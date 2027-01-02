@@ -28,7 +28,3 @@ ujawnienie = "czy wpis jest po terminie; tylko gdy podano datę wprowadzenia"
 "kpir.skladnik_prywatny" = "składnik nie służy działalności"
 "kpir.spolka_cit" = "spółka z o.o. liczy amortyzację według ustawy o CIT"
 "kpir.wnip_wlasne" = "prawo nie jest nabyte od innego podmiotu"
-
-[autor]
-sesja = "239-P3-N03-2-13"
-dzien = 2027-01-02

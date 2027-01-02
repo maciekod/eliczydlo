@@ -1,0 +1,52 @@
+opis = "Spółka z o.o. za 2026: płaci CIT, nie PIT, więc termin zeznania PIT program odmawia."
+na_dzien = 2026-12-31
+brak = ["wyjazd"]
+
+[cechy]
+forma = "SPOLKA_ZOO"
+ksiega = "KSIEGI_RACHUNKOWE"
+opodatkowanie = "CIT"
+vat = "CZYNNY"
+
+[dane]
+rok = "2026"
+zlozono = 2027-04-20
+rezydencja = "POLSKA"
+
+[[pominiete]]
+pole = "rok"
+powod = "odmowa zapada przed rachunkiem, pole nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "zlozono"
+powod = "odmowa zapada przed rachunkiem, pole nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "rezydencja"
+powod = "odmowa zapada przed rachunkiem, pole nie wchodzi do rachunku"
+podstawy = []
+
+[odmowa]
+kod = "pit.podatnik_nie_osoba"
+z = []
+podstawy = []
+
+[autor]
+sesja = "628-G14-PitReszta"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B209"
+dzien = 2027-01-02
+skrot = "e2553c69992ea87df82ea61d678e4b2d2a81b98ec3221b7d332f8836e2110ee3"
+podstawy = ["DU/1991/350 art. 45 ust. 1"]
+rachunek = "Spółka z o.o. płaci CIT, a nie PIT."
+
+[sprawdzenie.odmowa]
+kod = "pit.podatnik_nie_osoba"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 45 ust. 1."

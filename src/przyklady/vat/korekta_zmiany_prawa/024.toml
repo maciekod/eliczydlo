@@ -1,6 +1,6 @@
 opis = "Pozostałe rzeczy używane bez końca okresu oddania: program prosi o datę."
 na_dzien = 2027-06-14
-brak = ["wartosc_poczatkowa", "rok_oddania", "rok_pierwszej_korekty", "proporcja_roku_zmiany", "koniec_okresu_oddania", "niewykorzystany"]
+brak = ["wartosc_poczatkowa", "rok_oddania", "proporcja_roku_zmiany", "koniec_okresu_oddania", "niewykorzystany"]
 
 [cechy]
 forma = "JDG"
@@ -9,10 +9,11 @@ opodatkowanie = "SKALA"
 vat = "CZYNNY"
 
 [dane]
+rok_pierwszej_korekty = "2027"
 rodzaj = "POZOSTALE_UZYWANE"
 kierunek = "NABYCIE_PRAWA"
 podatek = "230.00"
-odliczono_przy_zakupie = false
+odliczono_przed_zmiana = false
 jednorazowo = false
 
 [[podstawa]]
@@ -29,3 +30,23 @@ podstawy = [1]
 [autor]
 sesja = "207-V3-PrzykladyVat"
 dzien = 2027-01-02
+
+[[pominiete]]
+pole = "rok_pierwszej_korekty"
+powod = "rok zmiany to rok dnia zdarzenia, ta gałąź reguły go nie czyta, więc nie wchodzi do rachunku"
+podstawy = []
+
+[sprawdzenie]
+sesja = "B220"
+dzien = 2027-01-02
+skrot = "e8a7afaaf4844f82fcccdb78766f839af4e13d57fcd62bb4e0b0e894f0b2ecd8"
+podstawy = []
+rachunek = "odmowa: vat.brak_dnia_oddania"
+
+[sprawdzenie.odmowa]
+kod = "vat.brak_dnia_oddania"
+pole = "koniec_okresu_oddania"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 91 ust. 7c."

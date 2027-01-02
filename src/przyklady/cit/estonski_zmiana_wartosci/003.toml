@@ -29,3 +29,17 @@ podstawy = [1]
 [autor]
 sesja = "301-E21-CitEst2"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B198"
+dzien = 2027-01-02
+skrot = "5cb78c841e58d3c3fb77e0db6570e41a0c609f6cc180ce6f3138f2e12580d765"
+podstawy = ["DU/1992/86 art. 28m ust. 1 pkt 4"]
+rachunek = "forma JDG: CIT nie jest płacony"
+
+[sprawdzenie.odmowa]
+kod = "cit.nie_podatnik"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1992/86 art. 1 ust. 1. Tylko drugi rachunek podaje: DU/1992/86 art. 28m ust. 1 pkt 4."

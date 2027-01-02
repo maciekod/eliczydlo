@@ -27,7 +27,7 @@ cytat = "wpłatę tę zalicza się proporcjonalnie na poczet kwoty zaległości 
 [[podstawa]]
 eli = "DU/1997/926"
 jednostka = "art. 63 § 3"
-cytat = "przepisu § 1 nie stosuje się do części podatku i odsetek za zwłokę, pokrywanych zgodnie z art. 55 § 2"
+cytat = "Przepisu § 1 nie stosuje się do zaliczenia wpłaty, zaliczenia nadpłaty lub zaliczenia zwrotu podatku."
 
 [[rachunek]]
 krok = "wplata"
@@ -148,3 +148,20 @@ podstawy = []
 [autor]
 sesja = "174-E6-PrzykladyOrdKsiegi"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B205"
+dzien = 2027-01-02
+skrot = "a1a08277246f426821cf519b33128d1f5f999ad8676b1359aa0f83baceb0bf21"
+podstawy = ["DU/1997/926 art. 62 § 1", "DU/1997/926 art. 55 § 2"]
+rachunek = "wpłata 1049.99 − koszty 0.00 = 1049.99; na_naleznosc@A=999.99, na_odsetki@A=50.00; nadwyżka 0.00"
+
+[sprawdzenie.wynik]
+"na_koszty" = "0"
+"nadwyzka" = "0"
+"na_naleznosc@A" = "999.99"
+"na_odsetki@A" = "50"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 62 § 1a; DU/1997/926 art. 63 § 3. Tylko drugi rachunek podaje: DU/1997/926 art. 62 § 1."

@@ -153,3 +153,24 @@ mozna_offline = true
 [autor]
 sesja = "132-P4-PrzykladyVat"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B200"
+dzien = 2027-01-02
+skrot = "8d4d4690db139deccd9cf8aa05baa25523fd48bc762e7c2fd30b68360b126e1e"
+podstawy = ["DU/2004/535 art. 106ga ust. 1", "DU/2004/535 art. 106nda ust. 1"]
+rachunek = "Art. 145m: 9 000 + 1 001 = 10 001 > 10 000 zł. Ta faktura przekracza limit, więc traci prawo od siebie (art. 145m ust. 2) i podlega obowiązkowi KSeF."
+
+[sprawdzenie.ustalenia]
+"faktury.obowiazek_ksef" = true
+"faktury.poza_ksef_145l" = false
+"faktury.poza_ksef_145m" = true
+"limit_miesiaca" = false
+"obowiazek" = true
+"mozna_poza_ksef" = false
+"mozna_w_ksef" = true
+"mozna_offline" = true
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 145l; DU/2004/535 art. 145m ust. 1."

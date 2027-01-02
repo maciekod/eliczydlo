@@ -87,3 +87,21 @@ zeznanie = "PIT-38"
 [autor]
 sesja = "270-E18-Rdzen"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B213"
+dzien = 2027-01-02
+skrot = "ceac84d07a47172219258bb5a7b15201624126523e58ab9a1eaab7b083c805b2"
+podstawy = ["DU/1991/350 art. 17 ust. 1 pkt 9", "DU/1991/350 art. 21 ust. 1 pkt 109", "DU/1991/350 art. 22 ust. 1e pkt 1", "DU/1991/350 art. 30b ust. 1 pkt 4"]
+rachunek = "przychod 100000 (wartosc z umowy >= rynkowa 90000) - koszt 80000 - odpisy 30000 = 50000; srodek trwaly, pkt 109 nie dotyczy (tylko przedsiebiorstwo)"
+
+[sprawdzenie.wynik]
+"dochod" = "50000.00"
+
+[sprawdzenie.ustalenia]
+"zwolnienie" = false
+"zeznanie" = "PIT-38"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 24 ust. 23; DU/1991/350 art. 30b ust. 2 pkt 5. Tylko drugi rachunek podaje: DU/1991/350 art. 30b ust. 1 pkt 4."

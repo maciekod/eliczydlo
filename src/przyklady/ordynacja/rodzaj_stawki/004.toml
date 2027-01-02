@@ -1,6 +1,6 @@
 opis = "Korekta po zawiadomieniu o kontroli w podatku dochodowym z zapłatą tego samego dnia: bez VAT stawka podstawowa."
 na_dzien = 2026-04-01
-brak = ["termin_deklaracji", "zanizenie", "nalezna"]
+brak = ["termin_deklaracji", "zanizenie", "nalezna", "podzielona_platnosc"]
 
 [cechy]
 forma = "JDG"
@@ -10,6 +10,7 @@ vat = "CZYNNY"
 
 [dane]
 podatek_vat = false
+podatek_akcyzowy = false
 ujawnienie = "KOREKTA_PO_ZAWIADOMIENIU"
 korekta = 2026-04-01
 zaplata = 2026-04-01
@@ -24,7 +25,7 @@ cytat = "Stawka odsetek za zwłokę jest równa sumie 200 % podstawowej stopy op
 [[rachunek]]
 krok = "rodzaj"
 dzialanie = "ustal"
-z = ["dane.ujawnienie", "dane.podatek_vat", "dane.sankcja_vat"]
+z = ["dane.ujawnienie", "dane.podatek_vat", "dane.podatek_akcyzowy", "dane.sankcja_vat"]
 wynik = "PODSTAWOWA"
 podstawy = [1]
 
@@ -49,3 +50,17 @@ dzien = 2027-01-02
 
 [ustalenia]
 rodzaj = "PODSTAWOWA"
+
+[sprawdzenie]
+sesja = "B204"
+dzien = 2027-01-02
+skrot = "774f2d6e9cae9bc0dfe98bbeff9a005ef2489791c0a3a4636b230c705927ea51"
+podstawy = ["DU/1997/926 art. 56a § 3 pkt 1", "DU/1997/926 art. 56 § 1"]
+rachunek = "Korekta złożona po doręczeniu zawiadomienia (KOREKTA_PO_ZAWIADOMIENIU) wyłącza obniżoną stawkę z art. 56a (§ 3 pkt 1). Podatek nie jest VAT ani akcyzą (vat=false, akcyza=false), więc art. 56b nie dotyczy. Wynik: PODSTAWOWA."
+
+[sprawdzenie.ustalenia]
+"rodzaj" = "PODSTAWOWA"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1997/926 art. 56a § 3 pkt 1."

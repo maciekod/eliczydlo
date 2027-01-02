@@ -22,6 +22,16 @@ sha256 = "3d944426db926afb0ee70302cea75557cf9149224a5bf06f90901f1badb7e6d7"
 tresc = "2.\nOsoby fizyczne niebędące przedsiębiorcami ponoszą opłaty za korzystanie ze środowiska\nw zakresie, w jakim korzystanie wymaga pozwolenia na wprowadzanie substancji lub energii\ndo środowiska."
 
 [[jednostka]]
+jednostka = "art. 285 ust. 2"
+
+[[jednostka.wersja]]
+od = 2023-12-05
+eli_tekstu = "DU/2024/54"
+stan_prawny = 2023-12-05
+sha256 = "aecb681929851d5351ac13c121a3c05202e61dda24c6b2aa0f53e3f75e15a584"
+tresc = "2.\nPodmiot korzystający ze środowiska wnosi opłatę za dany rok kalendarzowy do dnia 31\nmarca następnego roku."
+
+[[jednostka]]
 jednostka = "art. 286 ust. 1"
 
 [[jednostka.wersja]]

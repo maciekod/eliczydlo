@@ -29,3 +29,13 @@ przychod = "1230.00"
 [autor]
 sesja = "173-E5-PrzykladyRyczaltZus"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B215"
+dzien = 2027-01-02
+skrot = "1f8b05402811a3a4b1721cae461d51d5b48eb27cb3a1c700f1d4f774dfee43ea"
+podstawy = ["DU/1991/350 art. 14 ust. 1"]
+rachunek = "firma zwolniona z VAT: przychod rowny kwocie z dowodu 1230,00"
+
+[sprawdzenie.wynik]
+"przychod" = "1230.00"

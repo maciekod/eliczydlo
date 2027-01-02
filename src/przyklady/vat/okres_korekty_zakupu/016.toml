@@ -1,0 +1,71 @@
+opis = "ZWIĘKSZENIE bez dnia przyczyny: odmowa."
+na_dzien = 2027-04-10
+brak = ["odliczono_oryginal", "dzien_przyczyny", "warunki_uzgodniono", "warunki_spelniono"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+kierunek = "ZWIEKSZENIE"
+wystawiono = 2027-04-10
+otrzymano = 2027-04-10
+prawo_do_odliczenia = true
+ustrukturyzowana = false
+
+[[podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 29a ust. 17"
+cytat = "korekty tej podstawy dokonuje się w rozliczeniu za okres rozliczeniowy, w którym zaistniała przyczyna zwiększenia podstawy opodatkowania"
+
+[[pominiete]]
+pole = "kierunek"
+powod = "nie wchodzi do rachunku przy tym rodzaju dowodu"
+podstawy = []
+
+[[pominiete]]
+pole = "wystawiono"
+powod = "nie wchodzi do rachunku przy tym rodzaju dowodu"
+podstawy = []
+
+[[pominiete]]
+pole = "otrzymano"
+powod = "nie wchodzi do rachunku przy tym rodzaju dowodu"
+podstawy = []
+
+[[pominiete]]
+pole = "prawo_do_odliczenia"
+powod = "nie wchodzi do rachunku przy tym rodzaju dowodu"
+podstawy = []
+
+[odmowa]
+kod = "vat.brak_przyczyny_zwiekszenia"
+pole = "dzien_przyczyny"
+z = []
+podstawy = [1]
+
+[[pominiete]]
+pole = "ustrukturyzowana"
+powod = "odmowa przed rachunkiem, dana nie wchodzi do wyniku"
+podstawy = []
+
+[autor]
+sesja = "636-636-R11-VatPrzyklady"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B221"
+dzien = 2027-01-02
+skrot = "830d2613d84f3903a94572273d3e306f032800915abb2d3adecd12d59e57f79f"
+podstawy = []
+rachunek = "odmowa: vat.brak_przyczyny_zwiekszenia"
+
+[sprawdzenie.odmowa]
+kod = "vat.brak_przyczyny_zwiekszenia"
+pole = "dzien_przyczyny"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 29a ust. 17."

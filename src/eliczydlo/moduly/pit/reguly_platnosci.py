@@ -14,12 +14,13 @@ from eliczydlo.moduly.pit.podstawy import (
     PIT_22P_4_2,
     PIT_22P_4_3,
     PIT_22P_4_4,
+    PIT_22P_DAWNE_BRZMIENIE,
     PP_19_1,
     PP_19_2,
 )
 from eliczydlo.moduly.pit.reguly_wspolne import brak_kosztow_ryczalt, brak_nie_osoba
 from eliczydlo.silnik.firma import Ksiega, Opodatkowanie
-from eliczydlo.silnik.kwoty import Jednostka, Zaokraglenie
+from eliczydlo.silnik.kwoty import Jednostka
 from eliczydlo.silnik.odmowa import Odmowa
 from eliczydlo.silnik.okres import Okno
 from eliczydlo.silnik.rachunek import Relacja, Rachunek
@@ -61,10 +62,8 @@ def platnosc_poza_rachunkiem(r: Rachunek, d: DanePlatnosci) -> Obliczenie:
     _dzien_korekty(r, d)
     udzial = r.iloraz("udzial", "Udział płatności w wartości transakcji", platnosc, wartosc, (PIT_22P_1,))
     koszt = r.dana("koszt_transakcji", "Koszt albo odpisy od środka trwałego", d.koszt_transakcji, Jednostka.ZL)
-    czesc = r.iloczyn("czesc_kosztu", "Część kosztu przed zaokrągleniem", koszt, udzial, przepisy=(PIT_22P_1,))
-    wylaczona = r.zaokraglij(
-        "kwota_wylaczona", "Kwota wyłączona z kosztów", czesc, Zaokraglenie.GROSZ_OD_POLOWY, (PIT_22P_1,),
-    )
+    # Art. 22p ust. 1 nie zaokrągla części kosztu, więc kwota idzie bez zaokrąglenia.
+    wylaczona = r.iloczyn("kwota_wylaczona", "Kwota wyłączona z kosztów", koszt, udzial, przepisy=(PIT_22P_1,))
     if not d.zaliczono_do_kosztow:
         # Koszt nie wszedł do księgi, więc nie ma czego zmniejszać ani doliczać. Kwota wyłączona mówi, czego nie księgować.
         zmniejszenie = r.zero(
@@ -112,6 +111,14 @@ def _naruszenie(r: Rachunek, d: DanePlatnosci, wartosc: Kwota) -> Naruszenie:
     # Od 1 stycznia 2027 r. obowiązuje nowe brzmienie. O wyborze decyduje wcześniejsza z dat faktury i płatności.
     if r.obowiazuje("pit.platnosci_brzmienie_2027", _dzien_prawa(r, d)):
         return Naruszenie.BRAK
+    # Przed 1.01.2027 r. podstawa to sam art. 22p ust. 1. Przepis przejściowy z ustawy zmieniającej dotyczy dopiero
+    # płatności z 2027 r. za fakturę sprzed tego dnia.
+    podstawa = PIT_22P_1 if r.dzien.year < 2027 else PIT_22P_DAWNE_BRZMIENIE
+    r.ustal(
+        "dawne_brzmienie", "Dawne brzmienie art. 22p przed 1.01.2027 r.", True,
+        "Dzień decydujący przypada przed 1 stycznia 2027 r., więc stosuje się dawne brzmienie.",
+        (podstawa,),
+    )
     if d.data_faktury is None:
         # Bez faktury przelew nie narusza art. 22p, bo pkt 2 i 3 ustawy wymagają faktury.
         return Naruszenie.BRAK
@@ -175,14 +182,10 @@ def _naruszenie(r: Rachunek, d: DanePlatnosci, wartosc: Kwota) -> Naruszenie:
 
 
 def _dzien_prawa(r: Rachunek, d: DanePlatnosci) -> date:
-    # Stare i nowe brzmienie rozdziela data wcześniejsza z faktury i płatności, bo ustawa zmieniająca liczy obie.
-    if d.data_faktury is None:
-        return r.dzien
-    wczesniej = r.porownaj_dni(
-        "faktura_wczesniejsza", "Faktura nie później niż płatność", d.data_faktury, Relacja.NIE_WIEKSZE, r.dzien,
-        (PIT_22P_1,),
-    )
-    return d.data_faktury if wczesniej else r.dzien
+    # Decyduje wcześniejsza z dat: płatności (dzień rachunku) i faktury. Faktura sprzed 1.01.2027 r. zostawia dawne brzmienie
+    # (art. 3 ust. 2 ustawy zmieniającej), a płatność sprzed tej daty też, bo nowe brzmienie jeszcze nie obowiązywało.
+    # Bez faktury liczy się dzień płatności.
+    return r.dzien if d.data_faktury is None else min(r.dzien, d.data_faktury)
 
 
 def _dzien_korekty(r: Rachunek, d: DanePlatnosci) -> date:

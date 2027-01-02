@@ -146,3 +146,19 @@ mozna_offline = true
 [autor]
 sesja = "54-K1-N05-1-1"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B200"
+dzien = 2027-01-02
+skrot = "aa00ae4711e4af025732286756559584ed97a6cb58f580894cd7d4e4636283ea"
+podstawy = ["DU/2004/535 art. 106ga ust. 1", "DU/2004/535 art. 145l", "DU/2004/535 art. 106nda ust. 1"]
+rachunek = "Na 31.03.2026 art. 145l: sprzedaż 2024 = 200 000 000 zł, nie przekracza limitu, więc zwolnienie; obowiązku KSeF nie ma."
+
+[sprawdzenie.ustalenia]
+"faktury.obowiazek_ksef" = true
+"faktury.poza_ksef_145l" = true
+"limit_2024" = true
+"obowiazek" = false
+"mozna_poza_ksef" = true
+"mozna_w_ksef" = true
+"mozna_offline" = true

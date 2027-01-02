@@ -33,3 +33,18 @@ cytat = "wówczas rokiem podatkowym jest okres kolejnych dwunastu miesięcy kale
 eli = "DU/1992/86"
 jednostka = "art. 8 ust. 2"
 cytat = "niedłużej jednak niż dwanaście kolejnych miesięcy kalendarzowych"
+
+[sprawdzenie]
+sesja = "B199"
+dzien = 2027-01-02
+skrot = "98886268506916ed7f58ea8ccd3aebafc155e1b9ee51391f54cb46c7ace9c0d5"
+podstawy = ["DU/1992/86 art. 8 ust. 1"]
+rachunek = "ZWYKLY, 2026-01-01..2027-01-31 = 13 miesięcy; ust. 1 dopuszcza tylko 12."
+
+[sprawdzenie.odmowa]
+kod = "cit.rok_podatkowy_niedozwolony"
+pole = "okres"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1992/86 art. 8 ust. 2."

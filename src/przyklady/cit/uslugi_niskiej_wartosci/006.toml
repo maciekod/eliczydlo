@@ -185,3 +185,26 @@ dzien = 2027-01-02
 pole = "nabycie"
 powod = "wybiera wariant porównania narzutu, w rachunku jest tylko wynik porównania"
 podstawy = []
+
+[sprawdzenie]
+sesja = "B231"
+dzien = 2027-01-02
+skrot = "f67c34df8ae819b2757d07b235dab42135b862a889d9333e780173d86ad38c25"
+podstawy = ["DU/1992/86 art. 11f ust. 1 pkt 1 lit. b"]
+rachunek = "Świadczenie, narzut 0,0501 ≥ 5 %: w granicy; udział obcych 1 %: uproszczenie true."
+
+[sprawdzenie.ustalenia]
+"uproszczenie" = true
+"narzut_w_granicy" = true
+"udzial_obcych_w_granicy" = true
+"metoda_dopuszczalna" = true
+"usluga_spoza_raju" = true
+"kalkulacja" = true
+"z_zalacznika_6" = true
+"wspomagajace" = true
+"nie_glowna_dzialalnosc_grupy" = true
+"nie_odsprzedaz" = true
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1992/86 art. 11f ust. 1; DU/1992/86 art. 11f ust. 1 pkt 1; DU/1992/86 art. 11f ust. 1 pkt 1 lit. a; DU/1992/86 art. 11f ust. 1 pkt 2; DU/1992/86 art. 11f ust. 1 pkt 3; DU/1992/86 art. 11f ust. 2; DU/1992/86 art. 11f ust. 2 pkt 1; DU/1992/86 art. 11f ust. 2 pkt 2; DU/1992/86 art. 11f ust. 2 pkt 3; DU/1992/86 art. 11f ust. 2 pkt 4; DU/1992/86 art. 11n pkt 11."

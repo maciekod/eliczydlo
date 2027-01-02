@@ -1,0 +1,88 @@
+opis = "Granica progu dla samotności nieustalonej: dochód 112 000 zł, granica dla samotnego rodzica równo, dla innych nie: odmowa."
+na_dzien = 2026-12-31
+brak = ["dochod_malzonka"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+dzieci = [{ data_urodzenia = 2015-05-01, miesiace = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"], dni = [], udzial = "1", orzeczenie = false }]
+dochod = "112000.00"
+stan = "SAMOTNOSC_NIEUSTALONA"
+podatek = "10000.00"
+skladki = "5000.00"
+
+[[pominiete]]
+pole = "podatek"
+powod = "Pole nie wchodzi do rachunku przy tym stanie danych."
+podstawy = []
+
+[[pominiete]]
+pole = "skladki"
+powod = "Pole nie wchodzi do rachunku przy tym stanie danych."
+podstawy = []
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 27f ust. 2 pkt 1 lit. a"
+cytat = "pozostającego przez cały rok podatkowy w związku małżeńskim i jego małżonka, nie przekroczyły w roku podatkowym kwoty 112 000 zł"
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 27f ust. 2 pkt 1 lit. b"
+cytat = "niepozostającego w związku małżeńskim, w tym również przez część roku podatkowego, nie przekroczyły w roku podatkowym kwoty 56 000 zł"
+
+
+[[fakt]]
+id = "prog_malz"
+klucz = "pit.ulga_dziecko_prog_malzenstwo"
+wartosc = "112000"
+podstawy = [1]
+
+[[fakt]]
+id = "prog_inni"
+klucz = "pit.ulga_dziecko_prog_inni"
+wartosc = "56000"
+podstawy = [2]
+
+[[rachunek]]
+krok = "dochod_w_limicie_samotny"
+dzialanie = "porownaj:NIE_WIEKSZE"
+z = ["dane.dochod", "fakt.prog_malz"]
+wynik = true
+podstawy = [1]
+
+[[rachunek]]
+krok = "dochod_w_limicie_inny"
+dzialanie = "porownaj:NIE_WIEKSZE"
+z = ["dane.dochod", "fakt.prog_inni"]
+wynik = false
+podstawy = [2]
+
+[odmowa]
+kod = "pit.dzieci_brak_samotnosci"
+pole = "stan"
+z = ["dane.dochod", "dane.stan", "dane.dzieci.0.data_urodzenia"]
+podstawy = [1, 2]
+
+[autor]
+sesja = "326-E37-PitUlgi"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B210"
+dzien = 2027-01-02
+skrot = "d97df62c9e8d80d63b9ec03afa041cd8811437e59be3e7aa3760136ef9c2eb6a"
+podstawy = ["DU/1991/350 art. 27f ust. 2 pkt 1 lit. a i b, art. 6 ust. 4c"]
+rachunek = "Dochód 112000: przy stanie nie samotnym limit 56000 nie spełniony (0), przy samotnym limit 112000 spełniony, bo 112000 nie przekracza 112000 (1112,04); stan nieustalony."
+
+[sprawdzenie.odmowa]
+kod = "pit.dzieci_brak_samotnosci"
+pole = "stan"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 27f ust. 2 pkt 1 lit. a; DU/1991/350 art. 27f ust. 2 pkt 1 lit. b. Tylko drugi rachunek podaje: DU/1991/350 art. 27f ust. 2 pkt 1 lit. a i b, art. 6 ust. 4c."

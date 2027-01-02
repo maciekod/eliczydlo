@@ -1,0 +1,57 @@
+opis = "Spółka z o.o.: ulga B+R jest dla osób fizycznych, a spółka korzysta z przepisów o CIT, więc program odmawia."
+na_dzien = 2026-12-31
+
+[cechy]
+forma = "SPOLKA_ZOO"
+ksiega = "KSIEGI_RACHUNKOWE"
+opodatkowanie = "CIT"
+vat = "CZYNNY"
+
+[dane]
+dochod_dzialalnosci = "100000.00"
+dochod_dostepny = "100000.00"
+przyslugujace = "13000.00"
+reszty = []
+
+[[pominiete]]
+pole = "dochod_dzialalnosci"
+powod = "Przy spółce z o.o. program odmawia przed rachunkiem, więc dana nie wchodzi do obliczeń."
+podstawy = []
+
+[[pominiete]]
+pole = "dochod_dostepny"
+powod = "Przy spółce z o.o. program odmawia przed rachunkiem, więc dana nie wchodzi do obliczeń."
+podstawy = []
+
+[[pominiete]]
+pole = "przyslugujace"
+powod = "Przy spółce z o.o. program odmawia przed rachunkiem, więc dana nie wchodzi do obliczeń."
+podstawy = []
+
+[[pominiete]]
+pole = "reszty"
+powod = "Przy spółce z o.o. program odmawia przed rachunkiem, więc dana nie wchodzi do obliczeń."
+podstawy = []
+
+[odmowa]
+kod = "pit.ulga_br_spolka"
+z = []
+podstawy = []
+
+[autor]
+sesja = "330-E39-PitBR"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B209"
+dzien = 2027-01-02
+skrot = "13dcca2facfd68343e468e912d5df0ef770bd1b8abc96726e7707dfa88d05214"
+podstawy = ["DU/1991/350 art. 26e ust. 1"]
+rachunek = "Spółka z o.o.: ulga B+R jest dla osób fizycznych."
+
+[sprawdzenie.odmowa]
+kod = "pit.ulga_br_spolka"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 26e ust. 1."

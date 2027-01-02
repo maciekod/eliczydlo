@@ -91,3 +91,14 @@ podstawy = [1]
 [autor]
 sesja = "208-R1-PrzykladyRyczalt"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B215"
+dzien = 2027-01-02
+skrot = "98d3ed43443d376c4343a6cad99ec5c98fa76282d2cda7960e846888c8602b56"
+podstawy = ["DU/1998/930 art. 4 ust. 2"]
+rachunek = "kurs z 2026-10-02 (piatek); wymagany kurs z 2026-10-01 (czwartek, pierwszy dzien roboczy pazdziernika)"
+
+[sprawdzenie.odmowa]
+kod = "ryczalt.kurs_z_innego_dnia"
+pole = "dzien_kursu"

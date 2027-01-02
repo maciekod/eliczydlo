@@ -11,8 +11,10 @@ from eliczydlo.moduly.ksiegi.operacje_obowiazek import OPERACJE as OPERACJE_OBOW
 from eliczydlo.moduly.ksiegi.operacje_polityka import OPERACJE as OPERACJE_POLITYKI
 from eliczydlo.moduly.ksiegi.operacje_podatek import OPERACJE as OPERACJE_PODATKU
 from eliczydlo.moduly.ksiegi.operacje_pozycje import OPERACJE as OPERACJE_POZYCJI
+from eliczydlo.moduly.ksiegi.operacje_regula_konta import OPERACJE as OPERACJE_REGULY_KONTA
 from eliczydlo.moduly.ksiegi.operacje_rozliczenie import OPERACJE as OPERACJE_ROZLICZENIA
 from eliczydlo.moduly.ksiegi.operacje_rozrachunki import OPERACJE as OPERACJE_ROZRACHUNKOW
+from eliczydlo.moduly.ksiegi.operacje_kategoria import OPERACJE as OPERACJE_KATEGORII
 from eliczydlo.moduly.ksiegi.operacje_uklad import OPERACJE as OPERACJE_UKLADU
 from eliczydlo.moduly.ksiegi.operacje_waluty import OPERACJE as OPERACJE_WALUT
 from eliczydlo.moduly.ksiegi.operacje_wydruk import OPERACJE as OPERACJE_WYDRUKU
@@ -26,6 +28,7 @@ OPERACJE = (
     *OPERACJE_INWENTARYZACJI,
     *OPERACJE_OBOWIAZKU,
     *OPERACJE_POZYCJI,
+    *OPERACJE_REGULY_KONTA,
     *OPERACJE_DEKRETU,
     *OPERACJE_ROZLICZENIA,
     *OPERACJE_ROZRACHUNKOW,
@@ -33,5 +36,6 @@ OPERACJE = (
     *OPERACJE_ZESTAWIENIA,
     *OPERACJE_WYDRUKU,
     *OPERACJE_UKLADU,
+    *OPERACJE_KATEGORII,
     *OPERACJE_PODATKU,
 )

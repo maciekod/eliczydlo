@@ -36,3 +36,18 @@ cytat = "w przypadku zmiany danych, o których mowa w art. 5 ust. 2 pkt 1 i 3–
 [autor]
 sesja = "308-E28-RdzenB"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B214"
+dzien = 2027-01-02
+skrot = "42589a630c52ff0ecaea52f07293a39d468eaf6958bb8830cffb939668f85e55"
+podstawy = ["DU/2018/647 art. 15 ust. 1 pkt 1 lit. b", "DU/2018/647 art. 5 ust. 2 pkt 1"]
+rachunek = "Data rozpoczęcia działalności JDG (art. 5 ust. 2 pkt 1 CEIDG): bez terminu zgłoszenia (art. 15 ust. 1 pkt 1 lit. b), brak dat."
+
+[sprawdzenie.ustalenia]
+"gdzie" = "CEIDG"
+"bez_terminu" = true
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2018/647 art. 5 ust. 2 pkt 1."

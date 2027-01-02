@@ -1,0 +1,51 @@
+opis = "Spółka z o.o. ma 85 527 zł przychodu w 2026 roku, płaci CIT, a nie PIT, więc zwolnienia z PIT nie liczy: odmowa."
+na_dzien = 2026-12-31
+brak = ["powrot", "rodzina", "senior"]
+
+[cechy]
+forma = "SPOLKA_ZOO"
+ksiega = "KSIEGI_RACHUNKOWE"
+opodatkowanie = "CIT"
+vat = "CZYNNY"
+
+[dane]
+zwolnione_u_platnikow = "0.00"
+
+[[dane.przychody]]
+dzien = 2026-03-01
+kwota = "85527.00"
+udzial_licznik = "1"
+udzial_mianownik = "1"
+
+[[pominiete]]
+pole = "zwolnione_u_platnikow"
+powod = "odmowa na wejściu, pole nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "przychody"
+powod = "odmowa na wejściu, pole nie wchodzi do rachunku"
+podstawy = []
+
+[odmowa]
+kod = "pit.podatnik_nie_osoba"
+z = []
+podstawy = []
+
+[autor]
+sesja = "682-G16-PitKoniec"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B146"
+dzien = 2027-01-02
+skrot = "45f253fd27badb65685e3e376d5f56b3555cb0df902e026e78ab17f4455b018d"
+podstawy = ["DU/1991/350 art. 3 ust. 1"]
+rachunek = "Brak obliczenia: podatnik to spółka z o.o., płaci CIT."
+
+[sprawdzenie.odmowa]
+kod = "pit.podatnik_nie_osoba"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 3 ust. 1."

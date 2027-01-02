@@ -1,6 +1,6 @@
 opis = "Korekta własna VAT 28.07.2026 i zapłata tego samego dnia: korekta przypada po 27.07.2026, więc stawka podstawowa."
 na_dzien = 2026-07-28
-brak = ["zanizenie", "nalezna"]
+brak = ["zanizenie", "nalezna", "podzielona_platnosc"]
 
 [cechy]
 forma = "JDG"
@@ -10,6 +10,7 @@ vat = "CZYNNY"
 
 [dane]
 podatek_vat = true
+podatek_akcyzowy = false
 ujawnienie = "KOREKTA_WLASNA"
 termin_deklaracji = 2026-01-26
 korekta = 2026-07-28
@@ -44,7 +45,7 @@ cytat = "zapłaty zaległości podatkowej w ciągu 7 dni od dnia złożenia kore
 [[podstawa]]
 eli = "DU/1997/926"
 jednostka = "art. 12 § 5"
-cytat = "Jeżeli ostatni dzień terminu do wykonania czynności przypada na sobotę lub dzień ustawowo wolny od pracy, za ostatni dzień terminu uważa się następny dzień po dniu lub dniach wolnych od pracy"
+cytat = "Jeżeli ostatni dzień terminu przypada na sobotę lub dzień ustawowo wolny od pracy, za ostatni dzień terminu uważa się następny dzień po dniu lub dniach wolnych od pracy"
 
 [[rachunek]]
 krok = "ordynacja.obnizona_korekta.ustawowy"
@@ -100,9 +101,28 @@ pole = "dzien_po_terminie"
 powod = "w tej gałęzi płaca minimalna nie jest czytana"
 podstawy = []
 
+[[pominiete]]
+pole = "podatek_akcyzowy"
+powod = "zaleglosc dotyczy VAT, wiec regula nie czyta pola akcyzy"
+podstawy = []
+
 [autor]
 sesja = "266-E14-Ord-Ulgi"
 dzien = 2027-01-02
 
 [ustalenia]
 rodzaj = "PODSTAWOWA"
+
+[sprawdzenie]
+sesja = "B204"
+dzien = 2027-01-02
+skrot = "69e0b27833d626851365774cb1f7e319b6ca6e2435369488c672eee5ca7bb2d0"
+podstawy = ["DU/1997/926 art. 56a § 1 pkt 1", "DU/1997/926 art. 12 § 3 i § 5"]
+rachunek = "Termin 6 miesięcy kończy się 2026-07-27 (art. 12 § 3 i § 5); korekta 2026-07-28 jest po terminie, 56a § 1 pkt 1 niespełniony. Korekta własna, więc 56b nie dotyczy. Wynik: PODSTAWOWA."
+
+[sprawdzenie.ustalenia]
+"rodzaj" = "PODSTAWOWA"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 12 § 5; DU/1997/926 art. 56a § 1 pkt 2. Tylko drugi rachunek podaje: DU/1997/926 art. 12 § 3 i § 5."

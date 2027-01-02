@@ -23,7 +23,7 @@ jednostka = "art. 36 ust. 14a pkt 2"
 cytat = "7 dni od zaistnienia zmiany – w pozostałych przypadkach"
 
 [[podstawa]]
-eli = "DU/2025/1691"
+eli = "DU/1960/168"
 jednostka = "art. 57 § 4"
 cytat = "Jeżeli koniec terminu do wykonania czynności przypada na dzień uznany ustawowo za wolny od pracy lub na sobotę, termin upływa następnego dnia, który nie jest dniem wolnym od pracy ani sobotą."
 
@@ -53,3 +53,18 @@ podstawy = [2, 3]
 [autor]
 sesja = "209-Z1-PrzykladyZus"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B57"
+dzien = 2027-01-02
+skrot = "a7371e3687f6f693246caa1acb17a5869ae90951a5772cac30fba9836ed2d206"
+podstawy = ["DU/1998/887 art. 36 ust. 14a pkt 1–2", "DU/1998/887 art. 18c ust. 1", "DU/1960/168 art. 57 § 4"]
+rachunek = "zmiana 2027-06-01 poza styczniem: 7 dni = 2027-06-08, po przesunięciu 2027-06-08"
+
+[sprawdzenie.ustalenia]
+"zus.termin_zgloszenia" = 2027-06-08
+"zus.termin_zgloszenia.ustawowy" = 2027-06-08
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/887 art. 123; DU/1998/887 art. 36 ust. 14a pkt 2. Tylko drugi rachunek podaje: DU/1998/887 art. 18c ust. 1; DU/1998/887 art. 36 ust. 14a pkt 1–2."

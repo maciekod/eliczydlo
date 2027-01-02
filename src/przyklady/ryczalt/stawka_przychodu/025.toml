@@ -37,8 +37,8 @@ limit_malzonkow = false
 
 [[podstawa]]
 eli = "DU/1998/930"
-jednostka = "art. 12 ust. 1 pkt 1"
-cytat = "1) 17 % przychodów osiąganych w zakresie wolnych zawodów;"
+jednostka = "art. 12 ust. 1 pkt 1 lit. a"
+cytat = "a) osiąganych w zakresie wolnych zawodów,"
 
 [[fakt]]
 id = "stawka"
@@ -75,3 +75,19 @@ stawka = "0.17"
 [autor]
 sesja = "208-R1-PrzykladyRyczalt"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B216"
+dzien = 2027-01-02
+skrot = "0b4152339a0f19902cd35d3efc779de287419b28133ade840df160f5b56b86e3"
+podstawy = ["DU/1998/930 art. 12 ust. 1 pkt 1"]
+rachunek = "Punkt 1, wolne zawody, 2027-01-01: 100 x 17 %."
+
+[sprawdzenie.wynik]
+"przychod_podstawowy" = "100.00"
+"przychod_nadwyzka" = "0.00"
+"stawka" = "0.17"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/930 art. 12 ust. 1 pkt 1 lit. a. Tylko drugi rachunek podaje: DU/1998/930 art. 12 ust. 1 pkt 1."

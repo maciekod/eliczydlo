@@ -92,3 +92,17 @@ przysluguje = false
 [autor]
 sesja = "265-E13-Pit-Wspolne"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B208"
+dzien = 2027-01-02
+skrot = "e4a0084d0b295e582330680700cc3338d4a6347597814e3dec5f82a855df4a66"
+podstawy = ["DU/1991/350 art. 6 ust. 8 pkt 2"]
+rachunek = "Podatek tonażowy: art. 6 ust. 8 pkt 2 wyklucza."
+
+[sprawdzenie.ustalenia]
+"przysluguje" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 6 ust. 2; DU/1991/350 art. 6 ust. 8 pkt 1."

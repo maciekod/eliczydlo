@@ -1,0 +1,99 @@
+opis = "ZMNIEJSZENIE, wystawiona 10.05.2027, oryginał nieodliczony: korekta razem z odliczeniem, bez dnia ujęcia."
+na_dzien = 2027-05-10
+brak = ["dzien_przyczyny", "warunki_uzgodniono", "warunki_spelniono"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+kierunek = "ZMNIEJSZENIE"
+wystawiono = 2027-05-10
+otrzymano = 2027-05-20
+prawo_do_odliczenia = true
+odliczono_oryginal = false
+ustrukturyzowana = false
+
+[[podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 86 ust. 19a"
+cytat = "nabywca towaru lub usługi jest obowiązany do zmniejszenia kwoty podatku naliczonego w rozliczeniu za okres, w którym otrzymał fakturę korygującą"
+
+[[rachunek]]
+krok = "prawo"
+dzialanie = "przyjmij"
+z = ["dane.prawo_do_odliczenia"]
+wynik = true
+podstawy = []
+
+[[rachunek]]
+krok = "odliczono"
+dzialanie = "przyjmij"
+z = ["dane.odliczono_oryginal"]
+wynik = false
+podstawy = []
+
+[[rachunek]]
+krok = "otrzymano"
+dzialanie = "przyjmij"
+z = ["dane.otrzymano"]
+wynik = 2027-05-20
+podstawy = []
+
+[[rachunek]]
+krok = "korekta"
+dzialanie = "ustal"
+z = ["krok.prawo"]
+wynik = true
+podstawy = [1]
+
+[[rachunek]]
+krok = "kierunek"
+dzialanie = "ustal"
+z = ["dane.kierunek"]
+wynik = "zmniejsza"
+podstawy = [1]
+
+[[rachunek]]
+krok = "razem_z_odliczeniem"
+dzialanie = "ustal"
+z = ["krok.odliczono"]
+wynik = true
+podstawy = [1]
+
+[[pominiete]]
+pole = "wystawiono"
+powod = "nie wchodzi do rachunku przy tym rodzaju dowodu"
+podstawy = []
+
+[ustalenia]
+korekta = true
+kierunek = "zmniejsza"
+razem_z_odliczeniem = true
+
+[[pominiete]]
+pole = "ustrukturyzowana"
+powod = "Oryginał nieodliczony, więc korekta idzie razem z odliczeniem i pole nie wchodzi do rachunku."
+podstawy = []
+
+[autor]
+sesja = "636-636-R11-VatPrzyklady"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B221"
+dzien = 2027-01-02
+skrot = "bd699a20e5f591bbebf17b55118bdde6863744e1a8a5cb40c944cd434babc781"
+podstawy = ["DU/2004/535 art. 86 ust. 19a zd. 3"]
+rachunek = "zmniejszenie razem z odliczeniem (oryginał nieodliczony)"
+
+[sprawdzenie.ustalenia]
+"korekta" = true
+"kierunek" = "zmniejsza"
+"razem_z_odliczeniem" = true
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 86 ust. 19a. Tylko drugi rachunek podaje: DU/2004/535 art. 86 ust. 19a zd. 3."

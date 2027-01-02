@@ -128,3 +128,22 @@ mozna_offline = true
 [autor]
 sesja = "132-P4-PrzykladyVat"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B200"
+dzien = 2027-01-02
+skrot = "4779f790acd0dc174407a66b87d46d27780550ef3f99bee11aff1a3445ddcbde"
+podstawy = ["DU/2004/535 art. 106ga ust. 1", "DU/2004/535 art. 145m ust. 2", "DU/2004/535 art. 145n ust. 1 pkt 1", "DU/2004/535 art. 106nda ust. 1"]
+rachunek = "Faktura z kasy na 31.12.2026: art. 145n ust. 1 pkt 1 (okno do 31.12.2026) → poza KSeF, niezależnie od sumy miesiąca. Utrata prawa z art. 145m (utracone_prawo) nie wpływa na art. 145n."
+
+[sprawdzenie.ustalenia]
+"faktury.obowiazek_ksef" = true
+"faktury.poza_ksef_145n" = true
+"obowiazek" = false
+"mozna_poza_ksef" = true
+"mozna_w_ksef" = true
+"mozna_offline" = true
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 145n ust. 1. Tylko drugi rachunek podaje: DU/2004/535 art. 145m ust. 2."

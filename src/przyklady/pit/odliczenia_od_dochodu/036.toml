@@ -58,3 +58,18 @@ podstawy = []
 [autor]
 sesja = "326-E37-PitUlgi"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B207"
+dzien = 2027-01-02
+skrot = "ff4e96d560a5edc62fea312e1b26597d42e012780a7b6e692a755bb2b0258333"
+podstawy = ["DU/1991/350 art. 26 ust. 1 pkt 2c, 6a, 9; ust. 5; ust. 6f; ust. 6h (tekst z DU/2026/592)"]
+rachunek = "POZYTEK 500,00 zł: brak odpowiedzi o obdarowanym (obdarowany_wylaczony); od tego zależy, czy darowizna się odlicza."
+
+[sprawdzenie.odmowa]
+kod = "pit.darowizna_brak_odpowiedzi"
+pole = "darowizny.0.obdarowany_wylaczony"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26 ust. 1 pkt 2c; DU/1991/350 art. 26 ust. 1 pkt 6a. Tylko drugi rachunek podaje: DU/1991/350 art. 26 ust. 1 pkt 2c, 6a, 9; ust. 5; ust. 6f; ust. 6h (tekst z DU/2026/592)."

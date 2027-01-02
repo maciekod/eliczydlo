@@ -149,7 +149,7 @@ wynik = "12"
 podstawy = [2]
 
 [[rachunek]]
-krok = "stawka.1"
+krok = "stawka_k1"
 dzialanie = "przyjmij"
 z = ["fakt.stawka1"]
 wynik = "92.67"
@@ -163,30 +163,30 @@ wynik = "30"
 podstawy = [1]
 
 [[rachunek]]
-krok = "za_miesiace.0.1"
+krok = "za_miesiace_d0_k1"
 dzialanie = "iloczyn"
-z = ["krok.stawka.1", "krok.n12", "dane.dzieci.0.udzial"]
+z = ["krok.stawka_k1", "krok.n12", "dane.dzieci.0.udzial"]
 wynik = "1112.04"
 podstawy = [2, 3]
 
 [[rachunek]]
-krok = "suma_dziecka.0"
+krok = "suma_dziecka_d0"
 dzialanie = "suma"
-z = ["krok.za_miesiace.0.1"]
+z = ["krok.za_miesiace_d0_k1"]
 wynik = "1112.04"
 podstawy = [2]
 
 [[rachunek]]
-krok = "dziecko.0"
+krok = "dziecko_d0"
 dzialanie = "zaokraglij:GROSZ_OD_POLOWY"
-z = ["krok.suma_dziecka.0"]
+z = ["krok.suma_dziecka_d0"]
 wynik = "1112.04"
 podstawy = []
 
 [[rachunek]]
 krok = "przysluguje"
 dzialanie = "suma"
-z = ["krok.dziecko.0"]
+z = ["krok.dziecko_d0"]
 wynik = "1112.04"
 podstawy = [2]
 
@@ -219,3 +219,19 @@ zwrot = "0.00"
 [autor]
 sesja = "326-E37-PitUlgi"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B210"
+dzien = 2027-01-02
+skrot = "f18f5e3275ddc65cab92b95c97d0acc9c0ded033d9ede5a1365ef84c397fc081"
+podstawy = ["DU/1991/350 art. 27f ust. 2e, ust. 2 pkt 1"]
+rachunek = "Jedno dziecko z orzeczeniem: limity dochodu z ust. 2 pkt 1 nie dotyczą; 12 x 92,67 = 1112,04; odliczenie 1112,04; zwrot 0."
+
+[sprawdzenie.wynik]
+"przysluguje" = "1112.04"
+"odliczenie" = "1112.04"
+"zwrot" = "0.00"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 27f ust. 2; DU/1991/350 art. 27f ust. 3; DU/1991/350 art. 27f ust. 4; DU/1991/350 art. 27f ust. 8; DU/1991/350 art. 27f ust. 9. Tylko drugi rachunek podaje: DU/1991/350 art. 27f ust. 2e, ust. 2 pkt 1."

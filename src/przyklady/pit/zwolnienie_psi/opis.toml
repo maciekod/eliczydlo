@@ -1,14 +1,14 @@
-pytanie = "Ile dochodu z działalności objętej decyzją o wsparciu (PSI) jest zwolnione w roku, przy czasie decyzji, miesiącu startu pomocy i limicie pomocy? Stan liczy się na 31 grudnia roku, którego dotyczą miesiące."
+pytanie = "Ile dochodu z działalności objętej decyzją o wsparciu (PSI) jest zwolnione w miesiącach z w_okresie = tak, przy czasie decyzji, miesiącu startu pomocy i limicie pomocy? Stan liczy się na 31 grudnia roku, którego dotyczą miesiące."
 dzien = "koniec_roku_podatkowego"
 
 [pola]
 dzien_wszczecia = "dzień wszczęcia postępowania o wsparcie, od niego zależy czas decyzji"
-dzien_wydania = "dzień wydania decyzji o wsparciu"
+dzien_wydania = "dzień wydania decyzji o wsparciu; miesiąc, który kończy się przed nim, nie wchodzi do zwolnienia"
 dzien_konca = "dzień końca decyzji o wsparciu"
-dzien_startu_pomocy = "dzień zakończenia terminu inwestycji albo początku kosztów pracy; wymagany dla decyzji wydanych po 2026 roku"
+dzien_startu_pomocy = "dzień zakończenia terminu inwestycji albo początku kosztów pracy; wymagany dla decyzji wszczętych od 2027 roku; przy wcześniejszym wszczęciu pusty"
 rodzaj_pomocy = "inwestycja albo praca"
 dzien_utraty = "dzień utraty prawa do zwolnienia, brak gdy prawo nie zostało utracone"
-miesiace = "miesiące z przychodem, kosztami, podatkiem zwolnionym, udziałem wspólnika i wyłączeniami"
+miesiace = "miesiące z przychodem, kosztami, podatkiem zwolnionym, udziałem wspólnika i wyłączeniami. w_okresie = tak: miesiąc wchodzi do przychodu, kosztów i dochodu. w_okresie = nie: wcześniejszy miesiąc tego roku, jego podatek zwolniony tylko zużywa pomoc. Daty poczatek i koniec obejmują cały miesiąc, ale kwoty miesiąca wydania i miesiąca końca decyzji są tylko za dni objęte decyzją, więc nie dzieli się ich drugi raz. Kwoty miesiąca utraty prawa są za cały miesiąc i taki miesiąc nie jest zwolniony. Przy decyzji wydanej po 2026 roku miesiąc startu pomocy jest zwolniony w całości"
 pomoc_na_poczatek_roku = "pomoc publiczna pozostała na 1 stycznia, po zdyskontowaniu"
 
 [kwoty]
@@ -17,12 +17,18 @@ koszty = "Koszty z decyzji"
 dochod_zwolniony = "Dochód zwolniony"
 
 [ustalenia]
-ksiegi_do = "Księgi roku trzeba trzymać do tej daty"
 
 [odmowy]
-"pit.psi_brak_startu" = "decyzja wydana po 2026 roku bez dnia startu pomocy"
+"pit.licz_dla_wspolnika" = "spółka cywilna z opodatkowaniem u wspólników bez wskazanego wspólnika"
+"pit.podatnik_nie_osoba" = "podatnik to spółka z o.o., PIT się tu nie liczy"
+"pit.psi_brak_startu" = "decyzja wszczęta od 2027 roku bez dnia startu pomocy"
 "pit.psi_zly_czas" = "koniec decyzji jest poza przedziałem czasu z art. 13 ust. 3 ustawy o wspieraniu nowych inwestycji"
 "pit.zwolnienie_brak_kwot" = "brak kwot za miesiąc, który spełnia warunki zwolnienia"
 "pit.zwolnienie_brak_pomocy" = "brak pomocy pozostałej na 1 stycznia"
 "pit.zwolnienie_nie_na_ryczalcie" = "forma ryczałt: zwolnienie dotyczy dochodu, a na ryczałcie dochodu nie ma"
 "pit.zwolnienie_ponad_pomoc" = "podatek zwolniony przekracza pomoc publiczną"
+
+[[watpliwosc]]
+pole = "dzien_utraty"
+jednostka = "art. 21 ust. 5cd"
+opis = "Przepis mówi, że podatnik traci prawo z dniem dokonania czynności, a kwoty są miesięczne. Program nie zwalnia całego miesiąca utraty. Drugi odczyt: dni tego miesiąca sprzed utraty są zwolnione."

@@ -1,0 +1,129 @@
+opis = "Osoba, która wyjechała z Polski, składa zeznanie 10.04.2027; termin to 30.04.2027, a wcześniejszy termin nie dotyczy tej osoby."
+na_dzien = 2026-12-31
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+rok = "2026"
+zlozono = 2027-04-10
+rezydencja = "WYJECHAL"
+
+[dane.wyjazd]
+dzien = 2027-03-20
+zwykly_termin_7a = false
+
+[[pominiete]]
+pole = "rok"
+powod = "rok wyznacza termin przez na_dzien, w rachunku nie wchodzi"
+podstawy = []
+
+[[pominiete]]
+pole = "rezydencja"
+powod = "WYJECHAL: wcześniejszy termin nie dotyczy, więc rezydencja nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "wyjazd"
+powod = "przy rezydencji WYJECHAL wcześniejszy termin nie dotyczy, więc data wyjazdu nie wchodzi do rachunku"
+podstawy = []
+
+[[fakt]]
+id = "wzor_lat"
+klucz = "pit.zeznanie_skala_termin"
+czesc = "lat_po"
+wartosc = "1"
+podstawy = [1]
+
+[[fakt]]
+id = "wzor_miesiac"
+klucz = "pit.zeznanie_skala_termin"
+czesc = "miesiac"
+wartosc = "4"
+podstawy = [1]
+
+[[fakt]]
+id = "wzor_dzien"
+klucz = "pit.zeznanie_skala_termin"
+czesc = "dzien"
+wartosc = "30"
+podstawy = [1]
+
+[[fakt]]
+id = "opp_miesiace"
+klucz = "pit.opp_korekta_miesiace"
+wartosc = "1"
+podstawy = [2]
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 45 ust. 1"
+cytat = "w terminie od dnia 15 lutego do dnia 30 kwietnia roku następującego po roku podatkowym"
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 45c ust. 1 pkt 2"
+cytat = "jeżeli została dokonana w ciągu miesiąca od upływu terminu dla złożenia zeznania podatkowego"
+
+[[rachunek]]
+krok = "koniec_roku"
+dzialanie = "koniec_roku"
+z = ["na_dzien"]
+wynik = 2026-12-31
+podstawy = []
+
+[[rachunek]]
+krok = "wzor"
+dzialanie = "data_roku"
+z = ["krok.koniec_roku", "fakt.wzor_lat", "fakt.wzor_miesiac", "fakt.wzor_dzien"]
+wynik = 2027-04-30
+podstawy = [1]
+
+[[rachunek]]
+krok = "uznane_za_zlozone"
+dzialanie = "ustal"
+z = ["dane.zlozono"]
+wynik = 2027-04-10
+podstawy = [1]
+
+[[rachunek]]
+krok = "ostatni_dzien"
+dzialanie = "przyjmij"
+z = ["krok.wzor"]
+wynik = 2027-04-30
+podstawy = [1]
+
+[[rachunek]]
+krok = "w_terminie"
+dzialanie = "porownaj_dni:NIE_WIEKSZE"
+z = ["krok.uznane_za_zlozone", "krok.ostatni_dzien"]
+wynik = true
+podstawy = [1]
+
+[ustalenia]
+uznane_za_zlozone = 2027-04-10
+ostatni_dzien = 2027-04-30
+w_terminie = true
+
+[autor]
+sesja = "334-E43-PitZaliczki"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B237"
+dzien = 2027-01-02
+skrot = "c5224801b267e4c4032312038ba7680ea45891f252e792b39aeb23eb4ac5ef8c"
+podstawy = ["DU/1991/350 art. 45 ust. 1", "DU/1991/350 art. 45 ust. 7", "DU/1991/350 art. 45c ust. 1 pkt 2", "DU/1997/926 art. 12 § 5"]
+rachunek = "termin z art. 45 ust. 1: 30.04.2027 → ostatni dzień 2027-04-30 (Friday); termin z korekty 1,5 % 2027-05-31; złożono 2027-04-10; ≤ 2027-04-30 → w_terminie = true"
+
+[sprawdzenie.ustalenia]
+"uznane_za_zlozone" = 2027-04-10
+"ostatni_dzien" = 2027-04-30
+"w_terminie" = true
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 45 ust. 7; DU/1997/926 art. 12 § 5."

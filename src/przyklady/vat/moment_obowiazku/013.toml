@@ -75,3 +75,17 @@ dzien_obowiazku = 2027-05-04
 [autor]
 sesja = "206-V2-PrzykladyVat"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B191"
+dzien = 2027-01-02
+skrot = "0b70d06c9977682618805587a4780d02cd948024fb1f16b991ee964554dda456"
+podstawy = ["DU/2004/535 art. 19a ust. 7", "DU/2004/535 art. 106i ust. 3 pkt 1", "DU/1997/926 art. 12 § 5"]
+rachunek = "Faktura 2027-05-05 po terminie 2027-05-04: art. 19a ust. 7 -> obowiazek z chwila uplywu terminu, 2027-05-04, nie z dnia faktury."
+
+[sprawdzenie.ustalenia]
+"dzien_obowiazku" = 2027-05-04
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 12 § 1."

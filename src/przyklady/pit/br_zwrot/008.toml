@@ -1,0 +1,83 @@
+opis = "Skala, rozpoczęcie w 2025 roku, rok zeznania 31.12.2025: nieodliczone 1 000 zł po 12 % daje zwrot 120,00 zł."
+na_dzien = 2025-12-31
+brak = ["msp"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+nieodliczone = "1000.00"
+rok_rozpoczecia = "2025"
+wczesniejsza_dzialalnosc = false
+
+[[fakt]]
+id = "stawka"
+klucz = "pit.skala/1/stawka"
+wartosc = "0.12"
+podstawy = [3]
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 26ea ust. 1"
+cytat = "Podatnikowi, który w roku rozpoczęcia prowadzenia działalności gospodarczej poniósł stratę albo osiągnął dochód niższy od kwoty przysługującego za ten rok odliczenia określonego w art. 26e ust. 1"
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 26ea ust. 1 pkt 1"
+cytat = "iloczyn najniższej stawki podatkowej określonej w skali, o której mowa w art. 27 ust. 1, oraz nieodliczonego na podstawie art. 26e ust. 1 odliczenia"
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 27 ust. 1"
+cytat = "12 % minus kwota zmniejszająca podatek 3600 zł"
+
+[[rachunek]]
+krok = "przysluguje"
+dzialanie = "ustal"
+z = ["dane.rok_rozpoczecia", "dane.wczesniejsza_dzialalnosc", "na_dzien"]
+wynik = true
+podstawy = [1]
+
+[[rachunek]]
+krok = "stawka"
+dzialanie = "przyjmij"
+z = ["fakt.stawka"]
+wynik = "0.12"
+podstawy = [2]
+
+[[rachunek]]
+krok = "zwrot"
+dzialanie = "iloczyn"
+z = ["dane.nieodliczone", "krok.stawka"]
+wynik = "120.00"
+podstawy = [2]
+
+[wynik]
+zwrot = "120.00"
+
+[ustalenia]
+przysluguje = true
+
+[autor]
+sesja = "330-E39-PitBR"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B205"
+dzien = 2027-01-02
+skrot = "d51576b541f5b81c5fecd14335413c59c821c9ee9652e1fab0099b6f888e8a8d"
+podstawy = ["DU/1991/350 art. 26ea ust. 1 pkt 1", "DU/1991/350 art. 27 ust. 1"]
+rachunek = "1000.00 × 12 % = 120.00"
+
+[sprawdzenie.wynik]
+"zwrot" = "120.00"
+
+[sprawdzenie.ustalenia]
+"przysluguje" = true
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26ea ust. 1."

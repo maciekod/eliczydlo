@@ -1,5 +1,11 @@
-opis = "Punkty 1, 2, 2a, 2b i 3 w 2026 r.: najwyższa to 17 %."
+opis = "Punkty 1, 2, 2a, 2b i 3 w 2026 r.: stawki od 10 % do 17 %, każdy rodzaj ma swoją stawkę, więc jednej kwoty nie ma."
+
 na_dzien = 2026-12-31
+
+[[pominiete]]
+pole = "punkty"
+powod = "Punkty wpływają na kilka_stawek, a rachunek czyta tylko gałąź ewidencji, więc punktów nie czyta."
+podstawy = [1]
 
 [cechy]
 forma = "JDG"
@@ -11,54 +17,44 @@ vat = "ZWOLNIONY"
 punkty = ["P1", "P2", "P2A", "P2B", "P3"]
 ewidencja_dla_kazdego_rodzaju = true
 
-[[fakt]]
-id = "k_1"
-klucz = "ryczalt.stawka_zastepcza/1/stawka"
-wartosc = "0.17"
-podstawy = [1]
-
-[[fakt]]
-id = "k_2"
-klucz = "ryczalt.stawka_zastepcza/2/stawka"
-wartosc = "0.15"
-podstawy = [1]
-
-[[fakt]]
-id = "k_2a"
-klucz = "ryczalt.stawka_zastepcza/2a/stawka"
-wartosc = "0.14"
-podstawy = [1]
-
-[[fakt]]
-id = "k_2b"
-klucz = "ryczalt.stawka_zastepcza/2b/stawka"
-wartosc = "0.12"
-podstawy = [1]
-
-[[fakt]]
-id = "k_3"
-klucz = "ryczalt.stawka_zastepcza/3/stawka"
-wartosc = "0.10"
-podstawy = [1]
-
 [[podstawa]]
 eli = "DU/1998/930"
 jednostka = "art. 12 ust. 3"
-cytat = "wynosi 8,5 % przychodów, z tym że"
+cytat = "ryczałt od przychodów ewidencjonowanych ustala się według stawki właściwej dla przychodów z każdego rodzaju działalności"
 
 [[rachunek]]
-krok = "stawka"
-dzialanie = "wieksza"
-z = ["fakt.k_1", "fakt.k_2", "fakt.k_2a", "fakt.k_2b", "fakt.k_3"]
-wynik = "0.17"
+krok = "bez_ewidencji"
+dzialanie = "ustal"
+z = ["dane.ewidencja_dla_kazdego_rodzaju"]
+wynik = false
 podstawy = [1]
 
-[wynik]
-stawka = "0.17"
+[[rachunek]]
+krok = "kilka_stawek"
+dzialanie = "ustal"
+z = ["dane.ewidencja_dla_kazdego_rodzaju"]
+wynik = true
+podstawy = [1]
 
 [ustalenia]
 kilka_stawek = true
+bez_ewidencji = false
 
 [autor]
 sesja = "306-E26-RyczaltC"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B216"
+dzien = 2027-01-02
+skrot = "0b1235c27181f85728cc3c4ff1e431c90c64e209304b58132ba6a49edfb352cb"
+podstawy = ["DU/1998/930 art. 12 ust. 1 pkt 1, 2, 2a, 2b, 3", "DU/1998/930 art. 12 ust. 3"]
+rachunek = "Punkty P1, P2, P2A, P2B, P3, ewidencja kazdego rodzaju = tak: kwota stawki nie powstaje."
+
+[sprawdzenie.ustalenia]
+"kilka_stawek" = true
+"bez_ewidencji" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 12 ust. 1 pkt 1, 2, 2a, 2b, 3."

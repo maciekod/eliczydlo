@@ -1,0 +1,77 @@
+opis = "Bez przychodu, oświadczenie o podatku liniowym 1 września: liniowy, bez sprawdzania terminu."
+na_dzien = 2026-12-31
+brak = ["forma_poprzedniego_roku", "pierwszy_przychod", "usluga_dla_pracodawcy"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+rok = "2026"
+zrodlo = "DZIALALNOSC"
+[[dane.oswiadczenia]]
+rodzaj = "LINIOWY"
+zlozono = 2026-09-01
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 9a ust. 2"
+cytat = "Podatnicy mogą wybrać sposób opodatkowania dochodów z pozarolniczej działalności gospodarczej na zasadach określonych w art. 30c. W tym przypadku są obowiązani do złożenia właściwemu naczelnikowi urzędu skarbowego sporządzonego na piśmie oświadczenia o wyborze tego sposobu opodatkowania do 20. dnia miesiąca następującego po miesiącu, w którym został osiągnięty pierwszy przychód z tego tytułu w roku podatkowym, albo do końca roku podatkowego, jeżeli pierwszy taki przychód został osiągnięty w grudniu tego roku podatkowego."
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 9a ust. 3"
+cytat = "Jeżeli podatnik, który wybrał sposób opodatkowania, o którym mowa w ust. 2, uzyska z działalności gospodarczej prowadzonej samodzielnie lub z tytułu prawa do udziału w zysku spółki niebędącej osobą prawną przychody ze świadczenia usług na rzecz byłego lub obecnego pracodawcy, odpowiadających czynnościom, które podatnik lub co najmniej jeden ze wspólników:"
+
+[[pominiete]]
+pole = "rok"
+powod = "rok wyboru jest w dacie zdarzeń; do wyniku nie wchodzi osobno"
+podstawy = []
+
+[[rachunek]]
+krok = "spoznione"
+dzialanie = "ustal"
+z = ["dane.zrodlo"]
+wynik = false
+podstawy = [1]
+
+[[rachunek]]
+krok = "utrata_liniowego"
+dzialanie = "ustal"
+z = ["dane.zrodlo"]
+wynik = false
+podstawy = [2]
+
+[[rachunek]]
+krok = "forma"
+dzialanie = "ustal"
+z = ["dane.zrodlo", "dane.oswiadczenia.0.rodzaj"]
+wynik = "LINIOWY"
+podstawy = [1]
+
+[ustalenia]
+spoznione = false
+utrata_liniowego = false
+forma = "LINIOWY"
+
+[autor]
+sesja = "331-E40-PitWaluty"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B206"
+dzien = 2027-01-02
+skrot = "fb52bbbe7cc531a462a35a2768f744521748f61e4ddfe2b6509220749c0d909f"
+podstawy = ["DU/1991/350 art. 9a ust. 2, 2a, 2b, 3, 7", "DU/1998/930 art. 9 ust. 1, 1a, 1b", "DU/1997/926 art. 12 § 5"]
+rachunek = "Oświadczenie 2026-09-01; brak pierwszego przychodu w roku, termin jeszcze nie minął."
+
+[sprawdzenie.ustalenia]
+"spoznione" = false
+"utrata_liniowego" = false
+"forma" = "LINIOWY"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 9a ust. 2; DU/1991/350 art. 9a ust. 3. Tylko drugi rachunek podaje: DU/1991/350 art. 9a ust. 2, 2a, 2b, 3, 7; DU/1997/926 art. 12 § 5; DU/1998/930 art. 9 ust. 1, 1a, 1b."

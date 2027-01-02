@@ -1,0 +1,73 @@
+opis = "Pełnomocnictwo do podpisywania deklaracji elektronicznie, złożone w urzędzie, jeden stosunek: zwolnione, 0 zł."
+na_dzien = 2027-01-15
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+rodzaj = "DEKLARACJE_ELEKTRONICZNE"
+adresat = "URZAD_ALBO_SAD"
+bliska_osoba = false
+ubezpieczenia = false
+stosunki = "1"
+
+[[podstawa]]
+eli = "DU/2006/1635"
+jednostka = "zał. 1 cz. IV"
+cytat = "jeżeli dotyczy podpisywania deklaracji podatkowych składanych za pomocą środków komunikacji elektronicznej"
+
+[[podstawa]]
+eli = "DU/2006/1635"
+jednostka = "art. 1 ust. 1 pkt 2"
+cytat = "w sprawie z zakresu administracji publicznej lub w postępowaniu sądowym"
+
+[[rachunek]]
+krok = "stosunki"
+dzialanie = "przyjmij"
+z = ["dane.stosunki"]
+wynik = "1"
+podstawy = []
+
+[[rachunek]]
+krok = "platna"
+dzialanie = "ustal"
+z = ["dane.rodzaj", "dane.adresat", "dane.bliska_osoba", "dane.ubezpieczenia"]
+wynik = false
+podstawy = [1, 2]
+
+[[rachunek]]
+krok = "oplata"
+dzialanie = "zero"
+z = ["krok.platna"]
+wynik = "0.00"
+podstawy = [1]
+
+[wynik]
+oplata = "0.00"
+
+[ustalenia]
+platna = false
+
+[autor]
+sesja = "348-E48-PlaceB"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B87"
+dzien = 2027-01-02
+skrot = "ba7f934863d4bcf7578160d092edf79788cfed097daac4c3f57849feaff3e4b0"
+podstawy = ["DU/2006/1635 art. 1 ust. 1 pkt 2", "DU/2006/1635 zal. IV, zwolnienie pkt 5)"]
+rachunek = "pelnomocnictwo do deklaracji elektronicznych: zwolnienie; stawka 17 zl x 1 = 0.00 (zwolnienie)"
+
+[sprawdzenie.wynik]
+"oplata" = "0.00"
+
+[sprawdzenie.ustalenia]
+"platna" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2006/1635 zał. 1 cz. IV (pkt 5 w komentarzu programu). Tylko drugi rachunek podaje: DU/2006/1635 zal. IV, zwolnienie pkt 5)."

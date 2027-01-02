@@ -1,6 +1,31 @@
 opis = "Wiersz formy: spółka cywilna z opodatkowaniem u wspólników."
 na_dzien = 2026-01-31
 
+[[pominiete]]
+pole = "zwolnione_narastajaco"
+powod = "Odmowa przychodzi przed liczeniem zwolnienia, więc ta kwota nie wchodzi do rachunku."
+podstawy = []
+
+[[pominiete]]
+pole = "zwolnione_wczesniej"
+powod = "Odmowa przychodzi przed liczeniem zwolnienia, więc ta kwota nie wchodzi do rachunku."
+podstawy = []
+
+[[pominiete]]
+pole = "wagi"
+powod = "Odmowa przychodzi przed liczeniem zwolnienia, więc ta kwota nie wchodzi do rachunku."
+podstawy = []
+
+[[pominiete]]
+pole = "okres"
+powod = "Odmowa przychodzi przed liczeniem zwolnienia, więc ta kwota nie wchodzi do rachunku."
+podstawy = []
+
+[[pominiete]]
+pole = "czesci"
+powod = "Odmowa przychodzi przed liczeniem zwolnienia, więc ta kwota nie wchodzi do rachunku."
+podstawy = []
+
 [cechy]
 forma = "SPOLKA_CYWILNA"
 ksiega = "EWIDENCJA_RYCZALTU"
@@ -30,3 +55,17 @@ podstawy = []
 [autor]
 sesja = "306-E26-RyczaltC"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B219"
+dzien = 2027-01-02
+skrot = "3ed8b72c8a5196499ba0cc2de74e06bd5801d5e55fe7b1534749cccb1c2528f4"
+podstawy = ["DU/1998/930 art. 6 ust. 1"]
+rachunek = "spolka cywilna z opodatkowaniem u wspolnikow, brak wspolnika: odmowa"
+
+[sprawdzenie.odmowa]
+kod = "ryczalt.u_wspolnika"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 6 ust. 1."

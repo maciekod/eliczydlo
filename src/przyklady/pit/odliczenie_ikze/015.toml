@@ -1,0 +1,70 @@
+opis = "Pierwszy dzień 2027 r., działalność prowadzona, wpłaty 17 500 zł poniżej limitu 18 059,40 zł: odliczenie 17 500 zł, nadwyżki nie ma."
+na_dzien = 2027-01-01
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+wplaty = "17500.00"
+prowadzi_dzialalnosc = true
+
+[[fakt]]
+id = "limit"
+klucz = "pit.ikze_limit_dzialalnosc"
+wartosc = "18059.40"
+podstawy = [1]
+
+[[podstawa]]
+eli = "MP/2026/1062"
+jednostka = "pkt 2"
+cytat = "w roku 2027 wynosi 18 059,40 zł"
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 26 ust. 1 pkt 2b"
+cytat = "wpłat na indywidualne konto zabezpieczenia emerytalnego dokonanych przez podatnika w roku podatkowym, do wysokości określonej w przepisach o indywidualnych kontach zabezpieczenia emerytalnego"
+
+[[pominiete]]
+pole = "prowadzi_dzialalnosc"
+powod = "wybiera limit, sama kwota wpłat go nie liczy"
+podstawy = [2]
+
+[[rachunek]]
+krok = "odliczenie"
+dzialanie = "mniejsza"
+z = ["dane.wplaty", "fakt.limit"]
+wynik = "17500.00"
+podstawy = [2]
+
+[[rachunek]]
+krok = "ponad_limit"
+dzialanie = "roznica"
+z = ["dane.wplaty", "krok.odliczenie"]
+wynik = "0.00"
+podstawy = [2]
+
+[wynik]
+odliczenie = "17500.00"
+ponad_limit = "0.00"
+
+[autor]
+sesja = "557-G3-PitB"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B140"
+dzien = 2027-01-02
+skrot = "e6ae00c36c253645beda37050fd7900e8412a7e5538b6e91e877a80aec68dfeb"
+podstawy = ["DU/1991/350 art. 26 ust. 1 pkt 2b, ust. 3b", "MP/2026/1062 pkt 2 (18 059,40 zł, art. 13a ust. 1a ustawy o IKE i IKZE)"]
+rachunek = "na_dzien 2027-01-01, rok 2027, prowadzi_dzialalnosc = true, limit 18059.40; odliczenie = min(17500.00; 18059.40) = 17500.00; ponad limit = max(0; 17500.00 - 18059.40) = 0.00"
+
+[sprawdzenie.wynik]
+"odliczenie" = "17500.00"
+"ponad_limit" = "0.00"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26 ust. 1 pkt 2b; MP/2026/1062 pkt 2. Tylko drugi rachunek podaje: DU/1991/350 art. 26 ust. 1 pkt 2b, ust. 3b; MP/2026/1062 pkt 2 (18 059,40 zł, art. 13a ust. 1a ustawy o IKE i IKZE)."

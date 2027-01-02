@@ -69,15 +69,21 @@ class StanPoZleceniu:
     wynik: Mapping[str, object] | None
 
 
-def stan_po_zleceniu(stan: Path) -> StanPoZleceniu:
+def stan_po_zleceniu(stan: Path, config: Path) -> StanPoZleceniu:
+    """Zlecenie i wynik ksiąg tej firmy. Stan okna jest wspólny dla firm, więc cudzy plik tu nie wchodzi."""
+    dla_firmy = config.resolve()
+    wynik = stan / NAZWA_WYNIKU_KSIEG
     return StanPoZleceniu(
-        zlecenie_czeka=(stan / NAZWA_ZLECENIA_KSIEG).is_file(),
-        wynik=_czytaj_wynik(stan / NAZWA_WYNIKU_KSIEG),
+        zlecenie_czeka=_config_z_pliku(stan / NAZWA_ZLECENIA_KSIEG) == dla_firmy,
+        wynik=_czytaj_wynik(wynik) if _config_z_pliku(wynik) == dla_firmy else None,
     )
 
 
-def usun_wynik(stan: Path) -> None:
-    (stan / NAZWA_WYNIKU_KSIEG).unlink(missing_ok=True)
+def usun_wynik(stan: Path, config: Path) -> None:
+    # Wynik innej firmy zostaje, bo jego firma go jeszcze nie zamknęła
+    plik = stan / NAZWA_WYNIKU_KSIEG
+    if _config_z_pliku(plik) == config.resolve():
+        plik.unlink(missing_ok=True)
 
 
 def _czytaj_wynik(plik: Path) -> Mapping[str, object] | None:
@@ -86,6 +92,13 @@ def _czytaj_wynik(plik: Path) -> Mapping[str, object] | None:
     except (OSError, ValueError):
         return None
     return dane if isinstance(dane, dict) else None
+
+
+def _config_z_pliku(plik: Path) -> Path | None:
+    # Config firmy z pliku zlecenia albo wyniku, a None, gdy pliku nie ma albo nie da się go odczytać
+    dane = _czytaj_wynik(plik)
+    config = None if dane is None else dane.get("config")
+    return Path(config).resolve() if isinstance(config, str) and config != "" else None
 
 
 def wczytaj(plik: Path) -> ZlecenieKsiag:
@@ -120,6 +133,42 @@ def wczytaj(plik: Path) -> ZlecenieKsiag:
     if wartosci["czynnosc"] == CZYNNOSC_WYKONAJ and wartosci["skrot_raportu"] == "":
         raise _popsute("Przełączenie nie ma skrótu raportu.")
     return ZlecenieKsiag(**wartosci)
+
+
+def config_ze_zlecenia(argv: list[str]) -> Path | None:
+    """Config firmy z pliku zlecenia wskazanego przez `--plik` w `argv`.
+
+    Wybór programu czyta to przed uruchomieniem, więc nie może rzucić wyjątku. Brak pliku, zły JSON albo brak
+    tekstowego pola `config` daje None, a odmowę zwraca `main`.
+    """
+    plik = _wartosc_pliku(argv)
+    if plik is None:
+        return None
+    try:
+        dane: object = json.loads(Path(plik).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(dane, dict):
+        return None
+    config = dane.get("config")
+    return Path(config) if isinstance(config, str) and config != "" else None
+
+
+def _wartosc_pliku(argv: list[str]) -> str | None:
+    # Ostatnia wartość `--plik`, tak jak argparse w `main`
+    wartosc: str | None = None
+    i = 0
+    while i < len(argv):
+        token = argv[i]
+        if token == "--plik":
+            if i + 1 < len(argv):
+                wartosc = argv[i + 1]
+            i += 2
+            continue
+        if token.startswith("--plik="):
+            wartosc = token.removeprefix("--plik=")
+        i += 1
+    return wartosc
 
 
 def _popsute(komunikat: str) -> Odmowa:
@@ -211,19 +260,20 @@ def main(argv: list[str], sr: Srodowisko | None = None) -> int:
         print(wyjscie.getvalue(), end="")
         return kod
     try:
-        wynik = _z_czynnoscia(zlecenie.czynnosc, wyjscie.getvalue())
+        wynik = _z_czynnoscia(zlecenie.czynnosc, zlecenie.config, wyjscie.getvalue())
     except ValueError:
         return cli.KOD_BLAD
     print(wynik)
     return cli.KOD_OK
 
 
-def _z_czynnoscia(czynnosc: str, koperta: str) -> str:
-    # Koperta operacji nie mówi, która czynność ją dała, a ekran po starcie musi to wiedzieć
+def _z_czynnoscia(czynnosc: str, config: str, koperta: str) -> str:
+    # Koperta operacji nie mówi, która czynność ją dała ani której firmy jest, a ekran po starcie musi to wiedzieć
     dane: object = json.loads(koperta)
     if not isinstance(dane, dict):
         raise ValueError("Koperta operacji nie jest obiektem JSON.")
     dane["czynnosc"] = czynnosc
+    dane["config"] = config
     return json.dumps(dane, ensure_ascii=False)
 
 

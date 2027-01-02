@@ -142,6 +142,15 @@ def test_y13_senior_dzien_urodzin_zero(przepisy: Przepisy) -> None:
     assert _kwota(wynik, "zwolnione_senior") == Decimal("0")
 
 
+# R043 W1: korekta po dniu urodzin daje ujemną sumę po wieku. Zwolnienie seniora nie może być ujemne ani zwiększać limitu.
+def test_senior_ujemna_suma_po_wieku_daje_zero(przepisy: Przepisy) -> None:
+    senior = Senior(plec=Plec.MEZCZYZNA, data_urodzenia=date(1961, 6, 30), ubezpieczony=True, pobiera_swiadczenie=False)
+    dane = _dane(_przychod(date(2026, 3, 10), "50000"), _przychod(date(2026, 8, 5), "-10000"), senior=senior)
+    wynik = _policz(przepisy, dane)
+    assert _kwota(wynik, "zwolnione_senior") == Decimal("0")
+    assert _kwota(wynik, "limit_pozostaly") == Decimal("85528")
+
+
 # Y14: u płatników 40 000 zł zostawia 45 528 zł limitu, więc rodzina dostaje tylko tyle.
 def test_y14_rodzina_z_kwota_u_platnikow(przepisy: Przepisy) -> None:
     wynik = _policz(
@@ -183,6 +192,13 @@ def test_y19_brak_tytulow_zero_i_prawo_falsz(przepisy: Przepisy) -> None:
     wynik = _policz(przepisy, _dane(_przychod(DZIEN_ROKU, "10000")))
     assert _kwota(wynik, "zwolnione_dzialalnosc") == Decimal("0")
     assert wynik.ustalenie("prawo").wartosc is False
+
+
+# Brak całego tytułu w danych to „podatnik nie zgłosił tego tytułu”, a nie brak odpowiedzi.
+@pytest.mark.parametrize("klucz", ["prawo_powrot", "prawo_rodzina", "prawo_senior"])
+def test_brak_tytulu_opisuje_zgloszenie(przepisy: Przepisy, klucz: str) -> None:
+    wynik = _policz(przepisy, _dane(_przychod(DZIEN_ROKU, "10000")))
+    assert wynik.ustalenie(klucz).opis == "Podatnik nie zgłosił tego tytułu."
 
 
 # Y20 do Y22: brak odpowiedzi na warunek tytułu to odmowa, a nie zgadywanie.
@@ -262,10 +278,11 @@ def test_y29_przychod_ujemny_zwolnienie_zero(przepisy: Przepisy) -> None:
     assert _kwota(wynik, "zwolnione_dzialalnosc") == Decimal("0")
 
 
-# Q01 do Q03: koszty z pracy dzielą się tylko na część opodatkowaną, a limit zwolnienia nie zmienia kosztów.
+# Q01 do Q03: koszty z pracy dzielą się tylko na część opodatkowaną. Zwolnienie nie przekracza limitu z ust. 44
+# (85 528 zł), więc przy 85 529 zł zwolnione jest 85 528 zł, opodatkowane 3 000 zł i koszty zostają w całości.
 @pytest.mark.parametrize(
     ("wiersz", "zwolnione", "opodatkowane", "koszty"),
-    [("Q01", "85527", "3001", "3000"), ("Q02", "85528", "3000", "3000"), ("Q03", "85529", "2999", "2999")],
+    [("Q01", "85527", "3001", "3000"), ("Q02", "85528", "3000", "3000"), ("Q03", "85529", "3000", "3000")],
 )
 def test_koszty_przy_zwolnieniu(
     przepisy: Przepisy, wiersz: str, zwolnione: str, opodatkowane: str, koszty: str
@@ -285,13 +302,14 @@ def test_koszty_zwolnione_wieksze_od_przychodu_odmowa(przepisy: Przepisy) -> Non
     assert blad.value.pole == "zwolnione"
 
 
-# Koszty z pracy rozlicza się tylko na skali, więc przy liniowym i ryczałcie reguła nie liczy.
+# Przychód z pracy i zlecenia jest na skali niezależnie od formy firmy, więc przy liniowym i ryczałcie koszty liczą się tak samo.
+# Art. 22 ust. 3b ogranicza koszty do części opodatkowanej: 88 528 - 85 528 = 3000.
 @pytest.mark.parametrize("cechy", [JDG_LINIOWY, JDG_RYCZALT])
-def test_koszty_przy_zwolnieniu_tylko_skala(przepisy: Przepisy, cechy: Cechy) -> None:
-    dane = DaneKosztowPracowniczych(przychod=Decimal("1000"), zwolnione=Decimal("0"), koszty=Decimal("200"))
-    with pytest.raises(Odmowa) as blad:
-        policz(KOSZTY_PRZY_ZWOLNIENIU, dane, cechy=cechy, na_dzien=date(2026, 12, 31), przepisy=przepisy)
-    assert blad.value.kod == "pit.koszty_pracownicze_tylko_skala"
+def test_koszty_przy_zwolnieniu_liniowy_i_ryczalt(przepisy: Przepisy, cechy: Cechy) -> None:
+    dane = DaneKosztowPracowniczych(przychod=Decimal("88528"), zwolnione=Decimal("85528"), koszty=Decimal("3000"))
+    wynik = policz(KOSZTY_PRZY_ZWOLNIENIU, dane, cechy=cechy, na_dzien=date(2026, 12, 31), przepisy=przepisy)
+    assert _kwota(wynik, "opodatkowane") == Decimal("3000.00")
+    assert _kwota(wynik, "koszty_uznane") == Decimal("3000.00")
 
 
 # Senior dostaje tylko to, co zostaje po rodzinie, a suma tytułów nie przekracza ani przychodu, ani limitu.

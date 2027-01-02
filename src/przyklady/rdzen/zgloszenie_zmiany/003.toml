@@ -43,3 +43,14 @@ cytat = "niepóźniej niż w terminie 7 dni od dnia, w którym nastąpiła zmian
 [autor]
 sesja = "308-E28-RdzenB"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B214"
+dzien = 2027-01-02
+skrot = "9d87a5402309e5ea209573a6e1021c2bd296647909abab733a91ccd4b9d90acc"
+podstawy = ["DU/1995/702 art. 9 ust. 1"]
+rachunek = "Rachunek firmowy JDG: aktualizacja NIP w 7 dni od 2026-03-10, czyli 2026-03-17 (wtorek)."
+
+[sprawdzenie.ustalenia]
+"gdzie" = "CEIDG, część dla urzędu skarbowego"
+"rdzen.termin_aktualizacji_nip" = 2026-03-17

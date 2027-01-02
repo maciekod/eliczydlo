@@ -24,3 +24,17 @@ podstawy = []
 [autor]
 sesja = "337-E46-KsiegiB"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B201"
+dzien = 2027-01-02
+skrot = "7b2caa358547c01b5344cf8a37f39bc14c1bac48310a75ab7009f2b0e4f7a746"
+podstawy = ["DU/1994/591 art. 2 ust. 2"]
+rachunek = "Forma KPiR: ksiegi rachunkowe nie maja zastosowania; zasada ostroznosci z art. 7 nie dotyczy."
+
+[sprawdzenie.odmowa]
+kod = "ksiegi.nie_prowadzi_ksiag"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1994/591 art. 2 ust. 2."

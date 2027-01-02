@@ -65,3 +65,13 @@ termin = 2027-02-01
 [autor]
 sesja = "300-E20-CitEst1"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B198"
+dzien = 2027-01-02
+skrot = "7969ba8ab70434ca1ff27915c5bb03e094d9c4547543f7b2beb98e2560ac77b3"
+podstawy = ["DU/1992/86 art. 28s ust. 1", "DU/1997/926 art. 12 § 5"]
+rachunek = "OSWIADCZENIE: koniec pierwszego miesiąca roku podatkowego 2027-01-31 (niedziela) → 2027-02-01"
+
+[sprawdzenie.ustalenia]
+"termin" = 2027-02-01

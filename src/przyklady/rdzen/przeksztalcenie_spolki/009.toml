@@ -16,6 +16,7 @@ drugie = 2027-05-24
 
 [odmowa]
 kod = "rdzen.brak_pierwszego_zawiadomienia"
+pole = "pierwsze"
 z = ["dane.pierwsze"]
 podstawy = [1]
 
@@ -27,3 +28,18 @@ cytat = "Pierwsze zawiadomienie powinno być dokonane nie później niż na mies
 [autor]
 sesja = "133-P5-PrzykladyRdzen"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B214"
+dzien = 2027-01-02
+skrot = "0edb46ab850771ff9e19d0f2ed5777841562b360d70c10e4ad0299da69483fe2"
+podstawy = ["DU/2000/1037 art. 551 § 1 i 4", "DU/2000/1037 art. 560 § 1"]
+rachunek = "Drugie zawiadomienie 2027-05-24 podane bez pierwszego: odstęp i termin pierwszego nie do ustalenia, wynik pusty."
+
+[sprawdzenie.odmowa]
+kod = "rdzen.brak_pierwszego_zawiadomienia"
+pole = "pierwsze"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2000/1037 art. 551 § 1 i 4."

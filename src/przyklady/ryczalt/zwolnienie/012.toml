@@ -1,6 +1,31 @@
 opis = "Wiersz formy: JDG na skali, bez ryczałtu."
 na_dzien = 2026-01-31
 
+[[pominiete]]
+pole = "zwolnione_narastajaco"
+powod = "Odmowa przychodzi przed liczeniem zwolnienia, więc ta kwota nie wchodzi do rachunku."
+podstawy = []
+
+[[pominiete]]
+pole = "zwolnione_wczesniej"
+powod = "Odmowa przychodzi przed liczeniem zwolnienia, więc ta kwota nie wchodzi do rachunku."
+podstawy = []
+
+[[pominiete]]
+pole = "wagi"
+powod = "Odmowa przychodzi przed liczeniem zwolnienia, więc ta kwota nie wchodzi do rachunku."
+podstawy = []
+
+[[pominiete]]
+pole = "okres"
+powod = "Odmowa przychodzi przed liczeniem zwolnienia, więc ta kwota nie wchodzi do rachunku."
+podstawy = []
+
+[[pominiete]]
+pole = "czesci"
+powod = "Odmowa przychodzi przed liczeniem zwolnienia, więc ta kwota nie wchodzi do rachunku."
+podstawy = []
+
 [cechy]
 forma = "JDG"
 ksiega = "KPIR"
@@ -30,3 +55,17 @@ podstawy = []
 [autor]
 sesja = "306-E26-RyczaltC"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B219"
+dzien = 2027-01-02
+skrot = "8ed8c3d36e66b5d0e28189e83f9bb391800426a662dfc60f9f9f8396a3132be3"
+podstawy = ["DU/1998/930 art. 6 ust. 1"]
+rachunek = "opodatkowanie SKALA: ryczalt nie jest forma, odmowa"
+
+[sprawdzenie.odmowa]
+kod = "ryczalt.inna_forma"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 6 ust. 1."

@@ -62,3 +62,18 @@ podstawy = [1]
 [autor]
 sesja = "94-W5-PrzykladyA"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B231"
+dzien = 2027-01-02
+skrot = "525ba369c9c7d7dfc3f2e15e08df2533ff63a9620c1a9adeb3739f9327d6605f"
+podstawy = ["DU/2013/403 art. 7 ust. 2"]
+rachunek = "Termin 2027-05-11 = 61 dni > 60, brak danej dluzszy_uzgodniony: nie wiadomo, czy dłuższy termin uzgodniono; odmowa termin_bez_oceny."
+
+[sprawdzenie.odmowa]
+kod = "ordynacja.termin_bez_oceny"
+pole = "dluzszy_uzgodniony"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2013/403 art. 7 ust. 4."

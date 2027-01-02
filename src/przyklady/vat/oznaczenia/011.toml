@@ -1,0 +1,110 @@
+opis = "O-11: sprzedaż nabywcy powiązanemu wyłącznie przez Skarb Państwa, numer KSeF w lutym 2026: tp fałsz."
+na_dzien = 2026-02-28
+brak = ["grupa_gtu"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+strona = "SPRZEDAZ"
+dowod = "FAKTURA"
+nr_ksef = "KSEF-2026-0011"
+poza_ksef = false
+offline = false
+offline_inny = false
+faktura_z_kasy = false
+powiazanie = true
+tylko_skarb_panstwa = true
+metoda_kasowa_sprzedawcy = false
+
+[[podstawa]]
+eli = "DU/2019/1988"
+jednostka = "§ 10 ust. 4 pkt 3"
+cytat = "o których mowa w art. 32 ust. 2 pkt 1 ustawy - oznaczenie „TP”"
+
+[[podstawa]]
+eli = "DU/2019/1988"
+jednostka = "§ 10 ust. 4b"
+cytat = "nie stosuje się w przypadku dostaw towarów oraz świadczenia usług, gdy powiązania między nabywcą a dokonującym dostawy towarów lub usługodawcą wynikają wyłącznie z powiązania ze Skarbem Państwa lub jednostkami samorządu terytorialnego, lub ich związkami"
+
+[[podstawa]]
+eli = "DU/2019/1988"
+jednostka = "§ 10 ust. 5"
+cytat = "Ewidencja zawiera następujące oznaczenia dowodów sprzedaży"
+
+[[podstawa]]
+eli = "DU/2019/1988"
+jednostka = "§ 11 ust. 2 pkt 1"
+cytat = "podatku naliczonego z tytułu importu towarów, w tym importu towarów rozliczanego zgodnie z art. 33a ustawy - oznaczenie „IMP”"
+
+[[podstawa]]
+eli = "DU/2019/1988"
+jednostka = "§ 11 ust. 8"
+cytat = "Ewidencja, o której mowa w ust. 1, zawiera następujące oznaczenia dowodów nabycia"
+
+[[rachunek]]
+krok = "znacznik"
+dzialanie = "ustal"
+z = ["dane.strona", "dane.dowod", "dane.nr_ksef", "dane.poza_ksef", "dane.offline", "dane.offline_inny", "dane.faktura_z_kasy"]
+wynik = "NUMER_KSEF"
+podstawy = [3]
+
+[[rachunek]]
+krok = "typ"
+dzialanie = "ustal"
+z = ["dane.strona", "dane.dowod", "dane.faktura_z_kasy"]
+wynik = "BRAK"
+podstawy = [3]
+
+[[rachunek]]
+krok = "imp"
+dzialanie = "ustal"
+z = ["dane.strona", "dane.dowod"]
+wynik = false
+podstawy = [4]
+
+[[rachunek]]
+krok = "mk"
+dzialanie = "ustal"
+z = ["dane.strona", "dane.metoda_kasowa_sprzedawcy"]
+wynik = false
+podstawy = [5]
+
+[[rachunek]]
+krok = "tp"
+dzialanie = "ustal"
+z = ["dane.strona", "dane.dowod", "dane.powiazanie", "dane.tylko_skarb_panstwa"]
+wynik = false
+podstawy = [1, 2]
+
+[ustalenia]
+znacznik = "NUMER_KSEF"
+typ = "BRAK"
+imp = false
+mk = false
+tp = false
+
+[autor]
+sesja = "317-E29-VatA"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B227"
+dzien = 2027-01-02
+skrot = "441d9f239771fbd6f8c411791fc488fac7bcb75719d48b59f6aa85ef4b96c8bd"
+podstawy = ["DU/2019/1988 oznaczenia ewidencji (sprzedaż, zakup, TP)", "DU/2025/1800 oznaczenia od 1.02.2026 (ust. 5 sprzedaż, ust. 8 zakup, § 11c)", "DU/2004/535 art. 32 ust. 2 pkt 1 (powiązanie, oznaczenie TP)"]
+rachunek = "dowód FAKTURA, SPRZEDAZ: znacznik=NUMER_KSEF, typ=BRAK, imp=False, mk=False, tp=False"
+
+[sprawdzenie.ustalenia]
+"znacznik" = "NUMER_KSEF"
+"typ" = "BRAK"
+"imp" = false
+"mk" = false
+"tp" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2019/1988 § 10 ust. 4 pkt 3; DU/2019/1988 § 10 ust. 4b; DU/2019/1988 § 10 ust. 5; DU/2019/1988 § 11 ust. 2 pkt 1; DU/2019/1988 § 11 ust. 8. Tylko drugi rachunek podaje: DU/2004/535 art. 32 ust. 2 pkt 1 (powiązanie, oznaczenie TP); DU/2019/1988 oznaczenia ewidencji (sprzedaż, zakup, TP); DU/2025/1800 oznaczenia od 1.02.2026 (ust. 5 sprzedaż, ust. 8 zakup, § 11c)."

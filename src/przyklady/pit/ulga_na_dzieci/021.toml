@@ -65,3 +65,18 @@ podstawy = [2]
 [autor]
 sesja = "326-E37-PitUlgi"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B210"
+dzien = 2027-01-02
+skrot = "db32b9a832033f7e4f546a24502f0a8d0865f70b437f3a4a7a43eb57b4b48f16"
+podstawy = ["DU/1991/350 art. 27f ust. 2 pkt 1 lit. a, ust. 2e"]
+rachunek = "100000 + 12001 = 112001 > 112000: bez orzeczenia ulga 0, z orzeczeniem (ust. 2e) 1112,04; orzeczenie nieznane."
+
+[sprawdzenie.odmowa]
+kod = "pit.dzieci_brak_orzeczenia"
+pole = "dzieci.0.orzeczenie"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 27f ust. 2 pkt 1 lit. a; DU/1991/350 art. 27f ust. 2e. Tylko drugi rachunek podaje: DU/1991/350 art. 27f ust. 2 pkt 1 lit. a, ust. 2e."

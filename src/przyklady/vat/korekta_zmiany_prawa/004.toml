@@ -1,6 +1,6 @@
 opis = "Środek za 15 000 zł, nabycie 1.07.2027 po granicy 12 miesięcy: korekty nie ma."
 na_dzien = 2027-07-01
-brak = ["rok_oddania", "rok_pierwszej_korekty", "proporcja_roku_zmiany", "niewykorzystany"]
+brak = ["rok_oddania", "proporcja_roku_zmiany", "niewykorzystany"]
 
 [cechy]
 forma = "JDG"
@@ -9,10 +9,11 @@ opodatkowanie = "SKALA"
 vat = "CZYNNY"
 
 [dane]
+rok_pierwszej_korekty = "2027"
 rodzaj = "SRODEK_RUCHOMY"
 kierunek = "NABYCIE_PRAWA"
 podatek = "3450.00"
-odliczono_przy_zakupie = false
+odliczono_przed_zmiana = false
 wartosc_poczatkowa = "15000.00"
 koniec_okresu_oddania = 2026-06-30
 jednorazowo = false
@@ -106,7 +107,7 @@ powod = "wybiera gałąź przepisu, kwota tej danej nie wchodzi do rachunku"
 podstawy = []
 
 [[pominiete]]
-pole = "odliczono_przy_zakupie"
+pole = "odliczono_przed_zmiana"
 powod = "wybiera gałąź przepisu, kwota tej danej nie wchodzi do rachunku"
 podstawy = []
 
@@ -124,3 +125,25 @@ korekta = false
 [autor]
 sesja = "207-V3-PrzykladyVat"
 dzien = 2027-01-02
+
+[[pominiete]]
+pole = "rok_pierwszej_korekty"
+powod = "rok zmiany to rok dnia zdarzenia, ta gałąź reguły go nie czyta, więc nie wchodzi do rachunku"
+podstawy = []
+
+[sprawdzenie]
+sesja = "B220"
+dzien = 2027-01-02
+skrot = "40c02edb902261c2d91f31294413bee85f9fa25b870ec10b6bea9c1add25c39b"
+podstawy = ["DU/2004/535 art. 91 ust. 7, 7b, 7c"]
+rachunek = "koniec okresu oddania 2026-06-30, limit 12 miesięcy 2027-06-30, zmiana 2027-07-01 po limicie: brak korekty; kwota 0.00"
+
+[sprawdzenie.wynik]
+"kwota_razem" = "0.00"
+
+[sprawdzenie.ustalenia]
+"korekta" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 91 ust. 7a; DU/2004/535 art. 91 ust. 7c. Tylko drugi rachunek podaje: DU/2004/535 art. 91 ust. 7, 7b, 7c."

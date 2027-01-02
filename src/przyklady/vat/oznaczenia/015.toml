@@ -1,0 +1,115 @@
+opis = "O-15: papierowa faktura poza KSeF 31.01.2026: przed 1.02.2026 bez znacznika, typ BRAK."
+na_dzien = 2026-01-31
+brak = ["nr_ksef", "grupa_gtu"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+strona = "SPRZEDAZ"
+dowod = "FAKTURA"
+poza_ksef = true
+offline = false
+offline_inny = false
+faktura_z_kasy = false
+powiazanie = false
+tylko_skarb_panstwa = false
+metoda_kasowa_sprzedawcy = false
+
+[[podstawa]]
+eli = "DU/2019/1988"
+jednostka = "§ 10 ust. 4 pkt 3"
+cytat = "o których mowa w art. 32 ust. 2 pkt 1 ustawy - oznaczenie „TP”"
+
+[[podstawa]]
+eli = "DU/2019/1988"
+jednostka = "§ 10 ust. 4b"
+cytat = "nie stosuje się w przypadku dostaw towarów oraz świadczenia usług, gdy powiązania między nabywcą a dokonującym dostawy towarów lub usługodawcą wynikają wyłącznie z powiązania ze Skarbem Państwa lub jednostkami samorządu terytorialnego, lub ich związkami"
+
+[[podstawa]]
+eli = "DU/2019/1988"
+jednostka = "§ 10 ust. 5"
+cytat = "Ewidencja zawiera następujące oznaczenia dowodów sprzedaży"
+
+[[podstawa]]
+eli = "DU/2019/1988"
+jednostka = "§ 11 ust. 2 pkt 1"
+cytat = "podatku naliczonego z tytułu importu towarów, w tym importu towarów rozliczanego zgodnie z art. 33a ustawy - oznaczenie „IMP”"
+
+[[podstawa]]
+eli = "DU/2019/1988"
+jednostka = "§ 11 ust. 8"
+cytat = "Ewidencja, o której mowa w ust. 1, zawiera następujące oznaczenia dowodów nabycia"
+
+[[rachunek]]
+krok = "typ"
+dzialanie = "ustal"
+z = ["dane.strona", "dane.dowod", "dane.faktura_z_kasy"]
+wynik = "BRAK"
+podstawy = [3]
+
+[[rachunek]]
+krok = "imp"
+dzialanie = "ustal"
+z = ["dane.strona", "dane.dowod"]
+wynik = false
+podstawy = [4]
+
+[[rachunek]]
+krok = "mk"
+dzialanie = "ustal"
+z = ["dane.strona", "dane.metoda_kasowa_sprzedawcy"]
+wynik = false
+podstawy = [5]
+
+[[rachunek]]
+krok = "tp"
+dzialanie = "ustal"
+z = ["dane.strona", "dane.dowod", "dane.powiazanie", "dane.tylko_skarb_panstwa"]
+wynik = false
+podstawy = [1, 2]
+
+[[pominiete]]
+pole = "poza_ksef"
+powod = "przed 1.02.2026 ewidencja nie ma znacznika, więc pole nie wchodzi do rachunku"
+podstawy = []
+
+[[pominiete]]
+pole = "offline"
+powod = "nie wchodzi do rachunku przy tym rodzaju dowodu"
+podstawy = []
+
+[[pominiete]]
+pole = "offline_inny"
+powod = "nie wchodzi do rachunku przy tym rodzaju dowodu"
+podstawy = []
+
+[ustalenia]
+typ = "BRAK"
+imp = false
+mk = false
+tp = false
+
+[autor]
+sesja = "317-E29-VatA"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B227"
+dzien = 2027-01-02
+skrot = "44117c55902a15334d2ff4d3cc5cdd9e5a85f2d1433192e1f2870a7292a2f1d7"
+podstawy = ["DU/2019/1988 oznaczenia ewidencji (sprzedaż, zakup, TP)", "DU/2004/535 art. 32 ust. 2 pkt 1 (powiązanie, oznaczenie TP)"]
+rachunek = "dowód FAKTURA, SPRZEDAZ: typ=BRAK, imp=False, mk=False, tp=False"
+
+[sprawdzenie.ustalenia]
+"typ" = "BRAK"
+"imp" = false
+"mk" = false
+"tp" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2019/1988 § 10 ust. 4 pkt 3; DU/2019/1988 § 10 ust. 4b; DU/2019/1988 § 10 ust. 5; DU/2019/1988 § 11 ust. 2 pkt 1; DU/2019/1988 § 11 ust. 8. Tylko drugi rachunek podaje: DU/2004/535 art. 32 ust. 2 pkt 1 (powiązanie, oznaczenie TP); DU/2019/1988 oznaczenia ewidencji (sprzedaż, zakup, TP)."

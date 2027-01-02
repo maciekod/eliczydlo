@@ -23,7 +23,7 @@ podstawy = [1]
 [[fakt]]
 id = "styczen_dzien"
 klucz = "zus.termin_zgloszenia_mzp_styczen"
-wartosc = "ostatni"
+wartosc = "31"
 czesc = "dzien"
 podstawy = [1]
 
@@ -40,7 +40,7 @@ jednostka = "art. 36 ust. 14a pkt 1"
 cytat = "do końca stycznia danego roku kalendarzowego, jeżeli zmiana w stosunku do danych wykazanych w zgłoszeniu następuje w styczniu tego roku, przy czym jeżeli termin ten jest krótszy niż 7 dni, ubezpieczony dokonuje zgłoszenia do ubezpieczeń społecznych w terminie 7 dni od zaistnienia zmiany"
 
 [[podstawa]]
-eli = "DU/2025/1691"
+eli = "DU/1960/168"
 jednostka = "art. 57 § 4"
 cytat = "Jeżeli koniec terminu do wykonania czynności przypada na dzień uznany ustawowo za wolny od pracy lub na sobotę, termin upływa następnego dnia, który nie jest dniem wolnym od pracy ani sobotą."
 
@@ -117,3 +117,20 @@ chorobowe_od = 2027-01-01
 [autor]
 sesja = "209-Z1-PrzykladyZus"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B227"
+dzien = 2027-01-02
+skrot = "7db7e115efbdef5b66a392f66e052a3cc83d44fa0390c982b32a4a847f1c6ced"
+podstawy = ["DU/1998/887 art. 14 ust. 1, 1a; art. 36 ust. 4; ust. 4b", "DU/1960/168 art. 57 § 4 (termin na dzień wolny)"]
+rachunek = "powstanie 2027-01-01; termin 2027-02-01 (ustawowy 2027-01-31), złożono 2027-02-01: w terminie; od 2027-01-01"
+
+[sprawdzenie.ustalenia]
+"w_terminie" = true
+"zus.termin_zgloszenia" = 2027-02-01
+"zus.termin_zgloszenia.ustawowy" = 2027-01-31
+"chorobowe_od" = 2027-01-01
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1960/168 art. 57 § 4; DU/1998/887 art. 123; DU/1998/887 art. 14 ust. 1; DU/1998/887 art. 14 ust. 1a; DU/1998/887 art. 36 ust. 14a pkt 1. Tylko drugi rachunek podaje: DU/1960/168 art. 57 § 4 (termin na dzień wolny); DU/1998/887 art. 14 ust. 1, 1a; art. 36 ust. 4; ust. 4b."

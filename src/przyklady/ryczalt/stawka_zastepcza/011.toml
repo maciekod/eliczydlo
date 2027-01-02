@@ -1,5 +1,11 @@
-opis = "Punkty 3 i 5: stawka 10 % z punktu 3."
+opis = "Punkty 3 i 5: stawki 10 % i 8,5 %, każdy rodzaj ma swoją stawkę, więc kilka stawek."
+
 na_dzien = 2026-12-31
+
+[[pominiete]]
+pole = "punkty"
+powod = "Punkty wpływają na kilka_stawek, a rachunek czyta tylko gałąź ewidencji, więc punktów nie czyta."
+podstawy = [1]
 
 [cechy]
 forma = "JDG"
@@ -11,36 +17,44 @@ vat = "ZWOLNIONY"
 punkty = ["P3", "P5"]
 ewidencja_dla_kazdego_rodzaju = true
 
-[[fakt]]
-id = "k_3"
-klucz = "ryczalt.stawka_zastepcza/3/stawka"
-wartosc = "0.10"
-podstawy = [1]
-
-[[fakt]]
-id = "k_inne"
-klucz = "ryczalt.stawka_zastepcza/inne/stawka"
-wartosc = "0.085"
-podstawy = [1]
-
 [[podstawa]]
 eli = "DU/1998/930"
 jednostka = "art. 12 ust. 3"
-cytat = "wynosi 8,5 % przychodów, z tym że"
+cytat = "ryczałt od przychodów ewidencjonowanych ustala się według stawki właściwej dla przychodów z każdego rodzaju działalności"
 
 [[rachunek]]
-krok = "stawka"
-dzialanie = "wieksza"
-z = ["fakt.k_3", "fakt.k_inne"]
-wynik = "0.10"
+krok = "bez_ewidencji"
+dzialanie = "ustal"
+z = ["dane.ewidencja_dla_kazdego_rodzaju"]
+wynik = false
 podstawy = [1]
 
-[wynik]
-stawka = "0.10"
+[[rachunek]]
+krok = "kilka_stawek"
+dzialanie = "ustal"
+z = ["dane.ewidencja_dla_kazdego_rodzaju"]
+wynik = true
+podstawy = [1]
 
 [ustalenia]
 kilka_stawek = true
+bez_ewidencji = false
 
 [autor]
 sesja = "306-E26-RyczaltC"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B216"
+dzien = 2027-01-02
+skrot = "6f3aa70d6cd9ce188289065095a38338ce02b03479ed36b02fe6b9e541e46405"
+podstawy = ["DU/1998/930 art. 12 ust. 1 pkt 3, 5", "DU/1998/930 art. 12 ust. 3"]
+rachunek = "Punkty P3 i P5, ewidencja kazdego rodzaju = tak: kwota stawki nie powstaje."
+
+[sprawdzenie.ustalenia]
+"kilka_stawek" = true
+"bez_ewidencji" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 12 ust. 1 pkt 3, 5."

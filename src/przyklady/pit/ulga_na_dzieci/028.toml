@@ -116,3 +116,19 @@ zwrot = "0.00"
 [autor]
 sesja = "326-E37-PitUlgi"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B210"
+dzien = 2027-01-02
+skrot = "e5de3e4cf6c9a3d19498a886290e86a0a03eeaaae8437a4973217cab15f58001"
+podstawy = ["DU/1991/350 art. 27f ust. 2 pkt 1 lit. a i b"]
+rachunek = "Dochód 112001 przekracza 112000 i 56000: ulga 0 w każdym stanie; zwrot 0."
+
+[sprawdzenie.wynik]
+"przysluguje" = "0.00"
+"odliczenie" = "0.00"
+"zwrot" = "0.00"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 27f ust. 2; DU/1991/350 art. 27f ust. 2 pkt 1 lit. a; DU/1991/350 art. 27f ust. 2 pkt 1 lit. b; DU/1991/350 art. 27f ust. 8; DU/1991/350 art. 27f ust. 9. Tylko drugi rachunek podaje: DU/1991/350 art. 27f ust. 2 pkt 1 lit. a i b."

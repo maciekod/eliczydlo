@@ -19,7 +19,7 @@ cytat = "i dotychczas nie zostały zarejestrowane jako „podatnik VAT zwolniony
 [[rachunek]]
 krok = "obowiazek"
 dzialanie = "ustal"
-z = ["dane.zarejestrowany"]
+z = ["dane.zdarzenie", "dane.zarejestrowany"]
 wynik = false
 podstawy = [1]
 
@@ -29,3 +29,13 @@ obowiazek = false
 [autor]
 sesja = "318-E30-VatB"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B221"
+dzien = 2027-01-02
+skrot = "aaa1e0ce608ce18eb4a6b6bbc5c1f8e014196e07620b2278c37df7a8ed69278d"
+podstawy = ["DU/2004/535 art. 96 ust. 3c"]
+rachunek = "zarejestrowany jako zwolniony: art. 96 ust. 3c nie wymaga zgłoszenia przed powiadomieniem"
+
+[sprawdzenie.ustalenia]
+"obowiazek" = false

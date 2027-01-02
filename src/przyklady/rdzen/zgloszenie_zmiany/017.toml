@@ -43,3 +43,14 @@ cytat = "niepóźniej niż w terminie 7 dni od dnia, w którym nastąpiła zmian
 [autor]
 sesja = "308-E28-RdzenB"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B214"
+dzien = 2027-01-02
+skrot = "9b65e5475828a1ec30b304146ed8aafbd7901fc43f642119038e584021597730"
+podstawy = ["DU/1995/702 art. 9 ust. 1"]
+rachunek = "Księgowy spółki z o.o.: aktualizacja NIP-8 w 7 dni, czyli 2026-03-17."
+
+[sprawdzenie.ustalenia]
+"gdzie" = "urząd skarbowy, NIP-8"
+"rdzen.termin_aktualizacji_nip" = 2026-03-17

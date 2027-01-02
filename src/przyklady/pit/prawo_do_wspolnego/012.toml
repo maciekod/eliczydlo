@@ -124,3 +124,17 @@ przysluguje = false
 [autor]
 sesja = "265-E13-Pit-Wspolne"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B208"
+dzien = 2027-01-02
+skrot = "fe5046c4cc66e5b3326b2d7300a70f9df61e39c34853b31e48643d32f122faee"
+podstawy = ["DU/1991/350 art. 6 ust. 4c pkt 3"]
+rachunek = "Przyjęto, że w dniu 25. urodzin nie przysługuje; dziecko nie jest dzieckiem z pkt 3 w żadnym dniu 2026."
+
+[sprawdzenie.ustalenia]
+"przysluguje" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 6 ust. 4c; DU/1991/350 art. 6 ust. 4e; DU/1991/350 art. 6 ust. 4f; DU/2003/1268 art. 6 ust. 1; MP/2026/220 pkt 1 lit. a."

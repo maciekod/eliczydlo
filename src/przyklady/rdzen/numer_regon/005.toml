@@ -60,9 +60,21 @@ podstawy = [1]
 
 [odmowa]
 kod = "rdzen.regon_dlugosc"
+pole = "numer"
 z = ["dane.numer"]
 podstawy = [1]
 
 [autor]
 sesja = "270-E18-Rdzen"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B214"
+dzien = 2027-01-02
+skrot = "5d1e62eeb00fb61bf42ebc854ecdf4367822b9286d4fb5febc4a66a054797c19"
+podstawy = ["DU/2015/2009 § 12 ust. 8"]
+rachunek = "Numer 1234567850001 ma 13 cyfr, jednostka lokalna wymaga 14 (§ 12 ust. 8): odmowa, wynik pusty."
+
+[sprawdzenie.odmowa]
+kod = "rdzen.regon_dlugosc"
+pole = "numer"

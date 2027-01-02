@@ -8,6 +8,7 @@ opodatkowanie = "RYCZALT"
 vat = "ZWOLNIONY"
 
 [dane]
+dzien = 2026-03-10
 przychod = "10000"
 stawka = "0.085"
 sprzedaz_rolna = false
@@ -98,6 +99,11 @@ wynik = "4250"
 podstawy = [2]
 
 [[pominiete]]
+pole = "dzien"
+powod = "nie wchodzi do wyniku tego przykładu"
+podstawy = []
+
+[[pominiete]]
 pole = "sprzedaz_rolna"
 powod = "nie wchodzi do wyniku tego przykładu"
 podstawy = []
@@ -109,3 +115,18 @@ ryczalt = "4250"
 [autor]
 sesja = "304-E24-RyczaltA"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B229"
+dzien = 2027-01-02
+skrot = "e925432874d2352b7917e3eb7547187e79298bef5aca41f86f5ce098c9a6c497"
+podstawy = ["DU/1998/930 art. 17 ust. 2", "DU/1998/930 art. 12 ust. 1 pkt 4-5 (8,5 %)", "DU/1997/926 art. 63 § 1"]
+rachunek = "ryczalt surowy 10000 x 5 x 8,5 % = 4250,000000; granica 75 % = 7500,000000, nie przekroczona; zaokraglenie do pelnych zlotych: 4250"
+
+[sprawdzenie.wynik]
+"podstawa" = "10000"
+"ryczalt" = "4250"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 12 ust. 1 pkt 4-5 (8,5 %)."

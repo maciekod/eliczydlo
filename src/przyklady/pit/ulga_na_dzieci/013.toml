@@ -86,7 +86,7 @@ wynik = "1"
 podstawy = [3]
 
 [[rachunek]]
-krok = "stawka.1"
+krok = "stawka_k1"
 dzialanie = "przyjmij"
 z = ["fakt.stawka1"]
 wynik = "92.67"
@@ -100,45 +100,38 @@ wynik = "30"
 podstawy = [2]
 
 [[rachunek]]
-krok = "stawka_za_dni.0.1"
+krok = "stawka_za_dni_d0_k1"
 dzialanie = "iloczyn"
-z = ["krok.stawka.1", "dane.dzieci.0.dni.0.dni"]
+z = ["krok.stawka_k1", "dane.dzieci.0.dni.0.dni"]
 wynik = "556.02"
 podstawy = [2]
 
 [[rachunek]]
-krok = "za_dni.0.1"
+krok = "za_dni_d0_k1"
 dzialanie = "iloraz"
-z = ["krok.stawka_za_dni.0.1", "krok.dni_miesiaca_krok"]
+z = ["krok.stawka_za_dni_d0_k1", "krok.dni_miesiaca_krok"]
 wynik = "18.534"
 podstawy = [2]
 
 [[rachunek]]
-krok = "suma_dziecka.0"
+krok = "suma_dziecka_d0"
 dzialanie = "suma"
-z = ["krok.za_dni.0.1"]
+z = ["krok.za_dni_d0_k1"]
 wynik = "18.534"
 podstawy = [3]
 
 [[rachunek]]
-krok = "dziecko.0"
-dzialanie = "zaokraglij:GROSZ_OD_POLOWY"
-z = ["krok.suma_dziecka.0"]
-wynik = "18.53"
-podstawy = []
-
-[[rachunek]]
 krok = "przysluguje"
 dzialanie = "suma"
-z = ["krok.dziecko.0"]
-wynik = "18.53"
+z = ["krok.suma_dziecka_d0"]
+wynik = "18.534"
 podstawy = [3]
 
 [[rachunek]]
 krok = "odliczenie"
 dzialanie = "mniejsza"
 z = ["krok.przysluguje", "dane.podatek"]
-wynik = "18.53"
+wynik = "18.534"
 podstawy = [4]
 
 [[rachunek]]
@@ -156,10 +149,26 @@ wynik = "0.00"
 podstawy = [5]
 
 [wynik]
-przysluguje = "18.53"
-odliczenie = "18.53"
+przysluguje = "18.534"
+odliczenie = "18.534"
 zwrot = "0.00"
 
 [autor]
 sesja = "326-E37-PitUlgi"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B79"
+dzien = 2027-01-02
+skrot = "e5154ccd5af08ee2b7aeb75d5e4058a2598a03c3c9d8710fe36df706a440e8df"
+podstawy = ["DU/1991/350 art. 27f ust. 3", "DU/1991/350 art. 27f ust. 2 pkt 1 lit. a", "DU/1991/350 art. 27f ust. 8"]
+rachunek = "dochody 100000 + 11999 = 111999 <= 112000; maj: 6 dni x 92.67 / 30 = 18.534; odliczenie 18.534; zwrot 0.00."
+
+[sprawdzenie.wynik]
+"przysluguje" = "18.534"
+"odliczenie" = "18.534"
+"zwrot" = "0.00"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 27f ust. 2; DU/1991/350 art. 27f ust. 9."

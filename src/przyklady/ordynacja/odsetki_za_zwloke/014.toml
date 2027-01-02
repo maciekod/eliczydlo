@@ -49,3 +49,17 @@ dzien = 2027-01-02
 pole = "rodzaj"
 powod = "wybiera wariant stawki z przepisów, do rachunku nie wchodzi jako kwota"
 podstawy = []
+
+[sprawdzenie]
+sesja = "B202"
+dzien = 2027-01-02
+skrot = "542a04b50d3b989ced1af2231af4d5c217f7f2e0ceedad31c96b4594aa0266b0"
+podstawy = ["DU/1997/926 art. 56 § 1"]
+rachunek = "Okres od 2023-10-01 jest przed najstarszym przeczytanym tekstem Ordynacji (DU-2023-2383, stan 2023-11-06): stawki na ten dzien nie ma."
+
+[sprawdzenie.odmowa]
+kod = "przepisy.brak_wartosci"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1997/926 art. 56 § 1."

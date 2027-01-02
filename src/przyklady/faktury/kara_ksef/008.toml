@@ -1,0 +1,61 @@
+opis = "Kwota podatku ujemna na fakturze poza KSeF: program odmawia, bo nie ma kwoty do kary."
+na_dzien = 2028-01-03
+brak = ["doreczono_decyzje"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+naruszenie = "NIE_WYSTAWIONO_W_KSEF"
+sposob = "POZA_KSEF"
+podatek = "-1.00"
+naleznosc = "1230.00"
+
+[[podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 106ni ust. 1"
+cytat = "naczelnik urzędu skarbowego nakłada, w drodze decyzji, na podatnika karę pieniężną w wysokości do 100 % kwoty podatku wykazanego na tej fakturze wystawionej poza Krajowym Systemem e-Faktur"
+
+
+[odmowa]
+kod = "faktury.kwota_ujemna"
+pole = "podatek"
+z = ["dane.podatek"]
+podstawy = [1]
+
+[[pominiete]]
+pole = "naruszenie"
+powod = "para sprawdzona przed kwotą, do odmowy nie wchodzi"
+podstawy = []
+
+[[pominiete]]
+pole = "sposob"
+powod = "para sprawdzona przed kwotą, do odmowy nie wchodzi"
+podstawy = []
+
+[[pominiete]]
+pole = "naleznosc"
+powod = "odmowa zapada na podatku, należność nie wchodzi"
+podstawy = []
+
+[autor]
+sesja = "335-E44-Faktury"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B199"
+dzien = 2027-01-02
+skrot = "b8237c5b740f72092026df5a41409a83407b36351919dd31d8802a00cd31c790"
+podstawy = ["DU/2004/535 art. 106ni ust. 1 pkt 1-3", "DU/2004/535 art. 106ni ust. 3", "DU/2004/535 art. 106ni ust. 4", "DU/2026/1745 art. 2 pkt 2 lit. b", "DU/2026/1745 art. 2 pkt 1"]
+rachunek = "Podatek -1.00 / należność 1230.00: kwota ujemna, odmowa przed rachunkiem kary."
+
+[sprawdzenie.odmowa]
+kod = "faktury.kwota_ujemna"
+pole = "podatek"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 106ni ust. 1. Tylko drugi rachunek podaje: DU/2004/535 art. 106ni ust. 1 pkt 1-3; DU/2004/535 art. 106ni ust. 3; DU/2004/535 art. 106ni ust. 4; DU/2026/1745 art. 2 pkt 1; DU/2026/1745 art. 2 pkt 2 lit. b."

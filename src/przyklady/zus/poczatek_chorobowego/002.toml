@@ -26,7 +26,7 @@ jednostka = "art. 36 ust. 4"
 cytat = "dokonuje się w terminie 7 dni od daty powstania obowiązku ubezpieczenia"
 
 [[podstawa]]
-eli = "DU/2025/1691"
+eli = "DU/1960/168"
 jednostka = "art. 57 § 4"
 cytat = "Jeżeli koniec terminu do wykonania czynności przypada na dzień uznany ustawowo za wolny od pracy lub na sobotę, termin upływa następnego dnia, który nie jest dniem wolnym od pracy ani sobotą."
 
@@ -87,3 +87,20 @@ chorobowe_od = 2026-10-01
 [autor]
 sesja = "209-Z1-PrzykladyZus"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B227"
+dzien = 2027-01-02
+skrot = "60d8e4c523864c409ca4b0508956ea6a0ce308ff1df66c8503c6e8b97efe40e5"
+podstawy = ["DU/1998/887 art. 14 ust. 1, 1a; art. 36 ust. 4", "DU/1960/168 art. 57 § 4 (termin na dzień wolny)"]
+rachunek = "powstanie 2026-10-01; termin 2026-10-08 (ustawowy 2026-10-08), złożono 2026-10-08: w terminie; od 2026-10-01"
+
+[sprawdzenie.ustalenia]
+"w_terminie" = true
+"zus.termin_zgloszenia" = 2026-10-08
+"zus.termin_zgloszenia.ustawowy" = 2026-10-08
+"chorobowe_od" = 2026-10-01
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1960/168 art. 57 § 4; DU/1998/887 art. 123; DU/1998/887 art. 14 ust. 1; DU/1998/887 art. 14 ust. 1a; DU/1998/887 art. 36 ust. 4. Tylko drugi rachunek podaje: DU/1960/168 art. 57 § 4 (termin na dzień wolny); DU/1998/887 art. 14 ust. 1, 1a; art. 36 ust. 4."

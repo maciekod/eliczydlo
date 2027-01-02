@@ -91,3 +91,20 @@ szacunek = false
 [autor]
 sesja = "206-V2-PrzykladyVat"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B221"
+dzien = 2027-01-02
+skrot = "4fe575b72724cf4c19cd055a86253668b47a341ade6a11cadc0e711aceed75fd"
+podstawy = ["DU/2004/535 art. 90 ust. 2–4"]
+rachunek = "WSTEPNA: licznik 98001.00 / mianownik 100000.00 = 0.980010 → 98.0010 % → w górę 99%"
+
+[sprawdzenie.wynik]
+"proporcja" = "0.99"
+
+[sprawdzenie.ustalenia]
+"szacunek" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 90 ust. 10 pkt 1; DU/2004/535 art. 90 ust. 4; DU/2004/535 art. 90 ust. 8; DU/2004/535 art. 90 ust. 9. Tylko drugi rachunek podaje: DU/2004/535 art. 90 ust. 2–4."

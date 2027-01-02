@@ -40,6 +40,34 @@ sha256 = "9705a6aa90df66989636b1c0be2ad4fac5daf6a9cf87846e8442ce12259966b4"
 tresc = "1) w chwili odebrania pisma przez użytkownika konta w e-Urzędzie Skarbowym – w przypadku gdy odebranie pisma nastąpiło w okresie od umieszczenia pisma na tym koncie do końca 14 dnia, licząc od dnia następującego po umieszczeniu tego pisma na koncie w e-Urzędzie Skarbowym, albo"
 
 [[jednostka]]
+jednostka = "art. 35e ust. 10 pkt 2"
+
+[[jednostka.wersja]]
+od = 2023-03-31
+do = 2026-10-20
+eli_tekstu = "DU/2023/615"
+stan_prawny = 2023-03-31
+sha256 = "288222e1453986714846b94b73d333b16e4c3cf26b5bf7bb64e77cc862934fd3"
+tresc = "2)\n\nPoz. 615\n\nz upływem ostatniego dnia okresu, o którym mowa w pkt 1 – w przypadku nieodebrania przez użytkownika konta\nw e-Urzędzie Skarbowym pisma w tym okresie."
+
+[[jednostka.wersja]]
+od = 2026-10-21
+eli_tekstu = "DU/2026/1492"
+stan_prawny = 2026-10-21
+sha256 = "ab8cf88b608f1ea5772257a7d068451a2b022abd1f11eff8a0f2df6cfad1cc2b"
+tresc = "2) z upływem ostatniego dnia okresu, o którym mowa w pkt 1 – w przypadku nieodebrania przez użytkownika konta w e-Urzędzie Skarbowym pisma w tym okresie."
+
+[[jednostka]]
+jednostka = "art. 35e ust. 4 pkt 2"
+
+[[jednostka.wersja]]
+od = 2023-03-31
+eli_tekstu = "DU/2023/615"
+stan_prawny = 2023-03-31
+sha256 = "22ced43f05e9faa6a8c30b8a341669c388caf9047a4df664297ca7e8a646c2bd"
+tresc = "2)\n\nod dnia następującego po dniu, w którym użytkownik wyraził zgodę – w przypadku pism innych niż określone w pkt 1."
+
+[[jednostka]]
 jednostka = "art. 35e ust. 4"
 
 [[jednostka.wersja]]
@@ -148,6 +176,16 @@ eli_tekstu = "DU/2026/1492"
 stan_prawny = 2026-10-21
 sha256 = "9c671fe99119235ae5588018961af4f713f978d3ec5163b31f9727223eac0bb2"
 tresc = "1c. Skorygowanie deklaracji ani ponowne skorygowanie deklaracji po zakończeniu kontroli celno-skarbowej nie wywołują skutków prawnych w zakresie, w jakim dokonana korekta przewiduje cofnięcie ustaleń kontroli celno-skarbowej. Organ zawiadamia na piśmie składającego korektę o jej bezskuteczności."
+
+[[jednostka]]
+jednostka = "art. 83 ust. 3"
+
+[[jednostka.wersja]]
+od = 2023-03-31
+eli_tekstu = "DU/2023/615"
+stan_prawny = 2023-03-31
+sha256 = "a561331ce06f626236be272e6ba4c15397b553ae82f113c432156e6bb361b713"
+tresc = "3. Przekształcenie, o którym mowa w ust. 1, następuje z dniem doręczenia kontrolowanemu postanowienia o przekształceniu, na które nie służy zażalenie."
 
 [[jednostka]]
 jednostka = "art. 94 ust. 1 pkt 1"

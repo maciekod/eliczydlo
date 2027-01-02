@@ -14,12 +14,31 @@ stan = "ZAKONCZONA"
 [[podstawa]]
 eli = "DU/2000/1037"
 jednostka = "art. 289 § 1"
-cytat = "W przypadku upadłości spółki jej rozwiązanie następuje po zakończeniu postępowania upadłościowego, z chwilą wykreślenia z rejestru."
+cytat = "W przypadku upadłości spółki jej rozwiązanie następuje po zakończeniu postępowania upadłościowego, z chwilą wykreślenia z rejestru. Wniosek o wykreślenie z rejestru składa syndyk."
 
 [[podstawa]]
 eli = "DU/2000/1037"
 jednostka = "art. 289 § 2"
-cytat = "Spółka nie ulega rozwiązaniu, w przypadku gdy postępowanie upadłościowe zostało zakończone w wyniku zaspokojenia wszystkich wierzycieli"
+cytat = "Spółka nie ulega rozwiązaniu, w przypadku gdy postępowanie upadłościowe zostało zakończone w wyniku zaspokojenia wszystkich wierzycieli w całości lub zatwierdzenia układu albo gdy postępowanie upadłościowe zostało uchylone lub umorzone."
+
+[[rachunek]]
+krok = "rozwiazanie"
+dzialanie = "ustal"
+z = ["dane.stan"]
+wynik = true
+podstawy = [1]
+
+[[rachunek]]
+krok = "wniosek_sklada"
+dzialanie = "ustal"
+z = ["dane.stan"]
+wynik = "syndyk"
+podstawy = [1, 2]
+
+[[pominiete]]
+pole = "ogloszenie"
+powod = "dzień ogłoszenia jest dniem zdarzenia, rozwiązanie od niego nie zależy"
+podstawy = []
 
 [ustalenia]
 rozwiazanie = true
@@ -28,3 +47,18 @@ wniosek_sklada = "syndyk"
 [autor]
 sesja = "67-K1-N10-4-2"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B214"
+dzien = 2027-01-02
+skrot = "5d301dbaa1afe2b774266ecc3341c43b87339cede6af80e9a91c31f92aecee48"
+podstawy = ["DU/2000/1037 art. 270 pkt 3", "DU/2000/1037 art. 289 § 1"]
+rachunek = "Ogłoszenie upadłości 2027-03-01 rozwiązuje spółkę (art. 270 pkt 3). Postępowanie zakończone bez zaspokojenia wszystkich, układu, uchylenia lub umorzenia: art. 289 § 2 nie zachodzi, rozwiązanie z chwilą wykreślenia, wniosek składa syndyk (art. 289 § 1)."
+
+[sprawdzenie.ustalenia]
+"rozwiazanie" = true
+"wniosek_sklada" = "syndyk"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2000/1037 art. 289 § 2. Tylko drugi rachunek podaje: DU/2000/1037 art. 270 pkt 3."

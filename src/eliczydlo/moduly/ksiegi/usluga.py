@@ -14,6 +14,7 @@ from eliczydlo.moduly.ksiegi.usluga_okres import (
     poczatek_okresu,
     pokaz_okresy,
     proponuj_okres,
+    prowadzi_ksiegi_dzis,
     usun_okres,
     usun_okres_w_transakcji,
     wymagaj_ksiag,
@@ -57,6 +58,14 @@ from eliczydlo.moduly.ksiegi.usluga_dekret_zakupu import (
     otwarte_zaliczki_zakupu,
     zadekretuj_zakup,
     zadekretuj_zaliczke_zakupu,
+)
+from eliczydlo.moduly.ksiegi.usluga_regula_konta import (
+    KODY_ODMOW as KODY_ODMOW_REGULI_KONTA,
+    dodaj_regule,
+    podpowiedz_konta,
+    podpowiedzi_kont,
+    reguly_konta,
+    usun_regule,
 )
 from eliczydlo.moduly.ksiegi.reguly_dekret import KODY_ODMOW as KODY_ODMOW_REGUL_DEKRETU
 from eliczydlo.moduly.ksiegi.usluga_pozycje import (
@@ -131,6 +140,14 @@ from eliczydlo.moduly.ksiegi.usluga_uklad import (
     wielkosci_bilansowe,
     zapisz_porownawcze,
 )
+from eliczydlo.moduly.ksiegi.usluga_kategoria import (
+    KODY_ODMOW as KODY_ODMOW_KATEGORII,
+    kategoria_jednostki,
+    sprawozdanie_dane,
+    zapisz_podpis_w_transakcji,
+    zapisz_poprzedni_rok,
+    zapisz_zatrudnienie,
+)
 from eliczydlo.moduly.ksiegi.usluga_wydruk import wydruk_ksiegi
 
 # Kody odmów, które moduł zgłasza sam. Kod z bazy (`baza.okres_zamkniety`) należy do silnika bazy.
@@ -156,6 +173,7 @@ KODY_ODMOW: tuple[str, ...] = (
     *KODY_ODMOW_DEKRETU,
     *KODY_ODMOW_DEKRETACJI,
     *KODY_ODMOW_ZAKUPU,
+    *KODY_ODMOW_REGULI_KONTA,
     *KODY_ODMOW_REGUL_DEKRETU,
     *KODY_ODMOW_ROZLICZENIA,
     *KODY_ODMOW_ROZRACHUNKOW,
@@ -163,6 +181,7 @@ KODY_ODMOW: tuple[str, ...] = (
     *KODY_ODMOW_INWENTARYZACJI,
     *KODY_ODMOW_WALUT,
     *KODY_ODMOW_UKLADU,
+    *KODY_ODMOW_KATEGORII,
 )
 
 __all__ = [
@@ -196,6 +215,11 @@ __all__ = [
     "cofnij_dekret_zakupu",
     "otwarte_zaliczki_zakupu",
     "zadekretuj_zakup",
+    "dodaj_regule",
+    "podpowiedz_konta",
+    "podpowiedzi_kont",
+    "reguly_konta",
+    "usun_regule",
     "zadekretuj_zaliczke_zakupu",
     "dekrety_sprzedazy",
     "dekrety_zakupow",
@@ -225,6 +249,7 @@ __all__ = [
     "pokaz_okresy",
     "pokaz_polityke",
     "proponuj_okres",
+    "prowadzi_ksiegi_dzis",
     "usun_okres",
     "usun_okres_w_transakcji",
     "ustal_polityke",
@@ -259,4 +284,9 @@ __all__ = [
     "sprawozdanie_wydruk",
     "wielkosci_bilansowe",
     "zapisz_porownawcze",
+    "kategoria_jednostki",
+    "sprawozdanie_dane",
+    "zapisz_podpis_w_transakcji",
+    "zapisz_poprzedni_rok",
+    "zapisz_zatrudnienie",
 ]

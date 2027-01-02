@@ -1,0 +1,52 @@
+opis = "Sprzedaż z 1.07.2027 jest po dniu badania 30.06.2027, więc program odmawia: czynność spoza sprawdzanych lat."
+na_dzien = 2027-06-30
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "ZWOLNIONY"
+
+[dane]
+pierwsza_czynnosc = 2027-03-01
+
+[[dane.czynnosci]]
+id = "C1"
+dzien = 2027-07-01
+rodzaj = "SPRZEDAZ_KRAJOWA"
+wartosc_bez_podatku = "1000.00"
+
+[[pominiete]]
+pole = "pierwsza_czynnosc"
+powod = "Odmowa dotyczy czynności po dniu badania, więc dzień pierwszej czynności nie wchodzi do rachunku."
+podstawy = []
+
+[[podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 113 ust. 1"
+cytat = "nie przekroczyła w poprzednim ani bieżącym roku podatkowym kwoty 240 000 zł"
+
+[odmowa]
+kod = "vat.czynnosc_poza_latami"
+pole = "czynnosci.0.dzien"
+z = ["dane.czynnosci.0.dzien"]
+podstawy = [1]
+
+[autor]
+sesja = "559-G5-Vat"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B227"
+dzien = 2027-01-02
+skrot = "d773f5069a3d91bba73aabe25e7bb92199f3c9395a402f5112e0596ba479a256"
+podstawy = ["DU/2004/535 art. 113 ust. 1, 5, 9, 10 (ust. 1a od 1.01.2027 wg DU/2026/1270)", "DU/2004/535 art. 13 ust. 3 (przemieszczenie własnych towarów)"]
+rachunek = "odmowa: vat.czynnosc_poza_latami"
+
+[sprawdzenie.odmowa]
+kod = "vat.czynnosc_poza_latami"
+pole = "czynnosci.0.dzien"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 113 ust. 1. Tylko drugi rachunek podaje: DU/2004/535 art. 113 ust. 1, 5, 9, 10 (ust. 1a od 1.01.2027 wg DU/2026/1270); DU/2004/535 art. 13 ust. 3 (przemieszczenie własnych towarów)."

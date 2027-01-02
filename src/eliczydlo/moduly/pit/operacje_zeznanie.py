@@ -51,6 +51,7 @@ _POZYCJE_NIEREZYDENTA = (
     PoleWejscia(nazwa="przychody_calkowite", etykieta="Przychody łącznie w złotych z groszami"),
     PoleWejscia(nazwa="certyfikat", etykieta="Jest certyfikat rezydencji"),
     PoleWejscia(nazwa="wymiana_informacji", etykieta="Jest wymiana informacji z państwem"),
+    PoleWejscia(nazwa="ue_eog_szwajcaria", etykieta="Zamieszkanie w UE, EOG albo Szwajcarii"),
 )
 
 _POZYCJE_PRAWA = (

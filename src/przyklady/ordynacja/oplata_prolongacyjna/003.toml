@@ -61,3 +61,18 @@ podstawy = [1]
 [autor]
 sesja = "266-E14-Ord-Ulgi"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B202"
+dzien = 2027-01-02
+skrot = "f0a3fca96c4e4ebb3d4f7c0a2cc8edc90843976351cdd932b5f025d2584c079e"
+podstawy = ["DU/1997/926 art. 57 § 1"]
+rachunek = "Naleznosc jest podatkiem lokalnym: stawke ustala uchwala gminy; art. 57 § 1 dotyczy podatkow dochodu budzetu panstwa."
+
+[sprawdzenie.odmowa]
+kod = "ordynacja.oplata_lokalna"
+pole = "podatek_panstwowy"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 57 § 7. Tylko drugi rachunek podaje: DU/1997/926 art. 57 § 1."

@@ -108,3 +108,18 @@ cytat = "może być zmniejszona o zaliczaną do przychodów należnych wartość
 [autor]
 sesja = "263-E11-Pit-ZleDlugi"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B211"
+dzien = 2027-01-02
+skrot = "289c848c5ffbe66f83db79e8491223c958adc654e113e8c78e2d5f208336c1c8"
+podstawy = ["DU/1991/350 art. 26i ust. 1", "DU/1991/350 art. 26i ust. 10"]
+rachunek = "odmowa: brak odpowiedzi na dluznik_w_postepowaniu"
+
+[sprawdzenie.odmowa]
+kod = "pit.zly_dlug_brak_odpowiedzi"
+pole = "dluznik_w_postepowaniu"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 26i ust. 10."

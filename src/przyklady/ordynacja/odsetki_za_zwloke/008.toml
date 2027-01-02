@@ -187,3 +187,22 @@ dzien = 2027-01-02
 pole = "rodzaj"
 powod = "wybiera wariant stawki z przepisów, do rachunku nie wchodzi jako kwota"
 podstawy = []
+
+[sprawdzenie]
+sesja = "B202"
+dzien = 2027-01-02
+skrot = "b13fd3a518668eb8e42fdba2bfcc21d5468e2b490638a1e069d34dfc6be57db0"
+podstawy = ["DU/1997/926 art. 56 § 1", "DU/1997/926 art. 53 § 1", "DU/2005/1373 § 2 ust. 1", "DU/1997/926 art. 54 § 1 pkt 5", "DU/1997/926 art. 63 § 1"]
+rachunek = "Kz=10000; okresy: 2026-04-01..2026-04-10 (10 dni, stawka 10.50% wg lomb. 4.25%); 2026-04-21..2026-04-30 (10 dni, stawka 10.50% wg lomb. 4.25%); odsetki dni = 57.534247 = 57.534247; prog 3 x 2,90 = 8.70; zaokr. do zl = 58 -> do zaplaty 58"
+
+[sprawdzenie.wynik]
+"odsetki_surowe" = "57.53424657534246575342465753"
+"odsetki_naliczone" = "58"
+"odsetki" = "58"
+
+[sprawdzenie.ustalenia]
+"w_progu" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 53 § 4; DU/1997/926 art. 55 § 2; DU/1997/926 art. 56c. Tylko drugi rachunek podaje: DU/1997/926 art. 53 § 1."

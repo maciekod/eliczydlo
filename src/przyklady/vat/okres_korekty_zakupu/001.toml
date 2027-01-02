@@ -1,0 +1,108 @@
+opis = "ZMNIEJSZENIE, wystawiona 1.02.2026 (nowe brzmienie), otrzymana 3.03.2026, oryginał odliczony: korekta w dniu otrzymania."
+na_dzien = 2026-02-01
+brak = ["dzien_przyczyny", "warunki_uzgodniono", "warunki_spelniono"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+kierunek = "ZMNIEJSZENIE"
+wystawiono = 2026-02-01
+otrzymano = 2026-03-03
+prawo_do_odliczenia = true
+odliczono_oryginal = true
+ustrukturyzowana = false
+
+[[podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 86 ust. 19a"
+cytat = "nabywca towaru lub usługi jest obowiązany do zmniejszenia kwoty podatku naliczonego w rozliczeniu za okres, w którym otrzymał fakturę korygującą"
+
+[[rachunek]]
+krok = "prawo"
+dzialanie = "przyjmij"
+z = ["dane.prawo_do_odliczenia"]
+wynik = true
+podstawy = []
+
+[[rachunek]]
+krok = "odliczono"
+dzialanie = "przyjmij"
+z = ["dane.odliczono_oryginal"]
+wynik = true
+podstawy = []
+
+[[rachunek]]
+krok = "otrzymano"
+dzialanie = "przyjmij"
+z = ["dane.otrzymano"]
+wynik = 2026-03-03
+podstawy = []
+
+[[rachunek]]
+krok = "korekta"
+dzialanie = "ustal"
+z = ["krok.prawo"]
+wynik = true
+podstawy = [1]
+
+[[rachunek]]
+krok = "kierunek"
+dzialanie = "ustal"
+z = ["dane.kierunek"]
+wynik = "zmniejsza"
+podstawy = [1]
+
+[[rachunek]]
+krok = "razem_z_odliczeniem"
+dzialanie = "ustal"
+z = ["krok.odliczono"]
+wynik = false
+podstawy = [1]
+
+[[rachunek]]
+krok = "dzien_ujecia"
+dzialanie = "ustal"
+z = ["krok.otrzymano"]
+wynik = 2026-03-03
+podstawy = [1]
+
+[[pominiete]]
+pole = "wystawiono"
+powod = "nie wchodzi do rachunku przy tym rodzaju dowodu"
+podstawy = []
+
+[ustalenia]
+korekta = true
+kierunek = "zmniejsza"
+razem_z_odliczeniem = false
+dzien_ujecia = 2026-03-03
+
+[[pominiete]]
+pole = "ustrukturyzowana"
+powod = "Od 1.02.2026 liczy się dzień otrzymania, więc pole nie zmienia wyniku."
+podstawy = []
+
+[autor]
+sesja = "636-636-R11-VatPrzyklady"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B221"
+dzien = 2027-01-02
+skrot = "616b0ffc2282986a03beaea70fefc1dac29c734214067e988a6fdfd4da0370da"
+podstawy = ["DU/2004/535 art. 86 ust. 19a (brzmienie od 1.02.2026, DU/2023/1598 art. 1 pkt 6)"]
+rachunek = "zmniejszenie podatku naliczonego; dzień ujęcia 2026-03-03"
+
+[sprawdzenie.ustalenia]
+"korekta" = true
+"kierunek" = "zmniejsza"
+"razem_z_odliczeniem" = false
+"dzien_ujecia" = 2026-03-03
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 86 ust. 19a. Tylko drugi rachunek podaje: DU/2004/535 art. 86 ust. 19a (brzmienie od 1.02.2026, DU/2023/1598 art. 1 pkt 6)."

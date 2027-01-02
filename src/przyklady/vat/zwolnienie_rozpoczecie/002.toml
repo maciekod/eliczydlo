@@ -178,3 +178,24 @@ dzien_utraty = 2027-10-21
 [autor]
 sesja = "205-V1-PrzykladyVat"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B227"
+dzien = 2027-01-02
+skrot = "1ed47dc7733da024b7b1d7f731c3bff978337898fe16ffdbc71f54583571115b"
+podstawy = ["DU/2004/535 art. 113 ust. 1, 5, 9, 10 (ust. 1a od 1.01.2027 wg DU/2026/1270)", "DU/2004/535 art. 13 ust. 3 (przemieszczenie własnych towarów)"]
+rachunek = "limit = 240000 x 73/365 = 48000; sprzedaż do C2 = 48000.01 > limit o 0.01: zwolnienie traci moc od tej czynności"
+
+[sprawdzenie.wynik]
+"limit_proporcjonalny_grosze" = "48000.00"
+"wartosc_sprzedazy" = "48000.01"
+"nadwyzka" = "0.01"
+
+[sprawdzenie.ustalenia]
+"zwolnienie" = false
+"czynnosc_przekraczajaca" = "C2"
+"dzien_utraty" = 2027-10-21
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 113 ust. 1; DU/2004/535 art. 113 ust. 9. Tylko drugi rachunek podaje: DU/2004/535 art. 113 ust. 1, 5, 9, 10 (ust. 1a od 1.01.2027 wg DU/2026/1270); DU/2004/535 art. 13 ust. 3 (przemieszczenie własnych towarów)."

@@ -70,3 +70,14 @@ kod = "ksiegi.zly_rok_ujecia"
 pole = "data_ujecia"
 z = ["dane.polecenie.data_operacji", "dane.rok_operacji_otwarty"]
 podstawy = [1]
+
+[sprawdzenie]
+sesja = "B201"
+dzien = 2027-01-02
+skrot = "5c3e27959a0ec55660dab10b1453d6342bece553d4797ac703b8273e577058bb"
+podstawy = ["DU/1994/591 art. 20 ust. 1"]
+rachunek = "Wn 1230.00 / Ma 1230.00; ujecie 2027-01-05, operacja 2026-12-30; odmowa wg kolejnosci: ksiegi.zly_rok_ujecia."
+
+[sprawdzenie.odmowa]
+kod = "ksiegi.zly_rok_ujecia"
+pole = "data_ujecia"

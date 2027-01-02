@@ -16,6 +16,7 @@ from eliczydlo.moduly.zus.dane_zdrowotna import (
 )
 from eliczydlo.moduly.zus.podstawy import UZ_79_1
 from eliczydlo.moduly.zus.podstawy_zdrowotna import (
+    ROZP_5_2,
     UZ_66_1,
     UZ_79A_1,
     UZ_81_2C,
@@ -27,12 +28,14 @@ from eliczydlo.moduly.zus.podstawy_zdrowotna import (
     UZ_81_2YA,
     UZ_81_2ZA,
     UZ_81_2ZD,
+    UZ_82_8,
     UZ_82_8_PKT1,
     UZ_82_9A,
     UZ_82_10_PKT1,
     UZ_82_9B,
     UZ_82_9_PKT1,
     ZM_ART_3,
+    ZM_ART_4_1_A,
 )
 from eliczydlo.silnik.firma import Forma, Opodatkowanie
 from eliczydlo.silnik.kwoty import Jednostka, Zaokraglenie
@@ -114,7 +117,7 @@ def _swiadczenie(r: Rachunek, ocena: _Zwolnienie, d: DaneZwolnienia) -> bool:
         swiadczenie,
         Relacja.NIE_WIEKSZE,
         minimum,
-        (UZ_82_8_PKT1,),
+        (UZ_82_8, UZ_82_8_PKT1),
     ):
         return False
     return r.porownaj(
@@ -191,15 +194,15 @@ def _zwolnij(r: Rachunek, podstawa: Podstawa) -> Obliczenie:
     return r.wynik()
 
 
-def _nie_zwolniony(r: Rachunek) -> Obliczenie:
+def _nie_zwolniony(r: Rachunek, podstawy: tuple[Podstawa, ...] = ()) -> Obliczenie:
     r.ustal(
         "zwolnienie",
         "Zwolnienie ze składki zdrowotnej",
         False,
         "Żaden warunek zwolnienia z art. 82 nie jest spełniony.",
-        (),
+        podstawy,
     )
-    r.ustal("zwolnienie_przepis", "Przepis zwolnienia", "nie dotyczy", "Bez zwolnienia nie ma przepisu.", ())
+    r.ustal("zwolnienie_przepis", "Przepis zwolnienia", "nie dotyczy", "Bez zwolnienia nie ma przepisu.", podstawy)
     return r.wynik()
 
 
@@ -229,7 +232,8 @@ def zwolnienie_zasilek(r: Rachunek, d: DaneZwolnienia) -> Obliczenie:
     # Osoba współpracująca i wspólnik spółki z o.o. mają zwolnienie tylko z zasiłku, bo przychodu ich tytuł nie ustala.
     if _zasilek(r, d):
         return _zwolnij(r, UZ_82_9A)
-    return _nie_zwolniony(r)
+    # Brak zwolnienia z ust. 9a wynika z tego samego przepisu, więc ślad niesie jego podstawę.
+    return _nie_zwolniony(r, (UZ_82_9A,))
 
 
 def _skladka_kwotowa(r: Rachunek, d: DaneKwotowe, udzial_klucz: str | None, podstawa: Podstawa) -> Obliczenie:
@@ -256,7 +260,7 @@ def _skladka_kwotowa(r: Rachunek, d: DaneKwotowe, udzial_klucz: str | None, pods
         "skladka_surowa", "Składka przed zaokrągleniem", podstawa_zdrowotna, stawka, przepisy=(UZ_79_1,)
     )
     skladka = r.zaokraglij(
-        "skladka_zdrowotna", "Składka zdrowotna", skladka_surowa, Zaokraglenie.GROSZ_OD_POLOWY, (UZ_79_1,)
+        "skladka_zdrowotna", "Składka zdrowotna", skladka_surowa, Zaokraglenie.GROSZ_OD_POLOWY, (UZ_79_1, ROZP_5_2)
     )
     return r.wynik(podstawa_zdrowotna, skladka)
 
@@ -378,7 +382,9 @@ def skladka_ryczaltowa(r: Rachunek, d: DaneSkladkiRyczaltowej) -> Obliczenie:
     skladka_surowa = r.iloczyn(
         "skladka_surowa", "Składka przed zaokrągleniem", podstawa, stawka, przepisy=(UZ_79_1,)
     )
-    skladka = r.zaokraglij("skladka_zdrowotna", "Składka zdrowotna", skladka_surowa, Zaokraglenie.GROSZ_OD_POLOWY, (UZ_79_1,))
+    skladka = r.zaokraglij(
+        "skladka_zdrowotna", "Składka zdrowotna", skladka_surowa, Zaokraglenie.GROSZ_OD_POLOWY, (UZ_79_1, ROZP_5_2)
+    )
     return r.wynik(podstawa, skladka)
 
 
@@ -486,14 +492,18 @@ def _dochod_poprzedniego_miesiaca(r: Rachunek, d: DaneSkladkiDochodowej, bez_zby
     return dochody[-1] if dochody else zero
 
 
+# Udział 75 % w roku składkowym od 1.02.2025 do 31.01.2026 wynika z art. 4 pkt 1 lit. a ustawy z 6.12.2024 (DU/2024/1915).
+_UDZIAL_75_OD = date(2025, 2, 1)
+_UDZIAL_75_DO = date(2026, 2, 1)
+
+
 def _minimum(r: Rachunek, dzien: date) -> Kwota:
     # Minimum i udział czyta się pierwszego dnia roku składkowego (art. 79a ust. 1 pkt 1 i art. 81 ust. 2d).
     start = _rok_skladkowy_start(dzien)
     wynagrodzenie = r.przepis("rdzen.minimalne_wynagrodzenie", start)
     udzial = r.przepis(ZDROWOTNA_MINIMUM_UDZIAL, start)
-    return r.iloczyn(
-        "minimum", "Minimalna podstawa składki za miesiąc", wynagrodzenie, udzial, przepisy=(UZ_79A_1, UZ_81_2D)
-    )
+    przepisy = (UZ_79A_1, UZ_81_2D, ZM_ART_4_1_A) if _UDZIAL_75_OD <= start < _UDZIAL_75_DO else (UZ_79A_1, UZ_81_2D)
+    return r.iloczyn("minimum", "Minimalna podstawa składki za miesiąc", wynagrodzenie, udzial, przepisy=przepisy)
 
 
 def _podstawa(r: Rachunek, d: DaneSkladkiDochodowej) -> tuple[Kwota, Kwota]:
@@ -525,13 +535,13 @@ def skladka_skala(r: Rachunek, d: DaneSkladkiDochodowej) -> Obliczenie:
     surowa = r.iloczyn("skladka_surowa", "Składka przed zaokrągleniem", podstawa, stawka, przepisy=(UZ_79_1,))
     if d.limit_zaliczki is None:
         skladka = r.zaokraglij(
-            "skladka_zdrowotna", "Składka zdrowotna", surowa, Zaokraglenie.GROSZ_OD_POLOWY, (UZ_79_1,)
+            "skladka_zdrowotna", "Składka zdrowotna", surowa, Zaokraglenie.GROSZ_OD_POLOWY, (UZ_79_1, ROZP_5_2)
         )
     else:
         # Na skali składka nie przekracza zaliczki narastającej, bo tak stanowi art. 82 ust. 10 pkt 1.
         przed_limitem = r.zaokraglij(
             "skladka_przed_limitem", "Składka zdrowotna przed limitem zaliczki", surowa, Zaokraglenie.GROSZ_OD_POLOWY,
-            (UZ_79_1,),
+            (UZ_79_1, ROZP_5_2),
         )
         limit = r.dana("limit_zaliczki", "Limit zaliczki na podatek", d.limit_zaliczki, Jednostka.ZL)
         skladka = r.mniejsza(
@@ -560,7 +570,7 @@ def skladka_liniowa(r: Rachunek, d: DaneSkladkiDochodowej) -> Obliczenie:
         "skladka_przed_zaokragleniem", "Składka przed zaokrągleniem", wedlug_stawki, minimalna, przepisy=(UZ_79A_1,)
     )
     skladka = r.zaokraglij(
-        "skladka_zdrowotna", "Składka zdrowotna", surowa, Zaokraglenie.GROSZ_OD_POLOWY, (UZ_79A_1,)
+        "skladka_zdrowotna", "Składka zdrowotna", surowa, Zaokraglenie.GROSZ_OD_POLOWY, (UZ_79A_1, ROZP_5_2)
     )
     return r.wynik(podstawa, skladka)
 

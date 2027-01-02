@@ -1,0 +1,53 @@
+opis = "Wspólnik spółki cywilnej składa zeznanie według własnego miejsca zamieszkania w Polsce; urząd właściwy w dniu złożenia to E."
+na_dzien = 2027-04-30
+brak = ["urzad_ostatni", "urzad_zagraniczny"]
+
+[cechy]
+forma = "SPOLKA_CYWILNA"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+rezydencja = "POLSKA"
+urzad_w_dniu = "E"
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 45 ust. 1b"
+cytat = "jest urząd skarbowy, przy pomocy którego naczelnik urzędu skarbowego właściwy według miejsca zamieszkania podatnika w dniu składania zeznania wykonuje swoje zadania"
+
+[[rachunek]]
+krok = "zamieszkanie"
+dzialanie = "ustal"
+z = ["dane.rezydencja"]
+wynik = "POLSKA"
+podstawy = [1]
+
+[[rachunek]]
+krok = "urzad"
+dzialanie = "przyjmij"
+z = ["dane.urzad_w_dniu"]
+wynik = "E"
+podstawy = [1]
+
+[ustalenia]
+urzad = "E"
+
+[autor]
+sesja = "334-E43-PitZaliczki"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B210"
+dzien = 2027-01-02
+skrot = "167f53cf2d8ade2815373877f6b86f5a19bcd3eef7d6f11ffea1690ad799f7f3"
+podstawy = ["DU/1991/350 art. 45 ust. 1b (tekst DU/2026/592)"]
+rachunek = "Spółka cywilna ze SKALA: zeznanie składa wspólnik, którego podatek liczony; rezydencja POLSKA, urząd = E (z wydruku)."
+
+[sprawdzenie.ustalenia]
+"urzad" = "E"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 45 ust. 1b. Tylko drugi rachunek podaje: DU/1991/350 art. 45 ust. 1b (tekst DU/2026/592)."

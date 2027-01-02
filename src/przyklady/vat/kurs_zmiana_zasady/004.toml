@@ -1,4 +1,4 @@
-opis = "Firma wraca do zasad dochodowych po rezygnacji z 1 lutego 2028 r. i wybiera je ponownie 31 stycznia 2029 r.; nowa zasada wiąże przed upływem 12 miesięcy od obecnej."
+opis = "Firma wraca do zasad dochodowych po rezygnacji z 1 lutego 2028 r., która działa od 1 marca 2028 r., i wybiera je ponownie 31 stycznia 2029 r.; wybór działa od 1 stycznia 2029 r., a wiązanie po rezygnacji trwa do 28 lutego 2029 r., więc odmowa."
 na_dzien = 2029-01-31
 
 [cechy]
@@ -10,15 +10,15 @@ vat = "CZYNNY"
 [dane]
 obecna = "NBP"
 nowa = "PODATEK_DOCHODOWY"
-obecna_od = 2028-02-01
-byla_dochodowa = true
+obecna_od = 2028-03-01
+poczatek_po_dochodowej = 2028-03-01
 wniosek = 2029-01-31
 
 [[fakt]]
 id = "minimum"
 klucz = "vat.kurs_zasada_minimum"
 wartosc = "12"
-podstawy = [2]
+podstawy = [3]
 
 [[podstawa]]
 eli = "DU/2004/535"
@@ -38,7 +38,7 @@ cytat = "W przypadku rezygnacji z zasad przeliczania, o których mowa w ust. 2a,
 [[rachunek]]
 krok = "tryb"
 dzialanie = "ustal"
-z = ["dane.obecna", "dane.nowa", "dane.obecna_od", "dane.byla_dochodowa"]
+z = ["dane.obecna", "dane.nowa", "dane.obecna_od", "dane.poczatek_po_dochodowej"]
 wynik = "WYBOR"
 podstawy = [1]
 
@@ -50,24 +50,40 @@ wynik = 2029-01-01
 podstawy = [2]
 
 [[rachunek]]
-krok = "najwczesniejsza"
-dzialanie = "przesun:MIESIACE"
-z = ["dane.obecna_od", "fakt.minimum"]
-wynik = 2029-02-01
-podstawy = [2]
+krok = "najwczesniejsza_zmiana"
+dzialanie = "ustal"
+z = ["dane.poczatek_po_dochodowej", "fakt.minimum"]
+wynik = 2029-03-01
+podstawy = [3]
 
 [[rachunek]]
 krok = "wiaze"
 dzialanie = "porownaj_dni:MNIEJSZE"
-z = ["krok.obowiazuje_od", "krok.najwczesniejsza"]
+z = ["krok.obowiazuje_od", "krok.najwczesniejsza_zmiana"]
 wynik = true
-podstawy = [2]
+podstawy = [3]
 
 [odmowa]
 kod = "vat.kurs_zasada_wiaze"
-z = ["krok.obowiazuje_od", "krok.najwczesniejsza"]
-podstawy = [2]
+pole = "wniosek"
+z = ["krok.obowiazuje_od", "krok.najwczesniejsza_zmiana"]
+podstawy = [2, 3]
 
 [autor]
 sesja = "317-E29-VatA"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B179"
+dzien = 2027-01-02
+skrot = "1f87045b34f2e2b2f6457fe430a95b7bf80098b2a4a0d0abaefa6b41f3b6ccc4"
+podstawy = ["DU/2004/535 art. 31a ust. 2a-2c"]
+rachunek = "Ponowny wybór PIT: poprzednia zasada dochodowa od 2028-03-01, 12 miesięcy do 2029-03-01 wcześniej"
+
+[sprawdzenie.odmowa]
+kod = "vat.kurs_zasada_wiaze"
+pole = "wniosek"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 31a ust. 2a; DU/2004/535 art. 31a ust. 2b; DU/2004/535 art. 31a ust. 2c. Tylko drugi rachunek podaje: DU/2004/535 art. 31a ust. 2a-2c."

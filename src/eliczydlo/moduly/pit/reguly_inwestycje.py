@@ -47,6 +47,9 @@ KODY_ODMOW: tuple[str, ...] = (
 _PRZEPISY_SSE: tuple[Podstawa, ...] = (PIT_21_1_63A, PIT_21_5A, PIT_21_5CC)
 _PRZEPISY_PSI: tuple[Podstawa, ...] = (PIT_21_1_63B, PIT_21_5A, PIT_21_5AA)
 
+# Miesiąc objęty decyzją: numer w decyzji, klucz YYYY-MM, miesiąc i jego kwoty.
+_Wlaczony = tuple[int, str, MiesiacInwestycji, KwotyMiesiaca]
+
 
 def zwolnienie_sse(r: Rachunek, d: DaneZwolnieniaInwestycji) -> Obliczenie:
     return _zwolnienie(r, d, PodstawaZwolnienia.SSE)
@@ -54,8 +57,10 @@ def zwolnienie_sse(r: Rachunek, d: DaneZwolnieniaInwestycji) -> Obliczenie:
 
 def zwolnienie_psi(r: Rachunek, d: DaneZwolnieniaInwestycji) -> Obliczenie:
     _sprawdz_czas_psi(r, d)
-    # Od 2027 r. zwolnienie zaczyna się od miesiąca startu pomocy, a nie od dnia wydania decyzji.
-    nowe_zasady = r.obowiazuje("pit.psi_nowe_zasady", d.dzien_wydania)
+    # Nowe zasady (miesiąc startu pomocy) dotyczą decyzji wszczętych i wydanych od 2027 r. Dla wcześniej wszczętej obowiązuje dawne brzmienie, czyli od wydania (art. 26 ust. 1 i 3 DU/2026/1542).
+    wszczeta_nowo = r.obowiazuje("pit.psi_nowe_zasady", d.dzien_wszczecia, jako="psi_nowe_zasady.wszczecie")
+    wydana_nowo = r.obowiazuje("pit.psi_nowe_zasady", d.dzien_wydania, jako="psi_nowe_zasady.wydanie")
+    nowe_zasady = wszczeta_nowo and wydana_nowo
     start: date | None = None
     if nowe_zasady:
         if d.dzien_startu_pomocy is None:
@@ -79,15 +84,15 @@ def _zwolnienie(
     _podatek_pomocy(r, d, wlaczone, przepisy)
     przychody: list[Kwota] = []
     koszty: list[Kwota] = []
-    for klucz, m, kwoty in wlaczone:
+    for _, klucz, m, kwoty in wlaczone:
         if not m.w_okresie:
             continue
         licznik = r.dana(f"udzial_licznik.{klucz}", "Licznik udziału wspólnika", Decimal(m.udzial_licznik), Jednostka.ULAMEK)
         mianownik = r.dana(
             f"udzial_mianownik.{klucz}", "Mianownik udziału wspólnika", Decimal(m.udzial_mianownik), Jednostka.ULAMEK
         )
-        przychod = r.dana(f"przychod.{klucz}", "Przychód firmy w miesiącu", kwoty.przychod, Jednostka.ZL)
-        koszt = r.dana(f"koszty.{klucz}", "Koszty firmy w miesiącu", kwoty.koszty, Jednostka.ZL)
+        przychod = r.dana(f"przychod.{klucz}", "Przychód z działalności objętej decyzją w miesiącu", kwoty.przychod, Jednostka.ZL)
+        koszt = r.dana(f"koszty.{klucz}", "Koszty z działalności objętej decyzją w miesiącu", kwoty.koszty, Jednostka.ZL)
         przychody.append(r.proporcja(f"przychod_udzialu.{klucz}", "Przychód udziału w miesiącu", przychod, licznik, mianownik))
         koszty.append(r.proporcja(f"koszty_udzialu.{klucz}", "Koszty udziału w miesiącu", koszt, licznik, mianownik))
     przychod_razem = r.suma("przychod", "Przychód zwolniony w okresie", *przychody, przepisy=przepisy)
@@ -124,21 +129,23 @@ def _sprawdz_czas_psi(r: Rachunek, d: DaneZwolnieniaInwestycji) -> None:
 
 def _wlaczone_miesiace(
     r: Rachunek, d: DaneZwolnieniaInwestycji, start: date | None
-) -> tuple[tuple[str, MiesiacInwestycji, KwotyMiesiaca], ...]:
-    wynik: list[tuple[str, MiesiacInwestycji, KwotyMiesiaca]] = []
-    for m in d.miesiace:
+) -> tuple[_Wlaczony, ...]:
+    wynik: list[_Wlaczony] = []
+    for n, m in enumerate(d.miesiace):
         klucz = f"{m.poczatek.year:04d}-{m.poczatek.month:02d}"
-        # Zwolnienie zaczyna się od dnia wydania, a przy nowych zasadach od miesiąca startu pomocy.
+        # Zwolnienie nie działa przed wydaniem decyzji. Przy nowych zasadach miesiąc musi też kończyć się nie wcześniej niż start pomocy (art. 21 ust. 5aa).
+        od_wydania = r.porownaj_dni(
+            f"od_wydania.{klucz}", "Miesiąc kończy się nie wcześniej niż wydanie decyzji", m.koniec,
+            Relacja.NIE_MNIEJSZE, d.dzien_wydania,
+        )
         if start is None:
-            od_poczatku = r.porownaj_dni(
-                f"od_wydania.{klucz}", "Miesiąc kończy się nie wcześniej niż wydanie decyzji", m.koniec,
-                Relacja.NIE_MNIEJSZE, d.dzien_wydania,
-            )
+            od_poczatku = od_wydania
         else:
-            od_poczatku = r.porownaj_dni(
+            od_startu = r.porownaj_dni(
                 f"od_startu.{klucz}", "Miesiąc kończy się nie wcześniej niż start pomocy", m.koniec,
-                Relacja.NIE_MNIEJSZE, start,
+                Relacja.NIE_MNIEJSZE, start, (PIT_21_5AA,),
             )
+            od_poczatku = od_wydania and od_startu
         przed_koncem = r.porownaj_dni(
             f"przed_koncem.{klucz}", "Miesiąc zaczyna się nie później niż koniec decyzji", m.poczatek,
             Relacja.NIE_WIEKSZE, d.dzien_konca,
@@ -156,7 +163,7 @@ def _wlaczone_miesiace(
                 "pit.zwolnienie_brak_kwot",
                 "Brakuje kwot zwolnionych za jeden z miesięcy.",
                 "Wpisz przychód i koszty z inwestycji za każdy miesiąc.",
-                pole="okres",
+                pole=f"miesiace.{n}.kwoty",
             )
         r.ustal(
             f"na_terenie.{klucz}", "Działalność na terenie z decyzji", m.kwoty.na_terenie_z_decyzji,
@@ -167,14 +174,14 @@ def _wlaczone_miesiace(
             "Miesiąc z obejściem prawa nie jest zwolniony.", (),
         )
         if m.kwoty.na_terenie_z_decyzji and not m.kwoty.obejscie_prawa:
-            wynik.append((klucz, m, m.kwoty))
+            wynik.append((n, klucz, m, m.kwoty))
     return tuple(wynik)
 
 
 def _podatek_pomocy(
     r: Rachunek,
     d: DaneZwolnieniaInwestycji,
-    wlaczone: tuple[tuple[str, MiesiacInwestycji, KwotyMiesiaca], ...],
+    wlaczone: tuple[_Wlaczony, ...],
     przepisy: tuple[Podstawa, ...],
 ) -> Kwota | None:
     # Limit pomocy liczy się dla całej firmy od 1 stycznia, także dla miesięcy spoza okresu rozliczenia.
@@ -182,7 +189,7 @@ def _podatek_pomocy(
         return None
     podatki = tuple(
         r.dana(f"podatek_zwolniony.{klucz}", "Podatek zwolniony w miesiącu", kwoty.podatek_zwolniony, Jednostka.ZL)
-        for klucz, _, kwoty in wlaczone
+        for _, klucz, _, kwoty in wlaczone
     )
     podatek = r.suma("podatek_zwolniony", "Podatek zwolniony od 1 stycznia", *podatki, przepisy=przepisy)
     if d.pomoc_na_poczatek_roku is None:
@@ -198,10 +205,20 @@ def _podatek_pomocy(
             "pit.zwolnienie_ponad_pomoc",
             "Zwolnienie przekracza dopuszczalną pomoc publiczną.",
             "Sprawdź pozostałą pomoc. Podatek od nadwyżki ustal z doradcą.",
-            pole="podatek_zwolniony",
+            pole=f"miesiace.{_miesiac_przekraczajacy(wlaczone, d.pomoc_na_poczatek_roku)}.kwoty.podatek_zwolniony",
             przepisy=przepisy,
         )
     return podatek
+
+
+def _miesiac_przekraczajacy(wlaczone: tuple[_Wlaczony, ...], pomoc: Decimal) -> int:
+    """Numer miesiąca w decyzji, w którym narastający podatek zwolniony od 1 stycznia przekracza pomoc."""
+    narastajaco = Decimal(0)
+    for n, _, _, kwoty in wlaczone:
+        narastajaco += kwoty.podatek_zwolniony
+        if narastajaco > pomoc:
+            return n
+    raise ValueError("podatek zwolniony mieści się w pomocy, a odmowa została wywołana")
 
 
 def _brak_sse_uchylone() -> Brak:

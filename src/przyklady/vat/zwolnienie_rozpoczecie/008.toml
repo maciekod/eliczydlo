@@ -35,3 +35,18 @@ podstawy = [1, 2]
 [autor]
 sesja = "205-V1-PrzykladyVat"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B227"
+dzien = 2027-01-02
+skrot = "d8f9f5b6cbed542fd3c6d8140379105058fa843e5d5eec8c62f502b62bb3a54e"
+podstawy = ["DU/2004/535 art. 113 ust. 1, 5, 9, 10 (ust. 1a od 1.01.2027 wg DU/2026/1270)", "DU/2004/535 art. 13 ust. 3 (przemieszczenie własnych towarów)"]
+rachunek = "odmowa: vat.czynnosc_przed_pierwsza"
+
+[sprawdzenie.odmowa]
+kod = "vat.czynnosc_przed_pierwsza"
+pole = "pierwsza_czynnosc"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 113 ust. 1; DU/2004/535 art. 113 ust. 9. Tylko drugi rachunek podaje: DU/2004/535 art. 113 ust. 1, 5, 9, 10 (ust. 1a od 1.01.2027 wg DU/2026/1270); DU/2004/535 art. 13 ust. 3 (przemieszczenie własnych towarów)."

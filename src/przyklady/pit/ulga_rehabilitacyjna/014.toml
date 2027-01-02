@@ -97,3 +97,17 @@ odliczenie = "2280.00"
 [autor]
 sesja = "264-E12-Pit-Ulgi"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B191"
+dzien = 2027-01-02
+skrot = "9ddc4f849c3684b23c4bb862d72a9901931107f66044548bad9aab129dda2a50"
+podstawy = ["DU/1998/930 art. 11 ust. 1", "DU/1991/350 art. 26 ust. 7a pkt 14", "DU/1991/350 art. 26 ust. 7b"]
+rachunek = "Wydatek na samochod osobowy SAMOCHOD 2500 zl; limit art. 26 ust. 7a pkt 14 = 2280 zl; dofinansowania 0; odliczenie = min(2500.00; 2280) = 2280.00 zl."
+
+[sprawdzenie.wynik]
+"odliczenie" = "2280.00"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26 ust. 7a pkt 12; DU/1991/350 art. 26 ust. 7a pkt 3a; DU/1991/350 art. 26 ust. 7a pkt 7; DU/1991/350 art. 26 ust. 7a pkt 8."

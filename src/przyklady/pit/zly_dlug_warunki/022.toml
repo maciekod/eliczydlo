@@ -113,3 +113,13 @@ cytat = "może być zmniejszona o zaliczaną do przychodów należnych wartość
 [autor]
 sesja = "263-E11-Pit-ZleDlugi"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B211"
+dzien = 2027-01-02
+skrot = "a434d18845e6da6a288000608b419729abccb9e21e97be46dce11b81f3c7e18c"
+podstawy = ["DU/1991/350 art. 26i ust. 1"]
+rachunek = "odmowa z cech: pit.podatnik_nie_osoba"
+
+[sprawdzenie.odmowa]
+kod = "pit.podatnik_nie_osoba"

@@ -121,3 +121,18 @@ cytat = "Okres 90 dni, o którym mowa w ust. 1 i 2, liczy się począwszy od pie
 [autor]
 sesja = "263-E11-Pit-ZleDlugi"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B211"
+dzien = 2027-01-02
+skrot = "7505fb2fc0a7fe5cd34cbca813c1f54d834f91e658664eadb370432fb728fbff"
+podstawy = ["DU/1991/350 art. 26i ust. 10 pkt 2"]
+rachunek = "odmowa: brak obu dat (faktury i umowy)"
+
+[sprawdzenie.odmowa]
+kod = "pit.zly_dlug_brak_daty"
+pole = "data_faktury"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26i ust. 1; DU/1991/350 art. 26i ust. 11. Tylko drugi rachunek podaje: DU/1991/350 art. 26i ust. 10 pkt 2."

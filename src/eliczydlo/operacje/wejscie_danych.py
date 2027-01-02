@@ -541,6 +541,7 @@ def _na_teksty(pola: tuple[PoleWejscia, ...], dane: object, prefiks: str, wynik:
                 _na_teksty(pole.pozycje, element, f"{nazwa}.{indeks}.", wynik)
             continue
         if pole.pozycje:
+            # Pojedyncza dataklasa zapisuje się kluczami `nazwa.pole`, tak jak wpisuje ją użytkownik
             _na_teksty(pole.pozycje, wartosc, f"{nazwa}.", wynik)
             continue
         wynik.append((nazwa, tekst_pola(wartosc)))

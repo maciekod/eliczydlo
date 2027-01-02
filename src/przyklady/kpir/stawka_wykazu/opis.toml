@@ -47,7 +47,3 @@ opis = "Przepis nie mówi, czy stawka 0 % oznacza obniżenie. Program uznaje, ż
 "kpir.stawka_za_pozno" = "decyzja zapadła po terminie na zmianę stawki"
 "kpir.stawka_ryczalt" = "przy ryczałcie nie wolno obniżać stawki ani podwyższać jej z powodu postępu technicznego"
 "kpir.spolka_cit" = "spółka z o.o. liczy amortyzację według ustawy o CIT"
-
-[autor]
-sesja = "214-P3-N03-2-3"
-dzien = 2027-01-02

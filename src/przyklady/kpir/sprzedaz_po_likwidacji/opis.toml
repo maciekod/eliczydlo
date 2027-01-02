@@ -14,7 +14,3 @@ wymaga_ksiegi = "czy sprzedaż wymaga prowadzenia KPiR"
 
 [odmowy]
 "kpir.nie_prowadzi_kpir" = "firma prowadzi ryczałt albo księgi rachunkowe, a nie KPiR"
-
-[autor]
-sesja = "239-P3-N03-2-13"
-dzien = 2027-01-02

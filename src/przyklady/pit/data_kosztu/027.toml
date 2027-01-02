@@ -42,3 +42,13 @@ podstawy = []
 [autor]
 sesja = "262-E10-Pit-Daty"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B205"
+dzien = 2027-01-02
+skrot = "40d498152f59da9a017f7b73a5a376a94e0d6b36ece79c0df12bec127346d41a"
+podstawy = []
+rachunek = "Ewidencja ryczałtu (EWIDENCJA_RYCZALTU, RYCZALT) nie ustala kosztów podatkowych; odmowa pit.ryczalt_bez_kosztow."
+
+[sprawdzenie.odmowa]
+kod = "pit.ryczalt_bez_kosztow"

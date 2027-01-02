@@ -9,14 +9,14 @@ zarejestrowany = "czy podatnik ma zgłoszenie rejestracyjne jako podatnik VAT zw
 
 [ustalenia]
 obowiazek = "czy trzeba złożyć zgłoszenie VAT-R"
-rodzaj_zgloszenia = "zgłoszenie VAT-R albo aktualizacja VAT-R, także przed powiadomieniem SME"
-"vat.vat_r_pierwsza_sprzedaz" = "termin złożenia przed pierwszą sprzedażą opodatkowaną"
+rodzaj_zgloszenia = "jeden z napisów: „zgłoszenie VAT-R”, „aktualizacja VAT-R” albo, przy ZAMIAR_SME bez rejestracji, „zgłoszenie VAT-R przed powiadomieniem SME”"
+"vat.vat_r_pierwsza_sprzedaz" = "termin złożenia przed pierwszą sprzedażą opodatkowaną: dzień poprzedni, bez przesuwania na dzień roboczy"
 "vat.vat_r_pierwsza_sprzedaz.ustawowy" = "termin ustawowy, bez przesunięcia (przed dniem sprzedaży)"
-"vat.vat_r_utrata_zwolnienia" = "termin przed dniem utraty zwolnienia"
+"vat.vat_r_utrata_zwolnienia" = "termin przed dniem utraty zwolnienia: dzień poprzedni, bez przesuwania na dzień roboczy"
 "vat.vat_r_utrata_zwolnienia.ustawowy" = "termin ustawowy, bez przesunięcia (przed dniem utraty)"
-"vat.rezygnacja_ze_zwolnienia" = "termin przed początkiem miesiąca rezygnacji"
+"vat.rezygnacja_ze_zwolnienia" = "termin przed początkiem miesiąca rezygnacji: dzień poprzedni, bez przesuwania na dzień roboczy"
 "vat.rezygnacja_ze_zwolnienia.ustawowy" = "termin ustawowy, bez przesunięcia (przed początkiem miesiąca)"
-"vat.rezygnacja_od_pierwszej_czynnosci" = "termin przed pierwszą czynnością po rezygnacji"
+"vat.rezygnacja_od_pierwszej_czynnosci" = "termin przed pierwszą czynnością po rezygnacji: dzień poprzedni, bez przesuwania na dzień roboczy"
 "vat.rezygnacja_od_pierwszej_czynnosci.ustawowy" = "termin ustawowy, bez przesunięcia (przed pierwszą czynnością)"
 
 [odmowy]

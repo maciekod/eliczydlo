@@ -3,7 +3,8 @@ dzien = "dzien_zdarzenia"
 
 [pola]
 podatek_vat = "czy zaległość dotyczy podatku od towarów i usług"
-ujawnienie = "sposób ujawnienia: korekta własna, korekta po czynnościach organu, ujawnienie w kontroli albo brak deklaracji"
+podatek_akcyzowy = "czy zaległość dotyczy podatku akcyzowego, a nie VAT"
+ujawnienie = "sposob ujawnienia: korekta własna, korekta po czynnościach organu, ujawnienie w kontroli albo brak deklaracji i brak zapłaty podatku w chwili ujawnienia"
 termin_deklaracji = "termin złożenia deklaracji, albo brak, gdy nie dotyczy"
 korekta = "dzień korekty deklaracji, albo brak, gdy korekty nie było"
 zaplata = "dzień zapłaty zaległości"
@@ -11,6 +12,7 @@ zanizenie = "kwota zaniżenia zobowiązania w złotych, wymagana przy progu z ar
 nalezna = "kwota należna w złotych, wymagana przy progu z art. 56b"
 dzien_po_terminie = "dzień po terminie płatności, na który czyta się płacę minimalną"
 sankcja_vat = "czy ustalono dodatkowe zobowiązanie z art. 112b albo 112c ustawy o VAT"
+podzielona_platnosc = "przy zaległości VAT, gdy deklaracja wykazuje co najmniej 95 % naliczonego z faktur zapłaconych mechanizmem podzielonej płatności, zaległość nie przekracza dwukrotności naliczonego i nie ma przesłanek z art. 108c ust. 3 ustawy o VAT; wymagana, gdy zaległość VAT nie jest z braku deklaracji"
 
 [kwoty]
 
@@ -18,4 +20,9 @@ sankcja_vat = "czy ustalono dodatkowe zobowiązanie z art. 112b albo 112c ustawy
 rodzaj = "rodzaj stawki odsetek: PODSTAWOWA, OBNIZONA albo PODWYZSZONA"
 
 [odmowy]
-"ordynacja.brak_danych_stawki" = "brakuje korekty, terminu deklaracji, zaniżenia albo kwoty należnej, gdy gałąź ich potrzebuje"
+"ordynacja.brak_danych_stawki" = "brakuje korekty, terminu deklaracji, zaniżenia, kwoty należnej albo informacji o podzielonej płatności, gdy gałąź ich potrzebuje"
+
+[[watpliwosc]]
+pole = "ujawnienie"
+jednostka = "art. 56b pkt 1 i 2"
+opis = "Przepis ma dwa odczyty. Cytat pkt 1: \"zaniżenia zobowiązania podatkowego, zawyżenia kwoty nadpłaty lub zwrotu podatku ujawnionych przez organ podatkowy w toku kontroli podatkowej, kontroli celno-skarbowej lub postępowania podatkowego,\". Zdanie z progiem, po pkt 2 lit. c: \"– jeżeli kwota zaniżenia zobowiązania podatkowego, zawyżenia kwoty nadpłaty lub zwrotu podatku przekracza 25 % kwoty należnej i jest wyższa niż pięciokrotna wysokość minimalnego wynagrodzenia w rozumieniu ustawy z dnia 10 października 2002 r. o minimalnym wynagrodzeniu za pracę (Dz. U. z 2024 r. poz. 1773), obowiązującego w dniu następującym po dniu upływu terminu płatności zobowiązania lub terminu zwrotu;\". Odczyt przyjęty w programie: zdanie stoi po lit. c, przed średnikiem i pkt 3, więc należy do pkt 2. Program przyjmuje próg tylko dla pkt 2, a ujawnienie w kontroli (pkt 1) dostaje stawkę podwyższoną bez progu. Odczyt ostrożniejszy (drugi): zdanie zamyka całe wyliczenie z pkt 1 i 2, więc próg dotyczy także pkt 1, a ujawnienie w kontroli poniżej progu ma stawkę podstawową. Przykłady 007, 008, 010, 011, 014, 020 i 023 liczą przy odczycie przyjętym."

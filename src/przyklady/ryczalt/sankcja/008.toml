@@ -8,6 +8,7 @@ opodatkowanie = "RYCZALT"
 vat = "ZWOLNIONY"
 
 [dane]
+dzien = 2026-03-10
 przychod = "6"
 stawka = "0.15"
 sprzedaz_rolna = false
@@ -98,6 +99,11 @@ wynik = "5"
 podstawy = [2]
 
 [[pominiete]]
+pole = "dzien"
+powod = "nie wchodzi do wyniku tego przykładu"
+podstawy = []
+
+[[pominiete]]
 pole = "sprzedaz_rolna"
 powod = "nie wchodzi do wyniku tego przykładu"
 podstawy = []
@@ -109,3 +115,18 @@ ryczalt = "5"
 [autor]
 sesja = "304-E24-RyczaltA"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B229"
+dzien = 2027-01-02
+skrot = "327fc91665d1097903d4f1aca5f9fdb15e42c4c420f6466401c4692ba8a45793"
+podstawy = ["DU/1998/930 art. 17 ust. 2", "DU/1998/930 art. 12 ust. 1 pkt 2 (15 %)", "DU/1997/926 art. 63 § 1"]
+rachunek = "6 x 5 x 15 % = 4,500000 = granica 75 %; zaokraglenie 4,50 -> 5 (50 gr w gore)"
+
+[sprawdzenie.wynik]
+"podstawa" = "6"
+"ryczalt" = "5"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 12 ust. 1 pkt 2 (15 %)."

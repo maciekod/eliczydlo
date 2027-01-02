@@ -1,0 +1,64 @@
+opis = "Przedsiębiorca jednoosobowy zmienił wpis 10.05.2026; w dniu zmiany: PKD 2007 wolno, bo okres trwa do dnia dokonania zmiany."
+na_dzien = 2026-05-10
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+zmiana_wpisu = 2026-05-10
+
+[[okres]]
+id = "przejsciowo"
+klucz = "rdzen.pkd_2007_przejsciowo"
+wartosc = true
+podstawy = [1]
+
+[[podstawa]]
+eli = "DU/2024/1936"
+jednostka = "§ 2 ust. 2"
+cytat = "jednak nie dłużej niż do dnia dokonania zmiany w tej ewidencji"
+
+[[rachunek]]
+krok = "termin_zmiany"
+dzialanie = "przyjmij"
+z = ["dane.zmiana_wpisu"]
+wynik = 2026-05-10
+podstawy = []
+
+[[rachunek]]
+krok = "do_zmiany"
+dzialanie = "porownaj_dni:NIE_WIEKSZE"
+z = ["na_dzien", "krok.termin_zmiany"]
+wynik = true
+podstawy = [1]
+
+[[rachunek]]
+krok = "wolno"
+dzialanie = "ustal"
+z = ["krok.do_zmiany"]
+wynik = true
+podstawy = [1]
+
+[ustalenia]
+wolno = true
+
+[autor]
+sesja = "348-E48-PlaceB"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B163"
+dzien = 2027-01-02
+skrot = "c8ea1ce3449e9133f430b6b1d26a025eba4b7ca5a6b3b35c57b2cd32b14bd2fb"
+podstawy = ["DU/2024/1936 § 2 ust. 1", "DU/2024/1936 § 2 ust. 2"]
+rachunek = "JDG: zmiana wpisu w CEIDG 2026-05-10; na_dzien 2026-05-10: PKD 2007 jeszcze wolno (do dnia dokonania zmiany, włącznie)."
+
+[sprawdzenie.ustalenia]
+"wolno" = true
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2024/1936 § 2 ust. 1."

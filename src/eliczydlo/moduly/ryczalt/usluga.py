@@ -41,7 +41,13 @@ from eliczydlo.moduly.ryczalt.usluga_zamkniecie import (
     zamknij_rok,
     zamknij_rok_w_transakcji,
 )
-from eliczydlo.moduly.ryczalt.usluga_zapis import KODY_ODMOW_ZAPISU, dodaj_przychod, dodaj_przychod_w_transakcji
+from eliczydlo.moduly.ryczalt.usluga_zagranica import KODY_ODMOW as KODY_ODMOW_ZAGRANICY
+from eliczydlo.moduly.ryczalt.usluga_zapis import (
+    KODY_ODMOW_ZAPISU,
+    dodaj_przychod,
+    dodaj_przychod_w_transakcji,
+    ewidencja_dzis,
+)
 from eliczydlo.moduly.ryczalt.usluga_faktury import (
     KODY_ODMOW_FAKTURY,
     pozycje_z_kodu,
@@ -65,6 +71,7 @@ __all__ = [
     "dodaj_zbycie",
     "dostepnosc_ewidencji",
     "ewidencja",
+    "ewidencja_dzis",
     "limit_ryczaltu",
     "liczba_wpisow",
     "miesiace_otwarte",
@@ -112,6 +119,7 @@ __all__ = [
 KODY_ODMOW: tuple[str, ...] = (
     *KODY_ODMOW_ZAPISU,
     *KODY_ODMOW_POPRAWKI,
+    *KODY_ODMOW_ZAGRANICY,
     *KODY_ODMOW_ROZNICY,
     *KODY_ODMOW_USTALEN,
     *KODY_ODMOW_PODATNIKA,

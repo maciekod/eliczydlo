@@ -43,3 +43,18 @@ podstawy = [1]
 [autor]
 sesja = "262-E10-Pit-Daty"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B206"
+dzien = 2027-01-02
+skrot = "ad097e8215116259a1b474e9d4da9b8c0fb1064a70e5fe9f8c69bfe2da191043"
+podstawy = ["DU/1991/350 art. 14 ust. 1c, 1e, 1i, 1j, 3 pkt 1"]
+rachunek = "Przy wpłacie z kasy brak wyboru, czy wpłata jest przychodem w dniu wpłaty (art. 14 ust. 1j)."
+
+[sprawdzenie.odmowa]
+kod = "pit.przychod_brak_wyboru"
+pole = "wybrano_date_wplaty"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 14 ust. 1j. Tylko drugi rachunek podaje: DU/1991/350 art. 14 ust. 1c, 1e, 1i, 1j, 3 pkt 1."

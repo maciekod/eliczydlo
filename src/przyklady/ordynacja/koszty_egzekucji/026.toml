@@ -1,5 +1,5 @@
-opis = "Egzekucja 8 października 2026, przed dniem 9 października 2026: odmowa przepisy.brak_reguly."
-na_dzien = 2026-10-08
+opis = "Egzekucja 29 sierpnia 2026, przed najstarszym przeczytanym tekstem ustawy: odmowa przepisy.brak_reguly."
+na_dzien = 2026-08-29
 
 [cechy]
 forma = "JDG"
@@ -12,7 +12,7 @@ naleznosc = "10000"
 odsetki = "200"
 upomnienie = "16"
 dobrowolnie = false
-dzien = 2026-10-08
+dzien = 2026-08-29
 
 
 [odmowa]
@@ -21,7 +21,7 @@ z = ["na_dzien"]
 podstawy = []
 
 [autor]
-sesja = "94-W5-PrzykladyA"
+sesja = "645-645-R13-OrdPitPrzyklady"
 dzien = 2027-01-02
 
 [[pominiete]]
@@ -48,3 +48,13 @@ podstawy = []
 pole = "dzien"
 powod = "dzień wyegzekwowania wyznacza przepisy, do rachunku nie wchodzi jako kwota"
 podstawy = []
+
+[sprawdzenie]
+sesja = "B201"
+dzien = 2027-01-02
+skrot = "a576aa283c2d839db6c2579cbba849b7917e80a0a628d86f63ee516ac4ce7e1a"
+podstawy = []
+rachunek = "Dzien 2026-08-29 przed stanem prawnym DU/1966/151 (t.j. DU/2026/1311, stan 2026-08-30/31): brak tekstu obowiazujacego tego dnia."
+
+[sprawdzenie.odmowa]
+kod = "przepisy.brak_reguly"

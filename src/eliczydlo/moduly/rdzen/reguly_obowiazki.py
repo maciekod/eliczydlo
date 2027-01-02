@@ -24,17 +24,21 @@ from eliczydlo.silnik.okres import Okno
 from eliczydlo.silnik.podstawa import Podstawa
 from eliczydlo.silnik.rachunek import Rachunek, Relacja
 from eliczydlo.silnik.slad import Kwota, Obliczenie
-from eliczydlo.silnik.wybor import Gdy, Wiersz, Wybor
+from eliczydlo.silnik.wybor import Gdy, Podmiot, Wiersz, Wybor
 
 # Ustawa Prawo ochrony środowiska, DU/2001/627: opłaty, wykaz i podwyżka progu przez sejmik.
 POS_284_1 = Podstawa("DU/2001/627", "art. 284 ust. 1")
 POS_284_2 = Podstawa("DU/2001/627", "art. 284 ust. 2")
 POS_286_1 = Podstawa("DU/2001/627", "art. 286 ust. 1")
 POS_289_1 = Podstawa("DU/2001/627", "art. 289 ust. 1")
+# Zdanie drugie art. 289 ust. 1 zwalnia z wykazu, gdy każdy rodzaj nie przekracza 100 zł; jednostka to sam ust. 1.
+POS_289_1_ZD2 = Podstawa("DU/2001/627", "art. 289 ust. 1")
 POS_289_2 = Podstawa("DU/2001/627", "art. 289 ust. 2")
 
 # Ustawa o przeciwdziałaniu praniu pieniędzy, DU/2018/723: płatności za towary w gotówce.
 AML_2_1_23 = Podstawa("DU/2018/723", "art. 2 ust. 1 pkt 23")
+# Ten sam akt, art. 5: przeliczenie kwoty w euro po średnim kursie NBP.
+AML_5 = Podstawa("DU/2018/723", "art. 5")
 
 # Rozporządzenie o PKD 2025, DU/2024/1936: przejściowe używanie kodów PKD 2007.
 PKD_2_2 = Podstawa("DU/2024/1936", "§ 2 ust. 2")
@@ -43,10 +47,16 @@ PKD_6 = Podstawa("DU/2024/1936", "§ 6")
 
 # Ustawa o opłacie skarbowej, DU/2006/1635: pełnomocnictwa i zwolnienia.
 OPL_1_1_2 = Podstawa("DU/2006/1635", "art. 1 ust. 1 pkt 2")
-OPL_2_1_1 = Podstawa("DU/2006/1635", "art. 2 ust. 1 pkt 1")
+OPL_2_1_1_B = Podstawa("DU/2006/1635", "art. 2 ust. 1 pkt 1 lit. b")
 OPL_6_1_4 = Podstawa("DU/2006/1635", "art. 6 ust. 1 pkt 4")
 OPL_6_2 = Podstawa("DU/2006/1635", "art. 6 ust. 2")
 OPL_ZAL_CZ_IV = Podstawa("DU/2006/1635", "zał. 1 cz. IV")
+# Zwolnienie pełnomocnictwa dla małżonka, wstępnego, zstępnego i rodzeństwa to pkt 3 części IV załącznika.
+# Gramatyka nie zna punktu po części, więc jednostką jest cała część IV.
+OPL_ZAL_CZ_IV_3 = Podstawa("DU/2006/1635", "zał. 1 cz. IV")
+# Pkt 5 i 6 części IV załącznika (pełnomocnictwo do deklaracji elektronicznych i ogólne podatkowe), jednostką jest część IV.
+OPL_ZAL_CZ_IV_5 = Podstawa("DU/2006/1635", "zał. 1 cz. IV")
+OPL_ZAL_CZ_IV_6 = Podstawa("DU/2006/1635", "zał. 1 cz. IV")
 
 DZIEN_OPLATY_SRODOWISKOWEJ_OD = date(2023, 12, 7)
 DZIEN_GOTOWKI_AML_OD = date(2023, 4, 17)
@@ -55,6 +65,7 @@ DZIEN_OPLATY_PELNOMOCNICTWA_OD = date(2023, 8, 30)
 
 # Kody odmów zgłaszane przez reguły. Rodzaj podany dwa razy nie może się po cichu zsumować.
 KODY_ODMOW: tuple[str, ...] = (
+    "rdzen.prog_srodowiska_za_niski",
     "rdzen.prog_srodowiska_za_wysoki",
     "rdzen.srodowisko_rodzaj_powtorzony",
     "rdzen.brak_pelnomocnika",
@@ -85,6 +96,22 @@ def oplata_srodowiskowa(r: Rachunek, d: DaneSrodowiska) -> Obliczenie:
     prog = prog_ustawowy
     if d.prog_uchwaly is not None:
         uchwala = r.dana("prog_uchwaly", "Próg z uchwały sejmiku", d.prog_uchwaly, Jednostka.ZL)
+        # Sejmik może tylko podnieść próg, więc uchwała niższa od progu ustawowego nie zmienia go i jest odmową.
+        if r.porownaj(
+            "prog_uchwaly_za_niski",
+            "Próg z uchwały poniżej progu ustawowego",
+            uchwala,
+            Relacja.MNIEJSZE,
+            prog_ustawowy,
+            przepisy=(POS_289_2,),
+        ):
+            raise Odmowa(
+                kod="rdzen.prog_srodowiska_za_niski",
+                komunikat="Sejmik może tylko podnieść próg, nie obniżyć go.",
+                co_dalej="Zostaw pole puste albo sprawdź uchwałę sejmiku.",
+                pole="prog_uchwaly",
+                przepisy=(POS_289_2,),
+            )
         podwyzszenie = r.przepis("rdzen.srodowisko_podwyzszenie")
         dodatek = r.iloczyn("prog_podwyzszenie", "Podwyżka progu", prog_ustawowy, podwyzszenie, przepisy=(POS_289_2,))
         prog_maks = r.suma("prog_maks", "Największy dozwolony próg", prog_ustawowy, dodatek, przepisy=(POS_289_2,))
@@ -101,6 +128,7 @@ def oplata_srodowiskowa(r: Rachunek, d: DaneSrodowiska) -> Obliczenie:
                 komunikat="Sejmik może podnieść próg najwyżej o połowę.",
                 co_dalej="Sprawdź uchwałę sejmiku.",
                 pole="prog_uchwaly",
+                przepisy=(POS_289_2,),
             )
         prog = uchwala
     # Każdy rodzaj porównuje się z progiem osobno, bo kwota jednego rodzaju nie wchodzi w próg drugiego.
@@ -139,7 +167,7 @@ def oplata_srodowiskowa(r: Rachunek, d: DaneSrodowiska) -> Obliczenie:
             kwota,
             Relacja.NIE_WIEKSZE,
             prog_wykazu,
-            przepisy=(POS_286_1,),
+            przepisy=(POS_289_1_ZD2, POS_286_1),
         )
         bez_wykazu = bez_wykazu and nie_wiecej
     r.ustal(
@@ -147,7 +175,7 @@ def oplata_srodowiskowa(r: Rachunek, d: DaneSrodowiska) -> Obliczenie:
         "Bez wykazu",
         bez_wykazu,
         "Wykazu nie przedkłada się, gdy każdy rodzaj nie przekracza progu wykazu.",
-        (POS_289_1,),
+        (POS_289_1_ZD2,),
     )
     do_zaplaty = r.suma("do_zaplaty", "Do zapłaty za środowisko", *nalezne, przepisy=(POS_284_1, POS_284_2))
     if do_zaplaty.wartosc > 0 or not bez_wykazu:
@@ -176,7 +204,7 @@ def gotowka_aml(r: Rachunek, d: DaneGotowki) -> Obliczenie:
     kwota = r.dana("kwota", "Kwota płatności", d.kwota, Jednostka.ZL)
     kurs = r.dana("kurs", "Kurs średni NBP w dniu transakcji", d.kurs, Jednostka.ZL_ZA_EUR)
     # Przeliczenia nie zaokrągla się, bo próg porównuje się z dokładną wartością w euro.
-    euro = r.na_euro("kwota_euro", "Kwota płatności w euro", kwota, kurs, przepisy=(AML_2_1_23,))
+    euro = r.na_euro("kwota_euro", "Kwota płatności w euro", kwota, kurs, przepisy=(AML_5,))
     prog = r.przepis("rdzen.gotowka_aml_prog")
     r.ustal(
         "instytucja_obowiazana",
@@ -189,7 +217,7 @@ def gotowka_aml(r: Rachunek, d: DaneGotowki) -> Obliczenie:
             prog,
             przepisy=(AML_2_1_23,),
         ),
-        "Próg jest włączny: od kwoty równej progowi płatność się zgłasza.",
+        "Próg jest włączny: od kwoty równej progowi firma jest instytucją obowiązaną i stosuje środki bezpieczeństwa finansowego.",
         (AML_2_1_23,),
     )
     return r.wynik(euro)
@@ -246,18 +274,24 @@ def oplata_pelnomocnictwa(r: Rachunek, d: DanePelnomocnictwa) -> Obliczenie:
             komunikat="Podaj, ilu pełnomocników wymienia dokument.",
             co_dalej="Wpisz liczbę.",
             pole="stosunki",
+            przepisy=(OPL_ZAL_CZ_IV,),
         )
-    r.ustal(
-        "zaplata_dnia",
-        "Dzień zapłaty opłaty skarbowej",
-        r.dzien,
-        "Opłatę skarbową płaci się w dniu złożenia dokumentu.",
-        (OPL_6_1_4, OPL_6_2),
-    )
     zwolnienie = _zwolnienie(d)
     if zwolnienie is not None:
         powod, podstawa = zwolnienie
+        # Zakres z art. 1 ust. 1 pkt 2 cytuje się zawsze, a zwolnienie dokłada swoją podstawę.
+        zakres = (OPL_1_1_2,) if podstawa == OPL_1_1_2 else (OPL_1_1_2, podstawa)
+        r.ustal("platna", "Za złożenie dokumentu należy się opłata skarbowa", False, powod, zakres)
         return r.wynik(r.zero("oplata", "Opłata za pełnomocnictwo", powod, (podstawa,)))
+    r.ustal(
+        "platna", "Za złożenie dokumentu należy się opłata skarbowa", True,
+        "Dokument idzie do urzędu albo sądu i nie ma zwolnienia.", (OPL_1_1_2,),
+    )
+    # Obowiązek zapłaty powstaje przy złożeniu dokumentu, więc termin istnieje tylko wtedy, gdy opłata jest.
+    r.ustal(
+        "termin_zaplaty", "Dzień, z którym powstaje obowiązek zapłaty", r.dzien,
+        "Opłatę skarbową płaci się w dniu złożenia dokumentu.", (OPL_6_1_4, OPL_6_2),
+    )
     stawka = r.przepis("rdzen.oplata_pelnomocnictwo")
     stosunki = r.dana("stosunki", "Liczba stosunków pełnomocnictwa", Decimal(d.stosunki), Jednostka.SZTUKI)
     # Załącznik płaci od każdego stosunku pełnomocnictwa, a osoby bliskie wyłącza się wyżej.
@@ -270,19 +304,21 @@ def _zwolnienie(d: DanePelnomocnictwa) -> tuple[str, Podstawa] | None:
     if d.adresat is not Adresat.URZAD_ALBO_SAD:
         return ("Dokument nie idzie do urzędu ani sądu, więc opłaty nie ma.", OPL_1_1_2)
     if d.ubezpieczenia:
-        return ("Sprawa ubezpieczeń społecznych jest zwolniona.", OPL_2_1_1)
+        return ("Sprawa ubezpieczeń społecznych jest zwolniona.", OPL_2_1_1_B)
     if d.bliska_osoba:
-        return ("Pełnomocnictwo dla małżonka, wstępnego, zstępnego lub rodzeństwa jest zwolnione.", OPL_ZAL_CZ_IV)
+        return ("Pełnomocnictwo dla małżonka, wstępnego, zstępnego lub rodzeństwa jest zwolnione.", OPL_ZAL_CZ_IV_3)
     if d.rodzaj is Pelnomocnictwo.DEKLARACJE_ELEKTRONICZNE:
-        return ("Pełnomocnictwo do podpisywania deklaracji elektronicznych jest zwolnione.", OPL_ZAL_CZ_IV)
+        return ("Pełnomocnictwo do podpisywania deklaracji elektronicznych jest zwolnione.", OPL_ZAL_CZ_IV_5)
     if d.rodzaj is Pelnomocnictwo.OGOLNE_PODATKOWE:
-        return ("Pełnomocnictwo ogólne w sprawach podatkowych jest zwolnione.", OPL_ZAL_CZ_IV)
+        return ("Pełnomocnictwo ogólne w sprawach podatkowych jest zwolnione.", OPL_ZAL_CZ_IV_6)
     return None
 
 
+# Przedsiębiorcami są wspólnicy spółki cywilnej (art. 4 ust. 2 ustawy Prawo przedsiębiorców, DU/2018/646), a opłatę wnosi podmiot korzystający ze środowiska (art. 284 ust. 1 POŚ).
 OPLATA_SRODOWISKOWA: Wybor[DaneSrodowiska] = Wybor(
     klucz="rdzen.oplata_srodowiskowa",
     od=DZIEN_OPLATY_SRODOWISKOWEJ_OD,
+    dotyczy=(Podmiot.FIRMA, Podmiot.WSPOLNIK),
     wiersze=(Wiersz(Gdy(), oplata_srodowiskowa, Okno(DZIEN_OPLATY_SRODOWISKOWEJ_OD, None)),),
 )
 

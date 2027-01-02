@@ -1,0 +1,157 @@
+opis = "Dowód zbiorczy z wykazem dwóch dowodów źródłowych R1 i R2: przechodzi."
+na_dzien = 2027-03-10
+
+[cechy]
+forma = "SPOLKA_ZOO"
+ksiega = "KSIEGI_RACHUNKOWE"
+opodatkowanie = "CIT"
+vat = "CZYNNY"
+
+[autor]
+sesja = "323-E34-Ksiegi"
+dzien = 2027-01-02
+
+[dane]
+rok_operacji_otwarty = false
+data_zaksiegowania = 2027-03-10
+konta_w_dniu = []
+tolerancja = "0"
+
+[dane.okres]
+od = 2027-01-01
+do = 2027-12-31
+
+[dane.polecenie]
+data_operacji = 2027-03-10
+data_ujecia = 2027-03-10
+rodzaj_dowodu = "ZBIORCZY"
+numer_dowodu = "ZB 1"
+opis = "Zbiorcze zestawienie sprzedaży dnia od dwóch dostawców"
+osoba_odpowiedzialna = "Osoba Testowa"
+dowody_zrodlowe = ["R1", "R2"]
+
+[[dane.polecenie.pozycje]]
+konto = "402"
+strona = "WN"
+kwota = "1230.00"
+
+[[dane.polecenie.pozycje]]
+konto = "210"
+strona = "MA"
+kwota = "1230.00"
+
+[[pominiete]]
+pole = "okres"
+powod = "Rok obrotowy sprawdza tylko zapis w roku, nie wchodzi do kwot."
+podstawy = []
+
+[[pominiete]]
+pole = "rok_operacji_otwarty"
+powod = "Stan roku steruje odmową zly_rok_ujecia, nie wchodzi do kwot."
+podstawy = []
+
+[[pominiete]]
+pole = "konta_w_dniu"
+powod = "Brak kont ujmowanych na bieżąco, więc skutek na_biezaco nie zachodzi."
+podstawy = []
+
+[[pominiete]]
+pole = "tolerancja"
+powod = "Tolerancja wchodzi tylko przy dowodzie przeliczanym z waluty obcej."
+podstawy = []
+
+[[podstawa]]
+eli = "DU/1994/591"
+jednostka = "art. 15 ust. 1"
+cytat = "zgodnie z zasadą podwójnego zapisu"
+
+[[podstawa]]
+eli = "DU/1994/591"
+jednostka = "art. 21 ust. 1 pkt 6"
+cytat = "stwierdzenie sprawdzenia i zakwalifikowania dowodu do ujęcia w księgach rachunkowych przez wskazanie miesiąca oraz sposobu ujęcia dowodu w księgach rachunkowych (dekretacja)"
+
+[[podstawa]]
+eli = "DU/1994/591"
+jednostka = "art. 20 ust. 1"
+cytat = "Do ksiąg rachunkowych okresu sprawozdawczego należy wprowadzić, w postaci zapisu, każde zdarzenie, które nastąpiło w tym okresie sprawozdawczym"
+
+[[podstawa]]
+eli = "DU/1994/591"
+jednostka = "art. 24 ust. 5 pkt 1"
+cytat = "pochodzące z nich informacje umożliwiają sporządzenie w terminie obowiązujących jednostkę sprawozdań finansowych i innych, sprawozdań, w tym deklaracji podatkowych oraz dokonanie rozliczeń finansowych"
+
+[[podstawa]]
+eli = "DU/1994/591"
+jednostka = "art. 24 ust. 5 pkt 2"
+cytat = "zestawienia obrotów i sald kont księgi głównej są sporządzane przynajmniej za poszczególne okresy sprawozdawcze, nierzadziej niż na koniec miesiąca"
+
+[[rachunek]]
+krok = "suma_wn"
+dzialanie = "suma"
+z = ["dane.polecenie.pozycje.0.kwota"]
+wynik = "1230.00"
+podstawy = []
+
+[[rachunek]]
+krok = "suma_ma"
+dzialanie = "suma"
+z = ["dane.polecenie.pozycje.1.kwota"]
+wynik = "1230.00"
+podstawy = []
+
+[[rachunek]]
+krok = "bilans"
+dzialanie = "porownaj:ROWNE"
+z = ["krok.suma_wn", "krok.suma_ma"]
+wynik = true
+podstawy = [1]
+
+[[rachunek]]
+krok = "zaksiegowano_w_dniu_operacji"
+dzialanie = "porownaj_dni:ROWNE"
+z = ["dane.data_zaksiegowania", "dane.polecenie.data_operacji"]
+wynik = true
+podstawy = [3, 4, 5]
+
+[[rachunek]]
+krok = "miesiac_ujecia"
+dzialanie = "ustal"
+z = ["dane.polecenie.data_ujecia"]
+wynik = "2027-03"
+podstawy = [2]
+
+[[rachunek]]
+krok = "na_biezaco"
+dzialanie = "ustal"
+z = ["krok.zaksiegowano_w_dniu_operacji"]
+wynik = false
+podstawy = [3, 4, 5]
+
+[wynik]
+suma_wn = "1230.00"
+suma_ma = "1230.00"
+
+[ustalenia]
+bilans = true
+miesiac_ujecia = "2027-03"
+na_biezaco = false
+
+[sprawdzenie]
+sesja = "B201"
+dzien = 2027-01-02
+skrot = "d47fbfd967c78ede7dc9c8999acf9bb3d493eefb1387987d8a5c502287812c4c"
+podstawy = ["DU/1994/591 art. 20 ust. 1", "DU/1994/591 art. 21 ust. 1", "DU/1994/591 art. 23 ust. 2 pkt 1", "DU/1994/591 art. 23 ust. 2 pkt 4", "DU/1994/591 art. 20 ust. 3 pkt 1"]
+rachunek = "Wn 1230.00 = Ma 1230.00; ujecie 2027-03-10 (miesiac 2027-03)"
+
+[sprawdzenie.wynik]
+"suma_wn" = "1230.00"
+"suma_ma" = "1230.00"
+
+[sprawdzenie.ustalenia]
+"bilans" = true
+"miesiac_ujecia" = "2027-03"
+"na_biezaco" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1994/591 art. 15 ust. 1; DU/1994/591 art. 21 ust. 1 pkt 6; DU/1994/591 art. 24 ust. 5 pkt 1; DU/1994/591 art. 24 ust. 5 pkt 2. Tylko drugi rachunek podaje: DU/1994/591 art. 20 ust. 3 pkt 1; DU/1994/591 art. 21 ust. 1; DU/1994/591 art. 23 ust. 2 pkt 1; DU/1994/591 art. 23 ust. 2 pkt 4."

@@ -1,0 +1,123 @@
+opis = "3-17: 40 euro, kurs 4,2561, wynik 170,244 zł zaokrąglony do grosza."
+na_dzien = 2026-09-01
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "LINIOWY"
+vat = "CZYNNY"
+
+[dane]
+swiadczenie = "4000"
+wymagalne_od = 2026-09-01
+kurs_euro = "4.2561"
+
+[[fakt]]
+id = "do_1"
+klucz = "ordynacja.rekompensata_handlowa/1/do"
+wartosc = "5000"
+podstawy = [1]
+
+[[fakt]]
+id = "kwota_eur"
+klucz = "ordynacja.rekompensata_handlowa/1/kwota"
+wartosc = "40"
+podstawy = [1]
+
+[[fakt]]
+id = "miesiecy"
+klucz = "ordynacja.dzien_kursu_rekompensaty"
+wartosc = "-1"
+czesc = "miesiecy_po"
+podstawy = [3]
+
+[[fakt]]
+id = "dzien"
+klucz = "ordynacja.dzien_kursu_rekompensaty"
+wartosc = "31"
+czesc = "dzien"
+podstawy = [3]
+
+[[podstawa]]
+eli = "DU/2013/403"
+jednostka = "art. 10 ust. 1 pkt 1"
+cytat = "40 euro - gdy wartość świadczenia pieniężnego nie przekracza 5000 złotych"
+
+[[podstawa]]
+eli = "DU/2013/403"
+jednostka = "art. 10 ust. 1"
+cytat = "od dnia nabycia uprawnienia do odsetek"
+
+[[podstawa]]
+eli = "DU/2013/403"
+jednostka = "art. 10 ust. 1a"
+cytat = "ostatniego dnia roboczego miesiąca poprzedzającego miesiąc, w którym świadczenie pieniężne stało się wymagalne"
+
+[[rachunek]]
+krok = "prog_1"
+dzialanie = "porownaj:NIE_WIEKSZE"
+z = ["dane.swiadczenie", "fakt.do_1"]
+wynik = true
+podstawy = []
+
+[[rachunek]]
+krok = "kwota_eur"
+dzialanie = "przyjmij"
+z = ["fakt.kwota_eur"]
+wynik = "40"
+podstawy = []
+
+[[rachunek]]
+krok = "kwota_pln"
+dzialanie = "iloczyn"
+z = ["krok.kwota_eur", "dane.kurs_euro"]
+wynik = "170.2440"
+podstawy = []
+
+[[rachunek]]
+krok = "rekompensata"
+dzialanie = "zaokraglij:GROSZ_OD_POLOWY"
+z = ["krok.kwota_pln"]
+wynik = "170.24"
+podstawy = [2]
+
+[[rachunek]]
+krok = "kurs_miesiac"
+dzialanie = "dzien_miesiaca"
+z = ["dane.wymagalne_od", "fakt.miesiecy", "fakt.dzien"]
+wynik = 2026-08-31
+podstawy = []
+
+[[rachunek]]
+krok = "dzien_kursu"
+dzialanie = "poprzedni_roboczy"
+z = ["krok.kurs_miesiac"]
+wynik = 2026-08-31
+podstawy = [3]
+
+[wynik]
+rekompensata = "170.24"
+
+[ustalenia]
+dzien_kursu = 2026-08-31
+
+[autor]
+sesja = "324-E35-OrdC"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B157"
+dzien = 2027-01-02
+skrot = "ca156fa77c79f6f55668d2a7de87f9e17fab90ade7eac24f612b6d178faa334e"
+podstawy = ["DU/2013/403 art. 10 ust. 1 pkt 1", "DU/2013/403 art. 10 ust. 1a"]
+rachunek = "40 EUR × 4.2561 = 170.244 zł → 170.24 zł (zaokrąglenie do grosza od połowy)."
+
+[sprawdzenie.wynik]
+"rekompensata" = "170.24"
+
+[sprawdzenie.ustalenia]
+"dzien_kursu" = 2026-08-31
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2013/403 art. 10 ust. 1."

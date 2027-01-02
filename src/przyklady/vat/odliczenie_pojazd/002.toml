@@ -1,5 +1,5 @@
-opis = "Pojazd konstrukcyjnie wykluczony z użytku niefirmowego w sierpniu 2026: odlicza się cały VAT, bez ewidencji."
-na_dzien = 2026-08-10
+opis = "Pojazd konstrukcyjnie wykluczony z użytku niefirmowego we wrześniu 2026: odlicza się cały VAT, bez ewidencji."
+na_dzien = 2026-09-10
 brak = ["ewidencja_od", "ewidencja_do", "pierwszy_wydatek", "przeslanie_jpk", "zlozenie_vat26"]
 
 [cechy]
@@ -10,7 +10,7 @@ vat = "CZYNNY"
 
 [dane]
 podstawa = "KONSTRUKCJA"
-dzien = 2026-08-10
+dzien = 2026-09-10
 
 [[podstawa]]
 eli = "DU/2004/535"
@@ -18,15 +18,38 @@ jednostka = "art. 86a ust. 4 pkt 2"
 cytat = "konstrukcja tych pojazdów wyklucza ich użycie do celów niezwiązanych z działalnością gospodarczą lub powoduje, że ich użycie do celów niezwiązanych z działalnością gospodarczą jest nieistotne."
 
 [[rachunek]]
+krok = "ewidencja_niewymagana"
+dzialanie = "ustal"
+z = ["dane.podstawa"]
+wynik = true
+podstawy = [1]
+
+[[rachunek]]
 krok = "udzial"
-dzialanie = "jeden"
-z = []
+dzialanie = "ustal"
+z = ["dane.podstawa", "dane.dzien"]
 wynik = "1"
 podstawy = [1]
 
 [wynik]
 udzial = "1"
 
+[ustalenia]
+ewidencja_niewymagana = true
+
 [autor]
 sesja = "318-E30-VatB"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B221"
+dzien = 2027-01-02
+skrot = "19de1f9eba96de5c3e2aa5ba3de09ec6c6cb815e920e853f6325e056537c9bdf"
+podstawy = ["DU/2004/535 art. 86a ust. 4 pkt 2"]
+rachunek = "podstawa KONSTRUKCJA: ust. 1 nie stosuje się, 100 %"
+
+[sprawdzenie.wynik]
+"udzial" = "1"
+
+[sprawdzenie.ustalenia]
+"ewidencja_niewymagana" = true

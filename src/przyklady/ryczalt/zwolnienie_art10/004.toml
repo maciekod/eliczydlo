@@ -25,3 +25,18 @@ podstawy = []
 [autor]
 sesja = "306-E26-RyczaltC"
 dzien = 2027-01-02
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 21 ust. 1 pkt 152-154; DU/1998/930 art. 10."
+
+[sprawdzenie]
+sesja = "B194"
+dzien = 2027-01-02
+skrot = "a50a1d6505c3db8a73e3e9a8a9d2886b7a60872dcf579aa79e58356daf6754d6"
+podstawy = ["DU/1998/930 art. 10", "DU/1991/350 art. 21 ust. 1 pkt 153"]
+rachunek = "Kod 153 (art. 21 ust. 1 pkt 153 PIT) zwalnia do limitu w PIT, nie z ryczaltu; odmowa ryczalt.zwolnienie_do_limitu."
+
+[sprawdzenie.odmowa]
+kod = "ryczalt.zwolnienie_do_limitu"
+pole = "kod"

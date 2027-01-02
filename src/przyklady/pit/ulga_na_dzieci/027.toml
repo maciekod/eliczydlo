@@ -64,10 +64,25 @@ podstawy = [2]
 
 [odmowa]
 kod = "pit.dzieci_brak_samotnosci"
-pole = "dzieci.0.samotnie_wychowuje"
-z = ["dane.dochod", "dane.stan"]
+pole = "stan"
+z = ["dane.dochod", "dane.stan", "dane.dzieci.0.data_urodzenia"]
 podstawy = [1, 2]
 
 [autor]
 sesja = "326-E37-PitUlgi"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B210"
+dzien = 2027-01-02
+skrot = "53492c63aa7096e4c73e5599ca88114a2fb1a39f86218b0b15fe94214b7fb7b5"
+podstawy = ["DU/1991/350 art. 27f ust. 2 pkt 1 lit. a i b, art. 6 ust. 4c"]
+rachunek = "Dochód 56001: przy stanie nie samotnym limit 56000 nie spełniony (ulga 0), przy samotnym limit 112000 spełniony (1112,04); stan nieustalony."
+
+[sprawdzenie.odmowa]
+kod = "pit.dzieci_brak_samotnosci"
+pole = "stan"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 27f ust. 2 pkt 1 lit. a; DU/1991/350 art. 27f ust. 2 pkt 1 lit. b. Tylko drugi rachunek podaje: DU/1991/350 art. 27f ust. 2 pkt 1 lit. a i b, art. 6 ust. 4c."

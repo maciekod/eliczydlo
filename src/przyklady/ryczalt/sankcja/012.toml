@@ -8,6 +8,7 @@ opodatkowanie = "RYCZALT"
 vat = "ZWOLNIONY"
 
 [dane]
+dzien = 2026-03-10
 przychod = "1000"
 stawka = "0.12"
 sprzedaz_rolna = false
@@ -98,6 +99,11 @@ wynik = "600"
 podstawy = [2]
 
 [[pominiete]]
+pole = "dzien"
+powod = "nie wchodzi do wyniku tego przykładu"
+podstawy = []
+
+[[pominiete]]
 pole = "sprzedaz_rolna"
 powod = "nie wchodzi do wyniku tego przykładu"
 podstawy = []
@@ -109,3 +115,18 @@ ryczalt = "600"
 [autor]
 sesja = "304-E24-RyczaltA"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B229"
+dzien = 2027-01-02
+skrot = "f929640221105befde9ebebdcc435600a8a544536bc1a5cb6bd3663f83000fdd"
+podstawy = ["DU/1998/930 art. 17 ust. 2", "DU/1998/930 art. 12 ust. 1 pkt 2b (12 %)", "DU/1997/926 art. 63 § 1"]
+rachunek = "1000 x 5 x 12 % = 600,000000 (granica 750,000000 nie przekroczona): 600"
+
+[sprawdzenie.wynik]
+"podstawa" = "1000"
+"ryczalt" = "600"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 12 ust. 1 pkt 2b (12 %)."

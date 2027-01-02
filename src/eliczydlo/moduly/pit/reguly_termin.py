@@ -7,7 +7,7 @@ from typing import assert_never
 
 from eliczydlo.moduly.ordynacja.podstawy import OP_12_5
 from eliczydlo.moduly.pit.dane_termin import DaneTerminuZeznania, DaneUrzeduZeznania, Rezydencja
-from eliczydlo.moduly.pit.podstawy import PIT_45_1, PIT_45_1B, PIT_45_1C, PIT_45_4, PIT_45_7, PIT_45C_1_2
+from eliczydlo.moduly.pit.podstawy import PIT_45_1, PIT_45_1B, PIT_45_1C, PIT_45_4, PIT_45_7, PIT_45_7A, PIT_45C_1_2
 from eliczydlo.moduly.pit.reguly_wspolne import f_osoba
 from eliczydlo.przepisy.terminy import Przesuniecie, przesun
 from eliczydlo.silnik.odmowa import Odmowa
@@ -20,7 +20,6 @@ from eliczydlo.silnik.wybor import Podmiot, Wybor
 OD = date(2026, 4, 1)
 
 KODY_ODMOW: tuple[str, ...] = (
-    "pit.zeznanie_zlozone_przed_koncem_roku",
     "pit.zeznanie_brak_urzedu",
     "pit.zeznanie_brak_urzedu_zagranicznego",
 )
@@ -39,24 +38,17 @@ def _termin_liniowy(r: Rachunek, d: DaneTerminuZeznania) -> Obliczenie:
 
 def _termin(r: Rachunek, d: DaneTerminuZeznania, klucz: str) -> Obliczenie:
     t = r.termin(klucz, date(d.rok, 12, 31), wersja_na=date(d.rok + 1, 4, 30))
-    if d.zlozono is not None and d.zlozono < date(d.rok + 1, 1, 1):
-        # Zeznanie za dany rok nie może wpłynąć, zanim ten rok się skończy.
-        raise Odmowa(
-            "pit.zeznanie_zlozone_przed_koncem_roku",
-            "Zeznanie nie mogło zostać złożone przed końcem roku.",
-            "Popraw datę złożenia.",
-            pole="zlozono",
-            przepisy=(PIT_45_1,),
-        )
     wczesniej = _dzien_przed_wyjazdem(d, t.dzien)
     if wczesniej is None:
         ostatni = t.dzien
+        # Zwykły termin przy wyborze z ust. 7a, bo wtedy wcześniejszy termin przed wyjazdem nie działa.
+        zwykly = d.rezydencja is Rezydencja.OGRANICZONY and d.wyjazd is not None and d.wyjazd.zwykly_termin_7a
         r.ustal(
             "ostatni_dzien",
             "Ostatni dzień złożenia i zapłaty",
             ostatni,
             "Dzień z ustawy, bo podatnik nie wyjeżdża przed terminem albo wybrał zwykły termin.",
-            (PIT_45_1, PIT_45_4),
+            (PIT_45_1, PIT_45_4, PIT_45_7A) if zwykly else (PIT_45_1, PIT_45_4),
         )
     else:
         ostatni = wczesniej
@@ -67,11 +59,12 @@ def _termin(r: Rachunek, d: DaneTerminuZeznania, klucz: str) -> Obliczenie:
             "Dzień przed wyjazdem za granicę, bo osoba z ograniczonym obowiązkiem wyjeżdża przed terminem.",
             (PIT_45_7,),
         )
-    _termin_korekty_opp(r, ostatni)
+    _termin_korekty_opp(r, ostatni, t.dzien)
     if d.zlozono is None:
         return r.wynik()
     uznane = d.zlozono
-    if t.najwczesniej is not None and d.zlozono < t.najwczesniej:
+    # Przy wcześniejszym terminie z ust. 7 porównuje się dzień złożenia bez przesunięcia na początek zwykłego terminu.
+    if wczesniej is None and t.najwczesniej is not None and d.zlozono < t.najwczesniej:
         # Zeznanie złożone przed początkiem terminu uznaje się za złożone w dniu jego początku.
         uznane = t.najwczesniej
     r.ustal(
@@ -96,9 +89,10 @@ def _dzien_przed_wyjazdem(d: DaneTerminuZeznania, dzien_terminu: date) -> date |
     return dzien_przed(wyjazd.dzien)
 
 
-def _termin_korekty_opp(r: Rachunek, ostatni: date) -> None:
+def _termin_korekty_opp(r: Rachunek, ostatni: date, dzien_terminu: date) -> None:
     # Korekta z 1,5 % ma miesiąc od terminu, a termin na sobotę albo dzień wolny przesuwa się na dzień roboczy.
-    miesiac = r.przepis("pit.opp_korekta_miesiace", ostatni, jako="pit.opp_korekta_miesiace")
+    # Liczbę miesięcy czyta się z przepisu na zwykły dzień terminu, bo wcześniejszy dzień przed wyjazdem może wypaść przed 1.04.2026.
+    miesiac = r.przepis("pit.opp_korekta_miesiace", dzien_terminu, jako="pit.opp_korekta_miesiace")
     po_miesiacu = r.przesun(
         "termin_korekty_opp_po_miesiacu",
         "Ostatni dzień korekty przed przesunięciem na dzień roboczy",
@@ -117,7 +111,7 @@ def _termin_korekty_opp(r: Rachunek, ostatni: date) -> None:
 
 
 def przesun_roboczy(dzien: date) -> date:
-    # Art. 12 § 5 Ordynacji: termin przypadający na sobotę albo dzień wolny kończy się następnego dnia roboczego.
+    # Termin przypadający na sobotę albo dzień wolny kończy się następnego dnia roboczego, jak w Ordynacji podatkowej.
     return przesun(dzien, Przesuniecie.NASTEPNY_ROBOCZY)
 
 
@@ -126,12 +120,15 @@ def _urzad(r: Rachunek, d: DaneUrzeduZeznania) -> Obliczenie:
         case Rezydencja.POLSKA:
             urzad = d.urzad_w_dniu
             przepis = PIT_45_1B
+            pole = "urzad_w_dniu"
         case Rezydencja.WYJECHAL:
             urzad = d.urzad_ostatni
             przepis = PIT_45_1B
+            pole = "urzad_ostatni"
         case Rezydencja.OGRANICZONY:
             urzad = d.urzad_zagraniczny
             przepis = PIT_45_1C
+            pole = "urzad_zagraniczny"
         case _:
             assert_never(d.rezydencja)
     if not urzad:
@@ -147,7 +144,7 @@ def _urzad(r: Rachunek, d: DaneUrzeduZeznania) -> Obliczenie:
             "pit.zeznanie_brak_urzedu",
             "Nie wiemy, który urząd skarbowy był właściwy tego dnia.",
             "Uzupełnij urząd w danych firmy albo wspólnika.",
-            pole="urzad",
+            pole=pole,
             przepisy=(przepis,),
         )
     r.ustal(

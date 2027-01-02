@@ -12,7 +12,7 @@ vat = "CZYNNY"
 rodzaj = "SRODEK_RUCHOMY"
 kierunek = "NABYCIE_PRAWA"
 podatek = "1234.56"
-odliczono_przy_zakupie = false
+odliczono_przed_zmiana = false
 wartosc_poczatkowa = "20000.00"
 rok_oddania = "2026"
 rok_pierwszej_korekty = "2027"
@@ -110,9 +110,16 @@ wynik = true
 podstawy = [1]
 
 [[rachunek]]
+krok = "poczatek_okresu_korekty"
+dzialanie = "wieksza"
+z = ["krok.rok_zmiany", "krok.rok_oddania"]
+wynik = "2027"
+podstawy = [1]
+
+[[rachunek]]
 krok = "lata_pozostale"
 dzialanie = "roznica"
-z = ["krok.rok_konca", "krok.rok_zmiany"]
+z = ["krok.rok_konca", "krok.poczatek_okresu_korekty"]
 wynik = "4"
 podstawy = [1]
 
@@ -189,7 +196,7 @@ podstawy = [1]
 [[rachunek]]
 krok = "korekta"
 dzialanie = "ustal"
-z = ["dane.odliczono_przy_zakupie", "dane.kierunek"]
+z = ["dane.odliczono_przed_zmiana", "dane.kierunek"]
 wynik = true
 podstawy = [1]
 
@@ -203,7 +210,7 @@ podstawy = [1]
 [[rachunek]]
 krok = "pierwszy_dzien_ujecia"
 dzialanie = "ustal"
-z = ["dane.rok_pierwszej_korekty", "dane.jednorazowo"]
+z = ["krok.poczatek_okresu_korekty", "dane.jednorazowo"]
 wynik = 2028-01-01
 podstawy = [2]
 
@@ -227,3 +234,26 @@ pierwszy_dzien_ujecia = 2028-01-01
 [autor]
 sesja = "207-V3-PrzykladyVat"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B220"
+dzien = 2027-01-02
+skrot = "1ff9c649d6bb80bf033427c0ce182c0d17624cf1b64740fcd8126054f258eab9"
+podstawy = ["DU/2004/535 art. 91 ust. 2, 3, 7, 7a"]
+rachunek = "roczna = 1234.56 / 5 = 246.912000 → 246.91; lata od 2027 do 2030 = 4; część = 246.91 × 0.55 = 135.800500 → 135.80; kwota = 876.53"
+
+[sprawdzenie.wynik]
+"kwota_razem" = "876.53"
+"kwota_roczna" = "246.91"
+"lata_pozostale" = "4"
+"czesc_roku_zmiany" = "135.80"
+"rata_roku_zmiany" = "135.80"
+
+[sprawdzenie.ustalenia]
+"korekta" = true
+"kierunek" = "zwieksza"
+"pierwszy_dzien_ujecia" = 2028-01-01
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 91 ust. 2; DU/2004/535 art. 91 ust. 3; DU/2004/535 art. 91 ust. 7a. Tylko drugi rachunek podaje: DU/2004/535 art. 91 ust. 2, 3, 7, 7a."

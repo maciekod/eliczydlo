@@ -14,6 +14,11 @@ grupa = "PO_LEASINGU"
 przychod = "1000.00"
 
 [[podstawa]]
+eli = "DU/2021/2105"
+jednostka = "art. 51"
+cytat = "Przepisy art. 10 ust. 2 pkt 4 i art. 14 ust. 2 pkt 19 ustawy zmienianej w art. 1 mają zastosowanie do składników nabytych po dniu 31 grudnia 2021 r."
+
+[[podstawa]]
 eli = "DU/1991/350"
 jednostka = "art. 14 ust. 2 pkt 19"
 cytat = "19) przychody z odpłatnego zbycia składników będących rzeczami ruchomymi, wykorzystywanych na potrzeby związane z działalnością gospodarczą lub przy prowadzeniu działów specjalnych produkcji rolnej, na podstawie umowy, o której mowa w art. 23b ust. 1"
@@ -37,8 +42,23 @@ podstawy = []
 kod = "ryczalt.brak_daty_nabycia"
 pole = "nabyto"
 z = ["dane.nabyto"]
-podstawy = [1]
+podstawy = [1, 2]
 
 [autor]
 sesja = "304-E24-RyczaltA"
 dzien = 2027-01-02
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 14 ust. 2 pkt 19; DU/2021/2105 art. 51. Tylko drugi rachunek podaje: DU/2021/2105 art. 1 (PIT art. 14 ust. 2 pkt 19), art. 51."
+
+[sprawdzenie]
+sesja = "B174"
+dzien = 2027-01-02
+skrot = "c9f4d149bd255f081e0f08e6452c6540ff4a701d23c7584397d33c61d491787b"
+podstawy = ["DU/1998/930 art. 12 ust. 1 pkt 7 lit. e"]
+rachunek = "Rzecz po leasingu bez daty nabycia: nie da się ustalić, czy nabyta po 31.12.2021."
+
+[sprawdzenie.odmowa]
+kod = "ryczalt.brak_daty_nabycia"
+pole = "nabyto"

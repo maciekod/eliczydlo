@@ -42,3 +42,13 @@ podstawy = []
 [autor]
 sesja = "262-E10-Pit-Daty"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B205"
+dzien = 2027-01-02
+skrot = "d9e71075e3083f8842d97c7aba78f9a1b26e2de702a47bfb4128bbebc351a035"
+podstawy = []
+rachunek = "Spółka z o.o. (SPOLKA_ZOO, CIT) płaci CIT, a nie PIT, więc koszt podatkowy PIT nie powstaje; odmowa pit.podatnik_nie_osoba."
+
+[sprawdzenie.odmowa]
+kod = "pit.podatnik_nie_osoba"

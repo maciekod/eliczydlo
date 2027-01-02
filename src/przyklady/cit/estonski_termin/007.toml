@@ -65,3 +65,17 @@ termin = 2028-03-31
 [autor]
 sesja = "300-E20-CitEst1"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B198"
+dzien = 2027-01-02
+skrot = "4a28b6298931e9b9b568e331a54937e6dfb08e914b41caf8c1ce901791626033"
+podstawy = ["DU/1992/86 art. 28t ust. 2"]
+rachunek = "JEDNORAZOWY: koniec 3. miesiąca roku następnego po 2027 → 2028-03-31"
+
+[sprawdzenie.ustalenia]
+"termin" = 2028-03-31
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 12 § 5."

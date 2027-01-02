@@ -1,0 +1,55 @@
+opis = "O-18: sprzedaż z numerem KSeF, bez odpowiedzi o powiązaniu: odmowa."
+na_dzien = 2026-02-28
+brak = ["grupa_gtu", "powiazanie"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+strona = "SPRZEDAZ"
+dowod = "FAKTURA"
+nr_ksef = "KSEF-2026-0018"
+poza_ksef = false
+offline = false
+offline_inny = false
+faktura_z_kasy = false
+tylko_skarb_panstwa = false
+metoda_kasowa_sprzedawcy = false
+
+[[pominiete]]
+pole = "tylko_skarb_panstwa"
+powod = "nie wchodzi do rachunku przy tym rodzaju dowodu"
+podstawy = []
+
+[[pominiete]]
+pole = "metoda_kasowa_sprzedawcy"
+powod = "nie wchodzi do rachunku przy tym rodzaju dowodu"
+podstawy = []
+
+[odmowa]
+kod = "vat.powiazanie_nieznane"
+pole = "powiazanie"
+z = ["dane.strona", "dane.dowod", "dane.nr_ksef", "dane.poza_ksef", "dane.offline", "dane.offline_inny", "dane.faktura_z_kasy"]
+podstawy = []
+
+[autor]
+sesja = "317-E29-VatA"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B227"
+dzien = 2027-01-02
+skrot = "2e655290726aacbe234101a3925928ff9f2e061c3924aab4ea5c4429624bfd13"
+podstawy = ["DU/2019/1988 oznaczenia ewidencji (sprzedaż, zakup, TP)", "DU/2025/1800 oznaczenia od 1.02.2026 (ust. 5 sprzedaż, ust. 8 zakup, § 11c)"]
+rachunek = "odmowa: vat.powiazanie_nieznane"
+
+[sprawdzenie.odmowa]
+kod = "vat.powiazanie_nieznane"
+pole = "powiazanie"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2019/1988 oznaczenia ewidencji (sprzedaż, zakup, TP); DU/2025/1800 oznaczenia od 1.02.2026 (ust. 5 sprzedaż, ust. 8 zakup, § 11c)."

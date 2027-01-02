@@ -19,17 +19,18 @@ rachunek_banku_z_informacja = false
 zlecenie = 2027-05-01
 pierwsza_zaplata = 2027-05-01
 
-[[pominiete]]
-pole = "wartosc_transakcji"
-powod = "Art. 117ba § 1 Ordynacji nie ma progu kwotowego; kwota nie zmienia skutku."
-podstawy = [1]
-
 [[fakt]]
 id = "termin"
 klucz = "rdzen.termin_zawiadomienia_o_rachunku"
 wartosc = "7"
 czesc = "liczba"
 podstawy = [1]
+
+[[fakt]]
+id = "prog"
+klucz = "pit.platnosc_prog_rachunku"
+wartosc = "15000"
+podstawy = [4]
 
 [[podstawa]]
 eli = "DU/1997/926"
@@ -40,6 +41,23 @@ cytat = "w terminie 7 dni od dnia zlecenia przelewu"
 eli = "DU/1997/926"
 jednostka = "art. 12 § 5"
 cytat = "Jeżeli ostatni dzień terminu do wykonania czynności przypada na sobotę lub dzień ustawowo wolny od pracy, za ostatni dzień terminu uważa się następny dzień po dniu lub dniach wolnych od pracy, chyba że ustawy podatkowe stanowią inaczej."
+
+[[podstawa]]
+eli = "DU/1997/926"
+jednostka = "art. 117ba § 3 pkt 1"
+cytat = "wynika z transakcji innej niż określona w art. 19 ustawy z dnia 6 marca 2018 r."
+
+[[podstawa]]
+eli = "DU/2018/646"
+jednostka = "art. 19 pkt 2"
+cytat = "jednorazowa wartość transakcji, bez względu na liczbę wynikających z niej płatności, przekracza 15 000 zł lub równowartość tej kwoty"
+
+[[rachunek]]
+krok = "do_progu"
+dzialanie = "porownaj:NIE_WIEKSZE"
+z = ["dane.wartosc_transakcji", "fakt.prog"]
+wynik = false
+podstawy = [3]
 
 [[rachunek]]
 krok = "termin_ustawowy"
@@ -53,12 +71,12 @@ krok = "termin"
 dzialanie = "nastepny_roboczy"
 z = ["krok.termin_ustawowy"]
 wynik = 2027-05-10
-podstawy = [2]
+podstawy = [1, 2]
 
 [[rachunek]]
 krok = "ryzyko"
 dzialanie = "ustal"
-z = ["dane.dostawca_czynny", "dane.kontrahent_przedsiebiorca", "dane.wykaz", "dane.mpp", "dane.rozlicza_nabywca", "dane.rachunek_banku_z_informacja"]
+z = ["dane.dostawca_czynny", "dane.kontrahent_przedsiebiorca", "dane.wartosc_transakcji", "dane.wykaz", "dane.mpp", "dane.rozlicza_nabywca", "dane.rachunek_banku_z_informacja", "dane.zlecenie", "dane.pierwsza_zaplata"]
 wynik = true
 podstawy = [1]
 
@@ -69,3 +87,18 @@ termin = 2027-05-10
 [autor]
 sesja = "318-E30-VatB"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B98"
+dzien = 2027-01-02
+skrot = "c4862d37a2ffbdcb02dc064907d5dc736a5fb34b873c063acebde6b232a6047f"
+podstawy = ["DU/1997/926 art. 117ba § 1", "DU/2018/646 art. 19", "DU/1997/926 art. 117ba § 3 pkt 2", "DU/1997/926 art. 12 § 5"]
+rachunek = "Wartość 20000.00 > 15 000 zł, przedsiębiorca, wykaz NIE_MA, bez MPP/rozliczenia przez nabywcę/bankowej informacji -> ryzyko; zawiadomienie brak. Termin: 2027-05-01 + 7 = 2027-05-08 (sobota) -> przesunięcie na 2027-05-10 (poniedziałek)."
+
+[sprawdzenie.ustalenia]
+"ryzyko" = true
+"termin" = 2027-05-10
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 117ba § 3 pkt 1; DU/2018/646 art. 19 pkt 2. Tylko drugi rachunek podaje: DU/1997/926 art. 117ba § 1; DU/2018/646 art. 19."

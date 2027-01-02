@@ -33,9 +33,21 @@ podstawy = [1]
 
 [odmowa]
 kod = "rdzen.regon_znaki"
+pole = "numer"
 z = ["dane.numer"]
 podstawy = [1]
 
 [autor]
 sesja = "270-E18-Rdzen"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B214"
+dzien = 2027-01-02
+skrot = "326db9ed95bd5d46cc465122d6c603755cdbd24208049ed21806c8cc61ec54c4"
+podstawy = ["DU/2015/2009 § 12 ust. 3"]
+rachunek = "Numer 12345678A zawiera literę A (nie-cyfra); długość 9 zgodna z § 12 ust. 3; odmowa z powodu znaków."
+
+[sprawdzenie.odmowa]
+kod = "rdzen.regon_znaki"
+pole = "numer"

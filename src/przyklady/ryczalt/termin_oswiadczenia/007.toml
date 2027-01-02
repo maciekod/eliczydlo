@@ -41,7 +41,7 @@ podstawy = [1, 2]
 krok = "termin_dzien"
 dzialanie = "dzien_miesiaca"
 z = ["dane.pierwszy_przychod", "fakt.miesiecy_po", "fakt.dzien"]
-wynik = 2027-02-22
+wynik = 2027-02-20
 podstawy = [1, 2]
 
 [[rachunek]]
@@ -56,6 +56,13 @@ krok = "w_terminie"
 dzialanie = "porownaj_dni:NIE_WIEKSZE"
 z = ["dane.zlozono", "krok.termin"]
 wynik = true
+podstawy = [1, 2]
+
+[[rachunek]]
+krok = "skutek"
+dzialanie = "ustal"
+z = ["krok.w_terminie"]
+wynik = "przyjete"
 podstawy = [1, 2]
 
 [[pominiete]]
@@ -74,3 +81,17 @@ skutek = "przyjete"
 [autor]
 sesja = "304-E24-RyczaltA"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B217"
+dzien = 2027-01-02
+skrot = "7cd3763dfa38e435a5cd759d865c95113a6adadb5601365b52635e4c569450c3"
+podstawy = ["DU/1998/930 art. 9 ust. 1a", "DU/1997/926 art. 12 § 5"]
+rachunek = "termin 2027-02-22; rezygnacja zlozona 2027-02-22, przed uplywem terminu"
+
+[sprawdzenie.ustalenia]
+"skutek" = "przyjete"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/930 art. 9 ust. 1. Tylko drugi rachunek podaje: DU/1998/930 art. 9 ust. 1a."

@@ -30,7 +30,7 @@ from eliczydlo.moduly.vat.podstawy import (
     JPK_10_5,
     JPK_11_2_1,
     JPK_11_8,
-    VAT_88_4,
+    VAT_109_3,
 )
 from eliczydlo.silnik.firma import StatusVat
 from eliczydlo.silnik.odmowa import Odmowa
@@ -58,7 +58,7 @@ BRAK_ZWOLNIONY = Brak(
     komunikat="Ta czynność dotyczy tylko czynnego podatnika VAT.",
     co_dalej="Sprawdź status VAT firmy na ten dzień.",
     okno=Okno(OD, None),
-    przepisy=(VAT_88_4,),
+    przepisy=(VAT_109_3,),
 )
 
 # Dla raportu kasy i dowodu wewnętrznego § 10 ust. 3a wyłącza GTU, więc tylko faktury je niosą.
@@ -129,7 +129,7 @@ def _ustal_typ(r: Rachunek, d: DaneOznaczen) -> None:
     r.ustal(
         "typ", "Typ dokumentu", _typ_dokumentu(r, d),
         "Typ dokumentu z rodzaju dowodu i z kasy.",
-        _podstawy(d.strona, JPK_10_3, JPK_11_8),
+        _podstawy(d.strona, JPK_10_5, JPK_11_8),
     )
 
 
@@ -137,11 +137,11 @@ def _ustal_imp_mk(r: Rachunek, d: DaneOznaczen) -> None:
     zakup = d.strona is Strona.ZAKUP
     r.ustal(
         "imp", "Import towarów", zakup and d.dowod is Dowod.IMPORT,
-        "Zakup z importu towarów.", (JPK_11_8,),
+        "Zakup z importu towarów.", (JPK_11_2_1,),
     )
     r.ustal(
         "mk", "Metoda kasowa sprzedawcy", zakup and d.metoda_kasowa_sprzedawcy,
-        "Sprzedawca rozlicza VAT metodą kasową.", (JPK_11_2_1,),
+        "Sprzedawca rozlicza VAT metodą kasową.", (JPK_11_8,),
     )
 
 

@@ -1,0 +1,67 @@
+opis = "3-19: usługa niewykonana, wierzyciel nie spełnił świadczenia."
+na_dzien = 2026-09-01
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "LINIOWY"
+vat = "CZYNNY"
+
+[dane]
+dluznik = "NIEPUBLICZNY"
+odcinki = [{ okres = { od = 2026-09-01, do = 2026-09-30 }, kwota = "10000" }]
+spelniono_swiadczenie = false
+obie_strony_objete = true
+upadlosc_lub_restrukturyzacja = false
+wyzsza_stopa_umowna = false
+
+[[podstawa]]
+eli = "DU/2013/403"
+jednostka = "art. 7 ust. 1 pkt 1"
+cytat = "wierzyciel spełnił swoje świadczenie"
+
+[[pominiete]]
+pole = "dluznik"
+powod = "pole nie wchodzi do rachunku w tym stanie faktycznym"
+podstawy = []
+
+[[pominiete]]
+pole = "odcinki"
+powod = "pole nie wchodzi do rachunku w tym stanie faktycznym"
+podstawy = []
+
+[[pominiete]]
+pole = "obie_strony_objete"
+powod = "pole nie wchodzi do rachunku w tym stanie faktycznym"
+podstawy = []
+
+[[pominiete]]
+pole = "upadlosc_lub_restrukturyzacja"
+powod = "pole nie wchodzi do rachunku w tym stanie faktycznym"
+podstawy = []
+
+[[pominiete]]
+pole = "wyzsza_stopa_umowna"
+powod = "pole nie wchodzi do rachunku w tym stanie faktycznym"
+podstawy = []
+
+[odmowa]
+kod = "ordynacja.swiadczenie_niespelnione"
+pole = "spelniono_swiadczenie"
+z = ["dane.spelniono_swiadczenie"]
+podstawy = [1]
+
+[autor]
+sesja = "324-E35-OrdC"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B202"
+dzien = 2027-01-02
+skrot = "b2687598a54fafa1cbf078773e9f913a372f4c02b4442ed64557e0fb841872c5"
+podstawy = ["DU/2013/403 art. 7 ust. 1 pkt 1"]
+rachunek = "Odmowa: wierzyciel nie spelnil swojego swiadczenia (art. 7 ust. 1 pkt 1)."
+
+[sprawdzenie.odmowa]
+kod = "ordynacja.swiadczenie_niespelnione"
+pole = "spelniono_swiadczenie"

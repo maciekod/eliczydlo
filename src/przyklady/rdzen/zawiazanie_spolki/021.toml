@@ -1,6 +1,6 @@
 opis = "Jednoosobowa działalność: zasada dotyczy tylko spółki z o.o., odmowa."
 na_dzien = 2026-03-02
-brak = ["czas_trwania", "zgloszono", "podpisali_wszyscy", "odmowa_prawomocna", "wpis", "wklady_wniesione", "oswiadczenie"]
+brak = ["czas_trwania", "zgloszono", "podpisali_wszyscy", "odmowa_prawomocna", "wpis", "wklady_wniesione", "oswiadczenie", "oswiadczenie_dolaczono"]
 
 [cechy]
 forma = "JDG"
@@ -66,3 +66,17 @@ podstawy = []
 [autor]
 sesja = "308-E28-RdzenB"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B214"
+dzien = 2027-01-02
+skrot = "2fdc4c50bb5f1270590e83f9d89dc2d8b86b2315ee62df6ce5875796542739ed"
+podstawy = ["DU/2000/1037 art. 157 § 1"]
+rachunek = "Forma JDG: program odmawia, bo umowa spółki z o.o. dotyczy tylko spółki z o.o., wynik pusty."
+
+[sprawdzenie.odmowa]
+kod = "rdzen.tylko_spolka_zoo"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2000/1037 art. 157 § 1."

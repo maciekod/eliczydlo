@@ -81,3 +81,14 @@ eli = "DU/1998/930"
 jednostka = "art. 6 ust. 1e"
 cytat = "Jeżeli w okresie rozliczeniowym, w którym podatnik ma obowiązek dokonać zmniejszenia przychodów na podstawie art. 14 ust. 1m ustawy o podatku dochodowym, podatnik nie osiągnął przychodów lub osiągnięte przychody są niższe od kwoty zmniejszenia, podatnik dokonuje zmniejszenia w kolejnych okresach rozliczeniowych."
 
+[sprawdzenie]
+sesja = "B194"
+dzien = 2027-01-02
+skrot = "2d95498256e199be7df7dd871950d5259ca1ee45ab2c35c6b122411742f6cb4e"
+podstawy = ["DU/1998/930 art. 6 ust. 1e", "DU/1991/350 art. 14 ust. 1m"]
+rachunek = "Zmniejszenie 1001: 1000 z tej samej stawki, reszta 1 bez innych stawek (przychod innych 0) przechodzi na kolejny okres."
+
+[sprawdzenie.wynik]
+"z_punktu" = "1000"
+"z_punktu_reszty" = "0"
+"do_przeniesienia" = "1"

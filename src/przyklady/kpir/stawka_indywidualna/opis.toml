@@ -22,7 +22,3 @@ stawka = "stawka roczna w ułamku: 12 przez okres"
 "kpir.indywidualna_brak_daty" = "budynek niemieszkalny bez daty pierwszego oddania"
 "kpir.okres_za_krotki" = "okres amortyzacji krótszy niż ustawowy"
 "kpir.spolka_cit" = "spółka z o.o. liczy amortyzację według ustawy o CIT"
-
-[autor]
-sesja = "257-P3-N03-2-4i5"
-dzien = 2027-01-02

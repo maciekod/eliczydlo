@@ -176,6 +176,19 @@ def test_w_kosztach_inaczej_nie_dotyczy_dluznika(przepisy: Przepisy) -> None:
     assert wynik.kwota("czesc_dlugu").wartosc == Decimal("10000")
 
 
+# Wierzyciel ma prawo do zmniejszenia podstawy, a dłużnik obowiązek jej zwiększenia: nazwa warunku zależy od strony.
+def test_wierzyciel_ma_prawo_do_zmniejszenia_podstawy(przepisy: Przepisy) -> None:
+    spelnione = _warunki(przepisy, BAZA).ustalenie("spelnione")
+    assert spelnione.nazwa == "Prawo do zmniejszenia podstawy"
+    assert spelnione.wartosc is True
+
+
+def test_dluznik_ma_obowiazek_zwiekszenia_podstawy(przepisy: Przepisy) -> None:
+    spelnione = _warunki(przepisy, replace(BAZA, strona=Strona.DLUZNIK)).ustalenie("spelnione")
+    assert spelnione.nazwa == "Obowiązek zwiększenia podstawy"
+    assert spelnione.wartosc is True
+
+
 # Część długu to wartość w księdze razy nieuregulowane ÷ brutto razy udział, zaokrąglone do groszy od połowy.
 @pytest.mark.parametrize(
     ("wartosc", "nieuregulowane", "brutto", "licznik", "mianownik", "oczekiwana"),
@@ -233,6 +246,42 @@ def test_pozycja_prawo_z_roku_pozniejszego_i_ostatni_rok_formy(
         DanePozycjiDlugu(warunki=dane, dzien_zeznania=date(2027, 4, 30), ostatni_rok_formy=ostatni_rok_formy),
     )
     assert wynik.kwota("kwota_ulgi").wartosc == kwota
+
+
+# Ostatni rok formy, termin 31.01.2027: 90. dzień to 1.05.2027, czyli po zeznaniu z 30.04.2027. Ulgi w nim nie ma,
+# a powód to po_zeznaniu z opisem, że trzeba poprawić zeznanie.
+@pytest.mark.parametrize("strona", [Strona.WIERZYCIEL, Strona.DLUZNIK])
+def test_ostatni_rok_formy_90_dzien_po_zeznaniu_daje_zero(przepisy: Przepisy, strona: Strona) -> None:
+    dane = replace(BAZA, strona=strona, termin_zaplaty=date(2027, 1, 31), data_faktury=date(2026, 12, 1))
+    wynik = _pozycja(
+        przepisy,
+        DanePozycjiDlugu(warunki=dane, dzien_zeznania=date(2027, 4, 30), ostatni_rok_formy=True),
+    )
+    assert wynik.kwota("kwota_ulgi").wartosc == Decimal("0")
+    assert wynik.ustalenie("powod").wartosc == "po_zeznaniu"
+    assert wynik.ustalenie("powod").opis == "W dniu zeznania nie minęło 90 dni. Gdy miną, popraw to zeznanie."
+
+
+# Przypadek z uwagi: termin 30.01.2027, 90. dzień to 30.04.2027, czyli dzień zeznania. Okres 90 dni kończy się z końcem tego dnia
+# (art. 26i ust. 11), więc w zeznaniu prawa jeszcze nie ma. Ulga 0 zł i powód po_zeznaniu.
+def test_ostatni_rok_formy_90_dzien_rowny_dniu_zeznania_daje_zero(przepisy: Przepisy) -> None:
+    dane = replace(BAZA, termin_zaplaty=date(2027, 1, 30), data_faktury=date(2026, 6, 1))
+    wynik = _pozycja(
+        przepisy,
+        DanePozycjiDlugu(warunki=dane, dzien_zeznania=date(2027, 4, 30), ostatni_rok_formy=True),
+    )
+    assert wynik.kwota("kwota_ulgi").wartosc == Decimal("0")
+    assert wynik.ustalenie("powod").wartosc == "po_zeznaniu"
+
+
+# Korekta z 4.05.2027 jest już po 90. dniu, więc u dłużnika zwiększenie 10 000 zł wchodzi do tego roku.
+def test_ostatni_rok_formy_korekta_po_90_dniu_daje_zwiekszenie(przepisy: Przepisy) -> None:
+    dane = replace(BAZA, strona=Strona.DLUZNIK, termin_zaplaty=date(2027, 1, 31), data_faktury=date(2026, 12, 1))
+    wynik = _pozycja(
+        przepisy,
+        DanePozycjiDlugu(warunki=dane, dzien_zeznania=date(2027, 5, 4), ostatni_rok_formy=True),
+    )
+    assert wynik.kwota("kwota_ulgi").wartosc == Decimal("10000")
 
 
 # Ryczałt, spółka cywilna i spółka z o.o. nie liczą złego długu według tej reguły, tylko odmawiają z powodem.

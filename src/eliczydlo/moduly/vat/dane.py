@@ -185,7 +185,8 @@ class DaneKorekty:
     rodzaj: RodzajZakupu
     kierunek: Kierunek
     podatek: Decimal
-    odliczono_przy_zakupie: bool | None
+    # Stan tuż przed tą zmianą, po wcześniejszych korektach. Przy pierwszej zmianie to stan z zakupu.
+    odliczono_przed_zmiana: bool | None
     wartosc_poczatkowa: Decimal | None
     rok_oddania: Decimal | None
     rok_pierwszej_korekty: Decimal
@@ -213,6 +214,8 @@ class DaneKorektyZakupu:
     kierunek: KierunekZmianyVat
     wystawiono: date
     otrzymano: date
+    # Faktura korygująca jest ustrukturyzowana i otrzymana w KSeF. Przed 1.02.2026 zmienia dzień ujęcia.
+    ustrukturyzowana: bool
     warunki_uzgodniono: date | None
     warunki_spelniono: date | None
     dzien_przyczyny: date | None
@@ -369,6 +372,8 @@ class StanPowrotu:
     czekanie: Obliczenie
     wylaczenie: Obliczenie
     uwagi: tuple[str, ...]
+    # Warunki, które przesądzają, że powrót nie jest pewny. Pusta krotka znaczy, że nie ma przeszkód.
+    przeszkody: tuple[str, ...]
 
 
 class RodzajMalego(Enum):

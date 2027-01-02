@@ -12,7 +12,7 @@ from eliczydlo.silnik.okres import Okres
 
 
 class TytulOsobisty(Enum):
-    # Tytuły z art. 26 ust. 1 pkt 2a i pkt 5 ustawy o PIT. Ich wartości są nazwami kodów w tabeli rdzenia.
+    # Tytuły odliczeń osobistych z ustawy o PIT. Ich wartości są nazwami kodów w tabeli rdzenia.
     SKLADKI_ZAGRANICZNE = auto()
     ZWROT_SWIADCZEN = auto()
 
@@ -29,7 +29,12 @@ class DaneOdliczen:
     spoleczne: Decimal
     skladki_zagraniczne: Decimal
     zwrot_swiadczen: Decimal
+    # Odliczenia osobiste z zeznania PIT bez IKZE i składek na związki zawodowe; kwota już po limitach PIT, których program nie liczy.
     osobiste_pit: Decimal
+    # Wpłaty na IKZE w roku, kwota po limicie z przepisów o IKZE. Rozlicza je zeznanie roczne (art. 26 ust. 6g PIT), więc przy wpłacie odmowa.
+    ikze: Decimal
+    # Składki na związki zawodowe w roku, kwota po limicie z przepisów PIT. Rozlicza je zeznanie roczne (art. 26 ust. 6g PIT), więc przy wpłacie odmowa.
+    zwiazki: Decimal
     zdrowotna_zaplacona: Decimal
     zdrowotna_odliczona: Decimal
     terminal: Decimal

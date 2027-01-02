@@ -1,0 +1,93 @@
+opis = "Zwrot składek opłaconych 3.10.2021, bez zawiadomienia, wniosek 15.09.2026: 2.10.2026 prawo do zwrotu jeszcze istnieje, koniec przypada 3.10.2026."
+na_dzien = 2026-10-02
+brak = ["zawiadomiono", "zwrocono"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+zawieszenia = []
+na_dzien = 2026-10-02
+oplacono = 2021-10-03
+wniosek = 2026-09-15
+
+[[pominiete]]
+pole = "zawieszenia"
+powod = "Bez okresów zawieszenia lista jest pusta, więc bieg nie ma dni do odjęcia."
+podstawy = []
+
+[[rachunek]]
+krok = "koniec_po_latach"
+dzialanie = "przesun:LATA"
+z = ["dane.oplacono", "fakt.piec"]
+wynik = 2026-10-03
+podstawy = [1]
+
+[[rachunek]]
+krok = "koniec"
+dzialanie = "przyjmij"
+z = ["krok.koniec_po_latach"]
+wynik = 2026-10-03
+podstawy = [1]
+
+[[rachunek]]
+krok = "przedawnione"
+dzialanie = "porownaj_dni:WIEKSZE"
+z = ["dane.na_dzien", "krok.koniec"]
+wynik = false
+podstawy = [1]
+
+[[rachunek]]
+krok = "zus.termin_zwrotu_skladek"
+dzialanie = "przesun:DNI"
+z = ["dane.wniosek", "fakt.trzydziesci"]
+wynik = 2026-10-15
+podstawy = [2]
+
+[[fakt]]
+id = "piec"
+klucz = "zus.zwrot_przedawnienie_lata"
+wartosc = "5"
+dzien = 2021-10-03
+podstawy = [1]
+
+[[fakt]]
+id = "trzydziesci"
+klucz = "zus.termin_zwrotu_skladek"
+wartosc = "30"
+czesc = "liczba"
+podstawy = [2]
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 24 ust. 6g"
+cytat = "Nienależnie opłacone składki ulegają przedawnieniu po upływie 5 lat"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 24 ust. 6d"
+cytat = "Nienależnie opłacone składki podlegają zwrotowi w terminie 30 dni od dnia wpływu wniosku"
+
+[ustalenia]
+koniec = 2026-10-03
+przedawnione = false
+"zus.termin_zwrotu_skladek" = 2026-10-15
+
+[autor]
+sesja = "630-R7-FirmaPrzyklady"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B165"
+dzien = 2027-01-02
+skrot = "ecaffc89f51065bc75ded326cc4625202bddef55b1628774d69c3759b2a97e1c"
+podstawy = ["DU/1998/887 art. 24 ust. 6g", "DU/1998/887 art. 24 ust. 6d"]
+rachunek = "koniec = 2021-10-03 + 5 lat = 2026-10-03; wniosek 2026-09-15 w biegu; termin zwrotu 2026-09-15 + 30 = 2026-10-15; odczyt 2026-10-02 przed terminem, brak oprocentowania"
+
+[sprawdzenie.ustalenia]
+"koniec" = 2026-10-03
+"przedawnione" = false
+"zus.termin_zwrotu_skladek" = 2026-10-15

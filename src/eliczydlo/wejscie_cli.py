@@ -143,9 +143,18 @@ def _zawsze_nowe(polecenie: tuple[str, ...]) -> bool:
     return polecenie in _ZAWSZE_NOWE_PARY
 
 
+def _config_polecenia(argv: list[str]) -> Path | None:
+    # Zlecenie ksiąg niesie config firmy w pliku, a nie w argumentach. Szukanie w górę trafiłoby w cudzy config.
+    if argv[:1] == ["zlecenie-ksiag"]:
+        from eliczydlo.przeniesienie.zlecenie import config_ze_zlecenia
+
+        return config_ze_zlecenia(argv[1:])
+    return znajdz_config(argv)
+
+
 def _uzupelnij_znacznik_przy_poleceniu(argv: list[str]) -> None:
     # Polecenie zawsze nowe nie czyta stanu, ale gdy config wskazuje firmę w nowych księgach, jej znacznik trzeba uzupełnić.
-    config = znajdz_config(argv)
+    config = _config_polecenia(argv)
     if config is None or not config.is_file():
         return
     # Zepsuty albo nieczytelny config nie może zatrzymać polecenia, które wcześniej go nie czytało.
@@ -288,6 +297,7 @@ def _odmow_zagubiona(config: Path) -> int:
         print(_OPIS_ZAGUBIONEJ)
         print(blad.komunikat)
         print(f"{blad.co_dalej} {_CO_DALEJ_SPRAWDZ_KOPIE} Kopię nowych ksiąg odtworzysz albo zwrócisz plik na miejsce, gdy katalog będzie wskazany.")
+        print(f"Kod: {KOD_ZAGUBIONA}")
         return KOD_ODMOWA
     odmowa = Odmowa(
         kod=KOD_ZAGUBIONA,
@@ -298,6 +308,7 @@ def _odmow_zagubiona(config: Path) -> int:
     )
     print(odmowa.komunikat)
     print(odmowa.co_dalej)
+    print(f"Kod: {odmowa.kod}")
     # Tylko kopie nowych ksiąg. Stare zrzuty starego programu mogą leżeć w tym samym katalogu.
     nazwy = [kopia.nazwa for kopia in kopie(katalog)]
     if nazwy:

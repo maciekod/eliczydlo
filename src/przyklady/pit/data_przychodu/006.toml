@@ -52,3 +52,18 @@ data_przychodu = 2026-03-10
 [autor]
 sesja = "262-E10-Pit-Daty"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B206"
+dzien = 2027-01-02
+skrot = "ce5ea6d8333ccd823758b15ee5281f44a4d988efd14f9ff360c2fbcbfdfa6cb4"
+podstawy = ["DU/1991/350 art. 14 ust. 1c, 1e, 1i, 1j, 3 pkt 1"]
+rachunek = "Usługa/rzecz: min(wykonanie 2026-03-10, faktura 2026-02-27, zapłata 2026-02-27) = 2026-03-10; przychód; brak wyłączenia ust. 3."
+
+[sprawdzenie.ustalenia]
+"jest_przychodem" = true
+"data_przychodu" = 2026-03-10
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 14 ust. 1c. Tylko drugi rachunek podaje: DU/1991/350 art. 14 ust. 1c, 1e, 1i, 1j, 3 pkt 1."

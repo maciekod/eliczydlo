@@ -12,4 +12,4 @@ odebrano = "dzień odbioru awiza; brak, gdy nie odebrano"
 doreczono = "dzień doręczenia pisma"
 
 [odmowy]
-"przepisy.brak_reguly" = "dzień przed najstarszym przepisem reguły, stanu prawnego nie ma"
+"przepisy.brak_reguly" = "dzień przed 21.04.2026, od którego program ma przeczytany tekst przepisów o doręczeniu papierowym (nowelizacja z 21.04.2026); wcześniejsza data dostaje tę odmowę, stanu prawnego nie ma"

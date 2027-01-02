@@ -708,14 +708,14 @@ odczytano_z = "DU/2025/843"
 wartosc = "2"
 podstawy = [{ eli = "DU/1998/930", jednostka = "art. 11 ust. 10 pkt 2" }]
 
-# Stawka zastępcza z art. 12 ust. 3 ustawy o ryczałcie, gdy przychody są z kilku punktów. Od 2027 r. pkt 4 ma 15 %.
+# Stawka z art. 12 ust. 3 zd. 2 ustawy o ryczałcie, gdy nie ma ewidencji każdego rodzaju przychodów. Wiersze punktów ją podwyższają. Od 2027 r. pkt 4 ma 15 %.
 [[tabela]]
 klucz = "ryczalt.stawka_zastepcza"
-nazwa = "Stawka bez podziału przychodów, gdy przychody są z kilku punktów"
+nazwa = "Stawka bez ewidencji rodzajów przychodu"
 kolumny = { stawka = "ULAMEK" }
 czytaj_na = "dzien_zdarzenia"
 odnawiane = "nie"
-gdzie_szukac = "art. 12 ust. 3 ustawy o zryczałtowanym podatku dochodowym (DU/1998/930): bez podziału stawka 8,5 %, przy punktach 1 do 4 stawka z tego punktu; od 2027 r. pkt 4 ma 15 % (DU/2026/1585 art. 3 pkt 3 lit. b)"
+gdzie_szukac = "art. 12 ust. 3 zd. 2 ustawy o zryczałtowanym podatku dochodowym (DU/1998/930): bez ewidencji każdego rodzaju przychodów stawka 8,5 %, a przy punktach 1, 2, 2a, 2b, 3 i 4 najwyższa z tych stawek; od 2027 r. pkt 4 ma 15 % (DU/2026/1585 art. 3 pkt 3 lit. b)"
 
 [[tabela.wersja]]
 od = 2024-04-11
@@ -731,8 +731,7 @@ wiersze = [
   { kod = "2b", nazwa = "Punkt 2b", stawka = "0.12" },
   { kod = "3", nazwa = "Punkt 3", stawka = "0.10" },
   { kod = "4", nazwa = "Punkt 4", stawka = "0.125" },
-  { kod = "inne", nazwa = "Pozostałe punkty bez kodu", stawka = "0.085" },
-  { kod = "bez_ewidencji", nazwa = "Bez ewidencji każdego rodzaju przychodów, jedna stawka dla wszystkich punktów", stawka = "0.085" },
+  { kod = "bez_ewidencji", nazwa = "Bez ewidencji każdego rodzaju przychodów, stawka podstawowa 8,5 %", stawka = "0.085" },
 ]
 
 [[tabela.wersja]]
@@ -747,8 +746,7 @@ wiersze = [
   { kod = "2b", nazwa = "Punkt 2b", stawka = "0.12" },
   { kod = "3", nazwa = "Punkt 3", stawka = "0.10" },
   { kod = "4", nazwa = "Punkt 4", stawka = "0.15" },
-  { kod = "inne", nazwa = "Pozostałe punkty bez kodu", stawka = "0.085" },
-  { kod = "bez_ewidencji", nazwa = "Bez ewidencji każdego rodzaju przychodów, jedna stawka dla wszystkich punktów", stawka = "0.085" },
+  { kod = "bez_ewidencji", nazwa = "Bez ewidencji każdego rodzaju przychodów, stawka podstawowa 8,5 %", stawka = "0.085" },
 ]
 
 # Wolne zawody z art. 4 ust. 1 pkt 11 ustawy o ryczałcie. Lista nie zmienia się w czasie, więc jest jedna wersja.
@@ -785,7 +783,7 @@ wiersze = [
 ]
 
 # Zwolnienia z art. 21 ust. 1 PIT stosowane do ryczałtu na podstawie art. 10 ustawy o ryczałcie.
-# Kod 160 dochodzi od 1.11.2024 według DU/2024/863 art. 9. Tekst tego aktu nie jest w akty.toml, więc data ma źródło w `zrodlo`, a nie ELI.
+# Kod 160 dochodzi od 1.11.2024: DU/2024/863 art. 4 zmienia art. 10 ustawy o ryczałcie, a art. 9 tego aktu ustala dzień wejścia w życie.
 [[tabela]]
 klucz = "ryczalt.zwolnienia_art10"
 nazwa = "Zwolnienia stosowane przy ryczałcie (art. 10)"
@@ -829,9 +827,8 @@ wiersze = [
 [[tabela.wersja]]
 od = 2024-11-01
 od_rodzaj = "przepis"
-od_podstawa = { eli = "DU/1998/930", jednostka = "art. 10" }
-zrodlo = { nazwa = "DU/2024/863 art. 9: od 1.11.2024 dochodzi punkt 160", adres = "plan 64, N02-1-3; tekstu DU/2024/863 nie ma w akty.toml", odczytano = 2027-01-02 }
-podstawy = [{ eli = "DU/1998/930", jednostka = "art. 10" }]
+od_podstawa = { eli = "DU/2024/863", jednostka = "art. 9" }
+podstawy = [{ eli = "DU/1998/930", jednostka = "art. 10" }, { eli = "DU/2024/863", jednostka = "art. 4" }]
 wiersze = [
   { kod = "28a", nazwa = "Punkt 28a art. 21 ust. 1 PIT" },
   { kod = "29", nazwa = "Punkt 29 art. 21 ust. 1 PIT" },

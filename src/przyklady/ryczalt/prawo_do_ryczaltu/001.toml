@@ -112,3 +112,16 @@ samodzielnie_miesci_sie = true
 [autor]
 sesja = "208-R1-PrzykladyRyczalt"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B215"
+dzien = 2027-01-02
+skrot = "7e21115e8dbdb9f0029bf75052002c1ec86879e78d37f2de73f93926ffbbde0e"
+podstawy = ["DU/1998/930 art. 6 ust. 4 pkt 1 lit. a", "DU/1998/930 art. 4 ust. 2"]
+rachunek = "2 000 000 euro x 4,30 = 8 600 000,00 zl; przychod samodzielny 8 599 999,00 zl nie przekracza limitu"
+
+[sprawdzenie.wynik]
+"limit" = "8600000.00"
+
+[sprawdzenie.ustalenia]
+"samodzielnie_miesci_sie" = true

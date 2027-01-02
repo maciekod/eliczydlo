@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from datetime import date
+
 from eliczydlo.moduly.ksiegi.dane_polityka import DaneOstroznosci, DaneZmianyPolityki, KategoriaJednostki
-from eliczydlo.moduly.ksiegi.podstawy import OD, UOR_7_2B, UOR_7_2C_2, UOR_8_2
+from eliczydlo.moduly.ksiegi.podstawy import UOR_7_2B, UOR_7_2C_2, UOR_8_2
 from eliczydlo.moduly.ksiegi.reguly_wspolne import brak_ksiag
 from eliczydlo.silnik.firma import Forma, Ksiega
 from eliczydlo.silnik.odmowa import Odmowa
@@ -11,6 +13,9 @@ from eliczydlo.silnik.okres import Okno
 from eliczydlo.silnik.rachunek import Rachunek
 from eliczydlo.silnik.slad import Obliczenie
 from eliczydlo.silnik.wybor import Gdy, Wiersz, Wybor
+
+# Polityka i ostrożność zaczynają się od stanu prawnego 2.11.2022 (DU/2023/120), bo od tej daty program zna tekst ustawy.
+OD = date(2022, 11, 2)
 
 KODY_ODMOW: tuple[str, ...] = ("ksiegi.polityka_od", "ksiegi.ostroznosc_wymagana")
 
@@ -44,7 +49,7 @@ def ostroznosc_zoo(r: Rachunek, d: DaneOstroznosci) -> Obliczenie:
             "ksiegi.ostroznosc_wymagana",
             "Ta jednostka nie może zrezygnować z zasady ostrożności.",
             "Odznacz rezygnację.",
-            pole="rezygnacja_z_ostroznosci",
+            pole="rezygnuje",
             przepisy=(UOR_7_2C_2,),
         )
     r.ustal(
@@ -68,7 +73,7 @@ def ostroznosc_osoby(r: Rachunek, d: DaneOstroznosci) -> Obliczenie:
             "ksiegi.ostroznosc_wymagana",
             "Ta jednostka nie może zrezygnować z zasady ostrożności.",
             "Odznacz rezygnację.",
-            pole="rezygnacja_z_ostroznosci",
+            pole="rezygnuje",
             przepisy=(UOR_7_2B,),
         )
     r.ustal(

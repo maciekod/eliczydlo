@@ -40,6 +40,10 @@ from eliczydlo.silnik.wybor import Brak, Gdy, Podmiot, Stan, Wiersz, Wybor
 # Przepisy o złych długach działają od 1 stycznia 2026 r., bo zaliczki za styczeń do marzec też ich potrzebują.
 OD = date(2026, 1, 1)
 
+# Zdania śladu, gdy ulga nie wchodzi do tego zeznania.
+_INNY_ROK = "Prawo do ulgi przypada na inny rok."
+_PO_ZEZNANIU = "W dniu zeznania nie minęło 90 dni. Gdy miną, popraw to zeznanie."
+
 KODY_ODMOW: tuple[str, ...] = (
     "pit.zle_dlugi_ryczalt",
     "pit.zly_dlug_brak_odpowiedzi",
@@ -69,13 +73,14 @@ def zly_dlug_warunki(r: Rachunek, d: DaneWarunkow) -> Obliczenie:
     # Przy ustalonym przychodzie metody kasowej dwuletni warunek nie obowiązuje (art. 26i ust. 21).
     if powod is None and d.przychod_kasowy_ustalony is None and not _dwa_lata(r, d):
         powod = ("dwa_lata", PIT_26I_10_2)
+    nazwa, brak, nazwa_powodu = _skutek(d)
     if powod is None:
-        r.ustal("spelnione", "Prawo do zmniejszenia podstawy", True, "Warunki art. 26i są spełnione.", (PIT_26I_1,))
+        r.ustal("spelnione", nazwa, True, "Warunki art. 26i są spełnione.", (PIT_26I_1,))
         czesc = _czesc_dlugu(r, d)
     else:
         klucz_powodu, podstawa = powod
-        r.ustal("spelnione", "Prawo do zmniejszenia podstawy", False, "Brak prawa do zmniejszenia podstawy.", (podstawa,))
-        r.ustal("powod", "Powód braku prawa", klucz_powodu, "Jeden z warunków art. 26i nie jest spełniony.", (podstawa,))
+        r.ustal("spelnione", nazwa, False, brak, (podstawa,))
+        r.ustal("powod", nazwa_powodu, klucz_powodu, "Jeden z warunków art. 26i nie jest spełniony.", (podstawa,))
         czesc = r.zero("czesc_dlugu", "Część długu objęta ulgą", "brak prawa do ulgi", (podstawa,))
     return r.wynik(czesc)
 
@@ -94,18 +99,26 @@ def zly_dlug_pozycja(r: Rachunek, d: DanePozycjiDlugu) -> Obliczenie:
         (PIT_26I_1, podstawa_dnia),
     ):
         # Prawo powstało w roku wcześniejszym, więc ulgę poprawia korekta tamtego zeznania.
-        return _brak_ulgi(r, "wczesniejszy_rok", PIT_26I_1)
-    # Przy ostatnim roku formy ust. 14 przenosi do tego roku prawa powstałe do dnia zeznania, a nie później.
+        return _brak_ulgi(r, "wczesniejszy_rok", PIT_26I_1, _INNY_ROK)
+    # Ust. 14 nie mówi, co z prawem powstałym po dniu zeznania. Przy ostatnim roku formy zeznanie bierze prawa z dnia
+    # zeznania, a późniejsze zostają do korekty.
     granica = d.dzien_zeznania if d.ostatni_rok_formy else r.dzien
+    # 90 dni kończy się z końcem dnia 90. (art. 26i ust. 11), więc w dniu zeznania, które wypada na ten dzień, prawa jeszcze
+    # nie ma. Przy metodzie kasowej (ust. 21) nie ma biegu 90 dni, więc dzień ustalenia przychodu liczy się normalnie.
+    przed_granica = d.ostatni_rok_formy and podstawa_dnia is PIT_26I_11
+    relacja = Relacja.MNIEJSZE if przed_granica else Relacja.NIE_WIEKSZE
+    nazwa_granicy = "Dzień prawa przed dniem zeznania" if przed_granica else "Dzień prawa nie później niż granica roku"
     if not r.porownaj_dni(
         "uplynelo_do_granicy",
-        "Dzień prawa nie później niż granica roku",
+        nazwa_granicy,
         dzien_prawa,
-        Relacja.NIE_WIEKSZE,
+        relacja,
         granica,
         (PIT_26I_14, podstawa_dnia),
     ):
-        return _brak_ulgi(r, "pozniejszy_rok", PIT_26I_14)
+        if d.ostatni_rok_formy:
+            return _brak_ulgi(r, "po_zeznaniu", PIT_26I_14, _PO_ZEZNANIU)
+        return _brak_ulgi(r, "pozniejszy_rok", PIT_26I_14, _INNY_ROK)
     # Kwota ulgi to część długu, a jej obliczenie przy częściowym uregulowaniu to ust. 17.
     czesc = w.kwota("czesc_dlugu")
     kwota_ulgi = r.suma("kwota_ulgi", "Kwota ulgi", czesc, przepisy=(PIT_26I_1, PIT_26I_17))
@@ -141,6 +154,13 @@ def _sprawdz_kwote(d: DaneWarunkow) -> None:
         )
 
 
+def _skutek(d: DaneWarunkow) -> tuple[str, str, str]:
+    # Wierzyciel może zmniejszyć podstawę (ust. 1 pkt 1), a dłużnik musi ją zwiększyć (ust. 1 pkt 2).
+    if d.strona is Strona.WIERZYCIEL:
+        return "Prawo do zmniejszenia podstawy", "Brak prawa do zmniejszenia podstawy.", "Powód braku prawa"
+    return "Obowiązek zwiększenia podstawy", "Brak obowiązku zwiększenia podstawy.", "Powód braku obowiązku"
+
+
 def _kasowa_ustalona(d: DaneWarunkow) -> bool:
     # Wierzyciel na metodzie kasowej z ustalonym przychodem liczy dzień prawa od dnia tego przychodu.
     return d.strona is Strona.WIERZYCIEL and d.metoda_kasowa and d.przychod_kasowy_ustalony is not None
@@ -152,12 +172,13 @@ def _podstawa_dnia_prawa(d: DaneWarunkow) -> Podstawa:
 
 
 def _dzien_prawa(r: Rachunek, d: DaneWarunkow) -> None:
-    if _kasowa_ustalona(d):
+    przychod = d.przychod_kasowy_ustalony
+    if przychod is not None and _kasowa_ustalona(d):
         # Przy metodzie kasowej prawo przypada w roku ustalenia przychodu, a nie po 90 dniach od terminu (art. 26i ust. 21).
         r.ustal(
             "dzien_prawa",
             "Dzień prawa",
-            d.przychod_kasowy_ustalony,
+            przychod,
             "Dzień ustalenia przychodu przy metodzie kasowej.",
             (PIT_26I_21,),
         )
@@ -183,7 +204,7 @@ def _powod_braku_prawa(d: DaneWarunkow) -> tuple[str, Podstawa] | None:
         if d.metoda_kasowa and d.przychod_kasowy_ustalony is None:
             return ("metoda_kasowa", PIT_26I_20_1)
     elif d.metoda_kasowa:
-        # Dłużnik na metodzie kasowej rozlicza koszt, a nie przychód, więc prawa nie ma nigdy (art. 26i ust. 20 pkt 2).
+        # Ust. 20 pkt 2 wyłącza koszty z art. 22 ust. 4a i 4b. Pole mówi, że dług jest takim kosztem.
         return ("metoda_kasowa", PIT_26I_20_2)
     return None
 
@@ -237,9 +258,9 @@ def _czesc_dlugu(r: Rachunek, d: DaneWarunkow) -> Kwota:
     )
 
 
-def _brak_ulgi(r: Rachunek, powod: str, podstawa: Podstawa) -> Obliczenie:
-    r.ustal("powod", "Powód braku ulgi w tym roku", powod, "Prawo do ulgi przypada na inny rok.", (podstawa,))
-    return r.wynik(r.zero("kwota_ulgi", "Kwota ulgi", "prawo do ulgi przypada na inny rok", (podstawa,)))
+def _brak_ulgi(r: Rachunek, powod: str, podstawa: Podstawa, zdanie: str) -> Obliczenie:
+    r.ustal("powod", "Powód braku ulgi w tym roku", powod, zdanie, (podstawa,))
+    return r.wynik(r.zero("kwota_ulgi", "Kwota ulgi", zdanie, (podstawa,)))
 
 
 def _data_ustalenia(o: Obliczenie, klucz: str) -> date:
@@ -262,7 +283,8 @@ def zle_dlugi_roczne(r: Rachunek, d: DaneZlychDlugow) -> Obliczenie:
     zobowiazania_uregulowane = r.dana(
         "zobowiazania_uregulowane", "Zobowiązania uregulowane w roku", d.zobowiazania_uregulowane, Jednostka.ZL
     )
-    # Doliczenia podnoszą podstawę albo zwiększają stratę, a prawo roku ją zmniejsza albo zmniejsza stratę.
+    # Doliczenia (ust. 1 pkt 2, ust. 7) podnoszą podstawę albo zmniejszają stratę. Prawo roku (ust. 1 pkt 1, ust. 8)
+    # zmniejsza podstawę albo zwiększa stratę (ust. 2 pkt 1).
     doliczenia = r.suma(
         "doliczenia",
         "Doliczenia: zobowiązania i uregulowane wierzytelności",
@@ -287,7 +309,10 @@ def zle_dlugi_roczne(r: Rachunek, d: DaneZlychDlugow) -> Obliczenie:
             przepisy=(PIT_26I_1, PIT_26I_3),
         )
         zwiekszenie = r.suma(
-            "zwiekszenie", "Zwiększenie podstawy z zobowiązań", doliczenia, przepisy=(PIT_26I_1, PIT_26I_4)
+            "zwiekszenie",
+            "Zwiększenie podstawy z zobowiązań i uregulowanych wierzytelności",
+            doliczenia,
+            przepisy=(PIT_26I_1, PIT_26I_4, PIT_26I_7),
         )
         strata_po = r.zero("strata_po", "Strata po zmniejszeniach", "brak straty ze źródła", (PIT_26I_2,))
         prawo_niewykorzystane = r.roznica(

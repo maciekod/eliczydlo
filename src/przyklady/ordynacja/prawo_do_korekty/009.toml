@@ -89,3 +89,19 @@ wymaga_uzasadnienia = false
 [autor]
 sesja = "267-E15-Ord-Korekty"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B203"
+dzien = 2027-01-02
+skrot = "9b3edd0899b82aabe5153faa962894519884e495a09f94d7a64b906e49e5ce23"
+podstawy = ["DU/1997/926 art. 81b § 1 pkt 2 lit. b", "DU/1997/926 art. 291 § 4"]
+rachunek = "Postępowanie zakończone 2026-05-20 bez decyzji określającej zobowiązanie (decyzja = false), korekta 2026-05-21; zakres nieobjęty decyzją, więc uprawnienie przysługuje nadal (art. 81b § 1 pkt 2 lit. b)."
+
+[sprawdzenie.ustalenia]
+"wolno" = true
+"przyczyna" = "BRAK"
+"wymaga_uzasadnienia" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 81b § 1 pkt 1; DU/1997/926 art. 81b § 1 pkt 2 lit. a; DU/1997/926 art. 81b § 1a; DU/1997/926 art. 81b § 1f. Tylko drugi rachunek podaje: DU/1997/926 art. 291 § 4."

@@ -30,7 +30,7 @@ from eliczydlo.silnik import potwierdzenie
 from eliczydlo.silnik.firma import Cechy, Firma, Forma, Ksiega, OkresCech, Opodatkowanie, StatusVat
 from eliczydlo.silnik.kontekst import Kontekst
 from eliczydlo.silnik.odmowa import Odmowa
-from eliczydlo.silnik.okres import Okno, Okres
+from eliczydlo.silnik.okres import Okno
 from eliczydlo.silnik.zegar import Zegar
 from tests.atrapy.kontekst import baza_testowa, kontekst_testowy
 

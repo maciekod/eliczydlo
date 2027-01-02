@@ -6,6 +6,7 @@ from datetime import date
 from typing import Never
 
 from eliczydlo.moduly.pit import usluga_odliczenia
+from eliczydlo.moduly.pit.usluga_zeznanie_termin import dzien_cech
 from eliczydlo.moduly.pit.dane_odliczenia import (
     CofnijOdliczenie,
     DodajDarowizne,
@@ -21,6 +22,7 @@ from eliczydlo.moduly.pit.dane_odliczenia import (
     WierszOdliczenia,
     WynikOdliczenia,
 )
+from eliczydlo.moduly.pit.dostepnosc import dostepnosc_formy
 from eliczydlo.operacje.deklaracja import (
     CofaOperacja,
     CzynnoscWiersza,
@@ -66,11 +68,21 @@ def _dzien_roku(rok: int) -> date:
 
 
 def _dzien_wpisu(p: DodajIkze | DodajZwiazki | DodajDarowizne | DodajRehabilitacje) -> date:
-    return p.data
+    # Odliczenie należy do roku zeznania, więc cechy firmy bierze się z roku wpisu. Data wydatku zostaje prawdziwa.
+    return _dzien_roku(p.data.year)
 
 
 def _dzien_internetu(p: DodajInternet) -> date:
     return _dzien_roku(p.rok)
+
+
+# Firma zakończona w roku nie ma cech na 31.12, więc cechy sprawdza się na ostatni dzień jej działalności w tym roku.
+def _dzien_firmy_wpisu(k: Kontekst, p: DodajIkze | DodajZwiazki | DodajDarowizne | DodajRehabilitacje) -> date:
+    return dzien_cech(k, p.wspolnik, p.data.year)
+
+
+def _dzien_firmy_internetu(k: Kontekst, p: DodajInternet) -> date:
+    return dzien_cech(k, p.wspolnik, p.rok)
 
 
 def _dzien_listy(p: PokazOdliczenia) -> date:
@@ -174,6 +186,7 @@ OPERACJE_ODLICZEN: tuple[OperacjaOdliczen, ...] = (
         cofniecie=_COFNIECIE,
         cofa_operacja=CofaOperacja(operacja="pit.odliczenie_cofnij", pole_polecenia="id", pole_wyniku="id"),
         dzien=_dzien_wpisu,
+        dzien_firmy=_dzien_firmy_wpisu,
     ),
     Operacja(
         klucz="pit.odliczenie_zwiazki_dodaj",
@@ -191,6 +204,7 @@ OPERACJE_ODLICZEN: tuple[OperacjaOdliczen, ...] = (
         cofniecie=_COFNIECIE,
         cofa_operacja=CofaOperacja(operacja="pit.odliczenie_cofnij", pole_polecenia="id", pole_wyniku="id"),
         dzien=_dzien_wpisu,
+        dzien_firmy=_dzien_firmy_wpisu,
     ),
     Operacja(
         klucz="pit.odliczenie_internet_dodaj",
@@ -214,10 +228,10 @@ OPERACJE_ODLICZEN: tuple[OperacjaOdliczen, ...] = (
         cofniecie=_COFNIECIE,
         cofa_operacja=CofaOperacja(operacja="pit.odliczenie_cofnij", pole_polecenia="id", pole_wyniku="id"),
         dzien=_dzien_internetu,
+        dzien_firmy=_dzien_firmy_internetu,
     ),
     Operacja(
         klucz="pit.darowizna_dodaj",
-        ekran="/pit/darowizna",
         nazwa="Dodaj darowiznę",
         opis="Darowizna z dnia przekazania. Krew podaje się w litrach, a reszta w kwocie z kraju obdarowanego",
         skutek=Skutek.ZAPIS,
@@ -254,6 +268,8 @@ OPERACJE_ODLICZEN: tuple[OperacjaOdliczen, ...] = (
         cofniecie=_COFNIECIE,
         cofa_operacja=CofaOperacja(operacja="pit.odliczenie_cofnij", pole_polecenia="id", pole_wyniku="id"),
         dzien=_dzien_wpisu,
+        dzien_firmy=_dzien_firmy_wpisu,
+        ekran="/pit/darowizna",
     ),
     Operacja(
         klucz="pit.rehabilitacja_dodaj",
@@ -286,6 +302,7 @@ OPERACJE_ODLICZEN: tuple[OperacjaOdliczen, ...] = (
         cofniecie=_COFNIECIE,
         cofa_operacja=CofaOperacja(operacja="pit.odliczenie_cofnij", pole_polecenia="id", pole_wyniku="id"),
         dzien=_dzien_wpisu,
+        dzien_firmy=_dzien_firmy_wpisu,
     ),
     Operacja(
         klucz="pit.darowizna_uzupelnij",
@@ -359,5 +376,6 @@ OPERACJE_ODLICZEN: tuple[OperacjaOdliczen, ...] = (
         ),
         menu=Menu("PIT", 63),
         dzien=_dzien_listy,
+        dostepnosc=dostepnosc_formy,
     ),
 )

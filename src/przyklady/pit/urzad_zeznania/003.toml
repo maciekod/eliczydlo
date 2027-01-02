@@ -1,0 +1,53 @@
+opis = "Osoba, która wyjechała z Polski, składa zeznanie do urzędu ostatniego miejsca zamieszkania w Polsce, czyli do urzędu C."
+na_dzien = 2027-04-30
+brak = ["urzad_w_dniu", "urzad_zagraniczny"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+rezydencja = "WYJECHAL"
+urzad_ostatni = "C"
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 45 ust. 1b"
+cytat = "urząd skarbowy, przy pomocy którego naczelnik urzędu skarbowego właściwy według ostatniego miejsca zamieszkania na jej terytorium wykonuje swoje zadania"
+
+[[rachunek]]
+krok = "zamieszkanie"
+dzialanie = "ustal"
+z = ["dane.rezydencja"]
+wynik = "WYJECHAL"
+podstawy = [1]
+
+[[rachunek]]
+krok = "urzad"
+dzialanie = "przyjmij"
+z = ["dane.urzad_ostatni"]
+wynik = "C"
+podstawy = [1]
+
+[ustalenia]
+urzad = "C"
+
+[autor]
+sesja = "334-E43-PitZaliczki"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B210"
+dzien = 2027-01-02
+skrot = "0e1ad531d65680757e6fd5cd56940778c6a865112ae92d4af1a2357ad42bb254"
+podstawy = ["DU/1991/350 art. 45 ust. 1b (tekst DU/2026/592)"]
+rachunek = "Rezydencja WYJECHAL: zamieszkanie w Polsce ustało przed złożeniem, więc urząd właściwy według ostatniego miejsca zamieszkania = C."
+
+[sprawdzenie.ustalenia]
+"urzad" = "C"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 45 ust. 1b. Tylko drugi rachunek podaje: DU/1991/350 art. 45 ust. 1b (tekst DU/2026/592)."

@@ -1,0 +1,139 @@
+opis = "Dział specjalny, pierwszy przychód 10 grudnia, oświadczenie o podatku liniowym 31 grudnia: liniowy."
+na_dzien = 2026-12-31
+brak = ["forma_poprzedniego_roku", "usluga_dla_pracodawcy"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+rok = "2026"
+zrodlo = "DZIALY_SPECJALNE"
+pierwszy_przychod = 2026-12-10
+[[dane.oswiadczenia]]
+rodzaj = "LINIOWY"
+zlozono = 2026-12-31
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 9a ust. 2"
+cytat = "Podatnicy mogą wybrać sposób opodatkowania dochodów z pozarolniczej działalności gospodarczej na zasadach określonych w art. 30c. W tym przypadku są obowiązani do złożenia właściwemu naczelnikowi urzędu skarbowego sporządzonego na piśmie oświadczenia o wyborze tego sposobu opodatkowania do 20. dnia miesiąca następującego po miesiącu, w którym został osiągnięty pierwszy przychód z tego tytułu w roku podatkowym, albo do końca roku podatkowego, jeżeli pierwszy taki przychód został osiągnięty w grudniu tego roku podatkowego."
+
+[[podstawa]]
+eli = "DU/1997/926"
+jednostka = "art. 12 § 5"
+cytat = "za ostatni dzień terminu uważa się następny dzień po dniu lub dniach wolnych od pracy"
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 9a ust. 3"
+cytat = "Jeżeli podatnik, który wybrał sposób opodatkowania, o którym mowa w ust. 2, uzyska z działalności gospodarczej prowadzonej samodzielnie lub z tytułu prawa do udziału w zysku spółki niebędącej osobą prawną przychody ze świadczenia usług na rzecz byłego lub obecnego pracodawcy, odpowiadających czynnościom, które podatnik lub co najmniej jeden ze wspólników:"
+
+[[fakt]]
+id = "lin_lat_po"
+klucz = "pit.wybor_formy_grudzien"
+wartosc = "0"
+czesc = "lat_po"
+podstawy = [1, 2]
+
+[[fakt]]
+id = "lin_miesiac"
+klucz = "pit.wybor_formy_grudzien"
+wartosc = "12"
+czesc = "miesiac"
+podstawy = [1, 2]
+
+[[fakt]]
+id = "lin_dzien"
+klucz = "pit.wybor_formy_grudzien"
+wartosc = "31"
+czesc = "dzien"
+podstawy = [1, 2]
+
+[[pominiete]]
+pole = "rok"
+powod = "rok wyboru jest w dacie zdarzeń; do wyniku nie wchodzi osobno"
+podstawy = []
+
+[[rachunek]]
+krok = "termin_dzien"
+dzialanie = "data_roku"
+z = ["dane.pierwszy_przychod", "fakt.lin_lat_po", "fakt.lin_miesiac", "fakt.lin_dzien"]
+wynik = 2026-12-31
+podstawy = [1, 2]
+
+[[rachunek]]
+krok = "termin"
+dzialanie = "nastepny_roboczy"
+z = ["krok.termin_dzien"]
+wynik = 2026-12-31
+podstawy = [1, 2]
+
+[[rachunek]]
+krok = "termin.0_dzien"
+dzialanie = "data_roku"
+z = ["dane.pierwszy_przychod", "fakt.lin_lat_po", "fakt.lin_miesiac", "fakt.lin_dzien"]
+wynik = 2026-12-31
+podstawy = [1, 2]
+
+[[rachunek]]
+krok = "termin.0"
+dzialanie = "nastepny_roboczy"
+z = ["krok.termin.0_dzien"]
+wynik = 2026-12-31
+podstawy = [1, 2]
+
+[[rachunek]]
+krok = "w_terminie.0"
+dzialanie = "porownaj_dni:NIE_WIEKSZE"
+z = ["dane.oswiadczenia.0.zlozono", "krok.termin.0"]
+wynik = true
+podstawy = [1, 2]
+
+[[rachunek]]
+krok = "spoznione"
+dzialanie = "ustal"
+z = ["krok.w_terminie.0"]
+wynik = false
+podstawy = [1]
+
+[[rachunek]]
+krok = "utrata_liniowego"
+dzialanie = "ustal"
+z = ["dane.zrodlo"]
+wynik = false
+podstawy = [3]
+
+[[rachunek]]
+krok = "forma"
+dzialanie = "ustal"
+z = ["dane.zrodlo", "dane.oswiadczenia.0.rodzaj"]
+wynik = "LINIOWY"
+podstawy = [1]
+
+[ustalenia]
+spoznione = false
+utrata_liniowego = false
+forma = "LINIOWY"
+
+[autor]
+sesja = "331-E40-PitWaluty"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B206"
+dzien = 2027-01-02
+skrot = "9aaebedc975f6f7842899188cfe348ca9a756d3c471bd46d0c82d2efd17ad1ef"
+podstawy = ["DU/1991/350 art. 9a ust. 2, 2a, 2b, 3, 7", "DU/1998/930 art. 9 ust. 1, 1a, 1b", "DU/1997/926 art. 12 § 5"]
+rachunek = "Dział specjalny: art. 9a ust. 7 (wybór art. 30c); oświadczenie 2026-12-31 w terminie (pierwszy przychód 2026-12-10)."
+
+[sprawdzenie.ustalenia]
+"spoznione" = false
+"utrata_liniowego" = false
+"forma" = "LINIOWY"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 9a ust. 2; DU/1991/350 art. 9a ust. 3. Tylko drugi rachunek podaje: DU/1991/350 art. 9a ust. 2, 2a, 2b, 3, 7; DU/1998/930 art. 9 ust. 1, 1a, 1b."

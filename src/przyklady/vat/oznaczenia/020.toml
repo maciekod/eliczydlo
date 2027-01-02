@@ -1,0 +1,116 @@
+opis = "O-20: raport kasy w styczniu 2025: typ RO, bez znacznika i bez TP."
+na_dzien = 2025-01-31
+brak = ["nr_ksef", "grupa_gtu"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+strona = "SPRZEDAZ"
+dowod = "ZBIORCZY_KASA"
+poza_ksef = false
+offline = false
+offline_inny = false
+faktura_z_kasy = false
+powiazanie = true
+tylko_skarb_panstwa = false
+metoda_kasowa_sprzedawcy = false
+
+[[podstawa]]
+eli = "DU/2019/1988"
+jednostka = "§ 10 ust. 4a"
+cytat = "Oznaczeń, o których mowa w ust. 4, nie stosuje się do czynności wykazanych w ewidencji na podstawie dowodu sprzedaży wymienionego w ust. 5 pkt 1."
+
+[[podstawa]]
+eli = "DU/2019/1988"
+jednostka = "§ 10 ust. 5"
+cytat = "Ewidencja zawiera następujące oznaczenia dowodów sprzedaży"
+
+[[podstawa]]
+eli = "DU/2019/1988"
+jednostka = "§ 11 ust. 2 pkt 1"
+cytat = "podatku naliczonego z tytułu importu towarów, w tym importu towarów rozliczanego zgodnie z art. 33a ustawy - oznaczenie „IMP”"
+
+[[podstawa]]
+eli = "DU/2019/1988"
+jednostka = "§ 11 ust. 8"
+cytat = "Ewidencja, o której mowa w ust. 1, zawiera następujące oznaczenia dowodów nabycia"
+
+[[rachunek]]
+krok = "typ"
+dzialanie = "ustal"
+z = ["dane.strona", "dane.dowod"]
+wynik = "RO"
+podstawy = [2]
+
+[[rachunek]]
+krok = "imp"
+dzialanie = "ustal"
+z = ["dane.strona", "dane.dowod"]
+wynik = false
+podstawy = [3]
+
+[[rachunek]]
+krok = "mk"
+dzialanie = "ustal"
+z = ["dane.strona", "dane.metoda_kasowa_sprzedawcy"]
+wynik = false
+podstawy = [4]
+
+[[pominiete]]
+pole = "powiazanie"
+powod = "§ 10 ust. 4a: raport kasy nie wchodzi do powiązań"
+podstawy = [1]
+
+[[pominiete]]
+pole = "poza_ksef"
+powod = "nie wchodzi do rachunku przy tym rodzaju dowodu"
+podstawy = []
+
+[[pominiete]]
+pole = "offline"
+powod = "nie wchodzi do rachunku przy tym rodzaju dowodu"
+podstawy = []
+
+[[pominiete]]
+pole = "offline_inny"
+powod = "nie wchodzi do rachunku przy tym rodzaju dowodu"
+podstawy = []
+
+[[pominiete]]
+pole = "faktura_z_kasy"
+powod = "nie wchodzi do rachunku przy tym rodzaju dowodu"
+podstawy = []
+
+[[pominiete]]
+pole = "tylko_skarb_panstwa"
+powod = "nie wchodzi do rachunku przy tym rodzaju dowodu"
+podstawy = []
+
+[ustalenia]
+typ = "RO"
+imp = false
+mk = false
+
+[autor]
+sesja = "317-E29-VatA"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B227"
+dzien = 2027-01-02
+skrot = "3c402361645d75ce3e3a197b997d229a842512bd869d4baf564a8f4557a04f58"
+podstawy = ["DU/2019/1988 oznaczenia ewidencji (sprzedaż, zakup, TP)", "DU/2004/535 art. 32 ust. 2 pkt 1 (powiązanie, oznaczenie TP)"]
+rachunek = "dowód ZBIORCZY_KASA, SPRZEDAZ: typ=RO, imp=False, mk=False, tp=True"
+
+[sprawdzenie.ustalenia]
+"typ" = "RO"
+"imp" = false
+"mk" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2019/1988 § 10 ust. 4a; DU/2019/1988 § 10 ust. 5; DU/2019/1988 § 11 ust. 2 pkt 1; DU/2019/1988 § 11 ust. 8. Tylko drugi rachunek podaje: DU/2004/535 art. 32 ust. 2 pkt 1 (powiązanie, oznaczenie TP); DU/2019/1988 oznaczenia ewidencji (sprzedaż, zakup, TP)."

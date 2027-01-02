@@ -11,15 +11,20 @@ vat = "CZYNNY"
 zmiana = "NA_FIRMOWE"
 podatek = "12000"
 wartosc_poczatkowa = "80000"
-miesiac_nabycia = 2026-01-01
-miesiac_zmiany = 2031-01-01
 udzial_przed = "0.50"
 proporcja = "1"
+
+[dane.miesiac_nabycia]
+od = 2026-01-01
+do = 2026-01-31
+
+[dane.miesiac_zmiany]
+od = 2031-01-01
+do = 2031-01-31
 
 [[fakt]]
 id = "okres"
 klucz = "vat.pojazd_korekta_miesiace"
-czesc = "liczba"
 wartosc = "60"
 podstawy = [1]
 
@@ -57,7 +62,7 @@ cytat = "W przypadku pojazdów samochodowych o wartości początkowej nieprzekra
 [[rachunek]]
 krok = "koniec_okna"
 dzialanie = "przesun:MIESIACE"
-z = ["dane.miesiac_nabycia", "fakt.okres"]
+z = ["dane.miesiac_nabycia.od", "fakt.okres"]
 wynik = 2031-01-01
 podstawy = [1]
 
@@ -120,3 +125,17 @@ korekta = "0.00"
 [autor]
 sesja = "320-E31-VatC"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B197"
+dzien = 2027-01-02
+skrot = "be38d6194d9f03b062defc72ec58a037bc5c9ce8bacbb7fd212241face2d0633"
+podstawy = ["DU/2004/535 art. 90b ust. 1 pkt 2, ust. 4-6", "DU/2004/535 art. 86a ust. 1, art. 90b ust. 5"]
+rachunek = "zmiana poza oknem korekty (idx 60, wartość 80000): korekta 0"
+
+[sprawdzenie.wynik]
+"korekta" = "0.00"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 90b ust. 1; DU/2004/535 art. 90b ust. 2; DU/2004/535 art. 90b ust. 4; DU/2004/535 art. 90b ust. 5; DU/2004/535 art. 90b ust. 6. Tylko drugi rachunek podaje: DU/2004/535 art. 86a ust. 1, art. 90b ust. 5; DU/2004/535 art. 90b ust. 1 pkt 2, ust. 4-6."

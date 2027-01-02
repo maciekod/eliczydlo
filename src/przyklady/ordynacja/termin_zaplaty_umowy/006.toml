@@ -148,3 +148,22 @@ mozna_odstapic = false
 [autor]
 sesja = "94-W5-PrzykladyA"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B231"
+dzien = 2027-01-02
+skrot = "e8b1de3726fa36c87f67de78b38ea47c7f9171c256c12e988f051f2901a493c0"
+podstawy = ["DU/2013/403 art. 7 ust. 2a", "DU/2013/403 art. 7 ust. 3"]
+rachunek = "Dłużnik duży wobec mniejszego: limit 60 dni bez wyjątku (ust. 2a); termin 2027-05-11 = 61 dni > 60: termin ustawowy."
+
+[sprawdzenie.ustalenia]
+"faktura_przed_dostawa" = false
+"poczatek" = 2027-03-11
+"przekracza_limit" = true
+"termin_ustawowy" = true
+"ponad_120_dni" = false
+"mozna_odstapic" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1964/93 art. 115; DU/2013/403 art. 13 ust. 2; DU/2013/403 art. 7 ust. 2; DU/2013/403 art. 7 ust. 3a; DU/2013/403 art. 7 ust. 4. Tylko drugi rachunek podaje: DU/2013/403 art. 7 ust. 3."

@@ -64,12 +64,13 @@ def _ulga(r: Rachunek, d: DaneAbolicji, przepisy: tuple[Podstawa, ...]) -> Oblic
     zero = r.zero("zero", "Zero", "Różnica podatków nie jest dodatnia.", przepisy)
     dodatnia = r.wieksza("roznica_dodatnia", "Różnica nie mniej niż zero", roznica, zero, przepisy=przepisy)
     if d.praca_poza_ladem:
-        # Praca albo usługi poza lądem państw nie mają limitu, więc dodatnia różnica idzie w całości.
+        # Etat, zlecenie od firmy i kontrakt menedżerski poza lądem nie mają limitu (art. 27g ust. 5), więc dodatnia różnica idzie w całości.
+        # Działalność i prawa autorskie limit mają, więc przy takich dochodach pytanie trzeba odpowiedzieć przecząco.
         r.ustal(
             "praca_poza_ladem",
-            "Praca albo usługi poza lądem państw",
+            "Etat, zlecenie albo kontrakt poza lądem państw",
             True,
-            "Dla tych dochodów limit ulgi nie działa.",
+            "Dla tych dochódów limit ulgi nie działa.",
             (PIT_27G_5,),
         )
         ograniczona = dodatnia
@@ -78,9 +79,8 @@ def _ulga(r: Rachunek, d: DaneAbolicji, przepisy: tuple[Podstawa, ...]) -> Oblic
         ograniczona = r.mniejsza(
             "odliczenie_z_limitem", "Ulga nie więcej niż limit", dodatnia, limit, przepisy=przepisy
         )
-    odliczenie = r.zaokraglij(
-        "odliczenie", "Ulga abolicyjna", ograniczona, Zaokraglenie.GROSZ_OD_POLOWY, (PIT_27G_2,)
-    )
+    # Art. 27g ust. 2 nie każe zaokrąglać odliczenia, więc kwota zostaje dokładna.
+    odliczenie = r.suma("odliczenie", "Ulga abolicyjna", ograniczona, przepisy=(PIT_27G_2,))
     return r.wynik(odliczenie)
 
 

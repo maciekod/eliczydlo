@@ -25,3 +25,18 @@ podstawy = []
 [autor]
 sesja = "172-E4-PrzykladyPitB"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B207"
+dzien = 2027-01-02
+skrot = "e07f8387719813c87ffc8866f58376c468abbb8ef8416ffd0b1c9290ccf8cd91"
+podstawy = ["DU/1991/350 art. 26 ust. 1 pkt 2b; art. 30c ust. 2 pkt 3"]
+rachunek = "Wpłaty na IKZE −1,00 zł: kwota ujemna."
+
+[sprawdzenie.odmowa]
+kod = "pit.kwota_ujemna"
+pole = "wplaty"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 26 ust. 1 pkt 2b; art. 30c ust. 2 pkt 3."

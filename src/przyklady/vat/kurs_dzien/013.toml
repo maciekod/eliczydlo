@@ -21,48 +21,17 @@ eli = "DU/2004/535"
 jednostka = "art. 31a ust. 1"
 cytat = "kursu średniego danej waluty obcej ogłoszonego przez Narodowy Bank Polski na ostatni dzień roboczy poprzedzający dzień powstania obowiązku podatkowego"
 
-[[podstawa]]
-eli = "DU/2004/535"
-jednostka = "art. 31a ust. 2a"
-cytat = "Kwoty stosowane do określenia podstawy opodatkowania określone w walucie obcej mogą być przeliczane przez podatnika na złote zgodnie z zasadami przeliczania przychodu określonego w walucie obcej wynikającymi z przepisów o podatku dochodowym, obowiązującymi tego podatnika na potrzeby rozliczania danej transakcji."
-
-[[podstawa]]
-eli = "DU/2004/535"
-jednostka = "art. 31a ust. 4"
-cytat = "kwoty stosowane do określenia podstawy opodatkowania wyrażone w walucie obcej mogą być przeliczane na złote zgodnie z przepisami celnymi stosowanymi na potrzeby obliczania wartości celnej importowanych towarów."
-
-[[rachunek]]
-krok = "dochodowa"
-dzialanie = "ustal"
-z = ["dane.zasada", "dane.transakcja_w_dochodowym"]
-wynik = false
-podstawy = [2]
-
-[[rachunek]]
-krok = "celny"
-dzialanie = "ustal"
-z = ["dane.kurs_celny_wybrany"]
-wynik = false
-podstawy = [3]
-
-[[rachunek]]
-krok = "zmiana"
-dzialanie = "ustal"
-z = ["dane.zmiana", "dane.kurs_z_korekty"]
-wynik = "BRAK"
-podstawy = [1]
-
 [[rachunek]]
 krok = "dzien_odniesienia"
-dzialanie = "przyjmij"
-z = ["dane.obowiazek"]
+dzialanie = "ustal"
+z = ["dane.zasada", "dane.obowiazek", "dane.transakcja_w_dochodowym", "dane.zmiana", "dane.kurs_z_korekty", "dane.kurs_celny_wybrany"]
 wynik = 2026-02-01
 podstawy = [1]
 
 [[rachunek]]
 krok = "zasada_kursu"
 dzialanie = "ustal"
-z = ["dane.zasada"]
+z = ["dane.zasada", "dane.obowiazek", "dane.transakcja_w_dochodowym", "dane.zmiana", "dane.kurs_z_korekty", "dane.kurs_celny_wybrany"]
 wynik = "NBP"
 podstawy = [1]
 
@@ -73,3 +42,14 @@ zasada_kursu = "NBP"
 [autor]
 sesja = "317-E29-VatA"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B96"
+dzien = 2027-01-02
+skrot = "044232d5bc410318c2819569be8c338df76e5fee74ff763f2d9b24cce85b821e"
+podstawy = ["DU/2004/535 art. 31a ust. 1"]
+rachunek = "Obowiązek z 2026-02-01 nie jest przed 1.02.2026; ust. 1: NBP z ostatniego dnia roboczego przed 2026-02-01, czyli piątek 2026-01-30."
+
+[sprawdzenie.ustalenia]
+"dzien_odniesienia" = 2026-02-01
+"zasada_kursu" = "NBP"

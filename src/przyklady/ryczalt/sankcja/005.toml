@@ -8,6 +8,7 @@ opodatkowanie = "RYCZALT"
 vat = "ZWOLNIONY"
 
 [dane]
+dzien = 2026-03-10
 przychod = "100.49"
 stawka = "0.17"
 sprzedaz_rolna = false
@@ -98,6 +99,11 @@ wynik = "75"
 podstawy = [2]
 
 [[pominiete]]
+pole = "dzien"
+powod = "nie wchodzi do wyniku tego przykładu"
+podstawy = []
+
+[[pominiete]]
 pole = "sprzedaz_rolna"
 powod = "nie wchodzi do wyniku tego przykładu"
 podstawy = []
@@ -109,3 +115,18 @@ ryczalt = "75"
 [autor]
 sesja = "304-E24-RyczaltA"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B229"
+dzien = 2027-01-02
+skrot = "9b9817371acc5e18f76b6eab3b793c256ce0aadbd3ffc4ae265c4dc2d93b6491"
+podstawy = ["DU/1998/930 art. 17 ust. 2", "DU/1998/930 art. 12 ust. 1 pkt 1 (17 %)", "DU/1997/926 art. 63 § 1"]
+rachunek = "przychod 100,49 -> podstawa 100 (49 gr pominiete); ryczalt nieograniczony surowy 100 x 5 x 17 % = 85,000000 > granica 75 % (75,000000): 75"
+
+[sprawdzenie.wynik]
+"podstawa" = "100"
+"ryczalt" = "75"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 12 ust. 1 pkt 1 (17 %)."

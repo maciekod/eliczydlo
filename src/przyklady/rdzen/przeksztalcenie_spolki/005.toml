@@ -17,14 +17,17 @@ w_upadlosci = false
 
 [[fakt]]
 id = "miesiac"
-klucz = "rdzen.przeksztalcenie_zawiadomienie_miesiace"
+klucz = "rdzen.zawiadomienie_miesiac_przed"
+czesc = "liczba"
 wartosc = "1"
 podstawy = [1]
 
 [[fakt]]
 id = "tydzien"
-klucz = "rdzen.przeksztalcenie_odstep_tygodnie"
+klucz = "rdzen.zawiadomienie_drugie"
+czesc = "liczba"
 wartosc = "2"
+dzien = 2027-05-10
 podstawy = [1]
 
 [[podstawa]]
@@ -115,6 +118,7 @@ wynik = true
 podstawy = [1]
 
 [ustalenia]
+przeksztalcenie_dozwolone = true
 zawiadomienia_wymagane = true
 pierwsze_w_terminie = true
 odstep_zachowany = true
@@ -123,3 +127,21 @@ drugie_przed_uchwala = true
 [autor]
 sesja = "270-E18-Rdzen"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B214"
+dzien = 2027-01-02
+skrot = "5efe2070122a25a74e19ca8ee93fd652387456ce82c9a9df0691841b80888291"
+podstawy = ["DU/2000/1037 art. 551 § 1 i 4", "DU/2000/1037 art. 560 § 1"]
+rachunek = "Pierwsze 2027-05-10 w terminie; drugie 2027-05-25: odstęp 15 dni, drugie przed uchwałą."
+
+[sprawdzenie.ustalenia]
+"przeksztalcenie_dozwolone" = true
+"zawiadomienia_wymagane" = true
+"pierwsze_w_terminie" = true
+"odstep_zachowany" = true
+"drugie_przed_uchwala" = true
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2000/1037 art. 551 § 4. Tylko drugi rachunek podaje: DU/2000/1037 art. 551 § 1 i 4."

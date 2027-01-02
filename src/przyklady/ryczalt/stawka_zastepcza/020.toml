@@ -1,5 +1,11 @@
-opis = "Bez ewidencji każdego rodzaju przychodu jedna stawka 8,5 % bez podziału na punkty."
+opis = "Bez ewidencji każdego rodzaju przychodu: punkt 2 w 2026 r. podnosi 8,5 % do 15 %, a punkt 4 do 12,5 %, więc wygrywa 15 %."
+
 na_dzien = 2026-06-15
+
+[[pominiete]]
+pole = "punkty"
+powod = "Punkty wybierają wiersze tabeli stawek, a w rachunku są stawki z faktów."
+podstawy = [1]
 
 [cechy]
 forma = "JDG"
@@ -11,26 +17,45 @@ vat = "ZWOLNIONY"
 punkty = ["P2", "P4"]
 ewidencja_dla_kazdego_rodzaju = false
 
+[[podstawa]]
+eli = "DU/1998/930"
+jednostka = "art. 12 ust. 3"
+cytat = "wynosi 8,5 % przychodów, z tym że"
+
 [[fakt]]
 id = "bez"
 klucz = "ryczalt.stawka_zastepcza/bez_ewidencji/stawka"
 wartosc = "0.085"
 podstawy = [1]
 
-[[podstawa]]
-eli = "DU/1998/930"
-jednostka = "art. 12 ust. 3"
-cytat = "wynosi 8,5 % przychodów, z tym że"
+[[fakt]]
+id = "k_2"
+klucz = "ryczalt.stawka_zastepcza/2/stawka"
+wartosc = "0.15"
+podstawy = [1]
+
+[[fakt]]
+id = "k_4"
+klucz = "ryczalt.stawka_zastepcza/4/stawka"
+wartosc = "0.125"
+podstawy = [1]
+
+[[rachunek]]
+krok = "bez_ewidencji"
+dzialanie = "ustal"
+z = ["dane.ewidencja_dla_kazdego_rodzaju"]
+wynik = true
+podstawy = [1]
 
 [[rachunek]]
 krok = "stawka"
-dzialanie = "przyjmij"
-z = ["fakt.bez"]
-wynik = "0.085"
+dzialanie = "wieksza"
+z = ["fakt.bez", "fakt.k_2", "fakt.k_4"]
+wynik = "0.15"
 podstawy = [1]
 
 [wynik]
-stawka = "0.085"
+stawka = "0.15"
 
 [ustalenia]
 bez_ewidencji = true
@@ -38,3 +63,20 @@ bez_ewidencji = true
 [autor]
 sesja = "306-E26-RyczaltC"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B115"
+dzien = 2027-01-02
+skrot = "5e637e0f3321bafcb3cc8fbb830fad8cc067eb94b4428d57469e35bfb838d8ee"
+podstawy = ["DU/1998/930 art. 12 ust. 3 zd. 2"]
+rachunek = "Ewidencja = nie: 8,5 % podwyższone przez pkt 2 (15 %) i pkt 4 (12,5 %); wynik 15 %."
+
+[sprawdzenie.wynik]
+"stawka" = "0.15"
+
+[sprawdzenie.ustalenia]
+"bez_ewidencji" = true
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/930 art. 12 ust. 3. Tylko drugi rachunek podaje: DU/1998/930 art. 12 ust. 3 zd. 2."

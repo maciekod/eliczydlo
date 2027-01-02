@@ -156,3 +156,19 @@ podatek_po_odliczeniu = "0.00"
 [autor]
 sesja = "265-E13-Pit-Wspolne"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B208"
+dzien = 2027-01-02
+skrot = "32d1b4bc05c5916f901b79fca6df0998e33f0e88d7fa59457895d63a617cba67"
+podstawy = ["DU/1991/350 art. 27 ust. 1"]
+rachunek = "Podstawa 0.000000: wzór 0.120000 × 0 − 3600.000000 < 0, podatek 0.000000."
+
+[sprawdzenie.wynik]
+"podatek_obliczony" = "0.00"
+"odliczenie_zagraniczne" = "0.00"
+"podatek_po_odliczeniu" = "0.00"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 27 ust. 8; DU/1991/350 art. 27 ust. 9; DU/1991/350 art. 30c ust. 1; DU/1991/350 art. 30c ust. 4; DU/1997/926 art. 63 § 1."

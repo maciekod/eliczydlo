@@ -175,7 +175,9 @@ def pozyczka_uproszczona(r: Rachunek, d: DanePozyczkiTp) -> Obliczenie:
             przepisy=(CIT_11G_STOPA,),
         )
 
-    lata = r.przepis("cit.tp_pozyczka_lata", d.dzien_umowy)
+    # Limit i okres czyta się na dzień rozliczenia (koniec roku), jak w planie N09-3-14. Limit dotyczy poziomu w trakcie
+    # roku (art. 11g ust. 1 pkt 4), a dzień zawarcia umowy mógłby wypaść przed pierwszą wersją przepisu w programie.
+    lata = r.przepis("cit.tp_pozyczka_lata")
     koniec = r.przesun("koniec_okresu_pozyczki", "Koniec pięcioletniego okresu pożyczki", d.dzien_umowy, lata, (CIT_11G_1_3,))
     okres_ok = r.porownaj_dni(
         "okres_w_granicy",
@@ -196,11 +198,25 @@ def pozyczka_uproszczona(r: Rachunek, d: DanePozyczkiTp) -> Obliczenie:
         "Poziom pożyczek nie przekracza limitu",
         poziom,
         Relacja.NIE_WIEKSZE,
-        r.przepis("cit.tp_pozyczka_limit", d.dzien_umowy),
+        r.przepis("cit.tp_pozyczka_limit"),
         (CIT_11G_1_4,),
     )
 
-    stopa_ok = not stopa_wymagana or d.stopa_zmienna_co_3_miesiace is True
+    # Warunek stopy zmiennej istnieje tylko, gdy przepis obowiązuje (rok zaczynający się po 31.12.2026, art. 4 ust. 2 pkt 1
+    # DU/2026/1585). Przed tym rokiem ustalenia nie ma, bo nie ma czego sprawdzać.
+    stopa = (
+        (
+            _warunek(
+                r,
+                "stopa_zmienna",
+                "Stopa zmienna, aktualizowana co najmniej co 3 miesiące, gdy rok zaczyna się od 2027",
+                d.stopa_zmienna_co_3_miesiace is True,
+                (CIT_11G_1_1, CIT_11G_STOPA),
+            ),
+        )
+        if stopa_wymagana
+        else ()
+    )
     wszystkie = (
         okres_ok,
         poziom_ok,
@@ -219,13 +235,7 @@ def pozyczka_uproszczona(r: Rachunek, d: DanePozyczkiTp) -> Obliczenie:
             not raj,
             (CIT_11G_1_5,),
         ),
-        _warunek(
-            r,
-            "stopa_zmienna",
-            "Stopa zmienna, aktualizowana co najmniej co 3 miesiące, gdy rok zaczyna się od 2027",
-            stopa_ok,
-            (CIT_11G_1_1, CIT_11G_STOPA),
-        ),
+        *stopa,
     )
     uproszczenie = all(wszystkie)
     r.ustal(

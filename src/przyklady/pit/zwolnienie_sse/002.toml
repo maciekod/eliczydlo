@@ -1,0 +1,63 @@
+opis = "Przedsiębiorca ma zezwolenie SSE, a od 2027 roku SSE nie zwalnia już dochodu z PIT, więc program odmawia."
+na_dzien = 2027-12-31
+brak = ["dzien_startu_pomocy", "dzien_utraty"]
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+[dane]
+dzien_wszczecia = 2020-03-01
+dzien_wydania = 2020-03-01
+dzien_konca = 2027-12-31
+rodzaj_pomocy = "INWESTYCJA"
+pomoc_na_poczatek_roku = "50000.00"
+[[dane.miesiace]]
+poczatek = 2027-12-01
+koniec = 2027-12-31
+w_okresie = true
+udzial_licznik = "1"
+udzial_mianownik = "1"
+[dane.miesiace.kwoty]
+przychod = "300000.00"
+koszty = "200000.00"
+podatek_zwolniony = "19000.00"
+na_terenie_z_decyzji = true
+obejscie_prawa = false
+[[pominiete]]
+pole = "dzien_wszczecia"
+powod = "zezwolenie SSE nie ma dnia wszczęcia; ten dzień nie wchodzi do wyniku"
+podstawy = []
+[[pominiete]]
+pole = "rodzaj_pomocy"
+powod = "rodzaj pomocy nie zmienia wyniku tego przykładu"
+podstawy = []
+[[pominiete]]
+pole = "pomoc_na_poczatek_roku"
+powod = "nie wchodzi do wyniku ani odmowy tego przykładu"
+podstawy = []
+[[podstawa]]
+eli = "DU/2026/1542"
+jednostka = "art. 4 pkt 1 lit. a"
+cytat = "uchyla się pkt 63a"
+[odmowa]
+kod = "pit.sse_uchylone"
+z = ["dane.dzien_wydania", "dane.dzien_konca", "dane.miesiace.0.poczatek"]
+podstawy = [1]
+[autor]
+sesja = "332-E41-PitZwolnienia"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B212"
+dzien = 2027-01-02
+skrot = "529fcba60a45dc1f0956dc7a286ba4fbf8eedcd1d550bbded52d69b39ee739dd"
+podstawy = ["DU/1991/350 art. 21 ust. 1 pkt 63a", "DU/2026/1542 art. 4 (uchylenie pkt 63a)"]
+rachunek = "Odmowa bez wyniku: pit.sse_uchylone."
+
+[sprawdzenie.odmowa]
+kod = "pit.sse_uchylone"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2026/1542 art. 4 pkt 1 lit. a. Tylko drugi rachunek podaje: DU/1991/350 art. 21 ust. 1 pkt 63a; DU/2026/1542 art. 4 (uchylenie pkt 63a)."

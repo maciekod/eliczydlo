@@ -68,3 +68,17 @@ eli = "DU/1998/930"
 jednostka = "art. 6 ust. 1e"
 cytat = "Jeżeli w okresie rozliczeniowym, w którym podatnik ma obowiązek dokonać zmniejszenia przychodów na podstawie art. 14 ust. 1m ustawy o podatku dochodowym, podatnik nie osiągnął przychodów lub osiągnięte przychody są niższe od kwoty zmniejszenia, podatnik dokonuje zmniejszenia w kolejnych okresach rozliczeniowych."
 
+[sprawdzenie]
+sesja = "B194"
+dzien = 2027-01-02
+skrot = "8515ea33eb221b963deef4289861d3de1f625af366751f078830226d1599aa15"
+podstawy = ["DU/1998/930 art. 6 ust. 1e"]
+rachunek = "Zmniejszenie 300 > przychod tej stawki 200; reszta 100 < przychod innych stawek 800 i brak wskazania stawki dla reszty (przychod_punktu_reszty); odmowa."
+
+[sprawdzenie.odmowa]
+kod = "ryczalt.zmniejszenie_inna_stawka"
+pole = "przychod_punktu_reszty"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 14 ust. 1m."

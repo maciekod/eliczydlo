@@ -161,3 +161,24 @@ mozna_offline = true
 [autor]
 sesja = "132-P4-PrzykladyVat"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B200"
+dzien = 2027-01-02
+skrot = "20014ec0f36a1c628ceb09830175e1c9ee3f4f70f879fe420cb4b0e2a1774bb8"
+podstawy = ["DU/2004/535 art. 106ga ust. 1", "DU/2004/535 art. 106nda ust. 1"]
+rachunek = "Na 1.01.2027 art. 145n już nie działa (okno do 31.12.2026); faktura z kasy podlega obowiązkowi KSeF."
+
+[sprawdzenie.ustalenia]
+"faktury.obowiazek_ksef" = true
+"faktury.poza_ksef_145l" = false
+"faktury.poza_ksef_145m" = false
+"faktury.poza_ksef_145n" = false
+"obowiazek" = true
+"mozna_poza_ksef" = false
+"mozna_w_ksef" = true
+"mozna_offline" = true
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 145l; DU/2004/535 art. 145m ust. 1; DU/2004/535 art. 145n ust. 1."

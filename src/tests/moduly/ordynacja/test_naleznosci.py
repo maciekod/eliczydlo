@@ -48,7 +48,7 @@ _STAWKI_USTAWOWE = (
     _wersja("ordynacja.odsetki_ustawowe_opoznienie", "Odsetki ustawowe", "0.0925", Jednostka.ULAMEK,
             date(2026, 3, 5), None, "MP/2026/367"),
 )
-_OD_EGZEKUCJI = date(2026, 10, 9)
+_OD_EGZEKUCJI = date(2026, 8, 31)
 _WARTOSCI_EGZEKUCJI = {
     "ordynacja.egzekucja_manipulacyjna": _wersja(
         "ordynacja.egzekucja_manipulacyjna", "Opłata manipulacyjna", "100", Jednostka.ZL, _OD_EGZEKUCJI, None,
@@ -266,22 +266,22 @@ def test_11_19_limit_oplaty_dobrowolnej(podstawa: str, oczekiwane: str) -> None:
     assert egzekucyjna == Decimal(oczekiwane)
 
 
-def test_11_20_zaokraglenie_w_dol_od_polowy() -> None:
+def test_11_20_oplata_bez_zaokraglenia_do_grosza_100_09() -> None:
     _, egzekucyjna, _ = _koszty(_egzekucja("100.09", "0", "0", True))
-    assert egzekucyjna == Decimal("5.00")
+    assert egzekucyjna == Decimal("5.0045")
 
 
-def test_11_20_zaokraglenie_w_gore_od_polowy() -> None:
+def test_11_20_oplata_bez_zaokraglenia_do_grosza_100_10() -> None:
     _, egzekucyjna, _ = _koszty(_egzekucja("100.10", "0", "0", True))
-    assert egzekucyjna == Decimal("5.01")
+    assert egzekucyjna == Decimal("5.005")
 
 
 def test_11_21_przed_dniem_wejscia_w_zycie_to_brak_reguly() -> None:
     with pytest.raises(Odmowa) as blad:
-        _koszty(_egzekucja("10000", "200", "16", False, date(2026, 10, 8)))
+        _koszty(_egzekucja("10000", "200", "16", False, date(2026, 8, 30)))
     assert blad.value.kod == "przepisy.brak_reguly"
 
 
 def test_11_21_od_dnia_wejscia_w_zycie_liczy_jak_11_16() -> None:
-    _, _, razem = _koszty(_egzekucja("10000", "200", "16", False, date(2026, 10, 9)))
+    _, _, razem = _koszty(_egzekucja("10000", "200", "16", False, date(2026, 8, 31)))
     assert razem == Decimal("1121.60")

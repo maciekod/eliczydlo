@@ -1,6 +1,11 @@
 opis = "Jeden punkt 5: stawka bez podziału wymaga dwóch punktów."
 na_dzien = 2026-12-31
 
+[[pominiete]]
+pole = "ewidencja_dla_kazdego_rodzaju"
+powod = "Odmowa przychodzi przed wyborem stawki, więc ewidencja nie wchodzi do rachunku."
+podstawy = []
+
 [cechy]
 forma = "JDG"
 ksiega = "EWIDENCJA_RYCZALTU"
@@ -20,3 +25,18 @@ podstawy = []
 [autor]
 sesja = "306-E26-RyczaltC"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B216"
+dzien = 2027-01-02
+skrot = "d20eb042f6b6f01feb9794f5d74b1646d3fb00b332e3f82544ca17a85c6db93b"
+podstawy = ["DU/1998/930 art. 12 ust. 3"]
+rachunek = "Jedyny punkt P5 (zbycie praw nie wchodzi): zostaje mniej niz dwa punkty; odmowa ryczalt.jedna_stawka, pole punkty."
+
+[sprawdzenie.odmowa]
+kod = "ryczalt.jedna_stawka"
+pole = "punkty"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 12 ust. 3."

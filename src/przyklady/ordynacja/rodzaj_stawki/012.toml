@@ -10,12 +10,14 @@ vat = "CZYNNY"
 
 [dane]
 podatek_vat = true
+podatek_akcyzowy = false
 ujawnienie = "UJAWNIONE_W_KONTROLI"
 zaplata = 2026-01-26
 zanizenie = "25000.01"
 nalezna = "100000"
 dzien_po_terminie = 2026-01-27
 sankcja_vat = false
+podzielona_platnosc = false
 
 [[podstawa]]
 eli = "DU/1997/926"
@@ -30,7 +32,7 @@ cytat = "zaniżenia zobowiązania podatkowego, zawyżenia kwoty nadpłaty lub zw
 [[rachunek]]
 krok = "rodzaj"
 dzialanie = "ustal"
-z = ["dane.ujawnienie", "dane.podatek_vat", "dane.sankcja_vat"]
+z = ["dane.ujawnienie", "dane.podatek_vat", "dane.sankcja_vat", "dane.podzielona_platnosc"]
 wynik = "PODWYZSZONA"
 podstawy = [1]
 
@@ -54,9 +56,28 @@ pole = "dzien_po_terminie"
 powod = "ujawnienie w kontroli to art. 56b pkt 1, bez progu, więc reguła tego pola nie czyta"
 podstawy = []
 
+[[pominiete]]
+pole = "podatek_akcyzowy"
+powod = "zaleglosc dotyczy VAT, wiec regula nie czyta pola akcyzy"
+podstawy = []
+
 [autor]
 sesja = "266-E14-Ord-Ulgi"
 dzien = 2027-01-02
 
 [ustalenia]
 rodzaj = "PODWYZSZONA"
+
+[sprawdzenie]
+sesja = "B204"
+dzien = 2027-01-02
+skrot = "1e3dc5c80932985ecc2211a8512f8ec334e445ce0f9e9f993bcac6cf2a400c1e"
+podstawy = ["DU/1997/926 art. 56b pkt 1", "DU/1997/926 art. 56b pkt 2 (próg)", "DU/1997/926 art. 56ba", "DU/2025/1242 § 1 (minimalne wynagrodzenie 4806 zł od 2026-01-01)"]
+rachunek = "VAT, ujawnienie w kontroli (pkt 1), bez progu wg odczytu przyjętego: PODWYZSZONA. Próg też spełniony: 25000,01 > 25% x 100000 = 25000 i > 5 x 4806 = 24030."
+
+[sprawdzenie.ustalenia]
+"rodzaj" = "PODWYZSZONA"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 56b. Tylko drugi rachunek podaje: DU/1997/926 art. 56b pkt 2 (próg); DU/1997/926 art. 56ba; DU/2025/1242 § 1 (minimalne wynagrodzenie 4806 zł od 2026-01-01)."

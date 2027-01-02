@@ -1,0 +1,31 @@
+pytanie = "Jakie znacznik faktury i typ dokumentu wpisać w ewidencji: czy jest numer KSeF, offline, papierowa faktura poza KSeF, faktura z kasy, raport kasy, dowód wewnętrzny albo import?"
+dzien = "dzien_zdarzenia"
+
+[pola]
+strona = "SPRZEDAZ albo ZAKUP"
+dowod = "FAKTURA, FAKTURA_DO_PARAGONU, ZBIORCZY_KASA, WEWNETRZNY, INNY, IMPORT albo FAKTURA_RR"
+nr_ksef = "numer identyfikujący fakturę w Krajowym Systemie e-Faktur; brak, gdy nie nadano"
+poza_ksef = "faktura papierowa albo elektroniczna poza KSeF"
+offline = "faktura offline, bez numeru KSeF na dzień złożenia ewidencji"
+offline_inny = "dowód wystawiony w innej formie offline"
+faktura_z_kasy = "faktura wystawiona przy użyciu kasy rejestrującej"
+grupa_gtu = "kody GTU po przecinku, np. GTU_02; brak, gdy towar poza grupami"
+powiazanie = "powiązanie nabywcy z firmą (art. 32 ust. 2 pkt 1); brak, gdy nie wiadomo"
+tylko_skarb_panstwa = "powiązanie tylko przez Skarb Państwa albo jednostki samorządu"
+metoda_kasowa_sprzedawcy = "sprzedawca zastosował metodę kasową; tylko zakup"
+
+[kwoty]
+
+[ustalenia]
+znacznik = "znacznik faktury: NUMER_KSEF, OFF, DI albo BFK; od 1.02.2026. Podaje się go przy każdym dowodzie: raport kasy, dowód wewnętrzny, inny dowód i import mają DI, tak samo faktura RR bez numeru KSeF. Przed tym dniem pola nie ma, a reszta ustaleń powstaje normalnie, bez odmowy. Faktura wystawiona z kasy nie ma numeru KSeF, więc dostaje BFK. Dla faktury z poza_ksef = true znacznikiem jest BFK, także gdy offline_inny = true"
+typ = "typ dokumentu w ewidencji: RO, WEW, FP, VAT_RR albo BRAK"
+imp = "czy to import towarów przy zakupie"
+mk = "czy sprzedawca wybrał metodę kasową"
+gtu = "oznaczenie grupy towarów, gdy wykazywane; raport kasy go nie ma"
+tp = "oznaczenie TP: powiązanie nabywcy, bez powiązania tylko przez Skarb Państwa; podaje się je przy każdym dowodzie, także false i także przy zakupie; wyjątkiem jest sprzedaż z raportu kasy (ZBIORCZY_KASA), przy której pola nie ma"
+
+[odmowy]
+"vat.brak_znacznika_ksef" = "faktura nie ma numeru KSeF ani oznaczenia OFF, BFK lub DI"
+"vat.oznaczenie_nieznane" = "podany kod GTU nie obowiązuje na dzień zdarzenia"
+"vat.powiazanie_nieznane" = "przy sprzedaży nie wiadomo, czy nabywca jest powiązany z firmą"
+"vat.tylko_czynny" = "ta czynność dotyczy tylko czynnego podatnika VAT"

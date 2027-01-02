@@ -91,3 +91,14 @@ podstawy = []
 pole = "z_zalacznika_6"
 powod = "odmowa zapada przed liczeniem, pole nie wchodzi do rachunku"
 podstawy = []
+
+[sprawdzenie]
+sesja = "B231"
+dzien = 2027-01-02
+skrot = "9662c7ed69783203449a70c65af9a3a643b0a63f95aebfb7a1ffa14273ee668f"
+podstawy = ["DU/1992/86 art. 11f ust. 2 pkt 3"]
+rachunek = "Łączna wartość usług 0 zł: odmowa cit.tp_uslugi_brak_wartosci."
+
+[sprawdzenie.odmowa]
+kod = "cit.tp_uslugi_brak_wartosci"
+pole = "wartosc_lacznie"

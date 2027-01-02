@@ -5,6 +5,7 @@ Dane są fikcyjne. Oczekiwane kwoty, ustalenia i kody odmów są z tabeli przyk�
 
 from __future__ import annotations
 
+import dataclasses
 from datetime import date
 from decimal import Decimal
 
@@ -19,6 +20,7 @@ from eliczydlo.moduly.ksiegi.dane_dekret import (
     ZapiszDekret,
     ZrodloKursu,
 )
+from eliczydlo.moduly.ksiegi.podstawy import BIEZACO, BIEZACO_PKT_1, BIEZACO_PKT_2, ZDARZENIE
 from eliczydlo.moduly.ksiegi.reguly_dekret import WYBOR_DEKRET
 from eliczydlo.przepisy.zbior import wczytaj
 from eliczydlo.silnik.firma import Cechy, Forma, Ksiega, Opodatkowanie, StatusVat
@@ -310,4 +312,42 @@ def test_przyklad_dekretu_odmawia(
         _licz(dane, cechy)
     assert blad.value.kod == kod
     assert blad.value.pole == pole
+
+
+def test_na_biezaco_bez_konta_gotowkowego_nie_cytuje_pkt_3() -> None:
+    # Brak konta z listy gotówkowej: ust. 5 pkt 3 nie dotyczy zapisu, a skutek na bieżąco i dzień zapisu
+    # opierają się na art. 20 ust. 1 oraz art. 24 ust. 5 pkt 1 i 2.
+    obliczenie = _licz(
+        _dane([_poz(Strona.WN, "402", "100.00"), _poz(Strona.MA, "100", "100.00")], zaksiegowano=DZIEN),
+        SPOLKA_ZOO,
+    )
+    podstawy = (ZDARZENIE, BIEZACO_PKT_1, BIEZACO_PKT_2)
+    assert obliczenie.ustalenie("na_biezaco").wartosc is False
+    assert obliczenie.ustalenie("na_biezaco").przepisy == podstawy
+    assert obliczenie.ustalenie("zaksiegowano_w_dniu_operacji").przepisy == podstawy
+
+
+def test_na_biezaco_z_kontem_gotowkowym_cytuje_pkt_3() -> None:
+    obliczenie = _licz(
+        _dane(
+            [_poz(Strona.WN, "402", "100.00"), _poz(Strona.MA, "100", "100.00")],
+            konta_w_dniu=("100",), zaksiegowano=DZIEN,
+        ),
+        SPOLKA_ZOO,
+    )
+    assert obliczenie.ustalenie("na_biezaco").wartosc is True
+    assert obliczenie.ustalenie("na_biezaco").przepisy == (BIEZACO,)
+    assert obliczenie.ustalenie("zaksiegowano_w_dniu_operacji").przepisy == (BIEZACO,)
+
+
+def test_dekret_z_lutego_2026_przechodzi_w_roku_otwartym() -> None:
+    # Przypadek z recenzji: spółka z o.o., rok 2026 otwarty, faktura z 10.02.2026 ujęta tego samego dnia.
+    # Reguła zaczynała się 26.03.2026, więc zapis z lutego dostawał brak reguły. Początek to 2.11.2022.
+    dane = dataclasses.replace(
+        _dane(TRZY, data_operacji=date(2026, 2, 10), data_ujecia=date(2026, 2, 10), zaksiegowano=date(2026, 2, 10)),
+        okres=Okres(date(2026, 1, 1), date(2026, 12, 31)),
+    )
+    obliczenie = _licz(dane)
+    assert obliczenie.kwota("suma_wn").wartosc == Decimal("1230")
+    assert obliczenie.ustalenie("miesiac_ujecia").wartosc == "2026-02"
 

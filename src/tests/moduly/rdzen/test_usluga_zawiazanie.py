@@ -14,9 +14,10 @@ from pathlib import Path
 
 import pytest
 
-from eliczydlo.moduly.rdzen import usluga_zawiazanie
+from eliczydlo.moduly.rdzen import baza, usluga_zapisy, usluga_zawiazanie, usluga_zlozenia
 from eliczydlo.moduly.rdzen.dane_zawiazanie import (
     CofnijZdarzenieSpolki,
+    DaneTerminowWpisu,
     PokazZawiazanie,
     StanSpolki,
     WycofajZawiazanie,
@@ -24,7 +25,8 @@ from eliczydlo.moduly.rdzen.dane_zawiazanie import (
     ZapiszWpisKrs,
     ZapiszZawiazanie,
 )
-from eliczydlo.moduly.rdzen.dane_zlozenia import FormaUmowy
+from eliczydlo.moduly.rdzen.dane_zlozenia import FormaUmowy, PokazZdarzenia
+from eliczydlo.moduly.rdzen.reguly_zawiazanie import TERMINY_WPISU
 from eliczydlo.moduly.rdzen.usluga_spolka import dostepnosc
 from eliczydlo.moduly.rdzen.usluga_zobowiazania import zobowiazania
 from eliczydlo.przepisy.zbior import wczytaj
@@ -32,14 +34,18 @@ from eliczydlo.silnik import dziennik
 from eliczydlo.silnik.baza.okno import na_dzien
 from eliczydlo.silnik.firma import Cechy, Firma, Forma, Ksiega, OkresCech, Opodatkowanie, StatusVat
 from eliczydlo.silnik.kontekst import Kontekst
+from eliczydlo.silnik.licz import policz
 from eliczydlo.silnik.odmowa import Odmowa
 from eliczydlo.silnik.okres import Okno, Okres
+from eliczydlo.silnik.transakcja import transakcja
 from eliczydlo.silnik.zegar import WARSZAWA, Zegar
 from tests.atrapy.kontekst import baza_testowa, kontekst_testowy
 
 _UMOWA = date(2027, 3, 1)
 _ROK = Okres(date(2027, 1, 1), date(2027, 12, 31))
 _SIEDZIBA = "Kraków, ul. Przykładowa 1"
+_NIP = "1234563218"
+_ROZPOCZECIE = date(2023, 1, 1)
 
 
 @pytest.fixture
@@ -57,8 +63,17 @@ def k(tmp_path: Path) -> Iterator[Kontekst]:
         okresy=(OkresCech(okno=Okno(od=date(2023, 1, 1), do=None), cechy=cechy),),
     )
     zegar = Zegar(staly=datetime(2027, 6, 1, 12, 0, tzinfo=WARSZAWA))
-    yield replace(kontekst_testowy(conn), przepisy=wczytaj(), firma=firma, zegar=zegar)
+    kontekst = replace(kontekst_testowy(conn), przepisy=wczytaj(), firma=firma, zegar=zegar)
+    _zaloz_firme(kontekst)
+    yield kontekst
     conn.close()
+
+
+def _zaloz_firme(k: Kontekst) -> None:
+    """Zakłada firmę tak jak `rdzen.firma_zaloz`: wiersz podmiotu i nazwę. Zawiązanie bierze firmę z `dane_firmy`."""
+    with transakcja(k.conn):
+        baza.wstaw_podmiot(k.conn, _NIP, _ROZPOCZECIE, k.zegar.teraz())
+    usluga_zapisy.zmien_ustawienie(k, "firma.nazwa", "Przykładowa spółka", _ROZPOCZECIE)
 
 
 def _umowa(k: Kontekst, forma: FormaUmowy = FormaUmowy.NOTARIALNA, dzien: date = _UMOWA) -> int:
@@ -74,6 +89,7 @@ def _zawiazanie(
     *,
     zgloszono: date | None = None,
     podpisali_wszyscy: bool | None = None,
+    oswiadczenie_dolaczono: bool | None = None,
 ) -> ZapiszZawiazanie:
     return ZapiszZawiazanie(
         umowa_id=umowa_id,
@@ -86,6 +102,7 @@ def _zawiazanie(
         odmowa_prawomocna=None,
         wklady_wniesione=None,
         oswiadczenie=None,
+        oswiadczenie_dolaczono=oswiadczenie_dolaczono,
     )
 
 
@@ -117,6 +134,35 @@ def test_umowa_s24_daje_termin_po_7_dniach(k: Kontekst) -> None:
     assert _terminy_zgloszenia(k) == (date(2027, 3, 8),)
 
 
+def test_umowa_s24_w_sobote_daje_termin_na_poniedzialek(k: Kontekst) -> None:
+    # Umowa w sobotę 2.01.2027: 7 dni to sobota 9.01, a art. 115 k.c. (przez art. 2 KSH) przesuwa na poniedziałek 11.01.
+    umowa_id = _umowa(k, FormaUmowy.S24, date(2027, 1, 2))
+    usluga_zawiazanie.zapisz_zawiazanie(k, _zawiazanie(umowa_id))
+    termin = usluga_zawiazanie.zawiazanie(k, PokazZawiazanie()).obliczenie.termin("termin_zgloszenia")
+    assert termin is not None
+    assert termin.dzien == date(2027, 1, 11)
+
+
+def test_umowa_s24_zgloszona_w_poniedzialek_i_wpisana_15_01_nie_jest_rozwiazana(k: Kontekst) -> None:
+    # Przypadek z recenzji: termin 11.01.2027, zgłoszenie 11.01 i wpis 15.01 to zgłoszenie w terminie, więc umowa nie jest rozwiązana.
+    umowa_id = _umowa(k, FormaUmowy.S24, date(2027, 1, 2))
+    usluga_zawiazanie.zapisz_wpis_krs(k, ZapiszWpisKrs(date(2027, 1, 15)))
+    usluga_zawiazanie.zapisz_zawiazanie(
+        k,
+        _zawiazanie(umowa_id, zgloszono=date(2027, 1, 11), podpisali_wszyscy=True, oswiadczenie_dolaczono=True),
+    )
+    assert usluga_zawiazanie.zawiazanie(k, PokazZawiazanie()).stan is StanSpolki.WPISANA
+
+
+def test_umowa_notarialna_z_terminem_w_niedziele_daje_termin_na_poniedzialek(k: Kontekst) -> None:
+    # Umowa 3.07.2026 plus 6 miesięcy to niedziela 3.01.2027, a art. 115 k.c. przesuwa termin na poniedziałek 4.01.2027.
+    umowa_id = _umowa(k, FormaUmowy.NOTARIALNA, date(2026, 7, 3))
+    usluga_zawiazanie.zapisz_zawiazanie(k, _zawiazanie(umowa_id))
+    termin = usluga_zawiazanie.zawiazanie(k, PokazZawiazanie()).obliczenie.termin("termin_zgloszenia")
+    assert termin is not None
+    assert termin.dzien == date(2027, 1, 4)
+
+
 def test_dziennik_ma_jeden_wpis_na_zapis(k: Kontekst) -> None:
     umowa_id = _umowa(k)
     wynik = usluga_zawiazanie.zapisz_zawiazanie(k, _zawiazanie(umowa_id, podpisali_wszyscy=None))
@@ -136,11 +182,85 @@ def test_wklady_s24_po_wpisie_maja_termin_po_7_dniach(k: Kontekst) -> None:
     umowa_id = _umowa(k, FormaUmowy.S24)
     usluga_zawiazanie.zapisz_wpis_krs(k, ZapiszWpisKrs(date(2027, 4, 1)))
     usluga_zawiazanie.zapisz_zawiazanie(
-        k, _zawiazanie(umowa_id, zgloszono=date(2027, 3, 5), podpisali_wszyscy=True)
+        k,
+        _zawiazanie(umowa_id, zgloszono=date(2027, 3, 5), podpisali_wszyscy=True, oswiadczenie_dolaczono=False),
     )
     terminy = {z.klucz: z.termin.dzien for z in zobowiazania(k, _ROK)}
     assert terminy["rdzen.wklady_s24"] == date(2027, 4, 8)
     assert terminy["rdzen.oswiadczenie_wkladow"] == date(2027, 4, 8)
+
+
+def test_oswiadczenie_dolaczone_do_zgloszenia_nie_ma_terminu(k: Kontekst) -> None:
+    # Art. 167 § 4 pkt 3 KSH: oświadczenie złożone razem ze zgłoszeniem nie ma osobnego terminu.
+    umowa_id = _umowa(k, FormaUmowy.S24)
+    usluga_zawiazanie.zapisz_wpis_krs(k, ZapiszWpisKrs(date(2027, 4, 1)))
+    usluga_zawiazanie.zapisz_zawiazanie(
+        k,
+        _zawiazanie(umowa_id, zgloszono=date(2027, 3, 5), podpisali_wszyscy=True, oswiadczenie_dolaczono=True),
+    )
+    wynik = usluga_zawiazanie.zawiazanie(k, PokazZawiazanie())
+    assert wynik.obliczenie.ustalenie("oswiadczenie_przy_zgloszeniu").wartosc is True
+    assert wynik.obliczenie.termin("termin_oswiadczenia") is None
+    assert "rdzen.oswiadczenie_wkladow" not in {z.klucz for z in zobowiazania(k, _ROK)}
+
+
+def test_oswiadczenie_niedolaczone_ma_termin_7_dni_od_wpisu(k: Kontekst) -> None:
+    # Art. 167 § 5 pkt 1 KSH: bez dołączenia oświadczenie składa się w 7 dni od wpisu, także gdy wkłady były wcześniej.
+    umowa_id = _umowa(k, FormaUmowy.S24)
+    usluga_zawiazanie.zapisz_wpis_krs(k, ZapiszWpisKrs(date(2027, 4, 1)))
+    usluga_zawiazanie.zapisz_zawiazanie(
+        k,
+        _zawiazanie(umowa_id, zgloszono=date(2027, 3, 5), podpisali_wszyscy=True, oswiadczenie_dolaczono=False),
+    )
+    wynik = usluga_zawiazanie.zawiazanie(k, PokazZawiazanie())
+    assert wynik.obliczenie.ustalenie("oswiadczenie_przy_zgloszeniu").wartosc is False
+    assert wynik.obliczenie.termin("termin_oswiadczenia").dzien == date(2027, 4, 8)
+
+
+def test_brak_odpowiedzi_o_dolaczeniu_przy_wzorcu_z_wpisem_odmowa(k: Kontekst) -> None:
+    umowa_id = _umowa(k, FormaUmowy.S24)
+    usluga_zawiazanie.zapisz_wpis_krs(k, ZapiszWpisKrs(date(2027, 4, 1)))
+    with pytest.raises(Odmowa) as blad:
+        usluga_zawiazanie.zapisz_zawiazanie(
+            k, _zawiazanie(umowa_id, zgloszono=date(2027, 3, 5), podpisali_wszyscy=True)
+        )
+    assert blad.value.kod == "rdzen.oswiadczenie_brak_odpowiedzi"
+    assert blad.value.pole == "oswiadczenie_dolaczono"
+
+
+def _terminy_wpisu(k: Kontekst, forma: FormaUmowy, wpis: date):
+    return policz(
+        TERMINY_WPISU,
+        DaneTerminowWpisu(forma=forma, wpis=wpis),
+        cechy=k.firma.na_dzien(wpis),
+        na_dzien=wpis,
+        przepisy=k.przepisy,
+    )
+
+
+def test_przy_wzorcu_wklady_i_oswiadczenie_maja_termin_7_dni(k: Kontekst) -> None:
+    wynik = _terminy_wpisu(k, FormaUmowy.S24, date(2027, 4, 1))
+    assert wynik.termin("termin_wkladow").dzien == date(2027, 4, 8)
+    assert wynik.termin("termin_oswiadczenia").dzien == date(2027, 4, 8)
+
+
+def test_przy_akcie_notarialnym_wklady_i_oswiadczenie_nie_maja_terminu(k: Kontekst) -> None:
+    # Art. 158 § 1(1) i art. 167 § 4 KSH dotyczą tylko umowy przy wzorcu, więc przy akcie notarialnym terminów nie ma.
+    wynik = _terminy_wpisu(k, FormaUmowy.NOTARIALNA, date(2027, 4, 1))
+    assert wynik.termin("termin_wkladow") is None
+    assert wynik.termin("termin_oswiadczenia") is None
+    assert wynik.ustalenie("wklady_przy_wzorcu").wartosc is False
+
+
+def test_przy_akcie_notarialnym_lista_nie_pokazuje_wkladow(k: Kontekst) -> None:
+    umowa_id = _umowa(k)
+    usluga_zawiazanie.zapisz_wpis_krs(k, ZapiszWpisKrs(date(2027, 4, 1)))
+    usluga_zawiazanie.zapisz_zawiazanie(
+        k, _zawiazanie(umowa_id, zgloszono=date(2027, 3, 5), podpisali_wszyscy=True)
+    )
+    klucze = {z.klucz for z in zobowiazania(k, _ROK)}
+    assert "rdzen.wklady_s24" not in klucze
+    assert "rdzen.oswiadczenie_wkladow" not in klucze
 
 
 # Odmowy usługi i reguły: każdy kod z opisu ma test.
@@ -184,6 +304,23 @@ def test_umowa_ma_zawiazanie_odmowa_przy_cofnieciu(k: Kontekst) -> None:
     with pytest.raises(Odmowa) as blad:
         usluga_zawiazanie.cofnij_zdarzenie_spolki(k, CofnijZdarzenieSpolki(umowa_id, "Pomyłka"))
     assert blad.value.kod == "rdzen.umowa_ma_zawiazanie"
+
+
+def test_umowa_z_zawiazaniem_nie_do_wycofania_z_listy_zdarzen(k: Kontekst) -> None:
+    # Wycofanie z listy zdarzeń firmy idzie tą samą odmową co zdarzenia spółki, więc dane zawiązania nie zostają bez umowy.
+    umowa_id = _umowa(k)
+    zawiazanie_id = usluga_zawiazanie.zapisz_zawiazanie(k, _zawiazanie(umowa_id)).id
+    wiersze = {w.id: w for w in usluga_zlozenia.lista_zdarzen(k, PokazZdarzenia()).wiersze}
+    assert wiersze[umowa_id].wolno_wycofac is False
+    assert wiersze[umowa_id].powod_blokady == "Do tej umowy są zapisane dane zawiązania."
+    with pytest.raises(Odmowa) as blad:
+        usluga_zlozenia.zdarzenie_do_wycofania(k, umowa_id)
+    assert (blad.value.kod, blad.value.pole) == ("rdzen.umowa_ma_zawiazanie", "zdarzenie_id")
+
+    usluga_zawiazanie.wycofaj_zawiazanie(k, WycofajZawiazanie(zawiazanie_id, "Pomyłka"))
+    wiersze = {w.id: w for w in usluga_zlozenia.lista_zdarzen(k, PokazZdarzenia()).wiersze}
+    assert wiersze[umowa_id].wolno_wycofac is True
+    assert usluga_zlozenia.zdarzenie_do_wycofania(k, umowa_id).id == umowa_id
 
 
 def test_zgloszenie_przed_umowa_odmowa(k: Kontekst) -> None:
@@ -257,4 +394,20 @@ def test_jdg_nie_ma_zawiazania_odmowa_tylko_spolka(k: Kontekst) -> None:
     wynik = dostepnosc(replace(k, firma=jdg), _UMOWA)
     assert wynik.odmowa is not None
     assert wynik.odmowa.kod == "rdzen.tylko_spolka_zoo"
+
+
+def test_umowa_z_wczesniejsza_data_po_cofnieciu_pozniejszej_zapisuje_zawiazanie(k: Kontekst) -> None:
+    # Przypadek z recenzji: umowa z 10.03 (pomyłka), cofnięcie zawiązania i umowy, umowa z 1.03 i zapis zawiązania.
+    # Okna danych spółki z 10.03 nie da się usunąć, więc wynik ma uwagę z dniem, od którego ono działa.
+    pomylka_id = _umowa(k, FormaUmowy.NOTARIALNA, date(2027, 3, 10))
+    zawiazanie_id = usluga_zawiazanie.zapisz_zawiazanie(k, _zawiazanie(pomylka_id)).id
+    usluga_zawiazanie.wycofaj_zawiazanie(k, WycofajZawiazanie(id=zawiazanie_id, powod="Pomyłka w dacie."))
+    usluga_zawiazanie.cofnij_zdarzenie_spolki(k, CofnijZdarzenieSpolki(pomylka_id, "Pomyłka w dacie."))
+    poprawna_id = _umowa(k, FormaUmowy.NOTARIALNA, _UMOWA)
+
+    wynik = usluga_zawiazanie.zapisz_zawiazanie(k, _zawiazanie(poprawna_id))
+
+    assert wynik.uwagi[0] == (
+        "Od 10.03.2027 nadal obowiązują późniejsze dane spółki, których ten zapis nie zmienił. Sprawdź je."
+    )
 

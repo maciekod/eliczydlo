@@ -1,0 +1,71 @@
+opis = "WDT bez stawki 0 % nie trafia do informacji."
+na_dzien = 2026-02-28
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+grupa = "WDT"
+zarejestrowany_ue = true
+numer_wazny = true
+do_vat_ue = false
+zwolniona_lub_zero = false
+rozlicza_nabywca = false
+trojstronna = false
+kwoty = ["100.00"]
+
+[[podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 100 ust. 1 pkt 1"
+cytat = "wewnątrzwspólnotowych dostawach towarów w rozumieniu art. 13 ust. 1 i 3, do których ma zastosowanie art. 42 ust. 1"
+
+[[rachunek]]
+krok = "wykazac"
+dzialanie = "ustal"
+z = ["dane.zarejestrowany_ue", "dane.numer_wazny", "dane.grupa", "dane.do_vat_ue"]
+wynik = false
+podstawy = [1]
+
+[[pominiete]]
+pole = "zwolniona_lub_zero"
+powod = "Przy tym stanie faktycznym dana nie wchodzi do rachunku."
+podstawy = [1]
+
+[[pominiete]]
+pole = "rozlicza_nabywca"
+powod = "Przy tym stanie faktycznym dana nie wchodzi do rachunku."
+podstawy = [1]
+
+[[pominiete]]
+pole = "trojstronna"
+powod = "Przy tym stanie faktycznym dana nie wchodzi do rachunku."
+podstawy = [1]
+
+[[pominiete]]
+pole = "kwoty"
+powod = "Przy tym stanie faktycznym dana nie wchodzi do rachunku."
+podstawy = [1]
+
+[ustalenia]
+wykazac = false
+
+[autor]
+sesja = "352-E51-VatUe"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B98"
+dzien = 2027-01-02
+skrot = "aec7281ecc1257d05e68c0b8878f40d4c48750b7bb7e22741d942a48e9f78e2c"
+podstawy = ["DU/2004/535 art. 100 ust. 1 pkt 1 i ust. 8 pkt 2 i 4; art. 42 ust. 1"]
+rachunek = "WDT bez stawki 0 % i bez VAT-UE (do_vat_ue = false) -> nie wykazuje się; wartość 0."
+
+[sprawdzenie.ustalenia]
+"wykazac" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 100 ust. 1 pkt 1. Tylko drugi rachunek podaje: DU/2004/535 art. 100 ust. 1 pkt 1 i ust. 8 pkt 2 i 4; art. 42 ust. 1."

@@ -1,6 +1,6 @@
 opis = "Umowa 4.12.2023 jest przed przepisem, odmowa."
 na_dzien = 2023-12-04
-brak = ["czas_trwania", "zgloszono", "podpisali_wszyscy", "odmowa_prawomocna", "wpis", "wklady_wniesione", "oswiadczenie"]
+brak = ["czas_trwania", "zgloszono", "podpisali_wszyscy", "odmowa_prawomocna", "wpis", "wklady_wniesione", "oswiadczenie", "oswiadczenie_dolaczono"]
 
 [cechy]
 forma = "SPOLKA_ZOO"
@@ -61,3 +61,17 @@ podstawy = []
 [autor]
 sesja = "308-E28-RdzenB"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B214"
+dzien = 2027-01-02
+skrot = "8de62a7ebd376c141e93a6e0725d1876fdd34f66b46f42874319cb3b136ef93d"
+podstawy = ["DU/2000/1037 art. 157 1"]
+rachunek = "Umowa 2023-12-04 jest przed 2023-12-05, od którego program ma przepis: odmowa, wynik pusty."
+
+[sprawdzenie.odmowa]
+kod = "przepisy.brak_reguly"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2000/1037 art. 157 1."

@@ -44,3 +44,14 @@ podstawy = []
 [autor]
 sesja = "262-E10-Pit-Daty"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B205"
+dzien = 2027-01-02
+skrot = "d5ee3876783999257ec3b6e7b8b426f2f9351cdd85ec21c3b08fc11b6558b887"
+podstawy = []
+rachunek = "Kwota kosztu wynosi -0,01 zł, jest ujemna (art. 22 ust. 1: kwota bez minusa); odmowa pit.kwota_ujemna, pole kwota."
+
+[sprawdzenie.odmowa]
+kod = "pit.kwota_ujemna"
+pole = "kwota"

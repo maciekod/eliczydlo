@@ -53,3 +53,18 @@ ponad_limit = "0.00"
 [autor]
 sesja = "172-E4-PrzykladyPitB"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B207"
+dzien = 2027-01-02
+skrot = "5a9d2d153e708138aa9101dce3b63247ea83858a39295e62e2eac15db8b934d1"
+podstawy = ["DU/1991/350 art. 26 ust. 1 pkt 2b; art. 30c ust. 2 pkt 3", "MP/2025/1156 obwieszczenie: limit wpłat IKZE 2026 (ust. 1 11 304 zł; ust. 1a 16 956 zł)"]
+rachunek = "Wpłaty 16956,00 zł = limit 16956,00 zł."
+
+[sprawdzenie.wynik]
+"odliczenie" = "16956.00"
+"ponad_limit" = "0.00"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26 ust. 1 pkt 2b; MP/2025/1156 pkt 2. Tylko drugi rachunek podaje: DU/1991/350 art. 26 ust. 1 pkt 2b; art. 30c ust. 2 pkt 3; MP/2025/1156 obwieszczenie: limit wpłat IKZE 2026 (ust. 1 11 304 zł; ust. 1a 16 956 zł)."

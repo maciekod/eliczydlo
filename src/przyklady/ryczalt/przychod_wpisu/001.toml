@@ -29,3 +29,13 @@ przychod = "1000.00"
 [autor]
 sesja = "173-E5-PrzykladyRyczaltZus"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B215"
+dzien = 2027-01-02
+skrot = "606f572de4aaa45a708f48718eeeab7f58c95317312e0b14544bc8665f4ec87f"
+podstawy = ["DU/1991/350 art. 14 ust. 1"]
+rachunek = "1230,00 - 230,00 = 1000,00"
+
+[sprawdzenie.wynik]
+"przychod" = "1000.00"

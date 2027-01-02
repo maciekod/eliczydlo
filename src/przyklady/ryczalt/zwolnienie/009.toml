@@ -1,6 +1,11 @@
 opis = "Kwota równa sumie wag: obie części po zwolnieniu dokładnie 0."
 na_dzien = 2026-01-31
 
+[[pominiete]]
+pole = "okres"
+powod = "Okres wyznacza na_dzien, a nie wchodzi do kwoty."
+podstawy = []
+
 [cechy]
 forma = "JDG"
 ksiega = "EWIDENCJA_RYCZALTU"
@@ -34,17 +39,89 @@ jednostka = "art. 21 ust. 44"
 cytat = "nie może w roku podatkowym przekroczyć kwoty 85 528 zł"
 
 [[rachunek]]
+krok = "zero"
+dzialanie = "zero"
+z = ["dane.zwolnione_narastajaco"]
+wynik = "0.00"
+podstawy = [1]
+
+[[rachunek]]
 krok = "roznica_okresu"
 dzialanie = "roznica"
 z = ["dane.zwolnione_narastajaco", "dane.zwolnione_wczesniej"]
 wynik = "70000.00"
 podstawy = []
 
+[[rachunek]]
+krok = "kwota_okresu"
+dzialanie = "wieksza"
+z = ["krok.roznica_okresu", "krok.zero"]
+wynik = "70000.00"
+podstawy = []
+
+[[rachunek]]
+krok = "suma_wag"
+dzialanie = "suma"
+z = ["dane.wagi.0", "dane.wagi.1"]
+wynik = "70000.00"
+podstawy = []
+
+[[rachunek]]
+krok = "zwolnione"
+dzialanie = "mniejsza"
+z = ["krok.kwota_okresu", "krok.suma_wag"]
+wynik = "70000.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "zwolnione.D_30"
+dzialanie = "suma"
+z = ["dane.wagi.0"]
+wynik = "9000.00"
+podstawy = []
+
+[[rachunek]]
+krok = "zwolnione.D_170"
+dzialanie = "suma"
+z = ["dane.wagi.1"]
+wynik = "61000.00"
+podstawy = []
+
+[[rachunek]]
+krok = "po_zwolnieniu.D_30"
+dzialanie = "roznica"
+z = ["dane.czesci.0.przychod", "krok.zwolnione.D_30"]
+wynik = "0.00"
+podstawy = []
+
+[[rachunek]]
+krok = "po_zwolnieniu.D_170"
+dzialanie = "roznica"
+z = ["dane.czesci.1.przychod", "krok.zwolnione.D_170"]
+wynik = "0.00"
+podstawy = []
+
 [wynik]
-"zwolnione" = "70000.00"
 "po_zwolnieniu.D_30" = "0.00"
 "po_zwolnieniu.D_170" = "0.00"
+"zwolnione" = "70000.00"
 
 [autor]
 sesja = "306-E26-RyczaltC"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B219"
+dzien = 2027-01-02
+skrot = "34c1d7050e4ccd5bd3fac15573ae46a1b459bce80101d1dbee0a5c6ef0ba5467"
+podstawy = ["DU/1991/350 art. 21 ust. 1 pkt 152-154 i ust. 44"]
+rachunek = "zwolnienie = min(narastajaco 70000.00 - wczesniej 0.00 = 70000.00; wagi 70000.00; limit 85528 - 0.00) = 70000.00; podzial wg wag: D_30: udzial=9000.000000 -> zwolnione 9000.00, po=0.00; D_170: udzial=61000.000000 -> zwolnione 61000.00, po=0.00"
+
+[sprawdzenie.wynik]
+"po_zwolnieniu.D_30" = "0.00"
+"po_zwolnieniu.D_170" = "0.00"
+"zwolnione" = "70000.00"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 21 ust. 44. Tylko drugi rachunek podaje: DU/1991/350 art. 21 ust. 1 pkt 152-154 i ust. 44."

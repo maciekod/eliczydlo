@@ -134,3 +134,21 @@ zwolnienie = true
 [autor]
 sesja = "205-V1-PrzykladyVat"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B227"
+dzien = 2027-01-02
+skrot = "df38c68247112e8b946940beefc8c335fe438cd1782d97473ee1e7e40b814e51"
+podstawy = ["DU/2004/535 art. 113 ust. 1, 5, 9, 10 (ust. 1a od 1.01.2027 wg DU/2026/1270)", "DU/2004/535 art. 13 ust. 3 (przemieszczenie własnych towarów)"]
+rachunek = "limit = 240000 x 184/365 = 120986.3013698630136986301370; sprzedaż 100000.00 <= limit: zwolnienie przysługuje"
+
+[sprawdzenie.wynik]
+"limit_proporcjonalny_grosze" = "120986.30"
+"wartosc_sprzedazy" = "100000.00"
+
+[sprawdzenie.ustalenia]
+"zwolnienie" = true
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 113 ust. 1; DU/2004/535 art. 113 ust. 9. Tylko drugi rachunek podaje: DU/2004/535 art. 113 ust. 1, 5, 9, 10 (ust. 1a od 1.01.2027 wg DU/2026/1270); DU/2004/535 art. 13 ust. 3 (przemieszczenie własnych towarów)."

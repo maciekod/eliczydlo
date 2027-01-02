@@ -1,6 +1,6 @@
 opis = "Umowa notarialna 2.03.2026, zgłoszona 2.03.2026 bez podpisów zarządu: odmowa."
 na_dzien = 2026-03-02
-brak = ["czas_trwania", "odmowa_prawomocna", "wpis", "wklady_wniesione", "oswiadczenie"]
+brak = ["czas_trwania", "odmowa_prawomocna", "wpis", "wklady_wniesione", "oswiadczenie", "oswiadczenie_dolaczono"]
 
 [cechy]
 forma = "SPOLKA_ZOO"
@@ -117,3 +117,18 @@ podstawy = []
 [autor]
 sesja = "308-E28-RdzenB"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B214"
+dzien = 2027-01-02
+skrot = "1b630a59cd8f424c81a6830fc27ad8dcb659d49d93b3a1f43e53593f10d37d6a"
+podstawy = ["DU/2000/1037 art. 164 § 1"]
+rachunek = "Zgłoszenie z 2026-03-02 nie podpisane przez wszystkich członków zarządu (podpisali_wszyscy = nie), wynik pusty."
+
+[sprawdzenie.odmowa]
+kod = "rdzen.zgloszenie_bez_podpisow"
+pole = "podpisali_wszyscy"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1992/86 art. 1 ust. 1; DU/2000/1037 art. 157 § 1; DU/2000/1037 art. 157 § 2; DU/2000/1037 art. 161; DU/2000/1037 art. 169 § 1. Tylko drugi rachunek podaje: DU/2000/1037 art. 164 § 1."

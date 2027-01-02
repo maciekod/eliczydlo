@@ -37,3 +37,13 @@ dzien = 2027-01-02
 eli = "DU/1992/86"
 jednostka = "art. 1 ust. 1"
 cytat = "Ustawa reguluje opodatkowanie podatkiem dochodowym dochodów osób prawnych i spółek kapitałowych w organizacji."
+
+[sprawdzenie]
+sesja = "B199"
+dzien = 2027-01-02
+skrot = "175c5053091f647fd3bc3a53f32881d6121930962e7c850b1bcb48b65c0803aa"
+podstawy = ["DU/1992/86 art. 1 ust. 1"]
+rachunek = "Cechy: JDG (KPIR, skala/liniowy). CIT nie jest podatkiem JDG; art. 1 ust. 1 obejmuje osoby prawne i spółki kapitałowe w organizacji."
+
+[sprawdzenie.odmowa]
+kod = "cit.nie_podatnik"

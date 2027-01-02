@@ -23,16 +23,16 @@ from eliczydlo.moduly.pit.podstawy import (
     PIT_21_43,
     PIT_21_44,
     PIT_22_3B,
+    PIT_23_1_31,
+    PIT_23_10,
 )
-from eliczydlo.moduly.pit.reguly_wspolne import brak_nie_osoba, brak_spolka, f_osoba
-from eliczydlo.silnik.firma import Opodatkowanie
+from eliczydlo.moduly.pit.reguly_wspolne import f_osoba
 from eliczydlo.silnik.kwoty import Jednostka, Zaokraglenie
 from eliczydlo.silnik.odmowa import Odmowa
-from eliczydlo.silnik.okres import Okno
 from eliczydlo.silnik.podstawa import Podstawa
 from eliczydlo.silnik.rachunek import Rachunek, Relacja
 from eliczydlo.silnik.slad import Kwota, Obliczenie
-from eliczydlo.silnik.wybor import Brak, Gdy, Podmiot, Stan, Wiersz, Wybor
+from eliczydlo.silnik.wybor import Podmiot, Wybor
 
 # Zwolnienie z pkt 152 do 154 działa od 9 stycznia 2025 r. (DU/2025/163), koszty przy zwolnieniu od 1 kwietnia 2026 r.
 OD = date(2025, 1, 9)
@@ -54,6 +54,7 @@ def zwolnienie_przychodow(r: Rachunek, d: DaneZwolnienia) -> Obliczenie:
             "Kwota zwolniona u płatników przekracza roczny limit.",
             "Nadwyżkę wykaż w zeznaniu jako przychód opodatkowany i wpisz tu kwotę do limitu.",
             pole="zwolnione_u_platnikow",
+            przepisy=(PIT_21_44,),
         )
     u_platnikow = r.dana(
         "zwolnione_u_platnikow", "Zwolnione u płatników w roku", d.zwolnione_u_platnikow, Jednostka.ZL
@@ -100,6 +101,11 @@ def zwolnienie_przychodow(r: Rachunek, d: DaneZwolnienia) -> Obliczenie:
         po_wieku = _przychod(
             r, "przychod_po_wieku", "Przychód z dnia po ukończeniu wieku",
             tuple(pozycja for pozycja in d.przychody if pozycja.dzien > wiek),
+        )
+        # Korekta po dniu urodzin może zmniejszyć sumę poniżej zera, a zwolnienie nie może być ujemne.
+        po_wieku = r.wieksza(
+            "przychod_po_wieku_nie_ujemny", "Przychód po ukończeniu wieku, nie mniej niż zero", po_wieku, zero,
+            przepisy=(PIT_21_1_154,),
         )
     else:
         po_wieku = r.zero(
@@ -160,9 +166,11 @@ def _tytul(
 def _prawo_powrotu(r: Rachunek, powrot: Powrot | None) -> bool:
     podstawy = (PIT_21_1_152,)
     if powrot is None:
-        return _ustal_prawo(r, "prawo_powrot", "Prawo po powrocie", False, "Nie podano powrotu.", podstawy)
+        return _ustal_prawo(
+            r, "prawo_powrot", "Prawo po powrocie", False, "Podatnik nie zgłosił tego tytułu.", podstawy
+        )
     if powrot.warunki is None:
-        raise _brak_odpowiedzi("powrot.warunki")
+        raise _brak_odpowiedzi("powrot.warunki", (PIT_21_43,))
     if not powrot.warunki:
         return _ustal_prawo(
             r, "prawo_powrot", "Prawo po powrocie", False, "Warunki z ust. 43 nie są spełnione.",
@@ -187,7 +195,7 @@ def _prawo_powrotu(r: Rachunek, powrot: Powrot | None) -> bool:
 def _prawo_rodziny(r: Rachunek, rodzina: Rodzina | None) -> bool:
     podstawy = (PIT_21_1_153,)
     if rodzina is None:
-        return _ustal_prawo(r, "prawo_rodzina", "Prawo rodzinne", False, "Nie podano liczby dzieci.", podstawy)
+        return _ustal_prawo(r, "prawo_rodzina", "Prawo rodzinne", False, "Podatnik nie zgłosił tego tytułu.", podstawy)
     liczba = r.dana("rodzina.liczba_dzieci", "Liczba dzieci", Decimal(rodzina.liczba_dzieci), Jednostka.SZTUKI)
     minimum = r.przepis("pit.zwolnienie_rodzina_dzieci")
     return r.porownaj(
@@ -198,14 +206,19 @@ def _prawo_rodziny(r: Rachunek, rodzina: Rodzina | None) -> bool:
 def _prawo_seniora(r: Rachunek, senior: Senior | None) -> tuple[bool, date | None]:
     podstawy = (PIT_21_1_154,)
     if senior is None:
-        return _ustal_prawo(r, "prawo_senior", "Prawo seniora", False, "Nie podano seniora.", podstawy), None
+        return (
+            _ustal_prawo(
+                r, "prawo_senior", "Prawo seniora", False, "Podatnik nie zgłosił tego tytułu.", podstawy
+            ),
+            None,
+        )
     lata = r.przepis(_klucz_wieku(senior.plec))
     # Dzień ukończenia wieku zapisuje się zawsze, także gdy senior nie ma prawa.
     wiek = r.przesun("wiek", "Dzień ukończenia wieku", senior.data_urodzenia, lata, podstawy)
     if senior.ubezpieczony is None:
-        raise _brak_odpowiedzi("senior.ubezpieczony")
+        raise _brak_odpowiedzi("senior.ubezpieczony", podstawy)
     if senior.pobiera_swiadczenie is None:
-        raise _brak_odpowiedzi("senior.pobiera_swiadczenie")
+        raise _brak_odpowiedzi("senior.pobiera_swiadczenie", podstawy)
     prawo = senior.ubezpieczony and not senior.pobiera_swiadczenie
     return (
         _ustal_prawo(
@@ -233,12 +246,13 @@ def _ustal_prawo(
     return prawo
 
 
-def _brak_odpowiedzi(pole: str) -> Odmowa:
+def _brak_odpowiedzi(pole: str, podstawy: tuple[Podstawa, ...]) -> Odmowa:
     return Odmowa(
         "pit.zwolnienie_brak_odpowiedzi",
         "Brakuje odpowiedzi, od której zależy zwolnienie.",
         "Uzupełnij wskazane pole.",
         pole=pole,
+        przepisy=podstawy,
     )
 
 
@@ -251,27 +265,25 @@ def koszty_przy_zwolnieniu(r: Rachunek, d: DaneKosztowPracowniczych) -> Obliczen
             "Popraw kwotę zwolnioną albo przychód.",
             pole="zwolnione",
         )
+    # Zwolnienie nie przekracza rocznego limitu z art. 21 ust. 44; nadwyżka zostaje w przychodzie opodatkowanym.
+    limit = r.przepis("rdzen.limit_przychodow_zwolnionych", date(r.dzien.year, 12, 31))
     przychod = r.dana("przychod", "Przychód z pracy lub zlecenia", d.przychod, Jednostka.ZL)
     zwolnione = r.dana("zwolnione", "Przychód zwolniony od podatku", d.zwolnione, Jednostka.ZL)
     koszty = r.dana("koszty", "Koszty z pracy lub zlecenia", d.koszty, Jednostka.ZL)
-    opodatkowane = r.roznica("opodatkowane", "Przychód opodatkowany", przychod, zwolnione, przepisy=(PIT_22_3B,))
+    zwolnione_do_limitu = r.mniejsza(
+        "zwolnione_do_limitu", "Przychód zwolniony, najwyżej do limitu rocznego", zwolnione, limit,
+        przepisy=(PIT_21_44,),
+    )
+    opodatkowane = r.roznica(
+        "opodatkowane", "Przychód opodatkowany", przychod, zwolnione_do_limitu, przepisy=(PIT_21_44,),
+    )
+    # Koszty nie są wyłączone z art. 23 ust. 1 pkt 31, bo ust. 10 wyłącza je z tego wyłączenia; art. 22 ust. 3b
+    # ogranicza je do części opodatkowanej.
     koszty_uznane = r.mniejsza(
         "koszty_uznane", "Koszty uznane do wysokości przychodu opodatkowanego", koszty, opodatkowane,
-        przepisy=(PIT_22_3B,),
+        przepisy=(PIT_22_3B, PIT_23_1_31, PIT_23_10),
     )
     return r.wynik(opodatkowane, koszty_uznane)
-
-
-def _koszty_tylko_skala(od: date, opodatkowanie: Opodatkowanie) -> Brak:
-    # Koszty z pracy i zlecenia rozlicza się tylko na skali, więc przy liniowym i ryczałcie program ich nie liczy.
-    return Brak(
-        gdy=Gdy(opodatkowanie=(opodatkowanie,)),
-        stan=Stan.NIE_DOTYCZY,
-        kod="pit.koszty_pracownicze_tylko_skala",
-        komunikat="Koszty z pracy i zlecenia rozlicza się na skali.",
-        co_dalej="Nic nie trzeba robić.",
-        okno=Okno(od, None),
-    )
 
 
 ZWOLNIENIE_PRZYCHODOW = Wybor[DaneZwolnienia](
@@ -284,13 +296,7 @@ ZWOLNIENIE_PRZYCHODOW = Wybor[DaneZwolnienia](
 KOSZTY_PRZY_ZWOLNIENIU = Wybor[DaneKosztowPracowniczych](
     klucz="pit.koszty_przy_zwolnieniu",
     od=OD_KOSZTY,
-    wiersze=(
-        Wiersz(Gdy(opodatkowanie=(Opodatkowanie.SKALA,)), koszty_przy_zwolnieniu, Okno(OD_KOSZTY, None)),
-        _koszty_tylko_skala(OD_KOSZTY, Opodatkowanie.LINIOWY),
-        _koszty_tylko_skala(OD_KOSZTY, Opodatkowanie.RYCZALT),
-        brak_spolka(OD_KOSZTY),
-        brak_nie_osoba(OD_KOSZTY),
-    ),
+    wiersze=f_osoba(OD_KOSZTY, koszty_przy_zwolnieniu, koszty_przy_zwolnieniu, koszty_przy_zwolnieniu),
     dotyczy=(Podmiot.FIRMA, Podmiot.WSPOLNIK),
 )
 

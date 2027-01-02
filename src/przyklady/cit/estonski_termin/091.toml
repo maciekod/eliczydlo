@@ -30,3 +30,17 @@ podstawy = []
 [autor]
 sesja = "300-E20-CitEst1"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B198"
+dzien = 2027-01-02
+skrot = "641731867329930892a91bf5d42654786c353eb14550d89564eca556f2ee6ae2"
+podstawy = ["DU/1992/86 wydruk, cit.nie_podatnik"]
+rachunek = "forma SPOLKA_CYWILNA: CIT nie jest płacony"
+
+[sprawdzenie.odmowa]
+kod = "cit.nie_podatnik"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1992/86 wydruk, cit.nie_podatnik."

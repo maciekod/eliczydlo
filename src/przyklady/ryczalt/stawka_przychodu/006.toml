@@ -124,3 +124,20 @@ stawka_nadwyzki = "0.125"
 [autor]
 sesja = "208-R1-PrzykladyRyczalt"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B216"
+dzien = 2027-01-02
+skrot = "c79cac326f26c52bd9cd2cf511c3479750bf966282f72f823b130e7c335a7295"
+podstawy = ["DU/1998/930 art. 12 ust. 1 pkt 4"]
+rachunek = "Punkt 4: wczesniej 99999, zostaje 1; 1 x 8,5 % + 999 x 12,5 %."
+
+[sprawdzenie.wynik]
+"przychod_podstawowy" = "1.00"
+"przychod_nadwyzka" = "999.00"
+"stawka" = "0.085"
+"stawka_nadwyzki" = "0.125"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/930 art. 4 ust. 1 pkt 1; DU/2026/1585 art. 4 ust. 1."

@@ -1,5 +1,11 @@
-opis = "Punkty 5 i 6 od 1.01.2027: nadal 8,5 %."
+opis = "Punkty 5 i 6 od 1.01.2027: stawki 8,5 % i 5,5 %, każdy rodzaj ma swoją stawkę, więc kilka stawek."
+
 na_dzien = 2027-01-01
+
+[[pominiete]]
+pole = "punkty"
+powod = "Punkty wpływają na kilka_stawek, a rachunek czyta tylko gałąź ewidencji, więc punktów nie czyta."
+podstawy = [1]
 
 [cechy]
 forma = "JDG"
@@ -11,35 +17,44 @@ vat = "ZWOLNIONY"
 punkty = ["P5", "P6"]
 ewidencja_dla_kazdego_rodzaju = true
 
-[[fakt]]
-id = "k_inne"
-klucz = "ryczalt.stawka_zastepcza/inne/stawka"
-wartosc = "0.085"
-podstawy = [1, 2]
-
 [[podstawa]]
 eli = "DU/1998/930"
 jednostka = "art. 12 ust. 3"
-cytat = "wynosi 8,5 % przychodów, z tym że"
-
-[[podstawa]]
-eli = "DU/2026/1585"
-jednostka = "art. 3 pkt 3 lit. b"
-cytat = "ust. 1 pkt 4, ryczałt wynosi 15 %"
+cytat = "ryczałt od przychodów ewidencjonowanych ustala się według stawki właściwej dla przychodów z każdego rodzaju działalności"
 
 [[rachunek]]
-krok = "stawka"
-dzialanie = "wieksza"
-z = ["fakt.k_inne"]
-wynik = "0.085"
+krok = "bez_ewidencji"
+dzialanie = "ustal"
+z = ["dane.ewidencja_dla_kazdego_rodzaju"]
+wynik = false
 podstawy = [1]
 
-[wynik]
-stawka = "0.085"
+[[rachunek]]
+krok = "kilka_stawek"
+dzialanie = "ustal"
+z = ["dane.ewidencja_dla_kazdego_rodzaju"]
+wynik = true
+podstawy = [1]
 
 [ustalenia]
-kilka_stawek = false
+kilka_stawek = true
+bez_ewidencji = false
 
 [autor]
 sesja = "306-E26-RyczaltC"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B216"
+dzien = 2027-01-02
+skrot = "973046c7bbbe9b0ff151601d7db7944540b3cc64162001a54f1ab964cb396fe7"
+podstawy = ["DU/1998/930 art. 12 ust. 1 pkt 5, 6", "DU/1998/930 art. 12 ust. 3", "DU/2026/1585 art. 4 ust. 1"]
+rachunek = "Punkty P5 i P6 od 1.01.2027, ewidencja kazdego rodzaju = tak: kwota stawki nie powstaje."
+
+[sprawdzenie.ustalenia]
+"kilka_stawek" = true
+"bez_ewidencji" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 12 ust. 1 pkt 5, 6; DU/2026/1585 art. 4 ust. 1."

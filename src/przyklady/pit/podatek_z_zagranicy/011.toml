@@ -73,3 +73,18 @@ podstawy = [1]
 [autor]
 sesja = "265-E13-Pit-Wspolne"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B208"
+dzien = 2027-01-02
+skrot = "93a11e12f1b1956b36b19ef23af787daea3485653b1fb1b7607154549afb5ebb"
+podstawy = ["DU/1991/350 art. 27 ust. 9"]
+rachunek = "Dochody z krajów 10000.010000 są wyższe niż dochód łączny 10000.000000."
+
+[sprawdzenie.odmowa]
+kod = "pit.zagranica_ponad_dochod"
+pole = "kraje"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 27 ust. 1; DU/1991/350 art. 27 ust. 8; DU/1991/350 art. 30c ust. 1; DU/1991/350 art. 30c ust. 4; DU/1997/926 art. 63 § 1."

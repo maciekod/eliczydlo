@@ -1,0 +1,78 @@
+opis = "Brak rejestracji VAT UE: informacja nie powstaje."
+na_dzien = 2026-02-28
+brak = ["numer_wazny"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+grupa = "WDT"
+zarejestrowany_ue = false
+do_vat_ue = true
+zwolniona_lub_zero = false
+rozlicza_nabywca = false
+trojstronna = false
+kwoty = ["100.00"]
+
+[[podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 100 ust. 1"
+cytat = "Podatnicy, o których mowa w art. 15, zarejestrowani jako podatnicy VAT UE"
+
+[[pominiete]]
+pole = "grupa"
+powod = "Przy tej odmowie dana nie wchodzi do rachunku."
+podstawy = [1]
+
+[[pominiete]]
+pole = "do_vat_ue"
+powod = "Przy tej odmowie dana nie wchodzi do rachunku."
+podstawy = [1]
+
+[[pominiete]]
+pole = "zwolniona_lub_zero"
+powod = "Przy tej odmowie dana nie wchodzi do rachunku."
+podstawy = [1]
+
+[[pominiete]]
+pole = "rozlicza_nabywca"
+powod = "Przy tej odmowie dana nie wchodzi do rachunku."
+podstawy = [1]
+
+[[pominiete]]
+pole = "trojstronna"
+powod = "Przy tej odmowie dana nie wchodzi do rachunku."
+podstawy = [1]
+
+[[pominiete]]
+pole = "kwoty"
+powod = "Przy tej odmowie dana nie wchodzi do rachunku."
+podstawy = [1]
+
+[odmowa]
+kod = "vat.ue_brak_rejestracji"
+pole = "zarejestrowany_ue"
+z = ["dane.zarejestrowany_ue"]
+podstawy = [1]
+
+[autor]
+sesja = "352-E51-VatUe"
+dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B98"
+dzien = 2027-01-02
+skrot = "76e057eb4668d3a347c7db68f844c849f2a1279db08518b6f0f12613e946a610"
+podstawy = ["DU/2004/535 art. 100 ust. 1 (podatnik zarejestrowany jako VAT UE); art. 97 ust. 9"]
+rachunek = "Podatnik nie jest zarejestrowany jako podatnik VAT UE (zarejestrowany_ue = false) -> brak pozycji w VAT-UE; przesłanka podatnika ma pierwszeństwo przed numerem kontrahenta (numer_wazny brak)."
+
+[sprawdzenie.odmowa]
+kod = "vat.ue_brak_rejestracji"
+pole = "zarejestrowany_ue"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 100 ust. 1. Tylko drugi rachunek podaje: DU/2004/535 art. 100 ust. 1 (podatnik zarejestrowany jako VAT UE); art. 97 ust. 9."

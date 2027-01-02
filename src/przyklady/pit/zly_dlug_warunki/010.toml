@@ -149,3 +149,21 @@ cytat = "jeżeli zostały zaliczone do kosztów uzyskania przychodów na podstaw
 [autor]
 sesja = "263-E11-Pit-ZleDlugi"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B211"
+dzien = 2027-01-02
+skrot = "53036dbb295e4e8309c1d2f7966b24be08441e4fff05cdc2f65029d33f5c406a"
+podstawy = ["DU/1991/350 art. 26i ust. 1 pkt 1", "DU/1991/350 art. 26i ust. 10", "DU/1991/350 art. 26i ust. 13"]
+rachunek = "brak prawa: w_kosztach_inaczej; kwota 0"
+
+[sprawdzenie.wynik]
+"czesc_dlugu" = "0"
+
+[sprawdzenie.ustalenia]
+"spelnione" = false
+"powod" = "w_kosztach_inaczej"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26i ust. 1; DU/1991/350 art. 26i ust. 11. Tylko drugi rachunek podaje: DU/1991/350 art. 26i ust. 1 pkt 1; DU/1991/350 art. 26i ust. 10."

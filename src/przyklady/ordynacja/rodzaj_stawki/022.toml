@@ -10,16 +10,18 @@ vat = "CZYNNY"
 
 [dane]
 podatek_vat = true
+podatek_akcyzowy = false
 ujawnienie = "KOREKTA_PO_ZAWIADOMIENIU"
 zaplata = 2026-01-26
 nalezna = "50000"
 dzien_po_terminie = 2026-01-27
 sankcja_vat = false
+podzielona_platnosc = false
 
 [odmowa]
 kod = "ordynacja.brak_danych_stawki"
 pole = "zanizenie"
-z = ["dane.ujawnienie", "dane.podatek_vat", "dane.sankcja_vat"]
+z = ["dane.ujawnienie", "dane.podatek_vat", "dane.sankcja_vat", "dane.podzielona_platnosc"]
 podstawy = []
 
 [[pominiete]]
@@ -37,6 +39,26 @@ pole = "zaplata"
 powod = "odmowa przy braku zaniżenia przychodzi przed czytaniem tej danej"
 podstawy = []
 
+[[pominiete]]
+pole = "podatek_akcyzowy"
+powod = "zaleglosc dotyczy VAT, wiec regula nie czyta pola akcyzy"
+podstawy = []
+
 [autor]
 sesja = "266-E14-Ord-Ulgi"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B204"
+dzien = 2027-01-02
+skrot = "4d9ef8af313432d0683319e7a5650bed307d677284b04022f202578da259b35d"
+podstawy = ["DU/1997/926 art. 56b pkt 2 lit. a", "DU/1997/926 art. 56a § 3 pkt 1"]
+rachunek = "VAT, korekta po doręczeniu zawiadomienia (KOREKTA_PO_ZAWIADOMIENIU). 56a wyłączony (§ 3 pkt 1). Czy 56b pkt 2 (próg: zaniżenie > 25% należnej i > 5 x minimalne wynagrodzenie) zachodzi, wymaga kwoty zaniżenia, której brak. Kwota należna 50000."
+
+[sprawdzenie.odmowa]
+kod = "ordynacja.brak_danych_stawki"
+pole = "zanizenie"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1997/926 art. 56a § 3 pkt 1; DU/1997/926 art. 56b pkt 2 lit. a."

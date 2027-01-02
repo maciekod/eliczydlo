@@ -13,6 +13,7 @@ import pytest
 from eliczydlo.moduly.ksiegi.dane_korekta import DaneFormy, DaneKorekty
 from eliczydlo.moduly.ksiegi.podstawy import OD, UOR_25_1_2, UOR_25_2, UOR_32_7, UOR_32_8_2, UOR_39_6, UOR_39_7_2
 from eliczydlo.moduly.ksiegi.reguly_korekta import WYBOR_KOREKTA_ZAPISOW
+from eliczydlo.moduly.ksiegi.reguly_uproszczenia_formy import OD as OD_FORMY
 from eliczydlo.moduly.ksiegi.reguly_uproszczenia_formy import WYBOR_UPROSZCZENIA_FORMY
 from eliczydlo.przepisy.zbior import wczytaj
 from eliczydlo.silnik.firma import Cechy, Forma, Ksiega, Opodatkowanie, StatusVat
@@ -78,13 +79,13 @@ def test_korekta_1_kwoty_tylko_dodatnie_sa_dopuszczone() -> None:
 def test_korekta_2_zero_i_dodatnia_daje_odmowe_mieszanych_znakow() -> None:
     blad = _korekta_odmowa("0.00", "0.01")
     assert blad.kod == "ksiegi.korekta_mieszane_znaki"
-    assert blad.pole == "pozycje"
+    assert blad.pole == "najmniejsza"
 
 
 def test_korekta_3_ujemna_i_zero_daje_odmowe_mieszanych_znakow() -> None:
     blad = _korekta_odmowa("-0.01", "0.00")
     assert blad.kod == "ksiegi.korekta_mieszane_znaki"
-    assert blad.pole == "pozycje"
+    assert blad.pole == "najmniejsza"
 
 
 def test_korekta_4_kwoty_tylko_ujemne_sa_dopuszczone() -> None:
@@ -96,7 +97,7 @@ def test_korekta_4_kwoty_tylko_ujemne_sa_dopuszczone() -> None:
 def test_korekta_5_ujemna_i_dodatnia_daje_odmowe_mieszanych_znakow() -> None:
     blad = _korekta_odmowa("-0.01", "0.01")
     assert blad.kod == "ksiegi.korekta_mieszane_znaki"
-    assert blad.pole == "pozycje"
+    assert blad.pole == "najmniejsza"
 
 
 def test_korekta_9_pierwszy_dzien_okna_liczy_jak_przyklad_1() -> None:
@@ -146,7 +147,7 @@ def test_formy_8_spolka_cywilna_dopuszcza_amortyzacje_i_rmk() -> None:
 
 
 def test_formy_9_pierwszy_dzien_okna_liczy_jak_przyklad_7() -> None:
-    wynik = _formy(dzien=OD, cechy=JDG)
+    wynik = _formy(dzien=OD_FORMY, cechy=JDG)
     assert wynik.ustalenie("forma_dopuszcza_amortyzacje_podatkowa").wartosc is True
     assert wynik.ustalenie("forma_dopuszcza_pominiecie_rmk").wartosc is True
 

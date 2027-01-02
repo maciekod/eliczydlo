@@ -10,7 +10,7 @@ odliczenia_malzonka = "odliczenia małżonka albo drugiego rodzica"
 
 [kwoty]
 polowa_sumy_zaokraglona = "Połowa sumy dochodów do pełnych złotych"
-podatek = "Podatek od wspólnego rozliczenia"
+podatek = "Podatek od wspólnego rozliczenia, zaokrąglony do pełnych złotych (art. 63 § 1 Ordynacji)"
 
 [ustalenia]
 

@@ -2,8 +2,8 @@ pytanie = "Czy ryczałt od przychodów ewidencjonowanych przysługuje po zmianie
 dzien = "dzien_zdarzenia"
 
 [pola]
-"przyczyna" = "Przyczyna utraty ryczałtu, z wyliczenia przyczyn"
-"dzien" = "Dzień uzyskania przychodu z tej przyczyny albo dzień podjęcia zmienionej działalności"
+"przyczyna" = "Przyczyna utraty ryczałtu z art. 8 ust. 1–3 albo art. 22 ust. 3. NIESPELNIENIE_WARUNKOW_SPRZEDAZY znaczy, że w trakcie roku podatnik przestał spełniać warunki z art. 20 ust. 1c ustawy o PIT. Sama sprzedaż takich produktów ryczałtu nie odbiera"
+"dzien" = "Dzień uzyskania przychodu z tej przyczyny albo dzień podjęcia zmienionej działalności; przy NIESPELNIENIE_WARUNKOW_SPRZEDAZY dzień, w którym warunki przestały być spełnione"
 "byla_rok_wczesniej" = "Czy w roku poprzednim był przychód z tej działalności"
 "tylko_energia_oze" = "Czy wytwarzana jest wyłącznie energia z odnawialnych źródeł"
 "malzonek_na_skali" = "Czy małżonek przed zmianą płacił z tej działalności podatek według skali"
@@ -13,14 +13,14 @@ dzien = "dzien_zdarzenia"
 
 [ustalenia]
 "przysluguje" = "Ryczałt nadal przysługuje"
-"ogolne_od" = "Skala podatkowa od dnia"
+"ogolne_od" = "Skala podatkowa od dnia. Przy art. 8 ust. 1 pkt 1 i 2 oraz przy pkt 3 i 4 z przychodem także w roku poprzednim: od pierwszego dnia roku. Przy pkt 5: od dnia podjęcia zmienionej działalności. Przy ust. 2 i 3: od dnia uzyskania przychodu. Przy art. 22 ust. 3: od dnia niespełnienia warunków"
 "ogolne_do" = "Skala podatkowa do dnia"
 
 [odmowy]
 "ryczalt.brak_odpowiedzi" = "Brakuje odpowiedzi potrzebnej do ustalenia utraty ryczałtu"
 "ryczalt.inna_forma" = "Podatnik nie jest w ryczałcie, bo rozlicza się na skali albo liniowo"
 "ryczalt.spolka_zoo" = "Spółka z o.o. na CIT, ryczałt nie dotyczy tej formy"
-"ryczalt.u_wspolnika" = "Wspólnik spółki cywilnej z opodatkowaniem U_WSPOLNIKOW, ryczałt liczy się u spółki"
+"ryczalt.u_wspolnika" = "cechy opisują spółkę cywilną z opodatkowaniem U_WSPOLNIKOW; podatnikiem jest wspólnik, a nie spółka, więc program odmawia i każe wybrać wspólnika"
 
 [[watpliwosc]]
 pole = "ustalenia.przysluguje"

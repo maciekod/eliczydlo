@@ -65,3 +65,17 @@ termin = 2027-04-20
 [autor]
 sesja = "300-E20-CitEst1"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B198"
+dzien = 2027-01-02
+skrot = "ac3976df235605c7110ae75ab912406358c5a9e24b48da0d7adbf77c00d1c942"
+podstawy = ["DU/1992/86 art. 28t ust. 1 pkt 4"]
+rachunek = "MIESIECZNY: 20. dnia kwietnia 2027 (wtorek)"
+
+[sprawdzenie.ustalenia]
+"termin" = 2027-04-20
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 12 § 5."

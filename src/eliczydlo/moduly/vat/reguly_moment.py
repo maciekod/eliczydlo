@@ -14,7 +14,7 @@ from eliczydlo.moduly.vat.dane import DaneAdnotacji, DaneMomentu, PodstawaZwolni
 from eliczydlo.moduly.vat.podstawy import (
     ART_19A_1,
     ART_19A_5,
-    ART_19A_5_PKT_3,
+    ART_19A_5_PKT_3_LIT_A,
     ART_19A_7,
     ART_19A_8,
     ART_106E_1_16,
@@ -40,7 +40,7 @@ KODY_ODMOW: tuple[str, ...] = (
     "vat.brak_numeru_ex",
 )
 
-# Zwolnienie z art. 113 ust. 1 i 9 ma stały napis, a przepis wpisany przez użytkownika dotyczy tylko art. 43 i rozporządzenia.
+# Zwolnienie z art. 113 ust. 1 i 9 ma stały napis, a przepis wpisany przez użytkownika dotyczy tylko zwolnień innych niż ten i rozporządzenia.
 PODSTAWA_ART_113 = "art. 113 ust. 1 i 9 ustawy o VAT"
 
 
@@ -50,6 +50,7 @@ def brak_dnia_wykonania() -> Odmowa:
         komunikat="Brakuje dnia sprzedaży.",
         co_dalej="Wpisz dzień dostawy towaru albo wykonania usługi.",
         pole="wykonanie",
+        przepisy=(ART_19A_1,),
     )
 
 
@@ -66,7 +67,7 @@ def zaliczka_przed_wykonaniem(d: DaneMomentu) -> tuple[Decimal, date] | None:
 
 
 def _przepisy_zwolnienia(zwolnienie: PodstawaZwolnienia) -> tuple[Podstawa, ...]:
-    # Zwolnienie z art. 113 ma stały napis, więc jego ustępy 1 i 9 są w śladzie. Przy art. 43 i rozporządzeniu przepis podaje użytkownik.
+    # Zwolnienie z art. 113 ma stały napis, więc jego ustępy 1 i 9 są w śladzie. Przy pozostałych zwolnieniach przepis podaje użytkownik.
     if zwolnienie is PodstawaZwolnienia.ART_113:
         return (ART_106E_1_19A, VAT_113_1, VAT_113_9)
     return (ART_106E_1_19A,)
@@ -110,11 +111,11 @@ def _budowlana(r: Rachunek, wykonanie: date, faktura: date | None) -> Obliczenie
     termin = r.termin("vat.faktura_budowlana_dni", wykonanie, wersja_na=r.dzien)
     if faktura is not None and r.porownaj_dni(
         "faktura_w_terminie", "Faktura wystawiona w terminie", faktura, Relacja.NIE_WIEKSZE, termin.dzien,
-        (ART_19A_5_PKT_3,),
+        (ART_19A_5_PKT_3_LIT_A,),
     ):
         r.ustal(
             "dzien_obowiazku", "Dzień powstania obowiązku", faktura,
-            "Faktura wystawiona w terminie wyznacza dzień obowiązku.", (ART_19A_5_PKT_3,),
+            "Faktura wystawiona w terminie wyznacza dzień obowiązku.", (ART_19A_5_PKT_3_LIT_A,),
         )
         return r.wynik()
     r.ustal(
@@ -140,6 +141,12 @@ def _wykonanie(r: Rachunek, d: DaneMomentu, wykonanie: date) -> Obliczenie:
 def moment_obowiazku(r: Rachunek, d: DaneMomentu) -> Obliczenie:
     if d.rodzaj is RodzajSprzedazy.INNY_MOMENT:
         raise _nieobslugiwany()
+    if d.zaliczka is not None and d.dzien_zaliczki is not None and d.wykonanie is not None:
+        # Porównanie zostaje w śladzie, także gdy zaliczka wpłynęła w dniu wykonania i nie wyprzedza go.
+        r.porownaj_dni(
+            "zaliczka_przed_wykonaniem", "Zaliczka wpłynęła przed wykonaniem", d.dzien_zaliczki, Relacja.MNIEJSZE,
+            d.wykonanie, (ART_19A_8,),
+        )
     zaliczka = zaliczka_przed_wykonaniem(d)
     if zaliczka is not None:
         kwota, dzien = zaliczka

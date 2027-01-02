@@ -53,3 +53,13 @@ przysluguje = false
 [autor]
 sesja = "208-R1-PrzykladyRyczalt"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B215"
+dzien = 2027-01-02
+skrot = "c6d3e11ee0d2f9d7f8b9278fa1c163b501aa0735b353edd1481afdeb0ccf60bd"
+podstawy = ["DU/1998/930 art. 8 ust. 1 pkt 1"]
+rachunek = "karta podatkowa w roku wyboru: ryczalt nie stosuje sie"
+
+[sprawdzenie.ustalenia]
+"przysluguje" = false

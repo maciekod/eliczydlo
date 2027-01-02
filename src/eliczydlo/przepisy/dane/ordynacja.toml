@@ -301,7 +301,7 @@ czytaj_na = "dzien_zdarzenia"
 odnawiane = "nie"
 
 [[fakt.wersja]]
-od = 2026-10-09
+od = 2026-08-31
 od_rodzaj = "znany_od"
 odczytano_z = "DU/2026/1311"
 wartosc = "100"
@@ -315,7 +315,7 @@ czytaj_na = "dzien_zdarzenia"
 odnawiane = "nie"
 
 [[fakt.wersja]]
-od = 2026-10-09
+od = 2026-08-31
 od_rodzaj = "znany_od"
 odczytano_z = "DU/2026/1311"
 wartosc = "0.10"
@@ -329,7 +329,7 @@ czytaj_na = "dzien_zdarzenia"
 odnawiane = "nie"
 
 [[fakt.wersja]]
-od = 2026-10-09
+od = 2026-08-31
 od_rodzaj = "znany_od"
 odczytano_z = "DU/2026/1311"
 wartosc = "40000"
@@ -343,7 +343,7 @@ czytaj_na = "dzien_zdarzenia"
 odnawiane = "nie"
 
 [[fakt.wersja]]
-od = 2026-10-09
+od = 2026-08-31
 od_rodzaj = "znany_od"
 odczytano_z = "DU/2026/1311"
 wartosc = "0.05"
@@ -357,7 +357,7 @@ czytaj_na = "dzien_zdarzenia"
 odnawiane = "nie"
 
 [[fakt.wersja]]
-od = 2026-10-09
+od = 2026-08-31
 od_rodzaj = "znany_od"
 odczytano_z = "DU/2026/1311"
 wartosc = "20000"
@@ -694,7 +694,7 @@ od_rodzaj = "znany_od"
 odczytano_z = "DU/2025/111"
 wzor = { typ = "po_dniach", liczba = 45 }
 przesuniecie = "NASTEPNY_ROBOCZY"
-podstawy = [{ eli = "DU/1997/926", jednostka = "art. 77 § 1 pkt 5a" }, { eli = "DU/1997/926", jednostka = "art. 12 § 5" }]
+podstawy = [{ eli = "DU/1997/926", jednostka = "art. 77 § 1 pkt 5a" }, { eli = "DU/1997/926", jednostka = "art. 12 § 1" }, { eli = "DU/1997/926", jednostka = "art. 12 § 5" }]
 
 [[termin]]
 klucz = "ordynacja.zwrot_zeznania"
@@ -707,7 +707,7 @@ od_rodzaj = "znany_od"
 odczytano_z = "DU/2025/111"
 wzor = { typ = "po_miesiacach", liczba = 3 }
 przesuniecie = "NASTEPNY_ROBOCZY"
-podstawy = [{ eli = "DU/1997/926", jednostka = "art. 77 § 1 pkt 5" }, { eli = "DU/1997/926", jednostka = "art. 12 § 5" }]
+podstawy = [{ eli = "DU/1997/926", jednostka = "art. 77 § 1 pkt 5" }, { eli = "DU/1997/926", jednostka = "art. 12 § 3" }, { eli = "DU/1997/926", jednostka = "art. 12 § 5" }]
 
 [[termin]]
 klucz = "ordynacja.zwrot_korekty_elektronicznej"
@@ -720,7 +720,7 @@ od_rodzaj = "znany_od"
 odczytano_z = "DU/2025/111"
 wzor = { typ = "po_dniach", liczba = 45 }
 przesuniecie = "NASTEPNY_ROBOCZY"
-podstawy = [{ eli = "DU/1997/926", jednostka = "art. 77 § 2 pkt 1" }, { eli = "DU/1997/926", jednostka = "art. 12 § 5" }]
+podstawy = [{ eli = "DU/1997/926", jednostka = "art. 77 § 2 pkt 1" }, { eli = "DU/1997/926", jednostka = "art. 12 § 1" }, { eli = "DU/1997/926", jednostka = "art. 12 § 5" }]
 
 [[termin]]
 klucz = "ordynacja.zwrot_korekty"
@@ -733,7 +733,7 @@ od_rodzaj = "znany_od"
 odczytano_z = "DU/2025/111"
 wzor = { typ = "po_miesiacach", liczba = 3 }
 przesuniecie = "NASTEPNY_ROBOCZY"
-podstawy = [{ eli = "DU/1997/926", jednostka = "art. 77 § 2 pkt 3" }, { eli = "DU/1997/926", jednostka = "art. 12 § 5" }]
+podstawy = [{ eli = "DU/1997/926", jednostka = "art. 77 § 2 pkt 3" }, { eli = "DU/1997/926", jednostka = "art. 12 § 3" }, { eli = "DU/1997/926", jednostka = "art. 12 § 5" }]
 
 [[tabela]]
 klucz = "ordynacja.symbol_platnosci"
@@ -741,7 +741,7 @@ nazwa = "Symbol formularza na przelewie do urzędu skarbowego według tytułu wp
 kolumny = {}
 czytaj_na = "dzien_zdarzenia"
 odnawiane = "nie"
-gdzie_szukac = "rozporządzenie DU/2026/1510 § 3: symbol formularza w części przelewu, obowiązuje od 1.01.2027"
+gdzie_szukac = "załącznik do rozporządzenia DU/2026/1510 (wykaz rodzajów płatności mikrorachunkiem): symbol formularza w części przelewu, wejście w życie według § 3 od 1.01.2027"
 
 # Symbole z DU/2026/1510: skala lp. 1 cz. II, liniowy lp. 22, PIT-36 i PIT-36L lp. 7 i 8, danina cz. XI lp. 1,
 # CIT lp. 1 cz. I, CIT-8 lp. 4, ryczałt lp. 21, PIT-28 lp. 5, JPK_V7K i JPK_V7M lp. 1 i 2 cz. IV.
@@ -749,7 +749,7 @@ gdzie_szukac = "rozporządzenie DU/2026/1510 § 3: symbol formularza w części 
 od = 2027-01-01
 od_rodzaj = "przepis"
 od_podstawa = { eli = "DU/2026/1510", jednostka = "§ 3" }
-podstawy = [{ eli = "DU/2026/1510", jednostka = "§ 3" }]
+podstawy = [{ eli = "DU/2026/1510", jednostka = "zał. 1" }]
 wiersze = [
   { kod = "pit_zaliczka_skala", nazwa = "zaliczka PIT na skali", symbol = "PIT" },
   { kod = "pit_zaliczka_liniowy", nazwa = "zaliczka PIT liniowa", symbol = "PPL" },
@@ -812,7 +812,20 @@ od_rodzaj = "znany_od"
 odczytano_z = "DU/2025/111"
 wzor = { typ = "po_dniach", liczba = 30 }
 przesuniecie = "NASTEPNY_ROBOCZY"
-podstawy = [{ eli = "DU/1997/926", jednostka = "art. 77 § 1 pkt 1" }, { eli = "DU/1997/926", jednostka = "art. 77 § 1 pkt 2" }, { eli = "DU/1997/926", jednostka = "art. 77 § 1 pkt 3" }, { eli = "DU/1997/926", jednostka = "art. 77 § 1 pkt 4" }, { eli = "DU/1997/926", jednostka = "art. 77 § 1 pkt 4a" }, { eli = "DU/1997/926", jednostka = "art. 12 § 5" }]
+podstawy = [{ eli = "DU/1997/926", jednostka = "art. 77 § 1 pkt 1" }, { eli = "DU/1997/926", jednostka = "art. 77 § 1 pkt 2" }, { eli = "DU/1997/926", jednostka = "art. 77 § 1 pkt 3" }, { eli = "DU/1997/926", jednostka = "art. 77 § 1 pkt 4" }, { eli = "DU/1997/926", jednostka = "art. 77 § 1 pkt 4a" }, { eli = "DU/1997/926", jednostka = "art. 12 § 1" }, { eli = "DU/1997/926", jednostka = "art. 12 § 5" }]
+
+[[termin]]
+klucz = "ordynacja.zwrot_podatku"
+nazwa = "Zwrot podatku wykazany w deklaracji"
+gdzie_szukac = "art. 76b § 1a pkt 2 ustawy Ordynacja podatkowa: 30 dni od dnia złożenia deklaracji wykazującej zwrot podatku albo jej korekty, gdy odrębne przepisy nie stanowią inaczej"
+
+[[termin.wersja]]
+od = 2026-04-21
+od_rodzaj = "znany_od"
+odczytano_z = "DU/2026/622"
+wzor = { typ = "po_dniach", liczba = 30 }
+przesuniecie = "NASTEPNY_ROBOCZY"
+podstawy = [{ eli = "DU/1997/926", jednostka = "art. 76b § 1a pkt 2" }, { eli = "DU/1997/926", jednostka = "art. 12 § 1" }, { eli = "DU/1997/926", jednostka = "art. 12 § 5" }]
 
 [[termin]]
 klucz = "ordynacja.decyzja_nadplaty"
@@ -825,7 +838,7 @@ od_rodzaj = "znany_od"
 odczytano_z = "DU/2025/111"
 wzor = { typ = "po_miesiacach", liczba = 2 }
 przesuniecie = "NASTEPNY_ROBOCZY"
-podstawy = [{ eli = "DU/1997/926", jednostka = "art. 77 § 1 pkt 6" }, { eli = "DU/1997/926", jednostka = "art. 78 § 3 pkt 3" }, { eli = "DU/1997/926", jednostka = "art. 12 § 5" }]
+podstawy = [{ eli = "DU/1997/926", jednostka = "art. 77 § 1 pkt 6" }, { eli = "DU/1997/926", jednostka = "art. 78 § 3 pkt 3" }, { eli = "DU/1997/926", jednostka = "art. 12 § 3" }, { eli = "DU/1997/926", jednostka = "art. 12 § 5" }]
 
 # Milczące załatwienie wniosku o umorzenie (art. 67a § 3, § 13 OP w brzmieniu DU/2026/875 art. 6). Wchodzi 1.01.2027 (DU/2026/875 art. 22).
 [[termin]]
@@ -878,6 +891,29 @@ od = 2027-01-01
 od_rodzaj = "wprowadzony"
 od_podstawa = { eli = "DU/2026/1098", jednostka = "art. 46" }
 podstawy = [{ eli = "DU/2016/1947", jednostka = "art. 35ca ust. 1" }]
+
+# Obowiązek doręczeń elektronicznych KAS i ZUS od 1.01.2025. Komunikat DU/2023/1077 pkt 1 podawał wcześniejszy dzień, a 1.01.2025 wpisał do niego DU/2024/1078 (tekst w akty-eli). Podstawą zostaje zmieniony komunikat, bo akt zmieniający nie ma numerowanych jednostek.
+[[okres]]
+klucz = "ordynacja.e_doreczenia_kas"
+nazwa = "Obowiązek doręczeń elektronicznych dla organów KAS"
+gdzie_szukac = "art. 155 ust. 1 ustawy o doręczeniach elektronicznych (DU/2020/2320) i komunikat DU/2023/1077 pkt 1, w którym DU/2024/1078 zmienił dzień na 1 stycznia 2025 r."
+
+[[okres.wersja]]
+od = 2025-01-01
+od_rodzaj = "wprowadzony"
+od_podstawa = { eli = "DU/2023/1077", jednostka = "pkt 1" }
+podstawy = [{ eli = "DU/2020/2320", jednostka = "art. 155 ust. 1" }]
+
+[[okres]]
+klucz = "ordynacja.e_doreczenia_zus"
+nazwa = "Obowiązek doręczeń elektronicznych dla ZUS"
+gdzie_szukac = "art. 155 ust. 3 ustawy o doręczeniach elektronicznych (DU/2020/2320) i komunikat DU/2023/1077 pkt 1, w którym DU/2024/1078 zmienił dzień na 1 stycznia 2025 r."
+
+[[okres.wersja]]
+od = 2025-01-01
+od_rodzaj = "wprowadzony"
+od_podstawa = { eli = "DU/2023/1077", jednostka = "pkt 1" }
+podstawy = [{ eli = "DU/2020/2320", jednostka = "art. 155 ust. 3" }]
 
 [[fakt]]
 klucz = "ordynacja.odsetki_handlowe"
@@ -1108,8 +1144,8 @@ od = 2027-01-01
 od_rodzaj = "wprowadzony"
 od_podstawa = { eli = "DU/2026/1098", jednostka = "art. 46" }
 wzor = { typ = "po_miesiacach", liczba = 1 }
-przesuniecie = "BRAK"
-podstawy = [{ eli = "DU/2016/1947", jednostka = "art. 35cc ust. 1" }]
+przesuniecie = "NASTEPNY_ROBOCZY"
+podstawy = [{ eli = "DU/2016/1947", jednostka = "art. 35cc ust. 1" }, { eli = "DU/1997/926", jednostka = "art. 12 § 3" }, { eli = "DU/1997/926", jednostka = "art. 12 § 5" }]
 
 [[termin]]
 klucz = "ordynacja.wplata_po_informacji"
@@ -1122,7 +1158,7 @@ od_rodzaj = "wprowadzony"
 od_podstawa = { eli = "DU/2026/1098", jednostka = "art. 46" }
 wzor = { typ = "po_dniach", liczba = 7 }
 przesuniecie = "NASTEPNY_ROBOCZY"
-podstawy = [{ eli = "DU/2016/1947", jednostka = "art. 35cc ust. 1" }]
+podstawy = [{ eli = "DU/2016/1947", jednostka = "art. 35cc ust. 1" }, { eli = "DU/1997/926", jednostka = "art. 12 § 1" }, { eli = "DU/1997/926", jednostka = "art. 12 § 5" }]
 
 [[termin]]
 klucz = "ordynacja.sprzeciw_od_korekty"
@@ -1135,7 +1171,7 @@ od_rodzaj = "wprowadzony"
 od_podstawa = { eli = "DU/1997/926", jednostka = "art. 274 § 3" }
 wzor = { typ = "po_dniach", liczba = 14 }
 przesuniecie = "NASTEPNY_ROBOCZY"
-podstawy = [{ eli = "DU/1997/926", jednostka = "art. 274 § 3" }]
+podstawy = [{ eli = "DU/1997/926", jednostka = "art. 274 § 3" }, { eli = "DU/1997/926", jednostka = "art. 12 § 1" }, { eli = "DU/1997/926", jednostka = "art. 12 § 5" }]
 
 [[termin]]
 klucz = "ordynacja.dzien_nastepny_roboczy"
