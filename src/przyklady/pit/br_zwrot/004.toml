@@ -53,11 +53,11 @@ sesja = "330-E39-PitBR"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B68"
+sesja = "B205"
 dzien = 2027-01-02
-skrot = "7596429b6c5abf05fff6a4054e60f691697502c2b997a7dbc5bfc5771ad3c095"
+skrot = "f83820ed13cc354b76fd2c773877a97847b75da8f1a09f7179e056cafb7d4020"
 podstawy = ["DU/1991/350 art. 26ea ust. 2"]
-rachunek = "Rok 2026 to rok następny po roku rozpoczęcia 2025; msp w 2026 = false, więc ust. 2 nie stosuje się: zwrot 0."
+rachunek = "rok następny po rozpoczęciu 2025; msp = nie → 0,00"
 
 [sprawdzenie.wynik]
 "zwrot" = "0.00"

@@ -102,11 +102,11 @@ sesja = "307-E27-RdzenA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B39"
+sesja = "B213"
 dzien = 2027-01-02
-skrot = "04192f8b1b4b7236e5abafa3efca866cd42545d4d4a29c51875fe5a757703491"
-podstawy = ["DU/2003/535 art. 11 ust. 1", "DU/2003/535 art. 11 ust. 1a", "DU/2003/535 art. 21 ust. 1", "DU/1964/93 art. 111 § 1-2"]
-rachunek = "termin 2026-10-01 +3 mies. = 2027-01-01; domniemanie od 2027-01-02; podstawa 2027-01-02 + 30 dni = 2027-02-01 (pon)"
+skrot = "af0a88605a8ab40ed01e67304ce017692654fa74cdf2797618f42a4037379683"
+podstawy = ["DU/2003/535 art. 11 ust. 1a", "DU/2003/535 art. 21 ust. 1", "DU/1964/93 art. 115"]
+rachunek = "najstarszy termin 2026-10-01 + 3 miesiace = 2027-01-01 (koniec opoznienia); 2027-01-02 pierwszy dzien domniemania; + 30 dni = 2027-02-01 (poniedzialek)"
 
 [sprawdzenie.ustalenia]
 "niewyplacalny" = true
@@ -116,4 +116,4 @@ rachunek = "termin 2026-10-01 +3 mies. = 2027-01-01; domniemanie od 2027-01-02; 
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2003/535 art. 11 ust. 2; DU/2003/535 art. 21 ust. 2. Tylko drugi rachunek podaje: DU/1964/93 art. 111 § 1-2."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2003/535 art. 11 ust. 1; DU/2003/535 art. 11 ust. 2; DU/2003/535 art. 21 ust. 2. Tylko drugi rachunek podaje: DU/1964/93 art. 115."

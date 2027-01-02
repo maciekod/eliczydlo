@@ -151,3 +151,20 @@ podstawy = []
 [autor]
 sesja = "148-U1-Ryczalt"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B219"
+dzien = 2027-01-02
+skrot = "c7ca42d7d2d44a81a1d675f8eea784b1ead702ca629ab969506226c7a00b4cd9"
+podstawy = ["DU/1991/350 art. 21 ust. 1 pkt 152-154 i ust. 44"]
+rachunek = "zwolnienie = min(narastajaco 6000.01 - wczesniej 0.00 = 6000.01; wagi 6000.00; limit 85528 - 0.00) = 6000.00; podzial wg wag: D_170: udzial=1000.000000 -> zwolnione 1000.00, po=0.00; D_85: udzial=2000.000000 -> zwolnione 2000.00, po=0.00; D_30: udzial=3000.000000 -> zwolnione 3000.00, po=0.00"
+
+[sprawdzenie.wynik]
+"po_zwolnieniu.D_170" = "0.00"
+"po_zwolnieniu.D_85" = "0.00"
+"po_zwolnieniu.D_30" = "0.00"
+"zwolnione" = "6000.00"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 21 ust. 44. Tylko drugi rachunek podaje: DU/1991/350 art. 21 ust. 1 pkt 152-154 i ust. 44."

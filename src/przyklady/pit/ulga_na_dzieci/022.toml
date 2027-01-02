@@ -67,11 +67,11 @@ sesja = "326-E37-PitUlgi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B36"
+sesja = "B210"
 dzien = 2027-01-02
-skrot = "45e48561c873204e8b970362b40e43675ed78b848a9a7a747e97154d14b2b340"
+skrot = "cea00f58c01a5864ae1dd31b333ee3ea182211d5317d88ed93c9fe77309f13f0"
 podstawy = ["DU/1991/350 art. 27f ust. 2"]
-rachunek = "Odmowa, bez kwot."
+rachunek = "Miesiąc prawa 13 jest poza zakresem 1 do 12."
 
 [sprawdzenie.odmowa]
 kod = "pit.dzieci_zly_okres"

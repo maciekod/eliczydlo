@@ -49,15 +49,15 @@ sesja = "265-E13-Pit-Wspolne"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B191"
+sesja = "B227"
 dzien = 2027-01-02
-skrot = "d36e17340902cebe16f8435d552d584b38c9511de230362785bb3b2ceaf87173"
-podstawy = ["DU/1991/350 art. 27g"]
-rachunek = "Dzien 2026-03-31 jest przed 2026-04-01, od ktorego wydruk podaje regule; odmowa."
+skrot = "12fe32775827ea91017378c9015e626e06bc330b1ef17226ed8de9bc97a07d16"
+podstawy = ["DU/1991/350 art. 27g ust. 1-5 (ust. 4 dla art. 30c)"]
+rachunek = "odmowa: przepisy.brak_reguly"
 
 [sprawdzenie.odmowa]
 kod = "przepisy.brak_reguly"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 27g."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 27g ust. 1-5 (ust. 4 dla art. 30c)."

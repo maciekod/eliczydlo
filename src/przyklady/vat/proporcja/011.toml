@@ -99,11 +99,11 @@ sesja = "206-V2-PrzykladyVat"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B97"
+sesja = "B221"
 dzien = 2027-01-02
-skrot = "a32f41a6b2b468eecc39dcb97770e82bdf57526943e8f31f2a7133a70d65284f"
-podstawy = ["DU/2004/535 art. 90 ust. 3-4", "DU/2004/535 art. 90 ust. 8-9"]
-rachunek = "proporcja szacunkowa 0.600 = 60.000% -> w gore 60% = 0.60"
+skrot = "e60d3d7d12485b1513faf40350ea05728f1277ed94d07937ca07285ad98056a5"
+podstawy = ["DU/2004/535 art. 90 ust. 2–4", "DU/2004/535 art. 90 ust. 8, 9"]
+rachunek = "WSTEPNA: licznik 15000.00 / mianownik 29999.00 = 0.500017; szacunkowa 0.60 → 60.0000 % → w górę 60%"
 
 [sprawdzenie.wynik]
 "proporcja" = "0.60"
@@ -113,4 +113,4 @@ rachunek = "proporcja szacunkowa 0.600 = 60.000% -> w gore 60% = 0.60"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 90 ust. 10 pkt 1; DU/2004/535 art. 90 ust. 4; DU/2004/535 art. 90 ust. 8; DU/2004/535 art. 90 ust. 9. Tylko drugi rachunek podaje: DU/2004/535 art. 90 ust. 3-4; DU/2004/535 art. 90 ust. 8-9."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 90 ust. 10 pkt 1; DU/2004/535 art. 90 ust. 4; DU/2004/535 art. 90 ust. 8; DU/2004/535 art. 90 ust. 9. Tylko drugi rachunek podaje: DU/2004/535 art. 90 ust. 2–4; DU/2004/535 art. 90 ust. 8, 9."

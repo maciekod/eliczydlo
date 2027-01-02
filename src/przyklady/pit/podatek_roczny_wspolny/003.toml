@@ -211,3 +211,18 @@ podatek = "21601"
 [autor]
 sesja = "265-E13-Pit-Wspolne"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B227"
+dzien = 2027-01-02
+skrot = "2c36a89765d16d7fdedcc1ed556991bee532ac0a44dcb3616bb36424840d9339"
+podstawy = ["DU/1991/350 art. 6 ust. 2 (samotny rodzic: ust. 4c-4d); art. 27 ust. 1", "DU/1997/926 art. 63 § 1 (zaokrąglenie do pełnych złotych)"]
+rachunek = "(120001.00 + 120001.00)/2 = 120001.00 -> 120001; skala(120001)=10800.32; 2 x = 21600.64 -> 21601"
+
+[sprawdzenie.wynik]
+"polowa_sumy_zaokraglona" = "120001"
+"podatek" = "21601"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 27 ust. 1; DU/1991/350 art. 6 ust. 2; DU/1997/926 art. 63 § 1. Tylko drugi rachunek podaje: DU/1991/350 art. 6 ust. 2 (samotny rodzic: ust. 4c-4d); art. 27 ust. 1; DU/1997/926 art. 63 § 1 (zaokrąglenie do pełnych złotych)."

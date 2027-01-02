@@ -247,11 +247,11 @@ sesja = "326-E37-PitUlgi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B36"
+sesja = "B210"
 dzien = 2027-01-02
-skrot = "461f9f8746e4dc66ae5ba5500b7f75376d42215d7a9787c2de376162c79b9f05"
+skrot = "a447599ec0292d06cd4163bb1f8b850aa3b98f0f5fb2fe8ca82851d9c5fb783d"
 podstawy = ["DU/1991/350 art. 27f ust. 2 pkt 1 lit. a"]
-rachunek = "przysługuje 1112.04; odliczenie min(1112.04; 10000.00) = 1112.04; zwrot min(0.00; składki 5000.00) = 0.00"
+rachunek = "Małżeństwo cały rok: 40000 + 72000 = 112000, nie przekracza 112000; 12 x 92,67 = 1112,04; odliczenie 1112,04; zwrot 0."
 
 [sprawdzenie.wynik]
 "przysluguje" = "1112.04"

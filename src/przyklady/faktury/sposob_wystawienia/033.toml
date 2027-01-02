@@ -121,11 +121,11 @@ sesja = "132-P4-PrzykladyVat"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B19"
+sesja = "B200"
 dzien = 2027-01-02
-skrot = "4622f30dc61c6a2c8340f057540dfa2e8cac6db8dfc34891fbc7de60c18c96a0"
-podstawy = ["DU/2004/535 art. 106ga ust. 2 pkt 4", "DU/2004/535 art. 106ga ust. 3", "DU/2004/535 art. 106ga ust. 4", "DU/2004/535 art. 106ne ust. 1"]
-rachunek = "Nabywca osoba fizyczna (art. 106ga ust. 2 pkt 4): brak obowiązku; faktura poza KSeF (ust. 3). Dobrowolny KSeF wymaga działającego systemu, a stan to AWARIA."
+skrot = "1b13805bb827d9e7b2765debcc6385d9780c6a950e6f71bae64a1cec773620af"
+podstawy = ["DU/2004/535 art. 106ga ust. 1", "DU/2004/535 art. 106ga ust. 2 pkt 4", "DU/2004/535 art. 106ga ust. 3", "DU/2004/535 art. 106ga ust. 4", "DU/2004/535 art. 106ne ust. 1; art. 106nf ust. 1 i 4"]
+rachunek = "Wyłączenie art. 106ga ust. 2 pkt 4 działa niezależnie od stanu KSeF → obowiązku nie ma, faktura poza KSeF; przy awarii opcji KSeF też nie ma."
 
 [sprawdzenie.ustalenia]
 "faktury.obowiazek_ksef" = true
@@ -136,4 +136,4 @@ rachunek = "Nabywca osoba fizyczna (art. 106ga ust. 2 pkt 4): brak obowiązku; f
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 106ga ust. 1; DU/2004/535 art. 106nf ust. 1. Tylko drugi rachunek podaje: DU/2004/535 art. 106ga ust. 3; DU/2004/535 art. 106ne ust. 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 106nf ust. 1. Tylko drugi rachunek podaje: DU/2004/535 art. 106ga ust. 3; DU/2004/535 art. 106ne ust. 1; art. 106nf ust. 1 i 4."

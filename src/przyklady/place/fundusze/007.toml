@@ -179,11 +179,11 @@ sesja = "619-619-G12-PlacePrzyklady"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B129"
+sesja = "B213"
 dzien = 2027-01-02
-skrot = "345fda73598aa22529c131bfada2027d1b2def9d747c843e2c26d68f9d0a1c04"
-podstawy = ["DU/2025/620 art. 259 ust. 1", "DU/2006/1121 art. 29 ust. 1", "DU/2025/1242 par. 1", "DU/2025/620 art. 261", "DU/2006/1121 art. 9b ust. 2"]
-rachunek = "FP, FS i FGS = 0 (wiek 55 lat)."
+skrot = "da0255bf863f6ff9676db81051a02e0fd4ad6943319c665900d2cc8306dee51d"
+podstawy = ["DU/2025/620 art. 261", "DU/2006/1121 art. 9b ust. 2", "DU/2018/2192 art. 4 ust. 1"]
+rachunek = "kobieta ur. 1971-04-01 konczy 55 lat 2026-04-01; zwolnienie od pierwszego dnia miesiaca wyplaty: FP/FS 0,00; FGSP 0,00"
 
 [sprawdzenie.wynik]
 "fp_fs" = "0.00"
@@ -195,4 +195,4 @@ rachunek = "FP, FS i FGS = 0 (wiek 55 lat)."
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2025/620 art. 2 pkt 28. Tylko drugi rachunek podaje: DU/2006/1121 art. 29 ust. 1; DU/2025/1242 par. 1; DU/2025/620 art. 259 ust. 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2025/620 art. 2 pkt 28. Tylko drugi rachunek podaje: DU/2018/2192 art. 4 ust. 1."

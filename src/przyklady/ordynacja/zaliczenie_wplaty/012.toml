@@ -211,11 +211,11 @@ sesja = "174-E6-PrzykladyOrdKsiegi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B07"
+sesja = "B205"
 dzien = 2027-01-02
-skrot = "db5bdcaa5e1cc5282f757aa42da9e95f4ecf9154b3c89f0029c03c7ff6dd340e"
-podstawy = ["DU/1997/926 art. 62 § 1"]
-rachunek = "Brak wskazania: najwcześniejsza zaległość A (2026-02-25) 1000 w całości; reszta 200 na zaległość I (VAT_IMPORT, 2026-03-10); nadwyżka 0.00."
+skrot = "f7aff4fac9bf55fcd0a99cfc0d383a215929e457b65b6f30abc7342f1479d728"
+podstawy = ["DU/1997/926 art. 62 § 1", "DU/1997/926 art. 55 § 2"]
+rachunek = "wpłata 1200.00 − koszty 0.00 = 1200.00; na_naleznosc@A=1000.00, na_odsetki@A=0.00, na_naleznosc@I=200.00, na_odsetki@I=0.00; nadwyżka 0.00"
 
 [sprawdzenie.wynik]
 "na_koszty" = "0"
@@ -227,4 +227,4 @@ rachunek = "Brak wskazania: najwcześniejsza zaległość A (2026-02-25) 1000 w 
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 55 § 2; DU/1997/926 art. 62 § 1a; DU/1997/926 art. 63 § 3. Tylko drugi rachunek podaje: DU/1997/926 art. 62 § 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 62 § 1a; DU/1997/926 art. 63 § 3. Tylko drugi rachunek podaje: DU/1997/926 art. 62 § 1."

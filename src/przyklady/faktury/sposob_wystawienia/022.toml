@@ -121,11 +121,11 @@ sesja = "132-P4-PrzykladyVat"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B19"
+sesja = "B200"
 dzien = 2027-01-02
-skrot = "33ee27409c055e6b6b0429eb60d59d86953163ea25374297a14511c3d1cabe59"
-podstawy = ["DU/2004/535 art. 106ga ust. 2 pkt 5", "DU/2004/535 art. 106ga ust. 3", "DU/2025/1740 § 2 pkt 3"]
-rachunek = "Opłaty trasowe (rozporządzenie § 2 pkt 3): brak obowiązku z art. 106ga ust. 2 pkt 5; faktura poza KSeF (ust. 3). § 3 dobrowolnego KSeF nie przewiduje."
+skrot = "0e4ee566af2c027a8c11640053e9c0ae8dce7b98f58e99a06fd3a27cfda0a759"
+podstawy = ["DU/2004/535 art. 106ga ust. 1", "DU/2004/535 art. 106ga ust. 2 pkt 5", "DU/2025/1740 § 2 pkt 3", "DU/2004/535 art. 106ga ust. 3"]
+rachunek = "Rozporządzenie DU/2025/1740 § 2 pkt 3 (opłaty trasowe, CRCO). Brak obowiązku i brak opcji KSeF."
 
 [sprawdzenie.ustalenia]
 "faktury.obowiazek_ksef" = true
@@ -136,4 +136,4 @@ rachunek = "Opłaty trasowe (rozporządzenie § 2 pkt 3): brak obowiązku z art.
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 106ga ust. 1; DU/2004/535 art. 106ga ust. 4; DU/2025/1740 § 2. Tylko drugi rachunek podaje: DU/2004/535 art. 106ga ust. 2 pkt 5; DU/2004/535 art. 106ga ust. 3."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 106ga ust. 4; DU/2025/1740 § 2. Tylko drugi rachunek podaje: DU/2004/535 art. 106ga ust. 2 pkt 5; DU/2004/535 art. 106ga ust. 3."

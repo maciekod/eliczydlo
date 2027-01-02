@@ -262,6 +262,18 @@ def test_ostatni_rok_formy_90_dzien_po_zeznaniu_daje_zero(przepisy: Przepisy, st
     assert wynik.ustalenie("powod").opis == "W dniu zeznania nie minęło 90 dni. Gdy miną, popraw to zeznanie."
 
 
+# Przypadek z uwagi: termin 30.01.2027, 90. dzień to 30.04.2027, czyli dzień zeznania. Okres 90 dni kończy się z końcem tego dnia
+# (art. 26i ust. 11), więc w zeznaniu prawa jeszcze nie ma. Ulga 0 zł i powód po_zeznaniu.
+def test_ostatni_rok_formy_90_dzien_rowny_dniu_zeznania_daje_zero(przepisy: Przepisy) -> None:
+    dane = replace(BAZA, termin_zaplaty=date(2027, 1, 30), data_faktury=date(2026, 6, 1))
+    wynik = _pozycja(
+        przepisy,
+        DanePozycjiDlugu(warunki=dane, dzien_zeznania=date(2027, 4, 30), ostatni_rok_formy=True),
+    )
+    assert wynik.kwota("kwota_ulgi").wartosc == Decimal("0")
+    assert wynik.ustalenie("powod").wartosc == "po_zeznaniu"
+
+
 # Korekta z 4.05.2027 jest już po 90. dniu, więc u dłużnika zwiększenie 10 000 zł wchodzi do tego roku.
 def test_ostatni_rok_formy_korekta_po_90_dniu_daje_zwiekszenie(przepisy: Przepisy) -> None:
     dane = replace(BAZA, strona=Strona.DLUZNIK, termin_zaplaty=date(2027, 1, 31), data_faktury=date(2026, 12, 1))

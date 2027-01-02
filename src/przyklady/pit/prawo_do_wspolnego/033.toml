@@ -110,15 +110,15 @@ sesja = "557-G3-PitB"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B110"
+sesja = "B208"
 dzien = 2027-01-02
-skrot = "0166a922f4702c33918fed06cb4553b3b2ba6f49932d17062929e4251929e00a"
-podstawy = ["DU/1991/350 art. 6a ust. 1", "DU/1991/350 art. 6 ust. 2", "DU/1991/350 art. 6 ust. 8"]
-rachunek = "Małżonek zmarł 2027-03-01, tego samego dnia co zeznanie 2027-03-01; art. 6a ust. 1 wymaga zgonu przed złożeniem zeznania: nie przysługuje."
+skrot = "23a059a6ca1cd31393c923034a7b7f99004bde71e818b302252351693af3a42e"
+podstawy = ["DU/1991/350 art. 6a ust. 1"]
+rachunek = "Przyjęto literalny odczyt „przed”: dzień równy zeznaniu nie wchodzi."
 
 [sprawdzenie.ustalenia]
 "przysluguje" = false
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 6 ust. 8 pkt 1; DU/1991/350 art. 6 ust. 8 pkt 2; DU/1991/350 art. 6a. Tylko drugi rachunek podaje: DU/1991/350 art. 6 ust. 8; DU/1991/350 art. 6a ust. 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 6 ust. 2; DU/1991/350 art. 6 ust. 8 pkt 1; DU/1991/350 art. 6 ust. 8 pkt 2; DU/1991/350 art. 6a. Tylko drugi rachunek podaje: DU/1991/350 art. 6a ust. 1."

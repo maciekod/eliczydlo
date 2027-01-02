@@ -151,11 +151,11 @@ sesja = "263-E11-Pit-ZleDlugi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B13"
+sesja = "B211"
 dzien = 2027-01-02
-skrot = "cdf327a819aff6f8a775d82c233353b8b7be3c2d0c97a369661a89d005b6b8cc"
-podstawy = ["DU/1991/350 art. 26i ust. 10 pkt 1"]
-rachunek = "brak prawa: dłużnik w restrukturyzacji, upadłości lub likwidacji; część objęta ulgą 0.00"
+skrot = "90137c655ca2b5bf9f12c2a792f56ef0a01a9b1b97857d2aacb6749e9d5a1c61"
+podstawy = ["DU/1991/350 art. 26i ust. 1 pkt 1", "DU/1991/350 art. 26i ust. 10"]
+rachunek = "brak prawa: dluznik_w_postepowaniu; kwota 0"
 
 [sprawdzenie.wynik]
 "czesc_dlugu" = "0"
@@ -166,4 +166,4 @@ rachunek = "brak prawa: dłużnik w restrukturyzacji, upadłości lub likwidacji
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26i ust. 1; DU/1991/350 art. 26i ust. 11."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26i ust. 1; DU/1991/350 art. 26i ust. 10 pkt 1; DU/1991/350 art. 26i ust. 11. Tylko drugi rachunek podaje: DU/1991/350 art. 26i ust. 1 pkt 1; DU/1991/350 art. 26i ust. 10."

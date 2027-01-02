@@ -55,11 +55,11 @@ sesja = "320-E31-VatC"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B53"
+sesja = "B219"
 dzien = 2027-01-02
-skrot = "73df204a727be8efe97884bfe7b178743979574d00ab3567fc76e8122438d9d6"
+skrot = "f8f348dc5f5433d48fad9f112e2243d5d136e62cf841e7a2981646d5b1416af0"
 podstawy = ["DU/2004/535 art. 33a ust. 1"]
-rachunek = "Cecha vat = ZWOLNIONY: art. 33a ust. 1 dotyczy podatnika VAT czynnego, więc import nie może być wykazany w deklaracji."
+rachunek = "VAT ZWOLNIONY: firma zwolniona, art. 33a ust. 1 nie dotyczy"
 
 [sprawdzenie.odmowa]
 kod = "vat.import_zwolniony"

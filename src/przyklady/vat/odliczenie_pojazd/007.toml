@@ -101,11 +101,11 @@ sesja = "318-E30-VatB"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B96"
+sesja = "B221"
 dzien = 2027-01-02
-skrot = "652e74e8d7f811a26e477f41e1d5afd42d3385ce0bc414f256aee02058dab8d7"
-podstawy = ["DU/2004/535 art. 86a ust. 13", "DU/1997/926 art. 12 § 5"]
-rachunek = "VAT-26 z 2026-10-27 jest po terminie 2026-10-26: w dniu wydatku 2026-09-10 udział 0,50, pełny od 2026-10-01 (ust. 13)."
+skrot = "be3c9a92421a3b3dc3a444b9ebe9ab3b49a267260b20bcf8873557cfc9ebc627"
+podstawy = ["DU/2004/535 art. 86a ust. 4 pkt 1, ust. 12–13", "DU/1997/926 art. 12 § 5"]
+rachunek = "pierwszy wydatek 2026-09-10; termin 2026-10-26; złożenie 2026-10-27; udział 0.50"
 
 [sprawdzenie.wynik]
 "udzial" = "0.50"
@@ -116,4 +116,4 @@ rachunek = "VAT-26 z 2026-10-27 jest po terminie 2026-10-26: w dniu wydatku 2026
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 86a ust. 1; DU/2004/535 art. 86a ust. 12."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 86a ust. 1; DU/2004/535 art. 86a ust. 12; DU/2004/535 art. 86a ust. 13. Tylko drugi rachunek podaje: DU/2004/535 art. 86a ust. 4 pkt 1, ust. 12–13."

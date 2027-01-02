@@ -55,11 +55,11 @@ sesja = "336-E45-Zus"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B99"
+sesja = "B221"
 dzien = 2027-01-02
-skrot = "638fdb2708147bb58c1b6e95005e71cb49deb55fa9b00af6b3a0a92b28188bae"
+skrot = "d06c482458fd78a7019181e8d925a5559cc46e1984dc038fdbf1e8d767770452"
 podstawy = ["DU/1998/887 art. 24 ust. 5"]
-rachunek = "Naleznosc zabezpieczona hipoteka lub zastawem (art. 24 ust. 5): nie przedawnia się, brak daty końca."
+rachunek = "zabezpieczona hipoteką/zastawem: nie przedawnia się (kontrola 2027-01-02)"
 
 [sprawdzenie.ustalenia]
 "nie_przedawnia_sie" = true

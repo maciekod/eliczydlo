@@ -13,6 +13,6 @@ koszty_uznane = "Koszty uznane"
 [ustalenia]
 
 [odmowy]
-"pit.kwota_ujemna" = "kwota zwolniona jest większa od przychodu"
+"pit.kwota_ujemna" = "kwota zwolniona podana w zwolnione jest większa od przychodu; sprawdza się to na kwocie z PIT-11, przed ograniczeniem do limitu 85 528 zł"
 "pit.licz_dla_wspolnika" = "spółka cywilna: koszty płacą wspólnicy, więc ta reguła nie liczy kosztów"
 "pit.podatnik_nie_osoba" = "podatnik to spółka z o.o., która płaci CIT, a nie PIT"

@@ -38,15 +38,15 @@ sesja = "628-G14-PitReszta"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B111"
+sesja = "B209"
 dzien = 2027-01-02
-skrot = "f615a97bd70f3904c3c02454cdd1b38fb912c14a78262a0c8a3445b9907f85d7"
-podstawy = ["DU/1991/350 art. 30c"]
-rachunek = "Ryczalt od przychodow ewidencjonowanych: termin nie wynika z zestawu ustaw (art. 30c dotyczy 19 %)."
+skrot = "5a4b5c9acc5e1dfc4399c13b6bd1af6e2bd11fefcda5715c133a7f5c38733554"
+podstawy = ["DU/1991/350 art. 45 ust. 1"]
+rachunek = "JDG na ryczałcie: zeznanie roczne PIT według art. 45 ust. 1a pkt 2, nie ust. 1; ten termin się tu nie liczy."
 
 [sprawdzenie.odmowa]
 kod = "pit.przy_ryczalcie"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 30c."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 45 ust. 1."

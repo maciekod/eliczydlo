@@ -232,11 +232,11 @@ sesja = "332-E41-PitZwolnienia"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B149"
+sesja = "B212"
 dzien = 2027-01-02
-skrot = "a331a8f2bc52284e4534c6056b9c92986bfaee2ef3aed634034831d91e04f0e8"
-podstawy = ["DU/1991/350 art. 21 ust. 1 pkt 63b", "DU/2018/1162 art. 13 ust. 3"]
-rachunek = "300000.00 - 200000.00 = 100000.00"
+skrot = "53e03e59d5782136a01e1fe09fb83ed1700587f4f6005f386da835a2e983e7e6"
+podstawy = ["DU/1991/350 art. 21 ust. 1 pkt 63b i ust. 5a", "DU/2018/1162 art. 13 ust. 3 (10-15 lat, brzmienie dotychczasowe)"]
+rachunek = "Miesiące w zwolnieniu: 2026-12; przychód 300000.00 - koszty 200000.00 = dochód 100000.00; podatek zwolniony zużyty 19000.00 z pomocy 50000.00."
 
 [sprawdzenie.wynik]
 "przychod" = "300000.00"
@@ -245,4 +245,4 @@ rachunek = "300000.00 - 200000.00 = 100000.00"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2025/469 art. 19; DU/2026/1542 art. 26 ust. 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 21 ust. 1 pkt 63b; DU/2018/1162 art. 13 ust. 3; DU/2025/469 art. 19; DU/2026/1542 art. 26 ust. 1. Tylko drugi rachunek podaje: DU/1991/350 art. 21 ust. 1 pkt 63b i ust. 5a; DU/2018/1162 art. 13 ust. 3 (10-15 lat, brzmienie dotychczasowe)."

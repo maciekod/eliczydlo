@@ -45,11 +45,11 @@ sesja = "270-E18-Rdzen"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B38"
+sesja = "B213"
 dzien = 2027-01-02
-skrot = "54da796745fff25ba4ee939fad7e0be7f155a15dcee28f141178613ce0e05269"
-podstawy = ["DU/1991/350 art. 21 ust. 1 pkt 109"]
-rachunek = "przedsiębiorstwo z przejętymi wartościami (przejete = true), uzasadnienie nieznane: odmowa programu, brak wyniku"
+skrot = "1cf5c31a92bb7c4cac1f6fafb8a12e3717cf91211bc56e2926802c429af22823"
+podstawy = []
+rachunek = "przedsiebiorstwo z przejetymi wartosciami z ksiag, brak danej uzasadnienie_ekonomiczne"
 
 [sprawdzenie.odmowa]
 kod = "rdzen.aport_brak_uzasadnienia"
@@ -57,4 +57,4 @@ pole = "uzasadnienie_ekonomiczne"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 24 ust. 20."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 21 ust. 1 pkt 109; DU/1991/350 art. 24 ust. 20."

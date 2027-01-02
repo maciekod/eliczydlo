@@ -61,15 +61,15 @@ sesja = "636-636-R11-VatPrzyklady"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B179"
+sesja = "B221"
 dzien = 2027-01-02
-skrot = "bed782381b4a640ad702585803f2b74438ae93a0e30ce4b4edd117ffaeb2c598"
-podstawy = ["DU/2004/535 art. 86 ust. 1"]
-rachunek = "Firma zwolniona z VAT: korekta zakupu nie dotyczy"
+skrot = "314e060f8e87eb0f3155ec3c9e725dd723b0b811655ba8975d68950e7852484d"
+podstawy = []
+rachunek = "odmowa: vat.tylko_czynny"
 
 [sprawdzenie.odmowa]
 kod = "vat.tylko_czynny"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 86 ust. 19a. Tylko drugi rachunek podaje: DU/2004/535 art. 86 ust. 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 86 ust. 19a."

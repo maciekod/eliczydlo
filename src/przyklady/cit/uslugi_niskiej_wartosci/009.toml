@@ -187,11 +187,11 @@ powod = "wybiera wariant porównania narzutu, w rachunku jest tylko wynik porów
 podstawy = []
 
 [sprawdzenie]
-sesja = "B199"
+sesja = "B231"
 dzien = 2027-01-02
-skrot = "bd9fa62009a57b758fcaf313ef3c1e767b636f4be5c903e92b2186f300a94848"
-podstawy = ["DU/1992/86 art. 11f ust. 1 pkt 1", "DU/1992/86 art. 11f ust. 1 pkt 2", "DU/1992/86 art. 11f ust. 1 pkt 3", "DU/1992/86 art. 11f ust. 2 pkt 1-4", "DU/1992/86 art. 11d ust. 1 pkt 3-4"]
-rachunek = "nabycie=tak, narzut 0.05 wobec progu 5 % (nie więcej): True; udział obcych 1999/100000 = 0.01999 wobec 0,02: True; uproszczenie = z załącznika 6, wspomagające, nie główne, udział ≤2 %, nie odsprzedawane: True."
+skrot = "07c83a6ca933f88e23954bfafbd5dacc3c53bb9b030d38a7b77b7fc4afff1c44"
+podstawy = ["DU/1992/86 art. 11f ust. 2 pkt 3"]
+rachunek = "Nabycie, narzut 0,05 w granicy; udział obcych 1999/100000 = 1,999 % ≤ 2 %: uproszczenie true."
 
 [sprawdzenie.ustalenia]
 "uproszczenie" = true
@@ -207,4 +207,4 @@ rachunek = "nabycie=tak, narzut 0.05 wobec progu 5 % (nie więcej): True; udzia�
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1992/86 art. 11f ust. 1; DU/1992/86 art. 11f ust. 1 pkt 1 lit. a; DU/1992/86 art. 11f ust. 1 pkt 1 lit. b; DU/1992/86 art. 11f ust. 2; DU/1992/86 art. 11f ust. 2 pkt 1; DU/1992/86 art. 11f ust. 2 pkt 2; DU/1992/86 art. 11f ust. 2 pkt 3; DU/1992/86 art. 11f ust. 2 pkt 4; DU/1992/86 art. 11n pkt 11. Tylko drugi rachunek podaje: DU/1992/86 art. 11d ust. 1 pkt 3-4; DU/1992/86 art. 11f ust. 2 pkt 1-4."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1992/86 art. 11f ust. 1; DU/1992/86 art. 11f ust. 1 pkt 1; DU/1992/86 art. 11f ust. 1 pkt 1 lit. a; DU/1992/86 art. 11f ust. 1 pkt 1 lit. b; DU/1992/86 art. 11f ust. 1 pkt 2; DU/1992/86 art. 11f ust. 1 pkt 3; DU/1992/86 art. 11f ust. 2; DU/1992/86 art. 11f ust. 2 pkt 1; DU/1992/86 art. 11f ust. 2 pkt 2; DU/1992/86 art. 11f ust. 2 pkt 4; DU/1992/86 art. 11n pkt 11."

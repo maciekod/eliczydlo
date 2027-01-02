@@ -192,15 +192,15 @@ sesja = "263-E11-Pit-ZleDlugi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B81"
+sesja = "B211"
 dzien = 2027-01-02
-skrot = "ccac6adb81ff3f994e776855b0d4c15791ac0d6377a7247802f516d876932a9c"
-podstawy = ["DU/1991/350 art. 26i ust. 9", "DU/1991/350 art. 26i ust. 10 pkt 1", "DU/1991/350 art. 26i ust. 10 pkt 2", "DU/1991/350 art. 26i ust. 10 pkt 3", "DU/1991/350 art. 26i ust. 13", "DU/1991/350 art. 26i ust. 18", "DU/1991/350 art. 26i ust. 1 pkt 2", "DU/1991/350 art. 26i ust. 11", "DU/1991/350 art. 26i ust. 6"]
-rachunek = "termin 2026-10-02 + 90 dni = 2026-12-31 → zwiększenie w zeznaniu za 2026; 10000.00 × 12300.00/12300.00 × 1/1 = 10000.00."
+skrot = "d64039b23e113964941e03dfc7982e69cef69ed9372962421fff3023e7eb5bc8"
+podstawy = ["DU/1991/350 art. 26i ust. 1 pkt 2", "DU/1991/350 art. 26i ust. 10 pkt 2", "DU/1991/350 art. 26i ust. 11"]
+rachunek = "wartosc 10000.00 x 12300.00/12300.00 x 1/1 = 10000.000000000 -> 10000.00; 90 dni kończy się 2026-12-31, rok 2026"
 
 [sprawdzenie.wynik]
 "kwota_ulgi" = "10000.00"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26i ust. 1; DU/1991/350 art. 26i ust. 14; DU/1991/350 art. 26i ust. 17. Tylko drugi rachunek podaje: DU/1991/350 art. 26i ust. 1 pkt 2; DU/1991/350 art. 26i ust. 10 pkt 1; DU/1991/350 art. 26i ust. 10 pkt 3; DU/1991/350 art. 26i ust. 13; DU/1991/350 art. 26i ust. 18; DU/1991/350 art. 26i ust. 6; DU/1991/350 art. 26i ust. 9."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26i ust. 1; DU/1991/350 art. 26i ust. 14; DU/1991/350 art. 26i ust. 17. Tylko drugi rachunek podaje: DU/1991/350 art. 26i ust. 1 pkt 2."

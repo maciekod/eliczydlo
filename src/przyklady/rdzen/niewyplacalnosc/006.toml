@@ -48,11 +48,11 @@ sesja = "307-E27-RdzenA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B39"
+sesja = "B213"
 dzien = 2027-01-02
-skrot = "bd3fd9bf8d3eac1d8ee2388150140579e6b01f29aeaf28f84cd6da4bbd6afd7f"
+skrot = "ed7a71f49543d7cc9281e18b17ca70576c5806f33bae87786298a8948f507d21"
 podstawy = ["DU/2003/535 art. 11 ust. 2"]
-rachunek = "dlugi 100001 > majatek 100000, brak dnia przewagi"
+rachunek = "dlugi 100001 > majatek 100000, przewaga_od nie podana"
 
 [sprawdzenie.odmowa]
 kod = "rdzen.brak_dnia_przewagi"

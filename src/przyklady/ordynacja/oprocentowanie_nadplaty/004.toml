@@ -243,3 +243,24 @@ ponizej_progu = false
 [autor]
 sesja = "645-645-R13-OrdPitPrzyklady"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B226"
+dzien = 2027-01-02
+skrot = "c1c88b6ca674fb567c60795604055231b5c6945c8a9fb6d32a28b5c860bb1990"
+podstawy = ["DU/1997/926 art. 77 § 1 pkt 5a", "DU/1997/926 art. 78 § 3 pkt 4a", "DU/2026/846 art. 35 pkt 1 (wejście 1.10.2026) i art. 22", "DU/1997/926 art. 78 § 1, art. 56 § 1, art. 56c"]
+rachunek = "kwota 10000 zł, źródło ZEZNANIE_ELEKTRONICZNE_PIT: termin 2026-05-18, koniec naliczania 2026-05-19 (zwrot); przysługuje true, od 2026-04-01; surowe 140.958904 zł, próg nie."
+
+[sprawdzenie.wynik]
+"oprocentowanie_surowe" = "140.9589041095890410958904110"
+"oprocentowanie" = "141"
+
+[sprawdzenie.ustalenia]
+"przysluguje" = true
+"termin_zwrotu" = 2026-05-18
+"od_dnia" = 2026-04-01
+"ponizej_progu" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 12 § 1; DU/1997/926 art. 12 § 5; DU/1997/926 art. 56 § 1; DU/1997/926 art. 56c; DU/1997/926 art. 63 § 1; DU/1997/926 art. 78 § 1; DU/1997/926 art. 78 § 2; DU/1997/926 art. 78 § 4; DU/2005/1373 § 2 ust. 1; DU/2021/67 § 1. Tylko drugi rachunek podaje: DU/1997/926 art. 78 § 1, art. 56 § 1, art. 56c; DU/2026/846 art. 35 pkt 1 (wejście 1.10.2026) i art. 22."

@@ -51,11 +51,11 @@ sesja = "133-P5-PrzykladyRdzen"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B40"
+sesja = "B214"
 dzien = 2027-01-02
-skrot = "6fc961b8f00b660ae0e8725a452148b45fddda3bbded41ded02c948924931a3f"
+skrot = "ea3e1342144cac34208f6e12699581086f28d3324b6214daf3c0427fce917637"
 podstawy = ["DU/2000/1037 art. 504 § 1"]
-rachunek = "drugie zawiadomienie 2027-05-24 podane bez pierwszego; art. 504 § 1 wymaga dwóch zawiadomień"
+rachunek = "Drugie zawiadomienie 2027-05-24 podane bez pierwszego: odstęp co najmniej 2 tygodnie i termin pierwszego (nie później niż 2027-05-10) nie do ustalenia, wynik pusty."
 
 [sprawdzenie.odmowa]
 kod = "rdzen.brak_pierwszego_zawiadomienia"

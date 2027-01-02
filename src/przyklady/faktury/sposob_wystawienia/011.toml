@@ -130,11 +130,11 @@ sesja = "132-P4-PrzykladyVat"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B19"
+sesja = "B200"
 dzien = 2027-01-02
-skrot = "cfff2e2ca99b804e9822e54c784ec93939f59b94b52a9ac4cb4ca2b625eb6a6b"
-podstawy = ["DU/2004/535 art. 106ga ust. 1", "DU/2004/535 art. 145n ust. 1 pkt 1", "DU/2004/535 art. 145m ust. 2", "DU/2004/535 art. 106nda ust. 1"]
-rachunek = "Faktura z kasy rejestrującej: art. 145n ust. 1 pkt 1 (do 31.12.2026) pozwala wystawić ją poza KSeF, niezależnie od limitu z art. 145m. Ustalenie limit_miesiaca=false wynika z utraty prawa z art. 145m ust. 2."
+skrot = "4779f790acd0dc174407a66b87d46d27780550ef3f99bee11aff1a3445ddcbde"
+podstawy = ["DU/2004/535 art. 106ga ust. 1", "DU/2004/535 art. 145m ust. 2", "DU/2004/535 art. 145n ust. 1 pkt 1", "DU/2004/535 art. 106nda ust. 1"]
+rachunek = "Faktura z kasy na 31.12.2026: art. 145n ust. 1 pkt 1 (okno do 31.12.2026) → poza KSeF, niezależnie od sumy miesiąca. Utrata prawa z art. 145m (utracone_prawo) nie wpływa na art. 145n."
 
 [sprawdzenie.ustalenia]
 "faktury.obowiazek_ksef" = true

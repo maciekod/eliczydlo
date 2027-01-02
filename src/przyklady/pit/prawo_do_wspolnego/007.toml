@@ -94,11 +94,11 @@ sesja = "265-E13-Pit-Wspolne"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B10"
+sesja = "B208"
 dzien = 2027-01-02
-skrot = "cb1efac582f7a923faca0612152e5de8dbc1a45c35fd4eed262d15879cf8bd75"
+skrot = "e4a0084d0b295e582330680700cc3338d4a6347597814e3dec5f82a855df4a66"
 podstawy = ["DU/1991/350 art. 6 ust. 8 pkt 2"]
-rachunek = "dane.tonazowy_lub_okretowy = true: ust. 8 pkt 2 blokuje"
+rachunek = "Podatek tonażowy: art. 6 ust. 8 pkt 2 wyklucza."
 
 [sprawdzenie.ustalenia]
 "przysluguje" = false

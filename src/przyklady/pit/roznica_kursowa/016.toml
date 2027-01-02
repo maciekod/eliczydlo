@@ -65,11 +65,11 @@ sesja = "331-E40-PitWaluty"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B77"
+sesja = "B209"
 dzien = 2027-01-02
-skrot = "3c17c58a8baa249554a7ad2845727075b6096027f282e2555dd51abe858db6ef"
+skrot = "7dab673d6a5b2ab14d15fe33f30df161ce1740d84b589ec51affd6714b9c9017"
 podstawy = ["DU/1991/350 art. 24c ust. 6"]
-rachunek = "kurs zaplaty ze zrodla SREDNI_NBP bez numeru tabeli NBP."
+rachunek = "Kurs średni NBP z dnia zapłaty nie ma numeru tabeli (kurs zapłaty nie wskazuje tabeli)."
 
 [sprawdzenie.odmowa]
 kod = "pit.roznica_brak_tabeli_nbp"

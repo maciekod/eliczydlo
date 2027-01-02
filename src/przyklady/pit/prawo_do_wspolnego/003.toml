@@ -94,11 +94,11 @@ sesja = "265-E13-Pit-Wspolne"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B10"
+sesja = "B208"
 dzien = 2027-01-02
-skrot = "ab17994d0aa6519263c05637b2d646c0d218b133ced53fc11f6af4c667bc55ee"
+skrot = "cb3889cbdcc1a0bb368ecd4ad8aaf43202f875fa4f15ba5b477d95eb21a2ae64"
 podstawy = ["DU/1991/350 art. 6 ust. 2"]
-rachunek = "wspólność = false: brak wspólności majątkowej"
+rachunek = "Art. 6 ust. 2 wymaga wspólności majątkowej."
 
 [sprawdzenie.ustalenia]
 "przysluguje" = false

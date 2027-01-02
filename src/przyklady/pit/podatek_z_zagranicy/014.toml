@@ -81,11 +81,11 @@ sesja = "265-E13-Pit-Wspolne"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B09"
+sesja = "B208"
 dzien = 2027-01-02
-skrot = "a4af0729cd12e353f4669c32378526ef0a9cc336eae6dd7155739fc428ddd3c1"
+skrot = "aee46a2b55bebf48b4946032f8c15400eccafb5ede4b2b9a604de66a85519c5f"
 podstawy = ["DU/1991/350 art. 8 ust. 1"]
-rachunek = "Brak obliczenia: odmowa wg kodu programu."
+rachunek = "Spółka cywilna z opodatkowaniem U_WSPOLNIKOW: dochód liczy się u wspólników."
 
 [sprawdzenie.odmowa]
 kod = "pit.licz_dla_wspolnika"

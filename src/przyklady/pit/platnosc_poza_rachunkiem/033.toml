@@ -94,11 +94,11 @@ sesja = "263-E11-Pit-ZleDlugi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B34"
+sesja = "B208"
 dzien = 2027-01-02
-skrot = "52806d14d35a4a11b140317ab09036fe2debf270399f3c83c9f5f7c22821708e"
-podstawy = ["DU/1991/350 art. 22p ust. 1", "DU/2018/646 art. 19 pkt 1–2"]
-rachunek = "płatność 24601.00 jest większa niż wartość transakcji 24600.00."
+skrot = "278d6a7b02e574650a38105dedaa616a1805df8061498f33d2f29c3b10350d5f"
+podstawy = ["DU/1991/350 art. 22p ust. 1", "DU/2018/646 art. 19 pkt 1 i 2"]
+rachunek = "Płatność 24601.000000 większa od wartości transakcji 24600.000000: błędna kwota."
 
 [sprawdzenie.odmowa]
 kod = "pit.platnosc_bledna_kwota"
@@ -106,4 +106,4 @@ pole = "platnosc"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2018/646 art. 19 pkt 1–2."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2018/646 art. 19 pkt 1 i 2."

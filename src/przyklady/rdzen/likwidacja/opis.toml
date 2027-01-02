@@ -15,7 +15,7 @@ likwidatorzy_sadowi = "czy likwidatorów wyznaczył sąd"
 [ustalenia]
 oznaczenie_firmy = "dopisek do nazwy firmy"
 odpowiadaja_likwidatorzy = "czy likwidatorzy odpowiadają za zaległości z czasu likwidacji"
-ogloszono = "czy likwidacja jest ogłoszona"
+ogloszono = "czy w danych jest dzień ogłoszenia likwidacji, także późniejszy niż dzień, na który się liczy"
 ogloszenie_przed_otwarciem = "czy ogłoszenie jest wcześniej niż otwarcie"
 "rdzen.likwidacja_wezwanie" = "dzień, do którego wierzyciele zgłaszają należności, po przesunięciu na dzień roboczy"
 "rdzen.likwidacja_wezwanie.ustawowy" = "dzień, do którego wierzyciele zgłaszają należności, przed przesunięciem"

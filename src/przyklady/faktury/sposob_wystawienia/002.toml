@@ -148,11 +148,11 @@ sesja = "54-K1-N05-1-1"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B19"
+sesja = "B200"
 dzien = 2027-01-02
-skrot = "992a5577d619c7e081e5c43b3ca803d5f749acdd1817df04a862a5a06382c65d"
+skrot = "aa00ae4711e4af025732286756559584ed97a6cb58f580894cd7d4e4636283ea"
 podstawy = ["DU/2004/535 art. 106ga ust. 1", "DU/2004/535 art. 145l", "DU/2004/535 art. 106nda ust. 1"]
-rachunek = "Sprzedaż 2024 wynosi 200000000.00 i nie przekracza 200000000.00 (art. 145l): wyjątek działa, faktura poza KSeF jest dozwolona."
+rachunek = "Na 31.03.2026 art. 145l: sprzedaż 2024 = 200 000 000 zł, nie przekracza limitu, więc zwolnienie; obowiązku KSeF nie ma."
 
 [sprawdzenie.ustalenia]
 "faktury.obowiazek_ksef" = true

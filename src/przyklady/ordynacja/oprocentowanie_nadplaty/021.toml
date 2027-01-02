@@ -160,3 +160,22 @@ termin_zwrotu = 2026-06-30
 [autor]
 sesja = "645-645-R13-OrdPitPrzyklady"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B226"
+dzien = 2027-01-02
+skrot = "287a6065ba200a53ad9d89c72c5768a79e4ec8767ac25f70aff49ad563421179"
+podstawy = ["DU/1997/926 art. 77 § 1 pkt 6", "DU/1997/926 art. 78 § 3 pkt 3 lit. c", "DU/2026/846 art. 35 pkt 1 (wejście 1.10.2026) i art. 22", "DU/1997/926 art. 78 § 1, art. 56 § 1, art. 56c"]
+rachunek = "kwota 10000 zł, źródło KOREKTA_BEZ_DECYZJI: termin 2026-06-30, koniec naliczania 2026-06-30 (zwrot); przysługuje false; surowe 0.000000 zł, próg nie."
+
+[sprawdzenie.wynik]
+"oprocentowanie_surowe" = "0"
+"oprocentowanie" = "0"
+
+[sprawdzenie.ustalenia]
+"przysluguje" = false
+"termin_zwrotu" = 2026-06-30
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 12 § 3; DU/1997/926 art. 12 § 5. Tylko drugi rachunek podaje: DU/1997/926 art. 78 § 1, art. 56 § 1, art. 56c; DU/2026/846 art. 35 pkt 1 (wejście 1.10.2026) i art. 22."

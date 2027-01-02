@@ -49,16 +49,16 @@ podstawy = []
 sesja = "329-E38-Zatory"
 dzien = 2027-01-02
 
-[uzgodnienie]
-sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 11 ust. 4 pkt 2, ust. 7, ust. 13a (tekst DU/2025/843)."
-
 [sprawdzenie]
-sesja = "B172"
+sesja = "B218"
 dzien = 2027-01-02
-skrot = "ee026eafbd14ee4b6dbf14be93f2c7ac8217befce4896559e36a3ac791dfd5ee"
+skrot = "97cf84f978c78b4b9d34dcd3a2a552de011f95e5325e640597256ab5b78e6e5c"
 podstawy = ["DU/1998/930 art. 11 ust. 4 pkt 2"]
-rachunek = "Odmowa: zwiększenie z zobowiązania, a w roku brak części z działalności, więc brak stawki."
+rachunek = "Zwiekszenie 10000 (ust. 4 pkt 2), w roku brak czesci przychodu, nie ma stawki."
 
 [sprawdzenie.odmowa]
 kod = "ryczalt.zator_brak_stawki"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1998/930 art. 11 ust. 4 pkt 2."

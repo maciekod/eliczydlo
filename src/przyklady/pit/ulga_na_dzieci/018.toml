@@ -71,11 +71,11 @@ sesja = "326-E37-PitUlgi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B36"
+sesja = "B210"
 dzien = 2027-01-02
-skrot = "31d25a339f3dce565465aaf495a9eaf58d8b38a973f6f523c3edf37cf30360a7"
+skrot = "53bb87086d030c9a9c31b1a83fc808d77073af414a4356a7e2938b2af7e5a089"
 podstawy = ["DU/1991/350 art. 27f ust. 1"]
-rachunek = "Brak dzieci: odliczenie 0."
+rachunek = "Wydruk nie ma sekcji dzieci: bez dziecka ulga 0; odliczenie 0; zwrot 0."
 
 [sprawdzenie.wynik]
 "przysluguje" = "0.00"

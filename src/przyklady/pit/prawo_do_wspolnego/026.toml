@@ -69,15 +69,15 @@ sesja = "265-E13-Pit-Wspolne"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B10"
+sesja = "B208"
 dzien = 2027-01-02
-skrot = "8baed47c9c0a0de3287102d65fc470c9153615b1e54936238a155a4db3106fc0"
-podstawy = ["DU/1991/350 art. 6 ust. 2"]
-rachunek = "spółka cywilna: dochód liczy się u wspólników"
+skrot = "ff4a5200d1c90c4dc56cb9a434902793597c759b5d5f764c8e84a7989ec66767"
+podstawy = ["DU/1991/350 art. 8 ust. 1"]
+rachunek = "Spółka cywilna U_WSPOLNIKOW: dochód liczy się u wspólników."
 
 [sprawdzenie.odmowa]
 kod = "pit.licz_dla_wspolnika"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 6 ust. 2."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 8 ust. 1."

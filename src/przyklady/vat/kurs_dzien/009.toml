@@ -47,12 +47,16 @@ sesja = "317-E29-VatA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B96"
+sesja = "B220"
 dzien = 2027-01-02
-skrot = "f0b1a0b9259031c936b3e41f7f6cf101158edaa21429b2089bb60f40c7d63da8"
-podstawy = ["DU/2004/535 art. 31b ust. 1"]
-rachunek = "Opust bez wyboru kursu (kurs_z_korekty = false, brak kurs_opustu): ust. 3 nie wchodzi, przelicza się kursem pierwotnego wpisu z 2027-01-10, NBP (art. 31b ust. 1)."
+skrot = "c22d7788b52591651bf321cfcda357d56c63129a97e20bfca3a0b6596fc1580b"
+podstawy = ["DU/2004/535 art. 31a ust. 1–2d, art. 31b ust. 1–4"]
+rachunek = "obowiązek 2027-01-10; faktura 2027-04-05; przychod -; dzień = 2027-01-10, zasada NBP"
 
 [sprawdzenie.ustalenia]
 "dzien_odniesienia" = 2027-01-10
 "zasada_kursu" = "NBP"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 31b ust. 1. Tylko drugi rachunek podaje: DU/2004/535 art. 31a ust. 1–2d, art. 31b ust. 1–4."

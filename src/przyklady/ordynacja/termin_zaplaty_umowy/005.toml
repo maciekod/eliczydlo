@@ -64,11 +64,11 @@ sesja = "94-W5-PrzykladyA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B204"
+sesja = "B231"
 dzien = 2027-01-02
-skrot = "e0fc9d82aff9ab906034d9267baa61192d20b89c16708f24fd59e1fb7cb2d1b2"
+skrot = "525ba369c9c7d7dfc3f2e15e08df2533ff63a9620c1a9adeb3739f9327d6605f"
 podstawy = ["DU/2013/403 art. 7 ust. 2"]
-rachunek = "Poczatek 2027-03-11. Termin 2027-05-11 = 61 dni > 60. Nie wiadomo, czy dłuższy termin uzgodniono (brak dluzszy_uzgodniony). Od tego zależy termin_ustawowy i wynik nie jest ustalony."
+rachunek = "Termin 2027-05-11 = 61 dni > 60, brak danej dluzszy_uzgodniony: nie wiadomo, czy dłuższy termin uzgodniono; odmowa termin_bez_oceny."
 
 [sprawdzenie.odmowa]
 kod = "ordynacja.termin_bez_oceny"

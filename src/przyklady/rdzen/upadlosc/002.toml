@@ -49,12 +49,16 @@ sesja = "67-K1-N10-4-2"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B41"
+sesja = "B214"
 dzien = 2027-01-02
-skrot = "affc45e987b51cd9d8673ac6dce75da10a80e0c9265208a6524ac5a69c331eae"
-podstawy = ["DU/2000/1037 art. 289 § 1", "DU/2000/1037 art. 289 § 2"]
-rachunek = "art. 289 § 1: rozwiązanie z chwilą wykreślenia po zakończeniu postępowania; zakończenie bez zaspokojenia wszystkich w całości, bez układu i bez uchylenia lub umorzenia nie jest wyjątkiem z § 2; wniosek składa syndyk."
+skrot = "5d301dbaa1afe2b774266ecc3341c43b87339cede6af80e9a91c31f92aecee48"
+podstawy = ["DU/2000/1037 art. 270 pkt 3", "DU/2000/1037 art. 289 § 1"]
+rachunek = "Ogłoszenie upadłości 2027-03-01 rozwiązuje spółkę (art. 270 pkt 3). Postępowanie zakończone bez zaspokojenia wszystkich, układu, uchylenia lub umorzenia: art. 289 § 2 nie zachodzi, rozwiązanie z chwilą wykreślenia, wniosek składa syndyk (art. 289 § 1)."
 
 [sprawdzenie.ustalenia]
 "rozwiazanie" = true
 "wniosek_sklada" = "syndyk"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2000/1037 art. 289 § 2. Tylko drugi rachunek podaje: DU/2000/1037 art. 270 pkt 3."

@@ -36,11 +36,11 @@ sesja = "318-E30-VatB"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B99"
+sesja = "B221"
 dzien = 2027-01-02
-skrot = "1cced92e478cc14f7d3dfb11df45d0ff5d98fe265e2894100b9a4c5c25981b6c"
+skrot = "2fb1446231ad6ee01cbffac641c5e9ca54a55fbbc11ea86ac0c64ede419a107e"
 podstawy = ["DU/2004/535 art. 96 ust. 3"]
-rachunek = "Dobrowolnie zwolniony: art. 96 ust. 3 daje możliwość zgłoszenia, nie obowiązek; wynik false."
+rachunek = "zgłoszenie dobrowolne (art. 96 ust. 3), brak obowiązku"
 
 [sprawdzenie.ustalenia]
 "obowiazek" = false

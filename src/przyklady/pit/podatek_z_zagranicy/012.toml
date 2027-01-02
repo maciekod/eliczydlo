@@ -158,11 +158,11 @@ sesja = "265-E13-Pit-Wspolne"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B09"
+sesja = "B208"
 dzien = 2027-01-02
-skrot = "53f1ec3ad0d1a3b708935f4e534450bd3c749201fd5c65899344fdeb9a05423a"
-podstawy = ["DU/1991/350 art. 27 ust. 1", "DU/1997/926 art. 63 § 1"]
-rachunek = "skala(0) = 0; po odliczeniu = 0 - 0 = 0"
+skrot = "32d1b4bc05c5916f901b79fca6df0998e33f0e88d7fa59457895d63a617cba67"
+podstawy = ["DU/1991/350 art. 27 ust. 1"]
+rachunek = "Podstawa 0.000000: wzór 0.120000 × 0 − 3600.000000 < 0, podatek 0.000000."
 
 [sprawdzenie.wynik]
 "podatek_obliczony" = "0.00"
@@ -171,4 +171,4 @@ rachunek = "skala(0) = 0; po odliczeniu = 0 - 0 = 0"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 27 ust. 8; DU/1991/350 art. 27 ust. 9; DU/1991/350 art. 30c ust. 1; DU/1991/350 art. 30c ust. 4."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 27 ust. 8; DU/1991/350 art. 27 ust. 9; DU/1991/350 art. 30c ust. 1; DU/1991/350 art. 30c ust. 4; DU/1997/926 art. 63 § 1."

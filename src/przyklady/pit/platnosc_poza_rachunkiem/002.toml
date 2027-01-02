@@ -152,11 +152,11 @@ sesja = "263-E11-Pit-ZleDlugi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B34"
+sesja = "B208"
 dzien = 2027-01-02
-skrot = "b163c0d558d6f1db5227db16aa583f714908a4285a771dc4e86111b6630bdecb"
-podstawy = ["DU/1991/350 art. 22p ust. 1", "DU/2018/646 art. 19 pkt 1–2"]
-rachunek = "wartość 14999.00 nie przekracza 15 000 zł (art. 19 pkt 2 PP), więc art. 22p nie obejmuje płatności; brak naruszenia."
+skrot = "6eba973f78602e631b8e394ab8c76e2bb3a4a8f82640d82456eae25dbacc241d"
+podstawy = ["DU/1991/350 art. 22p ust. 1", "DU/2018/646 art. 19 pkt 1 i 2"]
+rachunek = "Wartość 14999.000000 nie przekracza 15 000 zł: to nie transakcja z art. 19 ustawy Prawo przedsiębiorców; koszt bez zmian."
 
 [sprawdzenie.wynik]
 "kwota_wylaczona" = "0"
@@ -168,4 +168,4 @@ rachunek = "wartość 14999.00 nie przekracza 15 000 zł (art. 19 pkt 2 PP), wi�
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 22p ust. 2; DU/2018/646 art. 19 pkt 2. Tylko drugi rachunek podaje: DU/2018/646 art. 19 pkt 1–2."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 22p ust. 2; DU/2018/646 art. 19 pkt 2. Tylko drugi rachunek podaje: DU/2018/646 art. 19 pkt 1 i 2."

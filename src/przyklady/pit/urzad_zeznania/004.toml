@@ -39,11 +39,15 @@ sesja = "334-E43-PitZaliczki"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B37"
+sesja = "B210"
 dzien = 2027-01-02
-skrot = "62eb88498228bbe05d738caf12243479168bba5b5d271471271e2f7cef2d77ed"
-podstawy = ["DU/1991/350 art. 45 ust. 1c"]
-rachunek = "rezydencja OGRANICZONY (art. 3 ust. 2a): urzad dla osob zagranicznych = D"
+skrot = "42983aa97422c026004d1dc3c8fc8dc45315a50456ce20fe977a0268e769c6b1"
+podstawy = ["DU/1991/350 art. 45 ust. 1c (tekst DU/2026/592), art. 3 ust. 2a"]
+rachunek = "Rezydencja OGRANICZONY (art. 3 ust. 2a): urząd dla osób zagranicznych = D (z wydruku)."
 
 [sprawdzenie.ustalenia]
 "urzad" = "D"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 45 ust. 1c. Tylko drugi rachunek podaje: DU/1991/350 art. 45 ust. 1c (tekst DU/2026/592), art. 3 ust. 2a."

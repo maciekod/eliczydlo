@@ -164,11 +164,11 @@ sesja = "334-E43-PitZaliczki"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B80"
+sesja = "B210"
 dzien = 2027-01-02
-skrot = "7d949918fb59e79031eeba46dd9fe4dabcc5dad1eb4d5ad2cf8da7a15b0a59c3"
-podstawy = ["DU/1991/350 art. 44 ust. 3 pkt 3, ust. 6, ust. 15"]
-rachunek = "P - R = 800.00 - 0.00 = 800.00 <= 1000: zaliczka za okres nie jest wymagana; wymagane = W = 2000.00; zalegla = max(0, W - D) = max(0, 2000.00 - 0.00) = 2000.00; do_zaplaty = max(0, wymagane - R) = 2000.00; dobrowolna = max(0, P - max(wymagane, R)) = 0.00"
+skrot = "a3b61ecca4e15816383042468fcd81f24ccf5f8bc474d575d33467191030ff61"
+podstawy = ["DU/1991/350 art. 44 ust. 15 (tekst DU/2026/592)"]
+rachunek = "Podatek 800 - wpłaty do terminu 0 = 800 <= 1000: zaliczka za maj nie wymagana; zaległość z wcześniejszych okresów 2000 - wpłaty 0 = 2000; do zapłaty 2000."
 
 [sprawdzenie.wynik]
 "wymagane" = "2000"
@@ -182,4 +182,4 @@ rachunek = "P - R = 800.00 - 0.00 = 800.00 <= 1000: zaliczka za okres nie jest w
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 44 ust. 15; DU/1991/350 art. 44 ust. 6. Tylko drugi rachunek podaje: DU/1991/350 art. 44 ust. 3 pkt 3, ust. 6, ust. 15."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 44 ust. 15; DU/1991/350 art. 44 ust. 6. Tylko drugi rachunek podaje: DU/1991/350 art. 44 ust. 15 (tekst DU/2026/592)."

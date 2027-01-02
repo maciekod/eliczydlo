@@ -31,11 +31,11 @@ sesja = "318-E30-VatB"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B99"
+sesja = "B221"
 dzien = 2027-01-02
-skrot = "4d7d3bc477f28d28d117bf3d5616d22f180d01b9c220cc16e919dc0471f852ef"
+skrot = "aaa1e0ce608ce18eb4a6b6bbc5c1f8e014196e07620b2278c37df7a8ed69278d"
 podstawy = ["DU/2004/535 art. 96 ust. 3c"]
-rachunek = "Zamiar skorzystania z art. 113b przy zarejestrowanym zwolnionym: art. 96 ust. 3c wymaga rejestracji tylko niezarejestrowanych, więc brak obowiazku."
+rachunek = "zarejestrowany jako zwolniony: art. 96 ust. 3c nie wymaga zgłoszenia przed powiadomieniem"
 
 [sprawdzenie.ustalenia]
 "obowiazek" = false

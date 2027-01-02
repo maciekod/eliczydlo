@@ -201,11 +201,11 @@ sesja = "262-E10-Pit-Daty"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B08"
+sesja = "B205"
 dzien = 2027-01-02
-skrot = "86f17d3d493d742f5b45a0d726cbb25b794efa26a9e9e4f193345ddba22c0acf"
+skrot = "24573e2923a8b93bcfa99fd399d50dcf8a7e2520ebd547cb441c401d3a8fc6fa"
 podstawy = ["DU/1991/350 art. 22 ust. 1", "DU/1991/350 art. 22 ust. 5", "DU/1991/350 art. 22 ust. 5b", "DU/1991/350 art. 22 ust. 6"]
-rachunek = "poniesiony 2027-05-01, po terminie 2027-04-30 -> ust. 5b -> rok nastepny po roku przychodu 2026 = 2027: 3650.00; 2026: 0.00"
+rachunek = "kwota 3650.00; rok potrącenia wg podstaw: 2027: 3650.00; za rok 2027: 3650.00"
 
 [sprawdzenie.wynik]
 "koszt_roku" = "3650.00"

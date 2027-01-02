@@ -77,11 +77,11 @@ sesja = "302-E22-CitEst3"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B01"
+sesja = "B230"
 dzien = 2027-01-02
-skrot = "56292f0fe62fc5385cfcf2f5b4e33f39e61e15f28e06b5a484a2413dbb222370"
+skrot = "bcf894f719970dc3d776cfbb1367996de482b3f38a7b7ba9ae961eadba507a0b"
 podstawy = ["DU/1992/86 art. 28j ust. 5"]
-rachunek = "pierwszy dzien 2026-12-31 nie jest pierwszym dniem miesiaca"
+rachunek = "Pierwszy dzień ryczałtu 2026-12-31 nie jest pierwszym dniem miesiąca; wybór w trakcie roku niedozwolony przy tym dniu, odmowa cit.estonski_brak_sprawozdania, pole pierwszy_dzien, wynik pusty."
 
 [sprawdzenie.odmowa]
 kod = "cit.estonski_brak_sprawozdania"

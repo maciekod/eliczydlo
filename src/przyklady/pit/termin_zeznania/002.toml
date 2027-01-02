@@ -105,11 +105,11 @@ sesja = "334-E43-PitZaliczki"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B74"
+sesja = "B209"
 dzien = 2027-01-02
-skrot = "7e0a8d42d44149ef8746dc45603d5555201d82d35fb280ed68c540e3b41b4697"
-podstawy = ["DU/1991/350 art. 45 ust. 1"]
-rachunek = "Złożono 2027-02-15 (początek terminu): w terminie; ostatni dzień 2027-04-30."
+skrot = "84c87ad3aaecac2876e2dbc9d05c698630bad5f07b5480b807ba9c2ad0d0a588"
+podstawy = ["DU/1991/350 art. 45 ust. 1", "DU/1997/926 art. 12 § 5"]
+rachunek = "Ostatni dzień: 2027-04-30; złożono 2027-02-15, uznane za złożone 2027-02-15, w terminie: tak; korekta 1,5 % w ciągu miesiąca: 2027-05-31."
 
 [sprawdzenie.ustalenia]
 "uznane_za_zlozone" = 2027-02-15
@@ -118,4 +118,4 @@ rachunek = "Złożono 2027-02-15 (początek terminu): w terminie; ostatni dzień
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 45c ust. 1 pkt 2."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 45c ust. 1 pkt 2. Tylko drugi rachunek podaje: DU/1997/926 art. 12 § 5."

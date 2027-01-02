@@ -10,7 +10,7 @@ warunki = "warunki długu jak w zly_dlug_warunki. dzien_badania to dzień, na kt
 kwota_ulgi = "Kwota ulgi w roku"
 
 [ustalenia]
-powod = "Powód braku ulgi w tym zeznaniu: wczesniejszy_rok, pozniejszy_rok albo po_zeznaniu (ostatni rok formy, 90 dni mija po dniu zeznania)"
+powod = "Powód braku ulgi w tym zeznaniu: wczesniejszy_rok, pozniejszy_rok albo po_zeznaniu (ostatni rok formy; 90 dni mija z końcem 90. dnia, więc dzień zeznania, który jest 90. dniem, jeszcze prawa nie daje)"
 
 [odmowy]
 "pit.licz_dla_wspolnika" = "spółka cywilna bez wybranego wspólnika"

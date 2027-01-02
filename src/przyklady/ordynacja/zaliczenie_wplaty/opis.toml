@@ -10,7 +10,7 @@ dlugi = "długi podatnika: id, podatek, termin płatności, należność i odset
 
 [kwoty]
 na_koszty = "część wpłaty zaliczona na koszty upomnienia"
-nadwyzka = "część wpłaty niezaliczona na długi w trybie art. 62 § 1 Ordynacji: to nadpłata do zaliczenia z urzędu według art. 76 § 1 (a przy braku długów do zwrotu), a nie zwykła reszta po spłacie wszystkich długów"
+nadwyzka = "część wpłaty, która zostaje po zaliczeniu na koszty i długi z listy. Najpierw idzie dług wskazanego podatku (art. 62 § 1 Ordynacji), a reszta z urzędu na pozostałe długi z listy (art. 76 § 1), i te kwoty są w polach tych długów. Wpłata ze wskazaniem VAT importu idzie tylko na VAT importu, a jej reszta jest nadwyżką"
 "na_naleznosc@A" = "część wpłaty zaliczona na należność długu A"
 "na_odsetki@A" = "część wpłaty zaliczona na odsetki długu A"
 "na_naleznosc@B" = "część wpłaty zaliczona na należność długu B"

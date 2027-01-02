@@ -27,16 +27,16 @@ zmniejszenie_kosztow = "Zmniejszenie kosztów"
 zwiekszenie_przychodu = "Zwiększenie przychodu"
 
 [ustalenia]
-naruszenie = "Rodzaj naruszenia art. 22p"
+naruszenie = "Rodzaj naruszenia art. 22p: BRAK, BEZ_RACHUNKU (zapłata bez rachunku), INNY_RACHUNEK (rachunek spoza wykazu), BEZ_PODZIELONEJ (bez mechanizmu podzielonej płatności)"
 
 [odmowy]
 "pit.platnosc_bledna_kwota" = "płatność zero albo większa niż wartość transakcji"
 "pit.platnosc_brak_adnotacji" = "nie wiadomo, czy faktura ma wyrazy mechanizmu podzielonej płatności"
-"pit.platnosc_brak_dnia_zdarzenia" = "likwidacja albo zmiana formy bez dnia zdarzenia"
+"pit.platnosc_brak_dnia_zdarzenia" = "likwidacja albo zmiana formy bez dnia zdarzenia; program potrzebuje tego dnia zawsze, bo od niego zależy, za który okres idzie korekta"
 "pit.platnosc_brak_sposobu" = "nie wiadomo, czy zapłacono w mechanizmie podzielonej płatności"
 "pit.platnosc_brak_statusu_strony" = "nie wiadomo, czy druga strona jest przedsiębiorcą"
 "pit.platnosc_brak_wykazu" = "nie wiadomo, czy sprzedawca albo rachunek jest w wykazie VAT"
-"pit.podatnik_nie_osoba" = "podatnik to spółka z o.o., PIT się tu nie liczy"
+"pit.podatnik_nie_osoba" = "podatnik to spółka z o.o., PIT się tu nie liczy; spółka cywilna nie dostaje tej odmowy, kwoty liczy się wtedy dla całej spółki"
 "pit.ryczalt_bez_kosztow" = "ryczałt: nie ustala się kosztów podatkowych"
 
 [[watpliwosc]]

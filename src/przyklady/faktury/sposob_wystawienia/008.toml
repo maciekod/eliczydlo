@@ -144,11 +144,11 @@ sesja = "132-P4-PrzykladyVat"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B19"
+sesja = "B200"
 dzien = 2027-01-02
-skrot = "5345c804b9d2e9fc1cea739a6863a7316e1671aebbdfa736a4b3ce01ff1c3b5f"
+skrot = "aefba07d5519df966e868c462eabff9d3bcd02f1cfc32a7a0a8e896596f15e0b"
 podstawy = ["DU/2004/535 art. 106ga ust. 1", "DU/2004/535 art. 145m ust. 2", "DU/2004/535 art. 106nda ust. 1"]
-rachunek = "utracone_prawo = true: prawo z art. 145m ust. 2 zostało utracone wcześniej, więc faktura 100.00 musi iść do KSeF."
+rachunek = "utracone_prawo = true: prawo do faktur poza KSeF z art. 145m już utracone, więc zwolnienia nie ma → obowiązek KSeF. Suma miesiąca 0 + 100 ≤ 10 000 (tylko fakt, nie daje prawa)."
 
 [sprawdzenie.ustalenia]
 "faktury.obowiazek_ksef" = true

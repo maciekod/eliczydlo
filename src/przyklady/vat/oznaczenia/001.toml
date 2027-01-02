@@ -92,11 +92,11 @@ sesja = "317-E29-VatA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B191"
+sesja = "B227"
 dzien = 2027-01-02
-skrot = "404800efe1dc5135ab6a3a48cec6929d55640e56c37689c2abc4266914ee8b5d"
-podstawy = ["DU/2019/1988 § 10 ust. 5 (brzmienie DU/2025/1800 § 1 pkt 1 lit. c)", "DU/2019/1988 § 10 ust. 4 pkt 3 (TP)"]
-rachunek = "Sprzedaz, faktura z numerem KSeF KSEF-2026-0001 -> znacznik NUMER_KSEF; typ BRAK; brak powiazania -> tp false."
+skrot = "8747713b13d95d7d218b09bc1f3e16059bb61dfac1c55325af8c70af2894d5f7"
+podstawy = ["DU/2019/1988 oznaczenia ewidencji (sprzedaż, zakup, TP)", "DU/2025/1800 oznaczenia od 1.02.2026 (ust. 5 sprzedaż, ust. 8 zakup, § 11c)", "DU/2004/535 art. 32 ust. 2 pkt 1 (powiązanie, oznaczenie TP)"]
+rachunek = "dowód FAKTURA, SPRZEDAZ: znacznik=NUMER_KSEF, typ=BRAK, imp=False, mk=False, tp=False"
 
 [sprawdzenie.ustalenia]
 "znacznik" = "NUMER_KSEF"
@@ -107,4 +107,4 @@ rachunek = "Sprzedaz, faktura z numerem KSeF KSEF-2026-0001 -> znacznik NUMER_KS
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2019/1988 § 10 ust. 4 pkt 3; DU/2019/1988 § 10 ust. 4b; DU/2019/1988 § 10 ust. 5; DU/2019/1988 § 11 ust. 2 pkt 1; DU/2019/1988 § 11 ust. 8. Tylko drugi rachunek podaje: DU/2019/1988 § 10 ust. 4 pkt 3 (TP); DU/2019/1988 § 10 ust. 5 (brzmienie DU/2025/1800 § 1 pkt 1 lit. c)."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2019/1988 § 10 ust. 4 pkt 3; DU/2019/1988 § 10 ust. 4b; DU/2019/1988 § 10 ust. 5; DU/2019/1988 § 11 ust. 2 pkt 1; DU/2019/1988 § 11 ust. 8. Tylko drugi rachunek podaje: DU/2004/535 art. 32 ust. 2 pkt 1 (powiązanie, oznaczenie TP); DU/2019/1988 oznaczenia ewidencji (sprzedaż, zakup, TP); DU/2025/1800 oznaczenia od 1.02.2026 (ust. 5 sprzedaż, ust. 8 zakup, § 11c)."

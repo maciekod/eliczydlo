@@ -145,11 +145,11 @@ sesja = "264-E12-Pit-Ulgi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B207"
+sesja = "B230"
 dzien = 2027-01-02
-skrot = "e6d57c4907ec018ad4d06e42b7ed014efb99dcaf3a4f75df2305a1cc96ce1920"
-podstawy = ["DU/1991/350 art. 26 ust. 1 pkt 2c, 6a, 9; ust. 5; ust. 6f; ust. 6h (tekst z DU/2026/592)"]
-rachunek = "POZYTEK 4000,00 + KULT 3000,00 = 7000,00 zł ponad limit 6000,00 zł → 6000,00 zł."
+skrot = "c825f0864485bc9b05f6c77438fc330ef9d46b657675880ec12fa2a62e4a93db"
+podstawy = ["DU/1991/350 art. 26 ust. 1 pkt 9 lit. a i lit. b", "DU/1991/350 art. 26 ust. 5"]
+rachunek = "POZYTEK 4000.00 + KULT 3000.00 = 7000.00; limit 6 % x 100000.00 = 6000.00; odliczone 6000.00."
 
 [sprawdzenie.wynik]
 "zwiazki" = "0.00"
@@ -159,4 +159,4 @@ rachunek = "POZYTEK 4000,00 + KULT 3000,00 = 7000,00 zł ponad limit 6000,00 zł
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26 ust. 1 pkt 2c; DU/1991/350 art. 26 ust. 1 pkt 6a; DU/1991/350 art. 26 ust. 5; DU/1991/350 art. 26 ust. 6b. Tylko drugi rachunek podaje: DU/1991/350 art. 26 ust. 1 pkt 2c, 6a, 9; ust. 5; ust. 6f; ust. 6h (tekst z DU/2026/592)."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26 ust. 1 pkt 2c; DU/1991/350 art. 26 ust. 1 pkt 6a; DU/1991/350 art. 26 ust. 6b. Tylko drugi rachunek podaje: DU/1991/350 art. 26 ust. 1 pkt 9 lit. a i lit. b."

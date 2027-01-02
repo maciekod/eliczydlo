@@ -99,11 +99,11 @@ sesja = "270-E18-Rdzen"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B84"
+sesja = "B213"
 dzien = 2027-01-02
-skrot = "61a8a589df2291fb40709312094c21223cb9d6aefb1e1907011e39c5f33a0720"
-podstawy = ["DU/1991/350 art. 17 ust. 1 pkt 9", "DU/1991/350 art. 22 ust. 1e pkt 3", "DU/1991/350 art. 30b ust. 1 pkt 4 i ust. 2 pkt 5"]
-rachunek = "przychód 100000.00 (max(umowa 90000.00; rynkowa 100000.00)) − koszt 60000.00 (wydatki 60000.00, art. 22 ust. 1e pkt 3) = 40000.00"
+skrot = "335bd01970a8759455c18892fc5f7452677fbd5034fa90b440b8c4bee6e9b504"
+podstawy = ["DU/1991/350 art. 17 ust. 1 pkt 9", "DU/1991/350 art. 22 ust. 1e pkt 3", "DU/1991/350 art. 30b ust. 1 pkt 4"]
+rachunek = "przychod 100000 (rynkowa > umowa 90000) - koszt 60000 = 40000"
 
 [sprawdzenie.wynik]
 "dochod" = "40000.00"
@@ -114,4 +114,4 @@ rachunek = "przychód 100000.00 (max(umowa 90000.00; rynkowa 100000.00)) − kos
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 21 ust. 1 pkt 109; DU/1991/350 art. 22 ust. 1e pkt 1; DU/1991/350 art. 24 ust. 23; DU/1991/350 art. 30b ust. 2 pkt 5. Tylko drugi rachunek podaje: DU/1991/350 art. 30b ust. 1 pkt 4 i ust. 2 pkt 5."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 21 ust. 1 pkt 109; DU/1991/350 art. 22 ust. 1e pkt 1; DU/1991/350 art. 24 ust. 23; DU/1991/350 art. 30b ust. 2 pkt 5. Tylko drugi rachunek podaje: DU/1991/350 art. 30b ust. 1 pkt 4."

@@ -119,11 +119,11 @@ sesja = "265-E13-Pit-Wspolne"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B10"
+sesja = "B208"
 dzien = 2027-01-02
-skrot = "5ae485f1f65b2a4d0cfc77d4764aeab0f648a754b6dcfde818c3170a2a04f50c"
+skrot = "fa843dbcda01527aa4cb06278aa50927a074a1308673cd448f5f922c7e6343f0"
 podstawy = ["DU/1991/350 art. 6 ust. 4f"]
-rachunek = "wychowuje_z_drugim_rodzicem = true: ust. 4f wyłącza sposób z ust. 4d"
+rachunek = "Drugi rodzic wychowuje wspólnie: ust. 4f wyklucza."
 
 [sprawdzenie.ustalenia]
 "przysluguje" = false

@@ -185,11 +185,11 @@ sesja = "636-636-R11-VatPrzyklady"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B172"
+sesja = "B218"
 dzien = 2027-01-02
-skrot = "e34e956b54ac4e061f38c22bd9846fd2b69ba0afc5026ea32eed36281a6dfd06"
-podstawy = ["DU/1998/930 art. 11 ust. 4 pkt 2"]
-rachunek = "Dwa lata od faktury minęły przed dniem złożenia (ust. 10 pkt 2): brak zwiększenia. Przychód części D_170 5000.00 + zwiększenia 0.00 − zmniejszenia 0.00 = D_170 5000.00."
+skrot = "c08fbf7f188c0b3c37b7672bf662840c9451f56e0b9fb9a8190a1164d4749cbf"
+podstawy = ["DU/1998/930 art. 11 ust. 10 pkt 2", "DU/1998/930 art. 11 ust. 4 pkt 2", "DU/1998/930 art. 11 ust. 7"]
+rachunek = "Przychod po zatorach: D_170 5000.000000, D_30 0.000000, N_85 0.000000; zwiekszenia 0.000000; zmniejszenia w okresie 0.000000; reszty z lat ranych 0.000000; nierozliczone 0.000000; z1.2027 uzyte 0.000000, reszta 0.000000."
 
 [sprawdzenie.wynik]
 "po_zatorach.D_170" = "5000"
@@ -200,4 +200,4 @@ rachunek = "Dwa lata od faktury minęły przed dniem złożenia (ust. 10 pkt 2):
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/930 art. 11 ust. 10; DU/1998/930 art. 11 ust. 11; DU/1998/930 art. 11 ust. 4; DU/1998/930 art. 11 ust. 5; DU/1998/930 art. 11 ust. 7. Tylko drugi rachunek podaje: DU/1998/930 art. 11 ust. 4 pkt 2."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/930 art. 11 ust. 10; DU/1998/930 art. 11 ust. 11; DU/1998/930 art. 11 ust. 4; DU/1998/930 art. 11 ust. 5. Tylko drugi rachunek podaje: DU/1998/930 art. 11 ust. 10 pkt 2; DU/1998/930 art. 11 ust. 4 pkt 2."

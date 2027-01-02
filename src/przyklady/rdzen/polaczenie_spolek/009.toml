@@ -44,11 +44,15 @@ sesja = "133-P5-PrzykladyRdzen"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B40"
+sesja = "B214"
 dzien = 2027-01-02
-skrot = "5a94bb4107bdeab9935fa3adc489752c0138efb6eeac1ab752ff3072a3f10297"
-podstawy = []
-rachunek = "forma JDG: program planuje połączenie tylko spółki z o.o.; przepis nie ma zastosowania"
+skrot = "a78bed88d3fb1fa9dcc8d63269748fd422292bfef8c0e4cbee5162685aecd0f7"
+podstawy = ["DU/2000/1037 art. 500 § 2", "DU/2000/1037 art. 504 § 1"]
+rachunek = "Forma JDG: program planuje połączenie tylko dla spółki z o.o., wynik pusty."
 
 [sprawdzenie.odmowa]
 kod = "rdzen.polaczenie_tylko_spolka"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2000/1037 art. 500 § 2; DU/2000/1037 art. 504 § 1."

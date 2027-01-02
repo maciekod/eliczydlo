@@ -1,4 +1,4 @@
-opis = "Komunikat w środkach przekazu 10.02.2026 po terminie offline24 nie zwalnia z dosyłki."
+opis = "Komunikat o awarii całkowitej 10.02.2026, po terminie offline24, ale przed przesłaniem faktury: dosyłki nie ma (art. 106nha pkt 2)."
 na_dzien = 2026-02-06
 brak = ["koniec_przyczyny"]
 

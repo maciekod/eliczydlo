@@ -81,11 +81,11 @@ sesja = "270-E18-Rdzen"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B40"
+sesja = "B214"
 dzien = 2027-01-02
-skrot = "ae260452481258a9c16b2e47727c3b70747ea8f4a7e51569e48cfdf9be894e15"
-podstawy = ["DU/2000/1037 art. 551 § 1, § 4", "DU/2000/1037 art. 560 § 1"]
-rachunek = "spółka z o.o. nie w upadłości i bez podziału majątku; brak obu zawiadomień: pierwsze nie w terminie, odstęp i drugie przed uchwałą nie spełnione"
+skrot = "aedac0f3e59450f075cad42e502cd0872875f26dc14f6227c9f67753a735cc71"
+podstawy = ["DU/2000/1037 art. 551 § 1 i 4", "DU/2000/1037 art. 560 § 1"]
+rachunek = "Spółka z o.o. nie w upadłości i nie dzieli majątku: przekształcenie dozwolone. Brak obu zawiadomień: terminy niespełnione."
 
 [sprawdzenie.ustalenia]
 "przeksztalcenie_dozwolone" = true
@@ -93,4 +93,4 @@ rachunek = "spółka z o.o. nie w upadłości i bez podziału majątku; brak obu
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2000/1037 art. 551 § 4. Tylko drugi rachunek podaje: DU/2000/1037 art. 551 § 1, § 4."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2000/1037 art. 551 § 4. Tylko drugi rachunek podaje: DU/2000/1037 art. 551 § 1 i 4."

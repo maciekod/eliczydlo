@@ -51,11 +51,11 @@ sesja = "170-E2-PrzykladyVatB"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B53"
+sesja = "B219"
 dzien = 2027-01-02
-skrot = "d0f061717d00dfbd2b3a591bb1cc3436a82447097666490e791104eca950e8fa"
-podstawy = ["DU/2004/535 art. 106e ust. 1 pkt 27", "DU/2004/535 art. 113a ust. 2 pkt 2"]
-rachunek = "Nabywca z numerem EX i numer podany = adnotacja numeru EX (art. 106e ust. 1 pkt 27); metoda kasowa = false."
+skrot = "37ca2a7bca4fcdadef29649311fadf12a1a735401f4ebe35ee5d4fd75c12ba81"
+podstawy = ["DU/2004/535 art. 106e ust. 1 pkt 27"]
+rachunek = "metoda kasowa=false; vat=CZYNNY; zwolnienie=BRAK; nabywca z numerem EX=true -> sa_adnotacje=true"
 
 [sprawdzenie.ustalenia]
 "sa_adnotacje" = true
@@ -63,4 +63,4 @@ rachunek = "Nabywca z numerem EX i numer podany = adnotacja numeru EX (art. 106e
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 106e ust. 1 pkt 16; DU/2004/535 art. 106e ust. 1 pkt 19 lit. a. Tylko drugi rachunek podaje: DU/2004/535 art. 113a ust. 2 pkt 2."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 106e ust. 1 pkt 16; DU/2004/535 art. 106e ust. 1 pkt 19 lit. a."

@@ -89,15 +89,15 @@ sesja = "452-P25-KasowaTermin"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B74"
+sesja = "B209"
 dzien = 2027-01-02
-skrot = "04bc61dcaa87750f473709e96ecaa34a14fd2939ad2d02fe0fd317d312e5cf72"
-podstawy = ["DU/1991/350 art. 45 ust. 1"]
-rachunek = "Brak złożenia: złożenie w dniu 2026-12-31 uznane za 2027-02-15; ostatni dzień 2027-04-30; w terminie."
+skrot = "e5a175dc57d15e93970c19170b6a40a67b65a1fbbb8f2878ea2f07f36f456b22"
+podstawy = ["DU/1991/350 art. 45 ust. 1", "DU/1997/926 art. 12 § 5"]
+rachunek = "Ostatni dzień: 2027-04-30; brak dnia złożenia, więc w_terminie i uznane_za_zlozone nie są ustalone; korekta 1,5 % w ciągu miesiąca: 2027-05-31."
 
 [sprawdzenie.ustalenia]
 "ostatni_dzien" = 2027-04-30
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 45c ust. 1 pkt 2."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 45c ust. 1 pkt 2. Tylko drugi rachunek podaje: DU/1997/926 art. 12 § 5."

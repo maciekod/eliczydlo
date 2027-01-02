@@ -53,11 +53,11 @@ sesja = "264-E12-Pit-Ulgi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B207"
+sesja = "B230"
 dzien = 2027-01-02
-skrot = "a1f00468a47904fb0df3ca6c67b44106907257adb2599943d3083b8f80df9ed7"
-podstawy = ["DU/1991/350 art. 26 ust. 1 pkt 2c, 6a, 9; ust. 5; ust. 6f; ust. 6h (tekst z DU/2026/592)"]
-rachunek = "Internet: pierwszy rok odliczenia 2024; prawo przysługuje w dwóch kolejnych latach (2024–2025, art. 26 ust. 6h); 2026 poza okresem."
+skrot = "97757a81f092045470d7c26db341d9101a46da31ab7faca8881604d8d3266db3"
+podstawy = ["DU/1991/350 art. 26 ust. 1 pkt 6a i ust. 6h"]
+rachunek = "Internet: pierwszy rok odliczenia 2024; ulga przysługuje tylko w dwóch kolejnych latach (2024-2025), a rok 2026 jest poza nimi; program odmawia, więc wynik pusty."
 
 [sprawdzenie.odmowa]
 kod = "pit.internet_brak_prawa"
@@ -65,4 +65,4 @@ pole = "internet_pierwszy_rok"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26 ust. 1 pkt 2c. Tylko drugi rachunek podaje: DU/1991/350 art. 26 ust. 1 pkt 2c, 6a, 9; ust. 5; ust. 6f; ust. 6h (tekst z DU/2026/592)."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26 ust. 1 pkt 2c. Tylko drugi rachunek podaje: DU/1991/350 art. 26 ust. 1 pkt 6a i ust. 6h."

@@ -194,11 +194,11 @@ sesja = "262-E10-Pit-Daty"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B08"
+sesja = "B205"
 dzien = 2027-01-02
-skrot = "863ceb117443dbc5c87e371d66d2d44750226c6b3f21cfe2b60094100570671d"
-podstawy = ["DU/1991/350 art. 22 ust. 1", "DU/1991/350 art. 22 ust. 5", "DU/1991/350 art. 22 ust. 5a pkt 1", "DU/1991/350 art. 22 ust. 5b"]
-rachunek = "ksiegi rachunkowe; poniesiony 2027-04-01, po data_zamkniecia 2027-03-31 (przed terminem 2027-04-30 nie ma znaczenia) -> ust. 5a pkt 1 -> ust. 5b: rok nastepny po roku przychodu 2026 = 2027: 3650.00; 2026: 0.00"
+skrot = "77e4de7f0c94219f1c97ff4a6e94c8967356dac8f903b3ee34e1ba09de02a44c"
+podstawy = ["DU/1991/350 art. 22 ust. 1", "DU/1991/350 art. 22 ust. 5", "DU/1991/350 art. 22 ust. 5b"]
+rachunek = "kwota 3650.00; rok potrącenia wg podstaw: 2027: 3650.00; za rok 2027: 3650.00"
 
 [sprawdzenie.wynik]
 "koszt_roku" = "3650.00"
@@ -209,4 +209,4 @@ rachunek = "ksiegi rachunkowe; poniesiony 2027-04-01, po data_zamkniecia 2027-03
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 22 ust. 5a; DU/1991/350 art. 45 ust. 1; DU/1997/926 art. 12 § 5. Tylko drugi rachunek podaje: DU/1991/350 art. 22 ust. 1; DU/1991/350 art. 22 ust. 5a pkt 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 22 ust. 5a; DU/1991/350 art. 45 ust. 1; DU/1997/926 art. 12 § 5. Tylko drugi rachunek podaje: DU/1991/350 art. 22 ust. 1."

@@ -94,11 +94,11 @@ sesja = "334-E43-PitZaliczki"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B74"
+sesja = "B209"
 dzien = 2027-01-02
-skrot = "0bf0277a9027a0ad9669daa65629a16699b6bec22f59ca260b73408dbd3b23ca"
+skrot = "b1f68860a26417c0a5b34ac2bfb2229b4a741b56b0c916dc0751b86040c6777d"
 podstawy = ["DU/1991/350 art. 45 ust. 1", "DU/1997/926 art. 12 § 5"]
-rachunek = "Brak złożenia: złożenie w dniu 2027-12-31 uznane za 2028-02-15 (przed początkiem terminu). Ostatni dzień 2028-04-30 to niedziela, 2028-05-01 dzień ustawowo wolny, więc 2028-05-02."
+rachunek = "Ostatni dzień: 2028-05-02; brak dnia złożenia, więc w_terminie i uznane_za_zlozone nie są ustalone; korekta 1,5 % w ciągu miesiąca: 2028-06-02."
 
 [sprawdzenie.ustalenia]
 "ostatni_dzien" = 2028-05-02

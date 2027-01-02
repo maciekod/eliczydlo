@@ -60,11 +60,11 @@ sesja = "302-E22-CitEst3"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B198"
+sesja = "B230"
 dzien = 2027-01-02
-skrot = "2d8156af88c04e7d0944dff14327a16e6fc7366566c8518b16e2353113d9d380"
-podstawy = ["DU/1992/86 art. 28e ust. 1; art. 28j ust. 1 pkt 7", "DU/2026/1585 art. 2 pkt 15 lit. b (uchylony ust. 5)"]
-rachunek = "wybór od 2027-01-01 = początek roku obrotowego; brak wyboru w trakcie roku, więc ograniczenie art. 28j ust. 5 nie działa; rok ryczałtu 2027-01-01..2027-12-31"
+skrot = "30337ac9b0d5a2b8f3ae9f42a5d6943f377995a99b635a2a21cfb8c027eb3276"
+podstawy = ["DU/1992/86 art. 28e ust. 1 (rok podatkowy = rok obrotowy)", "DU/2026/1585 art. 2 pkt 15 lit. b (uchylenie art. 28j ust. 5 od 2027-01-01)"]
+rachunek = "Wybór od pierwszego dnia roku obrotowego 2027-01-01 (nie w trakcie roku); pierwszy rok ryczałtu 2027-01-01 do 2027-12-31."
 
 [sprawdzenie.ustalenia]
 "rok_od" = 2027-01-01
@@ -72,4 +72,4 @@ rachunek = "wybór od 2027-01-01 = początek roku obrotowego; brak wyboru w trak
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1992/86 art. 28e ust. 1. Tylko drugi rachunek podaje: DU/1992/86 art. 28e ust. 1; art. 28j ust. 1 pkt 7; DU/2026/1585 art. 2 pkt 15 lit. b (uchylony ust. 5)."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1992/86 art. 28e ust. 1. Tylko drugi rachunek podaje: DU/1992/86 art. 28e ust. 1 (rok podatkowy = rok obrotowy); DU/2026/1585 art. 2 pkt 15 lit. b (uchylenie art. 28j ust. 5 od 2027-01-01)."

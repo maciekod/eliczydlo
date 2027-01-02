@@ -80,11 +80,11 @@ powod = "rok zmiany to rok dnia zdarzenia, ta gałąź reguły go nie czyta, wi�
 podstawy = []
 
 [sprawdzenie]
-sesja = "B177"
+sesja = "B220"
 dzien = 2027-01-02
-skrot = "f05e86d4a03c2b7891676fc91cb2249436e71a3808a61ce893d8040ba682ce63"
-podstawy = ["DU/2004/535 art. 91 ust. 7, ust. 7d"]
-rachunek = "Towar niewykorzystany, 7d: zmiana 2027-06-14 w ciągu 12 mies. od końca okresu 2027-06-14 (do 2028-06-14); całość podatku 1150.00"
+skrot = "a201a6a6e63882be50ef2e76f33e309389cb764aa3e7a8a2e53a11ff3344d4f2"
+podstawy = ["DU/2004/535 art. 91 ust. 7, 7d"]
+rachunek = "podatek 1150.00 w całości; niewykorzystany = true"
 
 [sprawdzenie.wynik]
 "kwota_razem" = "1150.00"
@@ -96,4 +96,4 @@ rachunek = "Towar niewykorzystany, 7d: zmiana 2027-06-14 w ciągu 12 mies. od ko
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 91 ust. 7d. Tylko drugi rachunek podaje: DU/2004/535 art. 91 ust. 7, ust. 7d."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 91 ust. 7d. Tylko drugi rachunek podaje: DU/2004/535 art. 91 ust. 7, 7d."

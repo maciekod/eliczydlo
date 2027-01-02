@@ -44,15 +44,15 @@ sesja = "264-E12-Pit-Ulgi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B207"
+sesja = "B230"
 dzien = 2027-01-02
-skrot = "f9408c8ceab2b5078de64074b2fbda10e6943baef52b2eea074e21e5ac176be3"
-podstawy = ["DU/1991/350 art. 26 ust. 1 pkt 2c, 6a, 9; ust. 5; ust. 6f; ust. 6h (tekst z DU/2026/592)"]
-rachunek = "Na_dzien 2026-03-31, przed 1.04.2026 (granica z wydruku)."
+skrot = "4dc1d8a63d72b307d7f7852c38533ff3a20a8aa8074255a65a097e484f99e187"
+podstawy = ["DU/1991/350 stan 2026-04-01 (DU/2026/592) - pierwszy tekst z regułą odliczeń z wydruku"]
+rachunek = "Dzień 2026-03-31 jest przed 1.04.2026, od którego program ma przepis (wydruk); odmowa przepisy.brak_reguly, wynik pusty."
 
 [sprawdzenie.odmowa]
 kod = "przepisy.brak_reguly"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 26 ust. 1 pkt 2c, 6a, 9; ust. 5; ust. 6f; ust. 6h (tekst z DU/2026/592)."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 stan 2026-04-01 (DU/2026/592) - pierwszy tekst z regułą odliczeń z wydruku."

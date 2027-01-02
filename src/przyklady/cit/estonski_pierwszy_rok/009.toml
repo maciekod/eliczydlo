@@ -82,11 +82,11 @@ sesja = "560-R1-Cit"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B198"
+sesja = "B230"
 dzien = 2027-01-02
-skrot = "75048a15cb8e032f27772d1b93957d01641ae244a51ae72abaf8223f1ebab2c5"
-podstawy = ["DU/2026/1585 art. 2 pkt 15 lit. b, art. 6", "DU/1992/86 art. 28j ust. 5 (stare brzmienie)"]
-rachunek = "wybór 2027-04-02 w trakcie roku 2027 (początek roku 2027-01-01); od 2027 r. ryczałt tylko z początkiem roku"
+skrot = "1ee27ac2bba9a706d901559886de754f3505a0d93667505fc8e886608c826231"
+podstawy = ["DU/2026/1585 art. 2 pkt 15 lit. b, art. 4 ust. 2", "DU/1992/86 art. 28e ust. 1"]
+rachunek = "Wybór 2027-04-02 w trakcie roku 2027: odmowa cit.estonski_tylko_od_poczatku_roku, wynik pusty."
 
 [sprawdzenie.odmowa]
 kod = "cit.estonski_tylko_od_poczatku_roku"
@@ -94,4 +94,4 @@ pole = "pierwszy_dzien"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1992/86 art. 28e ust. 1; DU/2026/1585 art. 2 pkt 15 lit. b; DU/2026/1585 art. 4 ust. 2; DU/2026/1585 art. 6. Tylko drugi rachunek podaje: DU/1992/86 art. 28j ust. 5 (stare brzmienie); DU/2026/1585 art. 2 pkt 15 lit. b, art. 6."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2026/1585 art. 2 pkt 15 lit. b; DU/2026/1585 art. 4 ust. 2; DU/2026/1585 art. 6. Tylko drugi rachunek podaje: DU/2026/1585 art. 2 pkt 15 lit. b, art. 4 ust. 2."

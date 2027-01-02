@@ -116,11 +116,11 @@ sesja = "132-P4-PrzykladyVat"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B19"
+sesja = "B200"
 dzien = 2027-01-02
-skrot = "1f4032b82b9c56aa7d0f65d51a881229bdb75f7c7a32a984e26c9deccf50a5da"
-podstawy = ["DU/2004/535 art. 106ga ust. 2 pkt 4", "DU/2004/535 art. 106ga ust. 3", "DU/2004/535 art. 106ga ust. 4"]
-rachunek = "Wyłączenie z art. 106ga ust. 2 pkt 4 (nabywca osoba fizyczna nieprowadząca działalności): brak obowiązku; faktura poza KSeF (ust. 3) albo dobrowolnie ustrukturyzowana (ust. 4)."
+skrot = "ef56a3da5a799b7378cd47bd9226bd1e9cba4314528f5ee5c12b6c33721db56f"
+podstawy = ["DU/2004/535 art. 106ga ust. 1", "DU/2004/535 art. 106ga ust. 2 pkt 4", "DU/2004/535 art. 106ga ust. 3", "DU/2004/535 art. 106ga ust. 4"]
+rachunek = "Wyłączenie art. 106ga ust. 2 pkt 4 (nabywca – osoba fizyczna nieprowadząca działalności); ust. 4 pkt 4 daje opcję KSeF przy działającym systemie."
 
 [sprawdzenie.ustalenia]
 "faktury.obowiazek_ksef" = true
@@ -131,4 +131,4 @@ rachunek = "Wyłączenie z art. 106ga ust. 2 pkt 4 (nabywca osoba fizyczna niepr
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 106ga ust. 1. Tylko drugi rachunek podaje: DU/2004/535 art. 106ga ust. 3."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2004/535 art. 106ga ust. 3."

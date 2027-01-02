@@ -111,11 +111,11 @@ sesja = "306-E26-RyczaltC"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B93"
+sesja = "B219"
 dzien = 2027-01-02
-skrot = "4dba0945103c42b4621522009f8703bdf08a16816756cdc5f2518100fd02f498"
-podstawy = ["DU/1991/350 art. 21 ust. 1 pkt 152–154 i ust. 44 (tekst DU/2025/163)"]
-rachunek = "Zwolnienie narastajaco 70000.00 − wczesniej 0 = 70000.00; ograniczone suma wag 70000.00 i limitem 85 528 − 0: 70000.00 zl; podzial proporcjonalnie do wag czesci."
+skrot = "34c1d7050e4ccd5bd3fac15573ae46a1b459bce80101d1dbee0a5c6ef0ba5467"
+podstawy = ["DU/1991/350 art. 21 ust. 1 pkt 152-154 i ust. 44"]
+rachunek = "zwolnienie = min(narastajaco 70000.00 - wczesniej 0.00 = 70000.00; wagi 70000.00; limit 85528 - 0.00) = 70000.00; podzial wg wag: D_30: udzial=9000.000000 -> zwolnione 9000.00, po=0.00; D_170: udzial=61000.000000 -> zwolnione 61000.00, po=0.00"
 
 [sprawdzenie.wynik]
 "po_zwolnieniu.D_30" = "0.00"
@@ -124,4 +124,4 @@ rachunek = "Zwolnienie narastajaco 70000.00 − wczesniej 0 = 70000.00; ogranicz
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 21 ust. 44. Tylko drugi rachunek podaje: DU/1991/350 art. 21 ust. 1 pkt 152–154 i ust. 44 (tekst DU/2025/163)."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 21 ust. 44. Tylko drugi rachunek podaje: DU/1991/350 art. 21 ust. 1 pkt 152-154 i ust. 44."

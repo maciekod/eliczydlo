@@ -143,3 +143,22 @@ termin_zwrotu = 2026-04-24
 [autor]
 sesja = "E54-Nadplata"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B226"
+dzien = 2027-01-02
+skrot = "e386b627be9df74dd88414765e355bfe9cf501a7478a3e056e0c9466988065bb"
+podstawy = ["DU/1997/926 art. 77 § 2 pkt 1", "DU/1997/926 art. 78 § 3 pkt 4", "DU/2026/846 art. 35 pkt 1 (wejście 1.10.2026) i art. 22", "DU/1997/926 art. 78 § 1, art. 56 § 1, art. 56c"]
+rachunek = "kwota 10000 zł, źródło KOREKTA_W_TERMINIE: termin 2026-04-24, koniec naliczania 2026-04-24 (zwrot); przysługuje false; surowe 0.000000 zł, próg nie."
+
+[sprawdzenie.wynik]
+"oprocentowanie_surowe" = "0"
+"oprocentowanie" = "0"
+
+[sprawdzenie.ustalenia]
+"przysluguje" = false
+"termin_zwrotu" = 2026-04-24
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 12 § 1; DU/1997/926 art. 12 § 5; DU/1997/926 art. 78 § 3 pkt 4a; DU/1997/926 art. 78 § 4. Tylko drugi rachunek podaje: DU/1997/926 art. 78 § 1, art. 56 § 1, art. 56c; DU/1997/926 art. 78 § 3 pkt 4; DU/2026/846 art. 35 pkt 1 (wejście 1.10.2026) i art. 22."

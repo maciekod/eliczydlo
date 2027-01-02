@@ -44,15 +44,15 @@ sesja = "264-E12-Pit-Ulgi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B207"
+sesja = "B230"
 dzien = 2027-01-02
-skrot = "5141c1f6386862d158dfa7a6ec5296142ba8382d5bb05b995ece428dd3da274c"
-podstawy = ["DU/1991/350 art. 30c ust. 2 (podatek liniowy)"]
-rachunek = "Podatek liniowy: odliczenie od dochodu za związki i internet oraz darowizny w limicie nie występuje."
+skrot = "08099a7ebf0a9560ce6ce8a9edf2ee7ac486acb69ae92f59f2715b61d811cbca"
+podstawy = ["DU/1991/350 art. 30c ust. 2 (podatek liniowy: katalog odliczeń)"]
+rachunek = "Opodatkowanie LINIOWY: odliczenia z art. 26 ust. 1 nie przysługują; odmowa pit.odliczenie_nie_dla_liniowego, wynik pusty."
 
 [sprawdzenie.odmowa]
 kod = "pit.odliczenie_nie_dla_liniowego"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 30c ust. 2 (podatek liniowy)."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 30c ust. 2 (podatek liniowy: katalog odliczeń)."

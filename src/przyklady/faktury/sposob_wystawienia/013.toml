@@ -125,11 +125,11 @@ sesja = "132-P4-PrzykladyVat"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B19"
+sesja = "B200"
 dzien = 2027-01-02
-skrot = "b998938de47e437522ffa69e168e2ea268167ff587a262b04cc6408c17c075b6"
+skrot = "a5ca3227c602fb2f33bff0cd1153184411c6d1ed4de2a8f86ea1a6bd20624f91"
 podstawy = ["DU/2004/535 art. 106ga ust. 1", "DU/2004/535 art. 145n ust. 1 pkt 2", "DU/2004/535 art. 106nda ust. 1"]
-rachunek = "Paragon uznany za fakturę: art. 145n ust. 1 pkt 2 (01.02-31.12.2026) pozwala wystawić ją poza KSeF. Ten wyjątek nie zależy od sprzedaży 2024, więc jej brak nie blokuje wyniku."
+rachunek = "Paragon uznany za fakturę: art. 145n ust. 1 pkt 2 (okno 2026) → poza KSeF bez względu na sprzedaż 2024. Suma miesiąca 0 + 1 000 = 1 000 ≤ 10 000. Limit 2024 nie podaję: brak sprzedaz_2024, a nie zmienia wyniku."
 
 [sprawdzenie.ustalenia]
 "faktury.obowiazek_ksef" = true

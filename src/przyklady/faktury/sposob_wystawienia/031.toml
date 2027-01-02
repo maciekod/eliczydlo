@@ -144,11 +144,11 @@ sesja = "132-P4-PrzykladyVat"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B19"
+sesja = "B200"
 dzien = 2027-01-02
-skrot = "7c4e53c372df517013a1e65c3b38f538cf24b9cb6222e33c6c982047afdf1b63"
+skrot = "5f2d5bf59ae7aa400078e966387847356e635140c1bca3c9fedf3a640d29faed"
 podstawy = ["DU/2004/535 art. 106ga ust. 1", "DU/2004/535 art. 106nda ust. 1"]
-rachunek = "Brak wyłączenia (BRAK), stan DZIALA, podatnik VAT czynny: faktura musi trafić do KSeF (art. 106ga ust. 1); tryb offline z art. 106nda jest dostępny."
+rachunek = "Spółka cywilna, VAT czynny, wyłączenie BRAK → obowiązek KSeF. Opodatkowanie U_WSPOLNIKOW nie zmienia obowiązku sposobu wystawienia; kod odmowy dotyczący spółki nie występuje na wydruku."
 
 [sprawdzenie.ustalenia]
 "faktury.obowiazek_ksef" = true

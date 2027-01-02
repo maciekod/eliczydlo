@@ -205,16 +205,12 @@ nierozliczone = "0"
 sesja = "329-E38-Zatory"
 dzien = 2027-01-02
 
-[uzgodnienie]
-sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/930 art. 11 ust. 10; DU/1998/930 art. 11 ust. 11; DU/1998/930 art. 11 ust. 4; DU/1998/930 art. 11 ust. 5; DU/1998/930 art. 11 ust. 6; DU/1998/930 art. 11 ust. 8. Tylko drugi rachunek podaje: DU/1998/930 art. 11 ust. 10 pkt 2; DU/1998/930 art. 11 ust. 4 pkt 1."
-
 [sprawdzenie]
-sesja = "B172"
+sesja = "B218"
 dzien = 2027-01-02
-skrot = "8de02900fea45458f844a7d811f247785ea23cd3d8e2634ee8a6cdaa36084a5b"
-podstawy = ["DU/1998/930 art. 11 ust. 4 pkt 1"]
-rachunek = "Dwa lata od końca roku faktury minęły przed dniem złożenia 2027-04-30 (ust. 10 pkt 2): brak zmniejszenia. Przychód części D_170 5000.00 + zwiększenia 0.00 − zmniejszenia 0.00 = D_170 5000.00."
+skrot = "703d9758c8df29f895a4e0d0430f9b08a0569e49f2569aa6a03d18db9029edb5"
+podstawy = ["DU/1998/930 art. 11 ust. 10", "DU/1998/930 art. 11 ust. 4 pkt 1", "DU/1998/930 art. 11 ust. 6"]
+rachunek = "Przychod po zatorach: D_170 5000.000000, D_30 0.000000, N_85 0.000000; zwiekszenia 0.000000; zmniejszenia w okresie 0.000000; reszty z lat ranych 0.000000; nierozliczone 0.000000; z1.2027 uzyte 0.000000, reszta 0.000000."
 
 [sprawdzenie.wynik]
 "po_zatorach.D_170" = "5000"
@@ -222,3 +218,7 @@ rachunek = "Dwa lata od końca roku faktury minęły przed dniem złożenia 2027
 "zmniejszenia_uzyte" = "0"
 "reszty_uzyte" = "0"
 "nierozliczone" = "0"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/930 art. 11 ust. 11; DU/1998/930 art. 11 ust. 4; DU/1998/930 art. 11 ust. 5; DU/1998/930 art. 11 ust. 8. Tylko drugi rachunek podaje: DU/1998/930 art. 11 ust. 4 pkt 1."

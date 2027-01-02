@@ -85,11 +85,11 @@ sesja = "331-E40-PitWaluty"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B77"
+sesja = "B209"
 dzien = 2027-01-02
-skrot = "701a47976fc72e9df484a5517621cb74a27c33c833df6137dee5322f7afee8a2"
+skrot = "e008c28d4d13aacd72a4d0b3d6f6dd9ae89ea9eb63c93699b26acf1bcf60d098"
 podstawy = ["DU/1991/350 art. 11a ust. 1"]
-rachunek = "Kurs z 2026-06-13 nie pochodzi z ostatniego dnia roboczego przed 2026-06-15 (2026-06-12)."
+rachunek = "Kurs z 2026-06-13; ostatni dzień roboczy przed 2026-06-15 to 2026-06-12. Kurs nie z właściwego dnia."
 
 [sprawdzenie.odmowa]
 kod = "pit.kurs_zla_data"

@@ -94,15 +94,15 @@ sesja = "265-E13-Pit-Wspolne"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B10"
+sesja = "B208"
 dzien = 2027-01-02
-skrot = "b94466de0044835ddb8ec4af7593afce67e255110fb1b044900bdc7b2a38cefb"
-podstawy = ["DU/1991/350 art. 6 ust. 8 pkt 1 lit. b"]
-rachunek = "cechy RYCZALT / EWIDENCJA_RYCZALTU: ust. 8 pkt 1 lit. b blokuje"
+skrot = "6917947583c0db1237b1b4274ddc431b2d038a50f31e7670b6c80082fce29c5f"
+podstawy = ["DU/1991/350 art. 6 ust. 8 pkt 1"]
+rachunek = "Małżonek/dziecko z art. 30c lub ryczałtem: art. 6 ust. 8 pkt 1 wyklucza."
 
 [sprawdzenie.ustalenia]
 "przysluguje" = false
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 6 ust. 2; DU/1991/350 art. 6 ust. 8 pkt 1; DU/1991/350 art. 6 ust. 8 pkt 2. Tylko drugi rachunek podaje: DU/1991/350 art. 6 ust. 8 pkt 1 lit. b."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 6 ust. 2; DU/1991/350 art. 6 ust. 8 pkt 2."

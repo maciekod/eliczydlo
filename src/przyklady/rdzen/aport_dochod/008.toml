@@ -57,11 +57,11 @@ sesja = "270-E18-Rdzen"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B38"
+sesja = "B213"
 dzien = 2027-01-02
-skrot = "af711224c6c36f4c1fe876e50380fac9aa25b5a175b5004c38a332cd8502066c"
-podstawy = ["DU/1991/350 art. 17 ust. 1 pkt 9", "DU/1991/350 art. 22 ust. 1e pkt 2"]
-rachunek = "wkład z wierzytelności albo udziałów: program nie liczy, brak wyniku"
+skrot = "3ed66fec26c548ae80c34ca0902cd74dab6d33104abdf26b5496aac8acf36959"
+podstawy = []
+rachunek = "wklad z wierzytelnosci/udzialow - program nie liczy"
 
 [sprawdzenie.odmowa]
 kod = "rdzen.aport_nieobslugiwany"
@@ -69,4 +69,4 @@ pole = "przedmiot"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/1991/350 art. 22 ust. 1e pkt 2."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 17 ust. 1 pkt 9."

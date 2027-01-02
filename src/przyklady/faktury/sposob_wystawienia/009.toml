@@ -155,11 +155,11 @@ sesja = "132-P4-PrzykladyVat"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B19"
+sesja = "B200"
 dzien = 2027-01-02
-skrot = "b17f971523047b591c75007e011dd10e7feff58e8c070b6cd045f8c7788ab9a5"
+skrot = "19e61dc626cf6c41425a7f571846f7fdf6b6c4cf8d88cdfc15ad682cafe85953"
 podstawy = ["DU/2004/535 art. 106ga ust. 1", "DU/2004/535 art. 145m ust. 1", "DU/2004/535 art. 106nda ust. 1"]
-rachunek = "0.00 + 1000.00 = 1000.00 nie przekracza 10000.00 (art. 145m ust. 1): faktura może iść poza KSeF."
+rachunek = "31.12.2026 to ostatni dzień okna art. 145m (do 31.12.2026). Suma miesiąca 0 + 1 000 ≤ 10 000 → zwolnienie, faktura poza KSeF."
 
 [sprawdzenie.ustalenia]
 "faktury.obowiazek_ksef" = true

@@ -168,11 +168,11 @@ sesja = "263-E11-Pit-ZleDlugi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B13"
+sesja = "B211"
 dzien = 2027-01-02
-skrot = "87a239620439cd34c1f2580f244c457ef6be158a7f0fb0d98fc7bf98bd928c46"
-podstawy = ["DU/1991/350 art. 26i ust. 3"]
-rachunek = "podstawa 50000 - zmniejszenie 20000 (rok 0, z reszt 20000) + zwiekszenie 0 = 30000; reszta razem 0.00"
+skrot = "675cb7742039d5d593cb8a3747b70ad777410894c59a0b2fa468ef8a19e06608"
+podstawy = ["DU/1991/350 art. 26i ust. 1 pkt 1", "DU/1991/350 art. 26i ust. 1 pkt 2", "DU/1991/350 art. 26i ust. 3"]
+rachunek = "podstawa 50000 - zmniejszenie 20000 (z prawa roku 0, z reszt 20000) + zwiekszenie 0 = 30000; strata 0 -> 0; reszta do przeniesienia 0"
 
 [sprawdzenie.wynik]
 "zmniejszenie_roku" = "0"
@@ -184,4 +184,4 @@ rachunek = "podstawa 50000 - zmniejszenie 20000 (rok 0, z reszt 20000) + zwieksz
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26i ust. 1; DU/1991/350 art. 26i ust. 2; DU/1991/350 art. 26i ust. 4; DU/1991/350 art. 26i ust. 8."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26i ust. 1; DU/1991/350 art. 26i ust. 2; DU/1991/350 art. 26i ust. 4; DU/1991/350 art. 26i ust. 8. Tylko drugi rachunek podaje: DU/1991/350 art. 26i ust. 1 pkt 1; DU/1991/350 art. 26i ust. 1 pkt 2."

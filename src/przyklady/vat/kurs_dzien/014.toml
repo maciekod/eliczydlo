@@ -69,15 +69,15 @@ sesja = "317-E29-VatA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B96"
+sesja = "B220"
 dzien = 2027-01-02
-skrot = "dbed7a988348e8bd37c0c1c71a153e4ad9c826029916e5d84ecfe12a863db65e"
-podstawy = ["DU/2004/535 art. 31a ust. 1"]
-rachunek = "Zdarzenie z 2026-01-31 jest przed 1.02.2026, czyli przed granicą zakresu programu; kurs nie jest liczony."
+skrot = "ec63444c673fe48c3f301e6df24743d51591d00af41b8f3efd2ec071e153bb66"
+podstawy = []
+rachunek = "odmowa: przepisy.brak_reguly"
 
 [sprawdzenie.odmowa]
 kod = "przepisy.brak_reguly"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 31a ust. 2a; DU/2004/535 art. 31a ust. 4."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 31a ust. 1; DU/2004/535 art. 31a ust. 2a; DU/2004/535 art. 31a ust. 4."

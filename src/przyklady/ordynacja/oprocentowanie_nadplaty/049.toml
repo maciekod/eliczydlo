@@ -429,3 +429,24 @@ ponizej_progu = false
 [autor]
 sesja = "555-G1-OrdA"
 dzien = 2027-01-02
+
+[sprawdzenie]
+sesja = "B226"
+dzien = 2027-01-02
+skrot = "a5275aa22bd7b7fe83861049d6b89199d68e5587d50c9beeea2df9028c82c8c6"
+podstawy = ["DU/1997/926 art. 77 § 2 pkt 3", "DU/1997/926 art. 78 § 3 pkt 4", "DU/2026/846 art. 35 pkt 1 (wejście 1.10.2026) i art. 22", "DU/1997/926 art. 78 § 1, art. 56 § 1, art. 56c"]
+rachunek = "kwota 10000 zł, źródło KOREKTA_W_TERMINIE: termin 2026-01-05, koniec naliczania 2026-03-05 (zwrot); przysługuje true, od 2025-10-05; surowe 471.095890 zł, próg nie."
+
+[sprawdzenie.wynik]
+"oprocentowanie_surowe" = "471.0958904109589041095890411"
+"oprocentowanie" = "471"
+
+[sprawdzenie.ustalenia]
+"przysluguje" = true
+"termin_zwrotu" = 2026-01-05
+"od_dnia" = 2025-10-05
+"ponizej_progu" = false
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 12 § 3; DU/1997/926 art. 12 § 5; DU/1997/926 art. 56 § 1; DU/1997/926 art. 56c; DU/1997/926 art. 63 § 1; DU/1997/926 art. 78 § 1; DU/1997/926 art. 78 § 2; DU/1997/926 art. 78 § 4; DU/2005/1373 § 2 ust. 1; DU/2021/67 § 1; MP/2025/1105 pkt 1; MP/2025/1208 pkt 1; MP/2025/1252 pkt 1; MP/2025/950 pkt 1; MP/2026/269 pkt 1. Tylko drugi rachunek podaje: DU/1997/926 art. 78 § 1, art. 56 § 1, art. 56c; DU/2026/846 art. 35 pkt 1 (wejście 1.10.2026) i art. 22."

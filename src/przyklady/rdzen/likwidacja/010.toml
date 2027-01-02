@@ -73,11 +73,11 @@ sesja = "67-K1-N10-4-2"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B39"
+sesja = "B213"
 dzien = 2027-01-02
-skrot = "0363b8910063930c92c0b95040e2566619a158cde49658636448eab9d7f6e171"
-podstawy = ["DU/2000/1037 art. 274 § 1", "DU/2000/1037 art. 279"]
-rachunek = "ogloszenie 2027-02-28 przed otwarciem 2027-03-01"
+skrot = "4ce66e81a18114c8c25d2bc23be3b43d80296854e583e10db67be020a27e852e"
+podstawy = []
+rachunek = "ogloszenie 2027-02-28 wczesniej niz otwarcie 2027-03-01"
 
 [sprawdzenie.odmowa]
 kod = "rdzen.likwidacja_ogloszenie_za_wczesne"
@@ -85,4 +85,4 @@ pole = "ogloszenie"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 116b § 1; DU/2000/1037 art. 274 § 2. Tylko drugi rachunek podaje: DU/2000/1037 art. 274 § 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 116b § 1; DU/2000/1037 art. 274 § 2; DU/2000/1037 art. 279."

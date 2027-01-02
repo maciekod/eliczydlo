@@ -125,11 +125,11 @@ sesja = "262-E10-Pit-Daty"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B08"
+sesja = "B205"
 dzien = 2027-01-02
-skrot = "30a5b0866f0525e956f78cf5e7453bfb116c710dba8701902175150b2934e2b8"
+skrot = "11f214a29ae0d59bac214b33cf3497c92adf693befde28b88284ed323aa77d22"
 podstawy = ["DU/1991/350 art. 22 ust. 1", "DU/1991/350 art. 22 ust. 5", "DU/1991/350 art. 22 ust. 6"]
-rachunek = "KPiR z rozliczeniem memorialowym (ust. 6): koszt bezposredni, rok przychodu 2026, poniesiony 2026-12-31 (nie po zakonczeniu roku) -> ust. 5 -> 2026: 3650.00"
+rachunek = "kwota 3650.00; rok potrącenia wg podstaw: 2026: 3650.00; za rok 2026: 3650.00"
 
 [sprawdzenie.wynik]
 "koszt_roku" = "3650.00"

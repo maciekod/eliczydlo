@@ -126,11 +126,11 @@ sesja = "265-E13-Pit-Wspolne"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B10"
+sesja = "B208"
 dzien = 2027-01-02
-skrot = "bb9e6766c699d97a2cae7735c59786233e05c12c515bb58309d73e9ec971d456"
+skrot = "d8d59a747ab64252335a46d6ad325326de377a0aa7583c1a6d74304e45e4e438"
 podstawy = ["DU/1991/350 art. 6 ust. 4c pkt 3"]
-rachunek = "dziecko ur. 2000-12-31 ukończyło 25 lat 2025-12-31: w roku 2026 poza pkt 3"
+rachunek = "Wiek wg art. 6 ust. 4c pkt 3."
 
 [sprawdzenie.ustalenia]
 "przysluguje" = false

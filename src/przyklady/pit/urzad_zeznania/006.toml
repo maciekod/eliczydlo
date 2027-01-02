@@ -39,11 +39,15 @@ sesja = "334-E43-PitZaliczki"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B37"
+sesja = "B210"
 dzien = 2027-01-02
-skrot = "cc34121f92504d1532bf93ae68220f88593e06dfd6146e3f603ee7688244d2c5"
-podstawy = ["DU/1991/350 art. 45 ust. 1b"]
-rachunek = "rezydencja POLSKA: urzad wlasciwy w dniu zlozenia zeznania = E"
+skrot = "167f53cf2d8ade2815373877f6b86f5a19bcd3eef7d6f11ffea1690ad799f7f3"
+podstawy = ["DU/1991/350 art. 45 ust. 1b (tekst DU/2026/592)"]
+rachunek = "Spółka cywilna ze SKALA: zeznanie składa wspólnik, którego podatek liczony; rezydencja POLSKA, urząd = E (z wydruku)."
 
 [sprawdzenie.ustalenia]
 "urzad" = "E"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 45 ust. 1b. Tylko drugi rachunek podaje: DU/1991/350 art. 45 ust. 1b (tekst DU/2026/592)."

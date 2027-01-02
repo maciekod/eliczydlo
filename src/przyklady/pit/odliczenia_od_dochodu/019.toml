@@ -53,11 +53,11 @@ sesja = "264-E12-Pit-Ulgi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B207"
+sesja = "B230"
 dzien = 2027-01-02
-skrot = "5ab18c671d541a2e691d498a56ae33edde17997af83c6b54a03f156462e65b52"
-podstawy = ["DU/1991/350 art. 26 ust. 1 pkt 2c, 6a, 9; ust. 5; ust. 6f; ust. 6h (tekst z DU/2026/592)"]
-rachunek = "Wydatki na internet 500,00 zł bez roku pierwszego odliczenia (sekcja brak)."
+skrot = "df420a59461602e0c1e4253f95b50b4ae2950af402cf576d03e47d192cd571f3"
+podstawy = ["DU/1991/350 art. 26 ust. 1 pkt 6a i ust. 6h"]
+rachunek = "Internet 500.00 bez roku pierwszego odliczenia (brak internet_pierwszy_rok); program odmawia, wynik pusty."
 
 [sprawdzenie.odmowa]
 kod = "pit.internet_brak_roku"
@@ -65,4 +65,4 @@ pole = "internet_pierwszy_rok"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26 ust. 1 pkt 2c. Tylko drugi rachunek podaje: DU/1991/350 art. 26 ust. 1 pkt 2c, 6a, 9; ust. 5; ust. 6f; ust. 6h (tekst z DU/2026/592)."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26 ust. 1 pkt 2c. Tylko drugi rachunek podaje: DU/1991/350 art. 26 ust. 1 pkt 6a i ust. 6h."

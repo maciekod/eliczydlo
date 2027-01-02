@@ -211,12 +211,16 @@ sesja = "616-616-G10-PitZaliczki"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B140"
+sesja = "B227"
 dzien = 2027-01-02
-skrot = "7718e966da609677f81c04e081feeb9a5560e1646999e1ff0fd836e0d75e8698"
-podstawy = ["DU/1991/350 art. 6 ust. 2", "DU/1991/350 art. 27 ust. 1", "DU/1997/926 art. 63 § 1"]
-rachunek = "(60000 + 60001) / 2 = 60000.50 -> 60001 (50 gr w górę); 0.12 x 60001 - 3600 = 3600.12 -> 3600; w podwójnej wysokości = 7200"
+skrot = "efdba8499d2200ea62dc9d50d71a8c7428cb272ee7d4164c3eca0986b4771e71"
+podstawy = ["DU/1991/350 art. 6 ust. 2 (samotny rodzic: ust. 4c-4d); art. 27 ust. 1", "DU/1997/926 art. 63 § 1 (zaokrąglenie do pełnych złotych)"]
+rachunek = "(60000.00 + 60001.00)/2 = 60000.50 -> 60001; skala(60001)=3600.12; 2 x = 7200.24 -> 7200"
 
 [sprawdzenie.wynik]
 "polowa_sumy_zaokraglona" = "60001"
 "podatek" = "7200"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 27 ust. 1; DU/1991/350 art. 6 ust. 2; DU/1997/926 art. 63 § 1. Tylko drugi rachunek podaje: DU/1991/350 art. 6 ust. 2 (samotny rodzic: ust. 4c-4d); art. 27 ust. 1; DU/1997/926 art. 63 § 1 (zaokrąglenie do pełnych złotych)."

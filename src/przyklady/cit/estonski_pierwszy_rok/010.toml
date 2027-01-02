@@ -72,11 +72,11 @@ sesja = "302-E22-CitEst3"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B198"
+sesja = "B230"
 dzien = 2027-01-02
-skrot = "7d4768559a9d29eb1942dc98492a31e5dd7883472fc847f4c40a2d3353ae0ac1"
-podstawy = ["DU/1992/86 art. 28j ust. 5", "DU/2026/1585 art. 5 ust. 1"]
-rachunek = "wybór 2026-12-01; księgi nie zamknięte na 30.11.2026 (false)"
+skrot = "f2b1fbd9bcb4a179e5926759c23db5bf1b8e8591620e067cf9a454a69fd6cf03"
+podstawy = ["DU/1992/86 art. 28j ust. 5 (zamknięcie ksiąg na ostatni dzień miesiąca poprzedzającego pierwszy miesiąc ryczałtu)"]
+rachunek = "Wybór 2026-12-01: ksiegi_zamkniete_dzien_wczesniej = false (księgi nie zamknięte na 30.11.2026), mimo sprawozdania sporządzonego; odmowa cit.estonski_brak_sprawozdania, pole ksiegi_zamkniete_dzien_wczesniej, wynik pusty."
 
 [sprawdzenie.odmowa]
 kod = "cit.estonski_brak_sprawozdania"
@@ -84,4 +84,4 @@ pole = "ksiegi_zamkniete_dzien_wczesniej"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2026/1585 art. 4 ust. 2."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1992/86 art. 28j ust. 5; DU/2026/1585 art. 4 ust. 2; DU/2026/1585 art. 5 ust. 1. Tylko drugi rachunek podaje: DU/1992/86 art. 28j ust. 5 (zamknięcie ksiąg na ostatni dzień miesiąca poprzedzającego pierwszy miesiąc ryczałtu)."

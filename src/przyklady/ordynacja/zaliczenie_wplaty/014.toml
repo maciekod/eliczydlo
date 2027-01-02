@@ -43,11 +43,11 @@ sesja = "174-E6-PrzykladyOrdKsiegi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B07"
+sesja = "B205"
 dzien = 2027-01-02
-skrot = "7a6d8b833dad1c52339ab9701ef56c4a01b136e1794751265f8d50a42c498bf0"
+skrot = "11665338cd0cf80b4cd8a77395b19b61250f75b0d9520f70252191140ee19aac"
 podstawy = []
-rachunek = "Dług A występuje na liście dwa razy; zaliczenia nie ustala się."
+rachunek = "Dług A występuje na liście dwa razy (dlugi.0 i dlugi.1); wpłata 525,00 zł nie jest rozdzielana; odmowa ordynacja.dlug_powtorzony (art. 62 § 1 Ordynacji)."
 
 [sprawdzenie.odmowa]
 kod = "ordynacja.dlug_powtorzony"

@@ -55,15 +55,15 @@ sesja = "302-E22-CitEst3"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B198"
+sesja = "B230"
 dzien = 2027-01-02
-skrot = "fd5229d0be2dc77376db12f2a9ece9611b0d7a531d27294bd2112963497a71a3"
-podstawy = ["DU/1992/86 wydruk, cit.nie_podatnik"]
-rachunek = "forma JDG: CIT nie jest płacony"
+skrot = "dcf2006940007bb86dfa3cc52a535750e4f5c4727945ca2c107fe1d5cf2bcb1d"
+podstawy = ["DU/1992/86 art. 1 ust. 1 (podatnicy CIT)"]
+rachunek = "Forma JDG, opodatkowanie LINIOWY: podatnik nie płaci CIT; odmowa cit.nie_podatnik, wynik pusty."
 
 [sprawdzenie.odmowa]
 kod = "cit.nie_podatnik"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1992/86 art. 1 ust. 1. Tylko drugi rachunek podaje: DU/1992/86 wydruk, cit.nie_podatnik."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1992/86 art. 1 ust. 1. Tylko drugi rachunek podaje: DU/1992/86 art. 1 ust. 1 (podatnicy CIT)."

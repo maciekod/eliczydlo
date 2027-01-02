@@ -144,11 +144,11 @@ sesja = "132-P4-PrzykladyVat"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B19"
+sesja = "B200"
 dzien = 2027-01-02
-skrot = "54269ea6cfcaef73c6740346bc135c812d398c711163099c1b2997f0185abb05"
+skrot = "a8d9d3d68bef64bdd50b2fb10f9f29271aa882fdcf190f85732c96898c961b2a"
 podstawy = ["DU/2004/535 art. 106ga ust. 1", "DU/2004/535 art. 106nda ust. 1"]
-rachunek = "Brak wyłączenia z art. 106ga ust. 2 (wylaczenie=BRAK), stan DZIALA: faktura musi trafić do KSeF."
+rachunek = "Brak wyłączenia (BRAK). Cecha vat = ZWOLNIONY nie jest zwolnieniem z art. 113a ust. 1 (pkt 6 wymaga obrotu UE i wskazania 113a), więc obowiązek KSeF jak zwykle."
 
 [sprawdzenie.ustalenia]
 "faktury.obowiazek_ksef" = true

@@ -70,11 +70,11 @@ powod = "odmowa pada wcześniej, ta gałąź reguły pola nie czyta"
 podstawy = []
 
 [sprawdzenie]
-sesja = "B177"
+sesja = "B220"
 dzien = 2027-01-02
-skrot = "26ada12a6074f6a1ec3664e4cb7503154c2c6b36099f9f4032ba0c8b37980b5a"
-podstawy = ["DU/2004/535 art. 91 ust. 7"]
-rachunek = "Jednorazowa korekta przy nabyciu prawa (jednorazowo = true, kierunek NABYCIE_PRAWA) nie jest dozwolona."
+skrot = "3c17e5478f418238f2d6689926658ef49da1f95d777d98bfa7ed41a815b267ea"
+podstawy = []
+rachunek = "odmowa: vat.jednorazowo_tylko_utrata"
 
 [sprawdzenie.odmowa]
 kod = "vat.jednorazowo_tylko_utrata"
@@ -82,4 +82,4 @@ pole = "jednorazowo"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 91 ust. 7e. Tylko drugi rachunek podaje: DU/2004/535 art. 91 ust. 7."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 91 ust. 7e."

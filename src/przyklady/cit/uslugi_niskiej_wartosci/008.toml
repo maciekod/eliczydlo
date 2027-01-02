@@ -187,11 +187,11 @@ powod = "wybiera wariant porównania narzutu, w rachunku jest tylko wynik porów
 podstawy = []
 
 [sprawdzenie]
-sesja = "B199"
+sesja = "B231"
 dzien = 2027-01-02
-skrot = "fde3f93c9f1858ff0efb97a3d34b35748c0ac1e1929770da278ed374ad64eee6"
-podstawy = ["DU/1992/86 art. 11f ust. 1 pkt 1", "DU/1992/86 art. 11f ust. 1 pkt 2", "DU/1992/86 art. 11f ust. 1 pkt 3", "DU/1992/86 art. 11f ust. 2 pkt 1-4", "DU/1992/86 art. 11d ust. 1 pkt 3-4"]
-rachunek = "nabycie=tak, narzut 0.05 wobec progu 5 % (nie więcej): True; udział obcych 2001/100000 = 0.02001 wobec 0,02: False; uproszczenie = z załącznika 6, wspomagające, nie główne, udział ≤2 %, nie odsprzedawane: False."
+skrot = "00c85c89a0a3448bf51bf11eacccb435cbe6199dad7ac88aa22e0e56e70ea480"
+podstawy = ["DU/1992/86 art. 11f ust. 2 pkt 3"]
+rachunek = "Udział obcych 2001/100000 = 2,001 % > 2 %: udzial_obcych_w_granicy false, uproszczenie false."
 
 [sprawdzenie.ustalenia]
 "uproszczenie" = false
@@ -207,4 +207,4 @@ rachunek = "nabycie=tak, narzut 0.05 wobec progu 5 % (nie więcej): True; udzia�
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1992/86 art. 11f ust. 1; DU/1992/86 art. 11f ust. 1 pkt 1 lit. a; DU/1992/86 art. 11f ust. 1 pkt 1 lit. b; DU/1992/86 art. 11f ust. 2; DU/1992/86 art. 11f ust. 2 pkt 1; DU/1992/86 art. 11f ust. 2 pkt 2; DU/1992/86 art. 11f ust. 2 pkt 3; DU/1992/86 art. 11f ust. 2 pkt 4; DU/1992/86 art. 11n pkt 11. Tylko drugi rachunek podaje: DU/1992/86 art. 11d ust. 1 pkt 3-4; DU/1992/86 art. 11f ust. 2 pkt 1-4."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1992/86 art. 11f ust. 1; DU/1992/86 art. 11f ust. 1 pkt 1; DU/1992/86 art. 11f ust. 1 pkt 1 lit. a; DU/1992/86 art. 11f ust. 1 pkt 1 lit. b; DU/1992/86 art. 11f ust. 1 pkt 2; DU/1992/86 art. 11f ust. 1 pkt 3; DU/1992/86 art. 11f ust. 2; DU/1992/86 art. 11f ust. 2 pkt 1; DU/1992/86 art. 11f ust. 2 pkt 2; DU/1992/86 art. 11f ust. 2 pkt 4; DU/1992/86 art. 11n pkt 11."

@@ -36,17 +36,17 @@ pole = "rok_pierwszej_korekty"
 powod = "rok zmiany to rok dnia zdarzenia, ta gałąź reguły go nie czyta, więc nie wchodzi do rachunku"
 podstawy = []
 
-[uzgodnienie]
-sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2004/535 art. 91 ust. 7b."
-
 [sprawdzenie]
-sesja = "B177"
+sesja = "B220"
 dzien = 2027-01-02
-skrot = "75b4ccf1d34991b3e85284309e6e6403828765264a94d3fa8b8fd2767d92333a"
-podstawy = ["DU/2004/535 art. 91 ust. 7"]
-rachunek = "Nie wiadomo, czy towar był niewykorzystany w dniu zmiany (7d albo 7b/7c)."
+skrot = "b5463cd9d113ffdc98b4973ceeab5af3f3e3c7f10ec252f6d2a93bb01d6d3ef1"
+podstawy = []
+rachunek = "odmowa: vat.brak_odpowiedzi_o_wykorzystaniu"
 
 [sprawdzenie.odmowa]
 kod = "vat.brak_odpowiedzi_o_wykorzystaniu"
 pole = "niewykorzystany"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 91 ust. 7d."

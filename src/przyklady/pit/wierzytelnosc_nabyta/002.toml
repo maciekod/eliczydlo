@@ -146,11 +146,11 @@ sesja = "331-E40-PitWaluty"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B37"
+sesja = "B210"
 dzien = 2027-01-02
-skrot = "ce47695257971b4fe57f157edd482455c560e0267c8428b9d16abadd6683c5ea"
-podstawy = ["DU/1991/350 art. 24e ust. 1, 2, 3, 4"]
-rachunek = "cena pozostala = 10000.00 - 4000.00 = 6000.00; koszt = min(przychod 7000.00; 6000.00) = 6000.00; dochod = 7000.00 - 6000.00 = 1000.00; oplaty 0.00 poza rozliczeniem"
+skrot = "f5cd36df14f4846441282d35212856f19343b8a1266a273910dd0efc84cdc231"
+podstawy = ["DU/1991/350 art. 24e ust. 1-4 (tekst DU/2025/163)"]
+rachunek = "Pakiet (101 >= 100): cena pozostała 10000 - 4000 = 6000; koszt min(6000; 7000) = 6000; dochód 7000 - 6000 = 1000."
 
 [sprawdzenie.wynik]
 "cena" = "10000.00"
@@ -170,4 +170,4 @@ rachunek = "cena pozostala = 10000.00 - 4000.00 = 6000.00; koszt = min(przychod 
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 24e ust. 1; DU/1991/350 art. 24e ust. 2; DU/1991/350 art. 24e ust. 4. Tylko drugi rachunek podaje: DU/1991/350 art. 24e ust. 1, 2, 3, 4."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 24e ust. 1; DU/1991/350 art. 24e ust. 2; DU/1991/350 art. 24e ust. 4. Tylko drugi rachunek podaje: DU/1991/350 art. 24e ust. 1-4 (tekst DU/2025/163)."

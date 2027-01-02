@@ -1016,11 +1016,11 @@ sesja = "332-E41-PitZwolnienia"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B82"
+sesja = "B212"
 dzien = 2027-01-02
-skrot = "fb126046e931864c50a92d882f80d6417d51a1e2ab746a25f9f9240b42e8e925"
+skrot = "3dd2557643c7ed9a639769cfa464ee49d5faf2106e9bc4c7301eba7c1c316ce9"
 podstawy = ["DU/1991/350 art. 21 ust. 1 pkt 63a", "DU/1991/350 art. 21 ust. 5a"]
-rachunek = "przychod 90000.00 - koszty 30000.00 = dochod 60000.00; dochod zwolniony 60000.00 (max 0); podatek zwolniony z wydruku 11400.00 <= pomoc 50000.00; miesiecy w okresie: 6"
+rachunek = "Miesiące w zwolnieniu: 2026-01, 2026-02, 2026-03, 2026-04, 2026-05, 2026-06; przychód 90000.00 - koszty 30000.00 = dochód 60000.00; podatek zwolniony zużyty 11400.00 z pomocy 50000.00."
 
 [sprawdzenie.wynik]
 "przychod" = "90000.00"

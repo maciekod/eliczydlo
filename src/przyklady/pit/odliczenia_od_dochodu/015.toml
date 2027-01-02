@@ -132,11 +132,11 @@ sesja = "264-E12-Pit-Ulgi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B207"
+sesja = "B230"
 dzien = 2027-01-02
-skrot = "b50d9133c584d8830b1e2ee1d29245abc63fd5c7f4ed5b834d3e5b3be0bb350b"
-podstawy = ["DU/1991/350 art. 26 ust. 1 pkt 2c, 6a, 9; ust. 5; ust. 6f; ust. 6h (tekst z DU/2026/592)"]
-rachunek = "ODREBNA 8000,00 zł, spoza limitu 6 % (darowizna z odrębnej ustawy, art. 26 ust. 6d); odliczenie 8000,00 zł."
+skrot = "03342536920d245d38e2203813ccd072dbd8b50dbceada00b30e3838ffead34e"
+podstawy = ["DU/1991/350 art. 26 ust. 6b (odrębne ustawy)", "DU/1991/350 art. 26 ust. 5"]
+rachunek = "ODREBNA 8000.00 to darowizna spoza limitu 6 % (pole darowizny_odrebne); limit 6000.00 nie dotyczy jej, więc odliczone 8000.00."
 
 [sprawdzenie.wynik]
 "zwiazki" = "0.00"
@@ -146,4 +146,4 @@ rachunek = "ODREBNA 8000,00 zł, spoza limitu 6 % (darowizna z odrębnej ustawy,
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26 ust. 1 pkt 2c; DU/1991/350 art. 26 ust. 1 pkt 6a; DU/1991/350 art. 26 ust. 5; DU/1991/350 art. 26 ust. 6b. Tylko drugi rachunek podaje: DU/1991/350 art. 26 ust. 1 pkt 2c, 6a, 9; ust. 5; ust. 6f; ust. 6h (tekst z DU/2026/592)."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26 ust. 1 pkt 2c; DU/1991/350 art. 26 ust. 1 pkt 6a; DU/1991/350 art. 26 ust. 6b. Tylko drugi rachunek podaje: DU/1991/350 art. 26 ust. 6b (odrębne ustawy)."

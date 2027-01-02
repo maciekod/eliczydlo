@@ -70,15 +70,15 @@ sesja = "265-E13-Pit-Wspolne"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B09"
+sesja = "B227"
 dzien = 2027-01-02
-skrot = "00e26eec0d26f6dd2e5fc8291eb0189c5bd7ab4325b2c57edeea779fc4839fcc"
-podstawy = ["DU/1991/350 art. 6 ust. 8 pkt 1 lit. a"]
-rachunek = "Brak obliczenia: odmowa wg kodu programu."
+skrot = "0d72d4b473ad5422d14df86cb09f0f4ae36d8bd3294d127f65d0de211480309a"
+podstawy = ["DU/1991/350 art. 6 ust. 2 (samotny rodzic: ust. 4c-4d); art. 27 ust. 1", "DU/1997/926 art. 63 § 1 (zaokrąglenie do pełnych złotych)"]
+rachunek = "odmowa: pit.wspolne_przy_liniowym"
 
 [sprawdzenie.odmowa]
 kod = "pit.wspolne_przy_liniowym"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 27 ust. 1; DU/1991/350 art. 6 ust. 2; DU/1997/926 art. 63 § 1. Tylko drugi rachunek podaje: DU/1991/350 art. 6 ust. 8 pkt 1 lit. a."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 27 ust. 1; DU/1991/350 art. 6 ust. 2; DU/1997/926 art. 63 § 1. Tylko drugi rachunek podaje: DU/1991/350 art. 6 ust. 2 (samotny rodzic: ust. 4c-4d); art. 27 ust. 1; DU/1997/926 art. 63 § 1 (zaokrąglenie do pełnych złotych)."

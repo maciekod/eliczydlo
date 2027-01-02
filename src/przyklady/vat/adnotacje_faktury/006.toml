@@ -52,11 +52,11 @@ sesja = "170-E2-PrzykladyVatB"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B53"
+sesja = "B219"
 dzien = 2027-01-02
-skrot = "cde5238477dc1beffe8eeb9617e66e27b623ca37f353184828ef3feb419a8506"
-podstawy = ["DU/2004/535 art. 106e ust. 1 pkt 19 lit. a"]
-rachunek = "Zwolnienie z rozporządzenia z podanym przepisem = adnotacja podstawy zwolnienia (art. 106e ust. 1 pkt 19 lit. a); metoda kasowa = false."
+skrot = "d1864fd4a8d7a903561dde8f16bec18c9b613f6a003dbbbabac785fad372f314"
+podstawy = ["DU/2004/535 art. 106e ust. 1 pkt 19"]
+rachunek = "metoda kasowa=false; vat=ZWOLNIONY; zwolnienie=ROZPORZADZENIE; nabywca z numerem EX=false -> sa_adnotacje=true"
 
 [sprawdzenie.ustalenia]
 "sa_adnotacje" = true
@@ -64,4 +64,4 @@ rachunek = "Zwolnienie z rozporządzenia z podanym przepisem = adnotacja podstaw
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 106e ust. 1 pkt 16; DU/2004/535 art. 106e ust. 1 pkt 27."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 106e ust. 1 pkt 16; DU/2004/535 art. 106e ust. 1 pkt 19 lit. a; DU/2004/535 art. 106e ust. 1 pkt 27. Tylko drugi rachunek podaje: DU/2004/535 art. 106e ust. 1 pkt 19."

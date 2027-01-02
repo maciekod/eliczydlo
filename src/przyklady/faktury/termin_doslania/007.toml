@@ -86,11 +86,11 @@ sesja = "335-E44-Faktury"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B20"
+sesja = "B200"
 dzien = 2027-01-02
-skrot = "1576eac0bf3c7305f25c457d7df274299dbe316d791e92af69359b7b71d56a9a"
-podstawy = ["DU/2004/535 art. 106nf ust. 4–5", "DU/1997/926 art. 12 § 1", "DU/1951/28 art. 1 pkt 1 lit. b, pkt 2"]
-rachunek = "Komunikat o awarii 2027-01-14 zamieszczono w ostatnim dniu terminu z ust. 4 (upływ ostatniego dnia to koniec terminu), więc jest w terminie; termin liczy się od końca kolejnej awarii 2027-01-15 i wynosi 2027-01-26."
+skrot = "e8c60fd6eede54f3ed4307778ba264a29f44ca0b1a9996fb1036b381622b79c4"
+podstawy = ["DU/2004/535 art. 106nf ust. 4", "DU/2004/535 art. 106nf ust. 5", "DU/1951/28 art. 1 pkt 1"]
+rachunek = "Komunikat 14.01 = ostatni dzień pierwotnego terminu 14.01 → „w terminie” (art. 106nf ust. 5) → termin liczy się od końca 15.01 → 26.01.2027."
 
 [sprawdzenie.ustalenia]
 "w_terminie.0" = true
@@ -99,4 +99,4 @@ rachunek = "Komunikat o awarii 2027-01-14 zamieszczono w ostatnim dniu terminu z
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 106nf ust. 4. Tylko drugi rachunek podaje: DU/1951/28 art. 1 pkt 1 lit. b, pkt 2; DU/2004/535 art. 106nf ust. 4–5."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 12 § 1. Tylko drugi rachunek podaje: DU/1951/28 art. 1 pkt 1; DU/2004/535 art. 106nf ust. 5."

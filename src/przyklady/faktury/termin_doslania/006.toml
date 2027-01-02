@@ -86,11 +86,11 @@ sesja = "335-E44-Faktury"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B20"
+sesja = "B200"
 dzien = 2027-01-02
-skrot = "02c4559037a5997df7dc812373e4f6bc28882d9fdff9ce62e8a485a3e4a3e79b"
-podstawy = ["DU/2004/535 art. 106nf ust. 4–5", "DU/1997/926 art. 12 § 1", "DU/1951/28 art. 1 pkt 1 lit. b, pkt 2"]
-rachunek = "Termin z ust. 4 do 2027-01-14. Komunikat o awarii (BIP) 2027-01-13 jest w tym terminie, więc termin liczy się od końca tej kolejnej awarii 2027-01-15 (pt); 7 dni roboczych: 18.01 (1) … 26.01 (7) = termin 2027-01-26."
+skrot = "ee1e46c80d2b20ea6a4ac4527b50e4b08c81236416a22e7f2c597a7ffc32b9fe"
+podstawy = ["DU/2004/535 art. 106nf ust. 4", "DU/2004/535 art. 106nf ust. 5", "DU/1951/28 art. 1 pkt 1"]
+rachunek = "Komunikat o awarii 13.01 w terminie (przed 14.01) → art. 106nf ust. 5: termin liczy się od końca kolejnej awarii 15.01 → 7 dni roboczych → 26.01.2027."
 
 [sprawdzenie.ustalenia]
 "w_terminie.0" = true
@@ -99,4 +99,4 @@ rachunek = "Termin z ust. 4 do 2027-01-14. Komunikat o awarii (BIP) 2027-01-13 j
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 106nf ust. 4. Tylko drugi rachunek podaje: DU/1951/28 art. 1 pkt 1 lit. b, pkt 2; DU/2004/535 art. 106nf ust. 4–5."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 12 § 1. Tylko drugi rachunek podaje: DU/1951/28 art. 1 pkt 1; DU/2004/535 art. 106nf ust. 5."

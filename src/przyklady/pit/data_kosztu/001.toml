@@ -84,11 +84,11 @@ sesja = "262-E10-Pit-Daty"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B08"
+sesja = "B205"
 dzien = 2027-01-02
-skrot = "8c8fac465a72a842603951feb041aa6889832b86a93508eab12b496b6115029f"
+skrot = "3ef86ae3672c8001a5a711c7bd3ef071cdb6254cc120966ea087349e6a4f03d7"
 podstawy = ["DU/1991/350 art. 22 ust. 1", "DU/1991/350 art. 22 ust. 4"]
-rachunek = "KPiR bez rozliczenia memorialowego (rozliczenie_memorialowe=false): ust. 4, potracenie w roku poniesienia 2026 -> rok 2026: 3650.00"
+rachunek = "kwota 3650.00; rok potrącenia wg podstaw: 2026: 3650.00; za rok 2026: 3650.00"
 
 [sprawdzenie.wynik]
 "koszt_roku" = "3650.00"

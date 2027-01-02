@@ -161,16 +161,12 @@ nierozliczone = "0"
 sesja = "329-E38-Zatory"
 dzien = 2027-01-02
 
-[uzgodnienie]
-sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/930 art. 11 ust. 10; DU/1998/930 art. 11 ust. 11; DU/1998/930 art. 11 ust. 4; DU/1998/930 art. 11 ust. 5. Tylko drugi rachunek podaje: DU/1991/350 art. 14c ust. 2."
-
 [sprawdzenie]
-sesja = "B172"
+sesja = "B218"
 dzien = 2027-01-02
-skrot = "8cedf27b6da8749e22dfc55d5d1acd8148dd3c98b215d1f62b196e1781b9b9a8"
-podstawy = ["DU/1998/930 art. 11 ust. 4 pkt 1", "DU/1998/930 art. 11 ust. 21"]
-rachunek = "Kasowa (przychod_kasowy): data przychodu z art. 14c ust. 2 pkt 1 PIT 2028-09-01; rozliczenie w roku 2028. Data przychodu poza okresem (brak zmniejszenia w okresie). Przychód części D_170 5000.00 + zwiększenia 0.00 − zmniejszenia 0.00 = D_170 5000.00."
+skrot = "927d8c6ed45019a8bb8bae41f3cb94b7940608041a492b82890c896d9655b8cc"
+podstawy = ["DU/1998/930 art. 11 ust. 20"]
+rachunek = "Przychod po zatorach: D_170 5000.000000, D_30 0.000000, N_85 0.000000; zwiekszenia 0.000000; zmniejszenia w okresie 0.000000; reszty z lat ranych 0.000000; nierozliczone 0.000000; z1.2027 uzyte 0.000000, reszta 0.000000."
 
 [sprawdzenie.wynik]
 "po_zatorach.D_170" = "5000"
@@ -178,3 +174,7 @@ rachunek = "Kasowa (przychod_kasowy): data przychodu z art. 14c ust. 2 pkt 1 PIT
 "zmniejszenia_uzyte" = "0"
 "reszty_uzyte" = "0"
 "nierozliczone" = "0"
+
+[uzgodnienie]
+sesja = "0-Main"
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1998/930 art. 11 ust. 10; DU/1998/930 art. 11 ust. 11; DU/1998/930 art. 11 ust. 4; DU/1998/930 art. 11 ust. 5."

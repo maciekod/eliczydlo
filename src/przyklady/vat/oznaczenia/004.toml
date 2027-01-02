@@ -91,11 +91,11 @@ sesja = "317-E29-VatA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B191"
+sesja = "B227"
 dzien = 2027-01-02
-skrot = "e5943f8ac71792e2b76078bf3b4b10666571e9095ec339e64d16a27c8d917560"
-podstawy = ["DU/2019/1988 § 10 ust. 5 (brzmienie DU/2025/1800 § 1 pkt 1 lit. c)", "DU/2019/1988 § 10 ust. 4 pkt 3 (TP)", "DU/2025/1800 § 1 pkt 6 lit. b (cz. II pkt 15)"]
-rachunek = "Sprzedaz, faktura wystawiona w innej formie offline (offline_inny), bez numeru KSeF -> DI (czesc II pkt 15 zalacznika); typ BRAK; tp false."
+skrot = "b0b93ccf665ec09f8306220fae1b540052f1e51dba4c5bc297279cc4f0e5edb8"
+podstawy = ["DU/2019/1988 oznaczenia ewidencji (sprzedaż, zakup, TP)", "DU/2025/1800 oznaczenia od 1.02.2026 (ust. 5 sprzedaż, ust. 8 zakup, § 11c)", "DU/2004/535 art. 32 ust. 2 pkt 1 (powiązanie, oznaczenie TP)"]
+rachunek = "dowód FAKTURA, SPRZEDAZ: znacznik=DI, typ=BRAK, imp=False, mk=False, tp=False"
 
 [sprawdzenie.ustalenia]
 "znacznik" = "DI"
@@ -106,4 +106,4 @@ rachunek = "Sprzedaz, faktura wystawiona w innej formie offline (offline_inny), 
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2019/1988 § 10 ust. 4 pkt 3; DU/2019/1988 § 10 ust. 4b; DU/2019/1988 § 10 ust. 5; DU/2019/1988 § 11 ust. 2 pkt 1; DU/2019/1988 § 11 ust. 8. Tylko drugi rachunek podaje: DU/2019/1988 § 10 ust. 4 pkt 3 (TP); DU/2019/1988 § 10 ust. 5 (brzmienie DU/2025/1800 § 1 pkt 1 lit. c); DU/2025/1800 § 1 pkt 6 lit. b (cz. II pkt 15)."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2019/1988 § 10 ust. 4 pkt 3; DU/2019/1988 § 10 ust. 4b; DU/2019/1988 § 10 ust. 5; DU/2019/1988 § 11 ust. 2 pkt 1; DU/2019/1988 § 11 ust. 8. Tylko drugi rachunek podaje: DU/2004/535 art. 32 ust. 2 pkt 1 (powiązanie, oznaczenie TP); DU/2019/1988 oznaczenia ewidencji (sprzedaż, zakup, TP); DU/2025/1800 oznaczenia od 1.02.2026 (ust. 5 sprzedaż, ust. 8 zakup, § 11c)."

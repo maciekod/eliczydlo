@@ -9,7 +9,7 @@ kolejne = "komunikaty po wystawieniu i przed dosłaniem, po kolei, każdy z dnie
 [kwoty]
 
 [ustalenia]
-dosylka_wymagana = "faktura trzeba dosłać do KSeF"
+dosylka_wymagana = "czy fakturę trzeba dosłać do KSeF; nie trzeba, gdy przed jej przesłaniem zamieszczono komunikat o awarii całkowitej (srodki_przekazu = true), także po upływie terminu dosłania (art. 106nha pkt 2)"
 termin_doslania = "ostatni dzień dosłania"
 "w_terminie.0" = "pierwszy komunikat zamieszczono przed upływem terminu"
 

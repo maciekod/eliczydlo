@@ -76,11 +76,11 @@ sesja = "335-E44-Faktury"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B199"
+sesja = "B231"
 dzien = 2027-01-02
-skrot = "5d0c30fde6211886fed13375541af68af51fc44ad5ca4c23c5a51bebd5cb65c0"
-podstawy = ["DU/2004/535 art. 106na ust. 1", "DU/2004/535 art. 106gb ust. 4", "DU/2004/535 art. 106nda ust. 11 zd. 2"]
-rachunek = "Faktura przesłana i numerowana 2026-03-10 (wystawiona tego dnia); nabywca z art. 106gb ust. 4 otrzymał ją poza KSeF 2026-03-12, czyli później niż numer (otrzymano_po_numerze=true)."
+skrot = "02e1dc9eb44b7ceced976ac95a574749da41fb2b9ec186d0851969af30ab776d"
+podstawy = ["DU/2004/535 art. 106nda ust. 3", "DU/2004/535 art. 106nda ust. 4"]
+rachunek = "Sposób KSEF. Przesłano 2026-03-10, numer nadano 2026-03-10. Odbiór poza KSeF 2026-03-12, po nadaniu numeru: otrzymano_po_numerze true."
 
 [sprawdzenie.ustalenia]
 "przeslano_po_dacie" = false
@@ -90,4 +90,4 @@ rachunek = "Faktura przesłana i numerowana 2026-03-10 (wystawiona tego dnia); n
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 106na ust. 4. Tylko drugi rachunek podaje: DU/2004/535 art. 106gb ust. 4; DU/2004/535 art. 106nda ust. 11 zd. 2."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 106na ust. 1; DU/2004/535 art. 106na ust. 4. Tylko drugi rachunek podaje: DU/2004/535 art. 106nda ust. 3; DU/2004/535 art. 106nda ust. 4."

@@ -150,11 +150,11 @@ sesja = "174-E6-PrzykladyOrdKsiegi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B07"
+sesja = "B205"
 dzien = 2027-01-02
-skrot = "aef140a0f8fb01c40cd35af1a676d591cabaf24643ac725c248a7b3b990c45c1"
-podstawy = ["DU/1997/926 art. 55 § 2", "DU/1997/926 art. 62 § 1", "DU/1997/926 art. 63 § 3"]
-rachunek = "Wpłata 1049.99 nie pokrywa 1050: art. 55 § 2: 1049.99 × 1000/1050 = 999.99 na należność, reszta 50.00 na odsetki; nadwyżka 0.00."
+skrot = "a1a08277246f426821cf519b33128d1f5f999ad8676b1359aa0f83baceb0bf21"
+podstawy = ["DU/1997/926 art. 62 § 1", "DU/1997/926 art. 55 § 2"]
+rachunek = "wpłata 1049.99 − koszty 0.00 = 1049.99; na_naleznosc@A=999.99, na_odsetki@A=50.00; nadwyżka 0.00"
 
 [sprawdzenie.wynik]
 "na_koszty" = "0"
@@ -164,4 +164,4 @@ rachunek = "Wpłata 1049.99 nie pokrywa 1050: art. 55 § 2: 1049.99 × 1000/1050
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 62 § 1a. Tylko drugi rachunek podaje: DU/1997/926 art. 62 § 1."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1997/926 art. 62 § 1a; DU/1997/926 art. 63 § 3. Tylko drugi rachunek podaje: DU/1997/926 art. 62 § 1."

@@ -45,11 +45,11 @@ sesja = "335-E44-Faktury"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B199"
+sesja = "B231"
 dzien = 2027-01-02
-skrot = "1fd161889c92753c7fde1f97d0a594620b6d03c0a5d5f3f22cc54884b8633c21"
-podstawy = ["DU/2004/535 art. 106na ust. 1", "DU/2004/535 art. 106nda ust. 10-11, 16"]
-rachunek = "Brak dnia przesłania do KSeF (przeslano): bez niego nie ustala się przeslano_po_dacie ani dat; odmowa z braku danej."
+skrot = "cbf064d9609380b07db2c863ce3e1dfb62802a6de57f63c949a1ba1ccb7cf87a"
+podstawy = ["DU/2004/535 art. 106nda ust. 2"]
+rachunek = "Sposób KSEF bez dnia przesłania do KSeF: odmowa faktury.nie_przeslano."
 
 [sprawdzenie.odmowa]
 kod = "faktury.nie_przeslano"
@@ -57,4 +57,4 @@ pole = "przeslano"
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko drugi rachunek podaje: DU/2004/535 art. 106nda ust. 10-11, 16."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 106na ust. 1. Tylko drugi rachunek podaje: DU/2004/535 art. 106nda ust. 2."

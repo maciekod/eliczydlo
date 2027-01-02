@@ -12,9 +12,9 @@ miesiace = "miesiące z przychodem, kosztami, podatkiem zwolnionym, udziałem ws
 pomoc_na_poczatek_roku = "pomoc publiczna pozostała na 1 stycznia, po zdyskontowaniu"
 
 [kwoty]
-przychod = "Przychód zwolniony z zezwolenia"
-koszty = "Koszty z zezwolenia"
-dochod_zwolniony = "Dochód zwolniony"
+przychod = "Przychód zwolniony z zezwolenia: suma miesięcy w okresie zezwolenia, także miesiąca ze stratą, a każda kwota razy udział z danych"
+koszty = "Koszty z zezwolenia: liczone tak samo jak przychód, z miesiącem straty i udziałem"
+dochod_zwolniony = "Dochód zwolniony: przychód minus koszty z sum za wszystkie miesiące, nie mniej niż zero"
 
 [ustalenia]
 

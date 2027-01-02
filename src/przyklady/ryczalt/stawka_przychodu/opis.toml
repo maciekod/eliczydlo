@@ -12,8 +12,8 @@ limit_malzonkow = "czy małżonkowie oświadczyli, że całość najmu rozlicza 
 [kwoty]
 przychod_podstawowy = "przychód objęty stawką do limitu"
 przychod_nadwyzka = "przychód ponad limit punktu 4"
-stawka = "stawka punktu albo stawka do limitu punktu 4"
-stawka_nadwyzki = "stawka przychodu ponad limit punktu 4"
+stawka = "stawka punktu albo stawka do limitu punktu 4, zapisana ułamkiem: 8,5 % to 0.085"
+stawka_nadwyzki = "stawka przychodu ponad limit punktu 4, zapisana ułamkiem"
 
 [ustalenia]
 

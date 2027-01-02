@@ -145,11 +145,11 @@ sesja = "94-W5-PrzykladyA"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B204"
+sesja = "B231"
 dzien = 2027-01-02
-skrot = "0736673cf06b8b65fb5c9b25b2166be55a0dc7cc5f0174cf85ac85da4fa06e7b"
-podstawy = ["DU/2013/403 art. 7 ust. 2, ust. 3, ust. 4", "DU/1964/93 art. 111 § 2"]
-rachunek = "Doręczenie 2027-03-12 (po otrzymaniu 2027-03-11), poczatek 2027-03-12. Termin 2027-05-12 = 61 dni > 60, bez uzgodnienia: termin ustawowy. Brak odstąpienia."
+skrot = "1c9967c605c384061b9f2f56b3f7c61d497d30c116a72740b52f46bf8a543345"
+podstawy = ["DU/2013/403 art. 7 ust. 2", "DU/2013/403 art. 7 ust. 3"]
+rachunek = "Doręczenie 2027-03-12, termin 2027-05-12 = 61 dni > 60: termin ustawowy."
 
 [sprawdzenie.ustalenia]
 "faktura_przed_dostawa" = false
@@ -161,4 +161,4 @@ rachunek = "Doręczenie 2027-03-12 (po otrzymaniu 2027-03-11), poczatek 2027-03-
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1964/93 art. 115; DU/2013/403 art. 13 ust. 2; DU/2013/403 art. 7 ust. 2; DU/2013/403 art. 7 ust. 3a; DU/2013/403 art. 7 ust. 4. Tylko drugi rachunek podaje: DU/1964/93 art. 111 § 2; DU/2013/403 art. 7 ust. 2, ust. 3, ust. 4."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1964/93 art. 115; DU/2013/403 art. 13 ust. 2; DU/2013/403 art. 7 ust. 3a; DU/2013/403 art. 7 ust. 4. Tylko drugi rachunek podaje: DU/2013/403 art. 7 ust. 3."

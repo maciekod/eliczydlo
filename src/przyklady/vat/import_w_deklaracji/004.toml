@@ -121,11 +121,11 @@ sesja = "320-E31-VatC"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B53"
+sesja = "B219"
 dzien = 2027-01-02
-skrot = "a55327709e960f02fd4b1b59bf1cd0996ec3a9accfc8690db6f5c3aba625bcfb"
-podstawy = ["DU/2004/535 art. 33a ust. 1", "DU/2004/535 art. 33a ust. 2a", "DU/2004/535 art. 33a ust. 2d", "DU/2004/535 art. 33a ust. 6a pkt 1"]
-rachunek = "Oświadczenie (ust. 2a) spełnia pkt 1; przy statusie AEO albo pozwoleniu na uproszczenie pkt 3 nie stosuje się (ust. 2d); korekta: 4 miesiące od sierpnia 2027, do 2027-11-30."
+skrot = "56837ddd503d99c6efd13c8e5c28ecc140f2d838d3bef3150be18a538c79c1a3"
+podstawy = ["DU/2004/535 art. 33a ust. 1, 2 pkt 1 i 3, 2a, 2d, 6a pkt 1", "DU/2026/1270 art. 1 pkt 11 lit. a (art. 33a ust. 2 pkt 3 od 1.01.2027)"]
+rachunek = "dlug 2027-07-15; zaswiadczenie BRAK (nie wczesniej niz 2027-01-15) lub oswiadczenie=true -> pkt 1: true; przedstawiciel=false lub AEO/uproszczenie=true -> pkt 3: true; w_deklaracji=true; korekta: 4. miesiac od miesiaca po dlugu = 2027-11-30"
 
 [sprawdzenie.ustalenia]
 "w_deklaracji" = true
@@ -133,4 +133,4 @@ rachunek = "Oświadczenie (ust. 2a) spełnia pkt 1; przy statusie AEO albo pozwo
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 33a ust. 2 pkt 1; DU/2004/535 art. 33a ust. 3; DU/2026/1270 art. 1 pkt 11 lit. a."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 33a ust. 1; DU/2004/535 art. 33a ust. 2 pkt 1; DU/2004/535 art. 33a ust. 2a; DU/2004/535 art. 33a ust. 2d; DU/2004/535 art. 33a ust. 3; DU/2004/535 art. 33a ust. 6a pkt 1; DU/2026/1270 art. 1 pkt 11 lit. a. Tylko drugi rachunek podaje: DU/2004/535 art. 33a ust. 1, 2 pkt 1 i 3, 2a, 2d, 6a pkt 1; DU/2026/1270 art. 1 pkt 11 lit. a (art. 33a ust. 2 pkt 3 od 1.01.2027)."

@@ -94,11 +94,11 @@ sesja = "265-E13-Pit-Wspolne"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B10"
+sesja = "B208"
 dzien = 2027-01-02
-skrot = "75f1ba2f67edf911201a1ce67ca8dcdf86fc1ea9df535a405d7f42fc9b4cf863"
+skrot = "85f76e7871ad8fa1acd1b42e4ae49006df63fd65baa3ffab62b89e0cc8c7e93a"
 podstawy = ["DU/1991/350 art. 6 ust. 8 pkt 1"]
-rachunek = "dane.liniowy_lub_ryczalt = true: ust. 8 blokuje wspólne opodatkowanie"
+rachunek = "Małżonek/dziecko z art. 30c lub ryczałtem: art. 6 ust. 8 pkt 1 wyklucza."
 
 [sprawdzenie.ustalenia]
 "przysluguje" = false

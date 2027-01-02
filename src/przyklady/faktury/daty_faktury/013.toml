@@ -57,11 +57,11 @@ sesja = "335-E44-Faktury"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B103"
+sesja = "B231"
 dzien = 2027-01-02
-skrot = "b96fb10b9fa5ce9f5daff4dbc1293f537cbc982f5e3cd0136b51b79070b39a1e"
-podstawy = ["DU/2004/535 art. 106e ust. 1 pkt 1"]
-rachunek = "POZA KSeF: data wystawienia 2027-01-04 (art. 106e ust. 1 pkt 1); brak dnia otrzymania na wydruku, otrzymanie nieustalone."
+skrot = "d71354a12a47b38a6ba04a38e0db675498197e0802bf4ad778cc81008d8e6040"
+podstawy = ["DU/2004/535 art. 106ga ust. 1"]
+rachunek = "Sposób POZA_KSEF: brak przesłania, numeru i odbioru poza KSeF. Wszystkie ustalenia false; brak odmowy dla tego sposobu."
 
 [sprawdzenie.ustalenia]
 "data_wystawienia" = 2027-01-04
@@ -69,4 +69,4 @@ rachunek = "POZA KSeF: data wystawienia 2027-01-04 (art. 106e ust. 1 pkt 1); bra
 
 [uzgodnienie]
 sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 106na ust. 3."
+powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/2004/535 art. 106e ust. 1 pkt 1; DU/2004/535 art. 106na ust. 3. Tylko drugi rachunek podaje: DU/2004/535 art. 106ga ust. 1."

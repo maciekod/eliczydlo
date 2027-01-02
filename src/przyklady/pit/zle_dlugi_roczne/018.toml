@@ -66,15 +66,11 @@ sesja = "263-E11-Pit-ZleDlugi"
 dzien = 2027-01-02
 
 [sprawdzenie]
-sesja = "B13"
+sesja = "B211"
 dzien = 2027-01-02
-skrot = "35aff99e943a8ac8a0ac4c0761973ccfa397e04a38b6fe4fbf9298bd71683fd6"
-podstawy = []
-rachunek = "odmowa z wydruku: spółka z o.o."
+skrot = "759d7028ed404b389bb71c2ba0abd3302e8b4ac8b7a3f5ccd7f8b60fc3a69e26"
+podstawy = ["DU/1991/350 art. 26i ust. 1"]
+rachunek = "odmowa z cech: pit.podatnik_nie_osoba"
 
 [sprawdzenie.odmowa]
 kod = "pit.podatnik_nie_osoba"
-
-[uzgodnienie]
-sesja = "0-Main"
-powod = "Wynik jest ten sam, różni się tylko wykaz jednostek. Tylko przykład podaje: DU/1991/350 art. 26i ust. 1."
