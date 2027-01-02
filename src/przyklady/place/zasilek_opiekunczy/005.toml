@@ -1,0 +1,52 @@
+opis = "Inny członek rodziny, ale w danych podano datę urodzenia dziecka: odmowa, bo data dotyczy tylko opieki nad dzieckiem, a pole trzeba wyczyścić."
+na_dzien = 2027-05-05
+brak = []
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+rodzaj = "INNY_CZLONEK"
+okres = { od = 2027-05-01, do = 2027-05-05 }
+podstawa = "6000.00"
+urodzenie_dziecka = 2019-05-10
+inni_moga_zapewnic_opieke = false
+wykorzystane = { dzieci = "0", niepelnosprawne = "0", inni = "0" }
+
+[[pominiete]]
+pole = "rodzaj"
+powod = "Odmowa zapada przed rachunkiem tej danej."
+podstawy = [1]
+
+[[pominiete]]
+pole = "podstawa"
+powod = "Odmowa zapada przed rachunkiem tej danej."
+podstawy = [1]
+
+[[pominiete]]
+pole = "inni_moga_zapewnic_opieke"
+powod = "Odmowa zapada przed rachunkiem tej danej."
+podstawy = [1]
+
+[[pominiete]]
+pole = "wykorzystane"
+powod = "Odmowa zapada przed rachunkiem tej danej."
+podstawy = [1]
+
+[odmowa]
+kod = "place.urodzenie_nie_dotyczy"
+pole = "urodzenie_dziecka"
+z = ["dane.urodzenie_dziecka", "dane.okres.do"]
+podstawy = []
+
+[autor]
+sesja = "287-P3-PrzyklZasilki"
+dzien = 2027-01-02
+
+[[podstawa]]
+eli = "DU/1999/636"
+jednostka = "art. 32 ust. 1 pkt 3"
+cytat = "innym chorym członkiem rodziny"

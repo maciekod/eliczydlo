@@ -17,6 +17,7 @@ from eliczydlo.moduly.zus.dane_tytul import RodzajTytulu
 from eliczydlo.moduly.zus.podstawy import (
     DU_2017_1831_5_2,
     RWYP_6_2,
+    SUS_9_5,
     SUS_16_4,
     SUS_16_5A,
     SUS_18_8,
@@ -167,16 +168,17 @@ def podstawa_miesiaca(r: Rachunek, d: DanePodstawy) -> Obliczenie:
         podstawa = r.suma("podstawa_er", "Podstawa składek, najniższa", najnizsza)
         return r.wynik(podstawa, najnizsza)
 
+    # Dolna granica (art. 18 ust. 8 dla pełnej) i przepis zadeklarowanej kwoty to różne ustępy.
     if d.rodzaj is RodzajPodstawy.MZP:
-        przepis = SUS_18C_8
+        dolna, przepis = SUS_18C_8, SUS_18C_8
     elif d.rodzaj is RodzajPodstawy.PREFERENCYJNA:
-        przepis = SUS_18A_1
+        dolna, przepis = SUS_18A_1, SUS_18A_1
     else:
-        przepis = SUS_18_8A
+        dolna, przepis = SUS_18_8, SUS_18_8A
     zadeklarowana = r.dana("podstawa_zadeklarowana", "Podstawa zadeklarowana", d.podstawa_zadeklarowana, Jednostka.ZL)
     if r.porownaj(
         "za_niska", "Zadeklarowana podstawa niższa od najniższej", zadeklarowana, Relacja.MNIEJSZE, najnizsza,
-        (przepis,),
+        (dolna,),
     ):
         minimum = kwota_tekst(najnizsza.wartosc)
         raise Odmowa(
@@ -185,7 +187,7 @@ def podstawa_miesiaca(r: Rachunek, d: DanePodstawy) -> Obliczenie:
             f"w tym miesiącu ({minimum} zł).",
             f"Wpisz co najmniej {minimum} zł.",
             pole="podstawa_zadeklarowana",
-            przepisy=(przepis,),
+            przepisy=(dolna,),
         )
     podstawa = r.suma("podstawa_er", "Podstawa zadeklarowana", zadeklarowana, przepisy=(przepis,))
     return r.wynik(podstawa, najnizsza)
@@ -216,23 +218,36 @@ def _najnizsza_pelna(r: Rachunek, d: DanePodstawy) -> Kwota:
             return r.suma("najnizsza_pelna", "Najniższa podstawa Małego ZUS Plus", mzp, przepisy=(SUS_18C_1,))
 
 
+def _w_podwyborze(odmowa: Odmowa, pole: str) -> Odmowa:
+    # Odmowa z podwyboru nazywa pole względem swojej tabeli; tu dokładamy nazwę tabeli, żeby wskazać pole w DaneSkladek.
+    wzgledne = f"{pole}.{odmowa.pole}" if odmowa.pole else pole
+    return Odmowa(kod=odmowa.kod, komunikat=odmowa.komunikat, co_dalej=odmowa.co_dalej, pole=wzgledne, przepisy=odmowa.przepisy)
+
+
 def skladki_miesiaca(r: Rachunek, d: DaneSkladek) -> Obliczenie:
     if not d.er:
         return r.wynik(
             *(
-                r.zero(klucz, nazwa, "Za ten miesiąc nie ma emerytalnego i rentowego ubezpieczenia.", ())
+                r.zero(
+                    klucz, nazwa, "Za ten miesiąc nie ma emerytalnego i rentowego ubezpieczenia.", (SUS_9_5,),
+                )
                 for klucz, nazwa in _KLUCZE_ZERO
             )
         )
 
-    podstawa = r.policz(WYBOR_PODSTAWY_SPOLECZNE, d.podstawa)
+    try:
+        podstawa = r.policz(WYBOR_PODSTAWY_SPOLECZNE, d.podstawa)
+    except Odmowa as odmowa:
+        raise _w_podwyborze(odmowa, "podstawa") from None
     podstawa_er = r.z_obliczenia("podstawa_er", "Podstawa składek emerytalnej i rentowej", podstawa, "podstawa_er")
     najnizsza = r.z_obliczenia(
         "najnizsza_podstawa", "Najniższa podstawa wymiaru składek", podstawa, "najnizsza_podstawa",
     )
-    stopa = r.z_obliczenia(
-        "stopa", "Stopa wypadkowa", r.policz(WYBOR_STOPA_WYPADKOWEJ, d.stopa_wypadkowa), "stopa",
-    )
+    try:
+        stopa_obliczenie = r.policz(WYBOR_STOPA_WYPADKOWEJ, d.stopa_wypadkowa)
+    except Odmowa as odmowa:
+        raise _w_podwyborze(odmowa, "stopa_wypadkowa") from None
+    stopa = r.z_obliczenia("stopa", "Stopa wypadkowa", stopa_obliczenie, "stopa")
 
     limit = r.przepis("rdzen.roczny_limit_podstawy")
     poprzednie = r.dana(

@@ -203,7 +203,10 @@ def _wartosc_pola(pole: str, wartosc: object, typ: object) -> object:
     if typ is date and isinstance(wartosc, date) and not isinstance(wartosc, datetime):
         # datetime dziedziczy po date, a data w przykładzie to zawsze zwykła data
         return wartosc
-    if typ not in (Decimal, int, bool, str, date):
+    if typ is datetime and isinstance(wartosc, datetime):
+        # Chwila z godziną zapisana w TOML jako data i godzina, np. wyjazd w podróży
+        return wartosc
+    if typ not in (Decimal, int, bool, str, date, datetime):
         raise ValueError(f"Pole {pole} ma nieobsługiwany typ {typ}.")
     raise ValueError(f"Pole {pole} ma wartość {wartosc!r}, nie pasuje do {typ}.")
 

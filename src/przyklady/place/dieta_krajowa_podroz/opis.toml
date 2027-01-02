@@ -1,0 +1,26 @@
+pytanie = "Ile wynosi dieta krajowa za podróż służbową, gdy znamy godziny wyjazdu i powrotu oraz posiłki zapewnione przez pracodawcę, i kiedy program odmawia?"
+dzien = "dzien_zdarzenia"
+
+[pola]
+wyjazd = "dzień i godzina wyjazdu z miejscowości rozpoczęcia podróży, czas miejscowy bez zmiany czasu letniego; zapis RRRR-MM-DDTGG:MM; dzień wyjazdu wyznacza dzień odczytu stawki"
+powrot = "dzień i godzina powrotu do miejscowości stałego pobytu albo pracy, zapis jak przy wyjeździe; musi być późniejszy niż wyjazd"
+posilki = "tabela: liczba bezpłatnych śniadań, obiadów i kolacji (napisy z liczbą całkowitą, 0 albo więcej) oraz calodzienne = true, gdy pracodawca zapewnił całodzienne wyżywienie"
+
+[kwoty]
+dieta = "dieta krajowa za podróż w złotych: 45 zł razy udział diety po odjęciu posiłków; bez zaokrągleń, wynik jest w groszach; zero, gdy calodzienne albo posiłki zjadają całą dietę"
+
+[ustalenia]
+
+[odmowy]
+"place.powrot_przed_wyjazdem" = "Powrót jest przed wyjazdem albo w tej samej chwili. Popraw godzinę powrotu (pole powrot)."
+"place.posilki_ujemne" = "Liczba posiłków jest ujemna. Wpisz 0 albo więcej (pole posilki.sniadania i kolejne)."
+
+[[watpliwosc]]
+pole = "wyjazd"
+jednostka = "§ 7 ust. 1 i przypis 3"
+opis = "Przypis 3 do § 7 ust. 1 podaje, że brzmienie ze stawką 45 zł weszło w życie 1.01.2023. Program ma początek 2.10.2023, a ta data jest datą obwieszczenia DU/2023/2190. Przykłady 16 i 17 pokazują rozbieżność: wg ustawy 1.01.2023 należy się 45 zł, program odmawia. Zgłoszone prowadzącemu, przykład nie jest dopasowany do programu."
+
+[[watpliwosc]]
+pole = "wyjazd"
+jednostka = "§ 7 ust. 2"
+opis = "Czas liczy się co do minuty (założenie programu). Przepis mówi o godzinach bez wskazania zaokrąglenia, więc przykłady nie zaokrąglają."

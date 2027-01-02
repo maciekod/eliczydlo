@@ -1870,3 +1870,145 @@ od_rodzaj = "znany_od"
 odczytano_z = "DU/2026/1263"
 wartosc = "4"
 podstawy = [{ eli = "DU/2004/535", jednostka = "art. 99 ust. 4" }]
+
+# Pola deklaracji VAT-7 i VAT-7K w JPK_V7M(3) v1-0E. Nazwy pól są z objaśnień schematu XSD, znak w znak.
+# P_57 nie ma w schemacie, więc go nie ma w wykazie. Kolejność wierszy to kolejność pól w deklaracji.
+[[tabela]]
+klucz = "vat.pola_deklaracji"
+nazwa = "Pola deklaracji VAT-7 i VAT-7K"
+kolumny = {}
+czytaj_na = "koniec_okresu"
+odnawiane = "nie"
+gdzie_szukac = "JPK_V7M(3) v1-0E, art. 99 ust. 13a ustawy o VAT"
+
+[[tabela.wersja]]
+od = 2026-02-01
+od_rodzaj = "przepis"
+od_podstawa = { eli = "DU/2004/535", jednostka = "art. 99 ust. 13a" }
+zrodlo = { nazwa = "schemat JPK_V7M(3) v1-0E", adres = "http://crd.gov.pl/wzor/2025/12/19/14090/", odczytano = 2026-12-31 }
+podstawy = [
+  { eli = "DU/2004/535", jednostka = "art. 99 ust. 13a" },
+  { eli = "DU/2004/535", jednostka = "art. 13 ust. 1" },
+  { eli = "DU/2004/535", jednostka = "art. 14 ust. 5" },
+  { eli = "DU/2004/535", jednostka = "art. 17 ust. 1 pkt 5" },
+  { eli = "DU/2004/535", jednostka = "art. 17b" },
+  { eli = "DU/2004/535", jednostka = "art. 28b ust. 1" },
+  { eli = "DU/2004/535", jednostka = "art. 33a ust. 1" },
+  { eli = "DU/2004/535", jednostka = "art. 86 ust. 2" },
+  { eli = "DU/2004/535", jednostka = "art. 87 ust. 5a" },
+  { eli = "DU/2004/535", jednostka = "art. 89a ust. 1" },
+  { eli = "DU/2004/535", jednostka = "art. 90a ust. 1" },
+  { eli = "DU/2004/535", jednostka = "art. 103 ust. 3" },
+  { eli = "DU/2004/535", jednostka = "art. 103 ust. 5a" },
+  { eli = "DU/2004/535", jednostka = "art. 108d ust. 1" },
+  { eli = "DU/2004/535", jednostka = "art. 109 ust. 3 pkt 1" },
+  { eli = "DU/2004/535", jednostka = "art. 109b ust. 4" },
+  { eli = "DU/2004/535", jednostka = "art. 111 ust. 6" },
+  { eli = "DU/2004/535", jednostka = "art. 119 ust. 1" },
+  { eli = "DU/2004/535", jednostka = "art. 120 ust. 4" },
+  { eli = "DU/2004/535", jednostka = "art. 122 ust. 1" },
+  { eli = "DU/2004/535", jednostka = "art. 129 ust. 1" },
+  { eli = "DU/2004/535", jednostka = "art. 136 ust. 1" },
+]
+wiersze = [
+  { kod = "P_10", nazwa = "Wysokość podstawy opodatkowania z tytułu dostawy towarów oraz świadczenia usług na terytorium kraju, zwolnionych od podatku" },
+  { kod = "P_11", nazwa = "Wysokość podstawy opodatkowania z tytułu dostawy towarów oraz świadczenia usług poza terytorium kraju" },
+  { kod = "P_12", nazwa = "Wysokość podstawy opodatkowania z tytułu świadczenia usług, o których mowa w art. 100 ust. 1 pkt 4 ustawy" },
+  { kod = "P_13", nazwa = "Wysokość podstawy opodatkowania z tytułu dostawy towarów oraz świadczenia usług na terytorium kraju, opodatkowanych stawką 0%" },
+  { kod = "P_14", nazwa = "Wysokość podstawy opodatkowania z tytułu dostawy towarów, o której mowa w art. 129 ustawy" },
+  { kod = "P_15", nazwa = "Wysokość podstawy opodatkowania z tytułu dostawy towarów oraz świadczenia usług na terytorium kraju, opodatkowanych stawką 5%, oraz korekty dokonanej zgodnie z art. 89a ust. 1 i 4 ustawy" },
+  { kod = "P_16", nazwa = "Wysokość podatku należnego z tytułu dostawy towarów oraz świadczenia usług na terytorium kraju, opodatkowanych stawką 5%, oraz korekty dokonanej zgodnie z art. 89a ust. 1 i 4 ustawy" },
+  { kod = "P_17", nazwa = "Wysokość podstawy opodatkowania z tytułu dostawy towarów oraz świadczenia usług na terytorium kraju, opodatkowanych stawką 7% albo 8%, oraz korekty dokonanej zgodnie z art. 89a ust. 1 i 4 ustawy" },
+  { kod = "P_18", nazwa = "Wysokość podatku należnego z tytułu dostawy towarów oraz świadczenia usług na terytorium kraju, opodatkowanych stawką 7% albo 8%, oraz korekty dokonanej zgodnie z art. 89a ust. 1 i 4 ustawy" },
+  { kod = "P_19", nazwa = "Wysokość podstawy opodatkowania z tytułu dostawy towarów oraz świadczenia usług na terytorium kraju, opodatkowanych stawką 22% albo 23%, oraz korekty dokonanej zgodnie z art. 89a ust. 1 i 4 ustawy" },
+  { kod = "P_20", nazwa = "Wysokość podatku należnego z tytułu dostawy towarów oraz świadczenia usług na terytorium kraju, opodatkowanych stawką 22% albo 23%, oraz korekty dokonanej zgodnie z art. 89a ust. 1 i 4 ustawy" },
+  { kod = "P_21", nazwa = "Wysokość podstawy opodatkowania z tytułu wewnątrzwspólnotowej dostawy towarów" },
+  { kod = "P_22", nazwa = "Wysokość podstawy opodatkowania z tytułu eksportu towarów" },
+  { kod = "P_23", nazwa = "Wysokość podstawy opodatkowania z tytułu wewnątrzwspólnotowego nabycia towarów" },
+  { kod = "P_24", nazwa = "Wysokość podatku należnego z tytułu wewnątrzwspólnotowego nabycia towarów" },
+  { kod = "P_25", nazwa = "Wysokość podstawy opodatkowania z tytułu importu towarów rozliczanego zgodnie z art. 33a ustawy" },
+  { kod = "P_26", nazwa = "Wysokość podatku należnego z tytułu importu towarów rozliczanego zgodnie z art. 33a ustawy" },
+  { kod = "P_27", nazwa = "Wysokość podstawy opodatkowania z tytułu importu usług, z wyłączeniem usług nabywanych od podatników podatku od wartości dodanej, do których stosuje się art. 28b ustawy" },
+  { kod = "P_28", nazwa = "Wysokość podatku należnego z tytułu importu usług, z wyłączeniem usług nabywanych od podatników podatku od wartości dodanej, do których stosuje się art. 28b ustawy" },
+  { kod = "P_29", nazwa = "Wysokość podstawy opodatkowania z tytułu importu usług nabywanych od podatników podatku od wartości dodanej, do których stosuje się art. 28b ustawy" },
+  { kod = "P_30", nazwa = "Wysokość podatku należnego z tytułu importu usług nabywanych od podatników podatku od wartości dodanej, do których stosuje się art. 28b ustawy" },
+  { kod = "P_31", nazwa = "Wysokość podstawy opodatkowania z tytułu dostawy towarów, dla których podatnikiem jest nabywca zgodnie z art. 17 ust. 1 pkt 5 ustawy" },
+  { kod = "P_32", nazwa = "Wysokość podatku należnego z tytułu dostawy towarów, dla których podatnikiem jest nabywca zgodnie z art. 17 ust. 1 pkt 5 ustawy" },
+  { kod = "P_33", nazwa = "Wysokość podatku należnego od towarów objętych spisem z natury, o którym mowa w art. 14 ust. 5 ustawy" },
+  { kod = "P_34", nazwa = "Wysokość zwrotu odliczonej lub zwróconej kwoty wydanej na zakup kas rejestrujących, o którym mowa w art. 111 ust. 6 ustawy" },
+  { kod = "P_35", nazwa = "Wysokość podatku należnego od wewnątrzwspólnotowego nabycia środków transportu, wykazana w wysokości podatku należnego z tytułu określonego w P_24, podlegająca wpłacie w terminie, o którym mowa w art. 103 ust. 3, w związku z ust. 4 ustawy" },
+  { kod = "P_36", nazwa = "Wysokość podatku od wewnątrzwspólnotowego nabycia towarów, o których mowa w art. 103 ust. 5aa ustawy, podlegająca wpłacie w terminach, o których mowa w art. 103 ust. 5a i 5ac ustawy" },
+  { kod = "P_360", nazwa = "Wysokość podatku od niezwróconej kaucji pobranej za produkty w opakowaniach na napoje objęte systemem kaucyjnym, podlegająca wpłacie przez podmiot reprezentujący, o którym mowa w art. 17b ustawy" },
+  { kod = "P_37", nazwa = "Łączna wysokość podstawy opodatkowania. Suma kwot z P_10, P_11, P_13, P_15, P_17, P_19, P_21, P_22, P_23, P_25, P_27, P_29, P_31" },
+  { kod = "P_38", nazwa = "Łączna wysokość podatku należnego. Suma kwot z P_16, P_18, P_20, P_24, P_26, P_28, P_30, P_32, P_33, P_34 pomniejszona o kwotę z P_35, P_36 i P_360" },
+  { kod = "P_39", nazwa = "Wysokość nadwyżki podatku naliczonego nad należnym z poprzedniej deklaracji" },
+  { kod = "P_41", nazwa = "Wysokość podatku naliczonego z tytułu nabycia towarów i usług zaliczanych u podatnika do środków trwałych" },
+  { kod = "P_42", nazwa = "Wartość netto z tytułu nabycia pozostałych towarów i usług" },
+  { kod = "P_43", nazwa = "Wysokość podatku naliczonego z tytułu nabycia pozostałych towarów i usług" },
+  { kod = "P_44", nazwa = "Wysokość podatku naliczonego z tytułu korekty podatku naliczonego od nabycia towarów i usług zaliczanych u podatnika do środków trwałych" },
+  { kod = "P_45", nazwa = "Wysokość podatku naliczonego z tytułu korekty podatku naliczonego od nabycia pozostałych towarów i usług" },
+  { kod = "P_46", nazwa = "Wysokość podatku naliczonego z tytułu korekty podatku naliczonego, o której mowa w art. 89b ust. 1 ustawy" },
+  { kod = "P_47", nazwa = "Wysokość podatku naliczonego z tytułu korekty podatku naliczonego, o której mowa w art. 89b ust. 4 ustawy" },
+  { kod = "P_48", nazwa = "Łączna wysokość podatku naliczonego do odliczenia. Suma kwot z P_39, P_41, P_43, P_44, P_45, P_46 i P_47" },
+  { kod = "P_49", nazwa = "Kwota wydana na zakup kas rejestrujących, do odliczenia w danym okresie rozliczeniowym pomniejszająca wysokość podatku należnego" },
+  { kod = "P_51", nazwa = "Wysokość podatku podlegająca wpłacie do urzędu skarbowego" },
+  { kod = "P_52", nazwa = "Kwota wydana na zakup kas rejestrujących, do odliczenia w danym okresie rozliczeniowym przysługująca do zwrotu w danym okresie rozliczeniowym lub powiększająca wysokość podatku naliczonego do przeniesienia na następny okres rozliczeniowy" },
+  { kod = "P_53", nazwa = "Wysokość nadwyżki podatku naliczonego nad należnym" },
+  { kod = "P_54", nazwa = "Wysokość nadwyżki podatku naliczonego nad należnym do zwrotu na rachunek wskazany przez podatnika" },
+  { kod = "P_540", nazwa = "Zwrot na rachunek rozliczeniowy podatnika w terminie 15 dni: 1 - tak" },
+  { kod = "P_55", nazwa = "Zwrot na rachunek VAT podatnika w terminie 25 dni: 1 - tak" },
+  { kod = "P_56", nazwa = "Zwrot na rachunek rozliczeniowy podatnika w terminie 25 dni (art. 87 ust. 6 ustawy): 1 - tak" },
+  { kod = "P_560", nazwa = "Zwrot na rachunek rozliczeniowy podatnika w terminie 40 dni: 1 - tak" },
+  { kod = "P_58", nazwa = "Zwrot na rachunek rozliczeniowy podatnika w terminie 180 dni: 1 - tak" },
+  { kod = "P_59", nazwa = "Zaliczenie zwrotu podatku na poczet przyszłych zobowiązań podatkowych: 1 - tak" },
+  { kod = "P_60", nazwa = "Wysokość zwrotu do zaliczenia na poczet przyszłych zobowiązań podatkowych" },
+  { kod = "P_61", nazwa = "Rodzaj przyszłego zobowiązania podatkowego" },
+  { kod = "P_62", nazwa = "Wysokość nadwyżki podatku naliczonego nad należnym do przeniesienia na następny okres rozliczeniowy" },
+  { kod = "P_63", nazwa = "Podatnik wykonywał w okresie rozliczeniowym czynności, o których mowa w art. 119 ustawy: 1 - tak" },
+  { kod = "P_64", nazwa = "Podatnik wykonywał w okresie rozliczeniowym czynności, o których mowa w art. 120 ust. 4 lub 5 ustawy: 1 - tak" },
+  { kod = "P_65", nazwa = "Podatnik wykonywał w okresie rozliczeniowym czynności, o których mowa w art. 122 ustawy: 1 - tak" },
+  { kod = "P_66", nazwa = "Podatnik wykonywał w okresie rozliczeniowym czynności, o których mowa w art. 136 ustawy: 1 - tak" },
+  { kod = "P_660", nazwa = "Podatnik ułatwiał w okresie rozliczeniowym dokonanie czynności, o których mowa w art. 109b ust. 4 ustawy: 1 - tak" },
+  { kod = "P_67", nazwa = "Podatnik korzysta z obniżenia zobowiązania podatkowego, o którym mowa w art. 108d ustawy: 1 - tak" },
+  { kod = "P_68", nazwa = "Wysokość korekty podstawy opodatkowania, o której mowa w art. 89a ust. 1 ustawy" },
+  { kod = "P_69", nazwa = "Wysokość korekty podatku należnego, o której mowa w art. 89a ust. 1 ustawy" },
+  { kod = "P_ORDZU", nazwa = "Uzasadnienie przyczyn złożenia korekty" },
+]
+
+[[tabela]]
+klucz = "vat.wzory_deklaracji"
+nazwa = "Wzory deklaracji VAT"
+kolumny = {}
+czytaj_na = "koniec_okresu"
+odnawiane = "nie"
+gdzie_szukac = "schematy JPK_V7M(3) i JPK_V7K(3) v1-0E, art. 99 ust. 14 ustawy o VAT"
+
+[[tabela.wersja]]
+od = 2026-02-01
+od_rodzaj = "przepis"
+od_podstawa = { eli = "DU/2004/535", jednostka = "art. 99 ust. 14" }
+zrodlo = { nazwa = "schematy JPK_V7M(3) i JPK_V7K(3) v1-0E", adres = "http://crd.gov.pl/wzor/2025/12/19/14090/", odczytano = 2026-12-31 }
+podstawy = [{ eli = "DU/2004/535", jednostka = "art. 99 ust. 14" }]
+wiersze = [
+  { kod = "VAT_7", nazwa = "Deklaracja miesięczna w JPK_V7M", symbol = "VAT-7 (23)" },
+  { kod = "VAT_7K", nazwa = "Deklaracja kwartalna w JPK_V7K", symbol = "VAT-7K (17)" },
+]
+
+[[tabela]]
+klucz = "vat.cele_zlozenia"
+nazwa = "Cel złożenia deklaracji VAT"
+kolumny = {}
+czytaj_na = "koniec_okresu"
+odnawiane = "nie"
+gdzie_szukac = "JPK_V7M(3) v1-0E, art. 99 ust. 14 ustawy o VAT"
+
+[[tabela.wersja]]
+od = 2026-02-01
+od_rodzaj = "przepis"
+od_podstawa = { eli = "DU/2004/535", jednostka = "art. 99 ust. 14" }
+zrodlo = { nazwa = "schemat JPK_V7M(3) v1-0E", adres = "http://crd.gov.pl/wzor/2025/12/19/14090/", odczytano = 2026-12-31 }
+podstawy = [{ eli = "DU/2004/535", jednostka = "art. 99 ust. 14" }]
+wiersze = [
+  { kod = "1", nazwa = "złożenie" },
+  { kod = "2", nazwa = "korekta" },
+]

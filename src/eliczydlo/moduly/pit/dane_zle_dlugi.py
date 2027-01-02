@@ -7,8 +7,6 @@ from datetime import date
 from decimal import Decimal
 from enum import Enum, auto
 
-from eliczydlo.silnik.slad import Obliczenie
-
 
 class Strona(Enum):
     WIERZYCIEL = auto()
@@ -59,8 +57,6 @@ class PozycjaZaliczki:
     kwota: Decimal
     termin_zaplaty: date
     uregulowano: date | None
-    # Wynik reguły warunków dla tej pozycji, z którego zaliczka bierze kwotę.
-    warunki: Obliczenie
 
 
 @dataclass(frozen=True, slots=True)

@@ -1,0 +1,48 @@
+opis = "C-12: JDG na KPiR, sprzedaż 10.11.2026, korekta 10.02.2027 na −500; koniec 31.12.2026, cechy z 31.12.2026, przychody grudnia 499"
+na_dzien = 2027-02-10
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+zmiana = "-500.00"
+przyczyna = "POZNIEJSZE_ZDARZENIE"
+data_pierwotna = 2026-11-10
+przychody_okresu = "499.00"
+przedawnione = false
+ceny_transferowe = false
+koniec_ostatniego_okresu = 2026-12-31
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 14 ust. 1m"
+cytat = "zmniejszenie lub zwiększenie przychodów osiągniętych w okresie rozliczeniowym, w którym została wystawiona faktura korygująca"
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 14 ust. 1p"
+cytat = "w ostatnim okresie rozliczeniowym przed likwidacją pozarolniczej działalności gospodarczej lub zmianą formy opodatkowania na zryczałtowaną"
+
+[[rachunek]]
+krok = "zmniejszenie"
+dzialanie = "mniejsza z kwoty do zmniejszenia i przychodów grudnia"
+z = ["dane.zmiana", "dane.przychody_okresu"]
+wynik = "499.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "zwiekszenie_kosztow"
+dzialanie = "kwota do zmniejszenia minus zmniejszenie"
+z = ["krok.zmniejszenie"]
+wynik = "1.00"
+podstawy = [1]
+
+[wynik]
+zmiana_przychodu = "-499.00"
+zwiekszenie_kosztow = "1.00"
+
+[ustalenia]
+dzien_ujecia = 2026-12-31

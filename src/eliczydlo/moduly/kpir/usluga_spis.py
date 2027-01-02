@@ -560,8 +560,6 @@ def podglad_spisu(k: Kontekst, p: ZapiszSpis) -> PodgladSpisu:
     """Co zapis pokaże przed potwierdzeniem: dzień, liczba pozycji, wartość i uwagi. Sprawdza te same odmowy co zapis."""
     w = _przygotuj(k, p)
     skutki = [f"Wpis w KPiR na {p.dzien:%d.%m.%Y} w kolumnie Inne."]
-    if p.rodzaj is RodzajSpisu.LIKWIDACJA:
-        skutki.append("Moduł KPiR nie liczy VAT od tego spisu.")
     return PodgladSpisu(
         dzien=p.dzien,
         rodzaj=p.rodzaj,

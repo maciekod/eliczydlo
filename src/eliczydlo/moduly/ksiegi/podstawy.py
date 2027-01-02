@@ -20,6 +20,8 @@ ROK_LIKWIDACJI = Podstawa("DU/1992/86", "art. 8 ust. 6")
 UOR_2_1_1 = Podstawa("DU/1994/591", "art. 2 ust. 1 pkt 1")
 UOR_2_1_2 = Podstawa("DU/1994/591", "art. 2 ust. 1 pkt 2")
 UOR_2_2 = Podstawa("DU/1994/591", "art. 2 ust. 2")
+# Kategoria jednostki: progi mikro, małej, średniej i dużej. Pkt 1c uchylono od 1.01.2027 (DU/2026/1790 art. 1 pkt 2 lit. a).
+UOR_3_1_1A = Podstawa("DU/1994/591", "art. 3 ust. 1 pkt 1a-1d")
 # Korekta błędów dowodem z zapisami tylko dodatnimi albo tylko ujemnymi. Program komputerowy nie poprawia przez skreślenie.
 UOR_25_1_2 = Podstawa("DU/1994/591", "art. 25 ust. 1 pkt 2")
 UOR_25_2 = Podstawa("DU/1994/591", "art. 25 ust. 2")

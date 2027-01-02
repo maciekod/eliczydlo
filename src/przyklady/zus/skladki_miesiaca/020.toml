@@ -189,7 +189,7 @@ podstawy = []
 
 [odmowa]
 kod = "zus.brak_podstawy_mzp"
-pole = "podstawa_mzp"
+pole = "podstawa.podstawa_mzp"
 z = []
 podstawy = [17]
 

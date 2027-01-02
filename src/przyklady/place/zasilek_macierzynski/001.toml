@@ -1,0 +1,275 @@
+opis = "Urlop macierzyński przez cały maj 2027 z podstawy 6000 zł bez wniosku: 100 % podstawy za 31 dni, a świadczenie rodzicielskie 1000 zł jest niższe od zasiłku, więc podwyższenia nie ma."
+na_dzien = 2027-05-31
+brak = ["wniosek", "zasilek_bezrobotnej"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+rodzaj = "MACIERZYNSKI"
+okres = { od = 2027-05-01, do = 2027-05-31 }
+podstawa = "6000.00"
+rodzicielski_w_pierwszym_roku = false
+wymiar_pracy = "0"
+ojciec_a_matka_nieubezpieczona = false
+
+[[fakt]]
+id = "stopa"
+klucz = "place.zasilek_macierzynski_stopa_100"
+wartosc = "1.00"
+podstawy = [1]
+
+[[fakt]]
+id = "swiadczenie"
+klucz = "rdzen.swiadczenie_rodzicielskie"
+wartosc = "1000"
+podstawy = [12]
+
+[[pominiete]]
+pole = "rodzicielski_w_pierwszym_roku"
+powod = "Bez wniosku stopa nie zależy od pierwszego roku, pole nie wchodzi do kwoty."
+podstawy = [3]
+
+[[pominiete]]
+pole = "wymiar_pracy"
+powod = "Zero oznacza brak pracy w czasie urlopu, więc zasiłek nie jest pomniejszany."
+podstawy = [5]
+
+[autor]
+sesja = "287-P3-PrzyklZasilki"
+dzien = 2027-01-02
+
+[[podstawa]]
+eli = "DU/1999/636"
+jednostka = "art. 31 ust. 1"
+cytat = "Miesięczny zasiłek macierzyński za okres ustalony przepisami Kodeksu pracy jako okres urlopu macierzyńskiego, okres urlopu na warunkach urlopu macierzyńskiego, uzupełniającego urlopu macierzyńskiego oraz okres urlopu ojcowskiego wynosi 100 % podstawy wymiaru zasiłku"
+tekst = "DU-1999-636.tj-2026-854.txt:246"
+
+[[podstawa]]
+eli = "DU/1999/636"
+jednostka = "art. 31 ust. 2"
+cytat = "Miesięczny zasiłek macierzyński za okres ustalony przepisami Kodeksu pracy jako okres urlopu rodzicielskiego wynosi 70 % podstawy wymiaru zasiłku"
+tekst = "DU-1999-636.tj-2026-854.txt:247"
+
+[[podstawa]]
+eli = "DU/1999/636"
+jednostka = "art. 31 ust. 3"
+cytat = "miesięczny zasiłek macierzyński za cały okres odpowiadający okresowi urlopu macierzyńskiego, urlopu na warunkach urlopu macierzyńskiego oraz urlopu rodzicielskiego wynosi 81,5 % podstawy wymiaru zasiłku"
+tekst = "DU-1999-636.tj-2026-854.txt:248"
+
+[[podstawa]]
+eli = "DU/1999/636"
+jednostka = "art. 31 ust. 3a"
+cytat = "kwotę zasiłku macierzyńskiego podwyższa się do wysokości świadczenia rodzicielskiego"
+tekst = "DU-1999-636.tj-2026-854.txt:249"
+
+[[podstawa]]
+eli = "DU/1999/636"
+jednostka = "art. 31 ust. 4a"
+cytat = "Wysokość zasiłku macierzyńskiego zmniejsza się proporcjonalnie do wymiaru czasu pracy"
+tekst = "DU-1999-636.tj-2026-854.txt:259"
+
+[[podstawa]]
+eli = "DU/1999/636"
+jednostka = "art. 30a ust. 1"
+cytat = "niepóźniej niż 21 dni po porodzie, może złożyć pisemny wniosek"
+tekst = "DU-1999-636.tj-2026-854.txt:240"
+
+[[podstawa]]
+eli = "DU/1999/636"
+jednostka = "art. 31 ust. 3h"
+cytat = "podlega finansowaniu z budżetu państwa w ramach dotacji do Funduszu Ubezpieczeń Społecznych"
+tekst = "DU-1999-636.tj-2026-854.txt:257"
+
+[[podstawa]]
+eli = "DU/2003/2255"
+jednostka = "art. 17c ust. 6"
+cytat = "przysługuje jednemu z rodziców w wysokości różnicy między kwotą świadczenia rodzicielskiego a kwotą pobieranego przez kobietę zasiłku dla bezrobotnych"
+
+[[podstawa]]
+eli = "DU/2003/2255"
+jednostka = "art. 17c ust. 7"
+cytat = "Kwotę świadczenia rodzicielskiego przysługującą za niepełny miesiąc ustala się, dzieląc kwotę świadczenia przez liczbę wszystkich dni kalendarzowych w tym miesiącu"
+
+[[podstawa]]
+eli = "DU/1999/636"
+jednostka = "art. 31 ust. 3c"
+cytat = "W przypadku gdy zasiłek macierzyński przysługuje za część miesiąca, podwyższenie, o którym mowa w ust. 3a, ustala się proporcjonalnie do okresu"
+tekst = "DU-1999-636.tj-2026-854.txt:251"
+
+[[podstawa]]
+eli = "DU/1999/636"
+jednostka = "art. 31 ust. 3b"
+cytat = "Podwyższenie, o którym mowa w ust. 3a, podlega finansowaniu z budżetu państwa"
+tekst = "DU-1999-636.tj-2026-854.txt:250"
+
+[[podstawa]]
+eli = "DU/2003/2255"
+jednostka = "art. 17c ust. 5"
+cytat = "Świadczenie rodzicielskie przysługuje w wysokości 1000,00 zł miesięcznie"
+
+[[rachunek]]
+krok = "dni_zasilku"
+dzialanie = "dni"
+z = ["dane.okres.od", "dane.okres.do"]
+wynik = "31"
+podstawy = []
+
+[[rachunek]]
+krok = "koniec_miesiaca_okresu"
+dzialanie = "koniec_miesiaca"
+z = ["dane.okres.od"]
+wynik = 2027-05-31
+podstawy = []
+
+[[rachunek]]
+krok = "dni_miesiaca"
+dzialanie = "dni"
+z = ["dane.okres.od", "krok.koniec_miesiaca_okresu"]
+wynik = "31"
+podstawy = []
+
+[[rachunek]]
+krok = "miesieczny"
+dzialanie = "iloczyn"
+z = ["dane.podstawa", "fakt.stopa"]
+wynik = "6000.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "dzielnik"
+dzialanie = "ustal"
+z = ["dane.podstawa"]
+wynik = "30"
+podstawy = [1]
+
+[[rachunek]]
+krok = "zasilek_za_dni"
+dzialanie = "iloczyn"
+z = ["krok.miesieczny", "krok.dni_zasilku"]
+wynik = "186000.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "zasilek_surowy"
+dzialanie = "iloraz"
+z = ["krok.zasilek_za_dni", "krok.dzielnik"]
+wynik = "6200"
+podstawy = [1]
+
+[[rachunek]]
+krok = "zasilek_macierzynski"
+dzialanie = "zaokraglij:GROSZ_OD_POLOWY"
+z = ["krok.zasilek_surowy"]
+wynik = "6200.00"
+podstawy = []
+
+[[rachunek]]
+krok = "swiadczenie"
+dzialanie = "przyjmij"
+z = ["fakt.swiadczenie"]
+wynik = "1000"
+podstawy = [12]
+
+[[rachunek]]
+krok = "zero_bezrobotnej"
+dzialanie = "zero"
+z = ["dane.rodzaj"]
+wynik = "0"
+podstawy = [8]
+
+[[rachunek]]
+krok = "swiadczenie_po_bezrobotnej"
+dzialanie = "roznica"
+z = ["krok.swiadczenie", "krok.zero_bezrobotnej"]
+wynik = "1000"
+podstawy = [8]
+
+[[rachunek]]
+krok = "zero_swiadczenia"
+dzialanie = "zero"
+z = ["dane.rodzaj"]
+wynik = "0"
+podstawy = [8]
+
+[[rachunek]]
+krok = "swiadczenie_nieujemne"
+dzialanie = "wieksza"
+z = ["krok.swiadczenie_po_bezrobotnej", "krok.zero_swiadczenia"]
+wynik = "1000"
+podstawy = [8]
+
+[[rachunek]]
+krok = "roznica_do_swiadczenia"
+dzialanie = "roznica"
+z = ["krok.swiadczenie_nieujemne", "krok.miesieczny"]
+wynik = "-5000.00"
+podstawy = [4]
+
+[[rachunek]]
+krok = "zero_podwyzszenia"
+dzialanie = "zero"
+z = ["dane.rodzaj"]
+wynik = "0"
+podstawy = [4]
+
+[[rachunek]]
+krok = "podwyzszenie_miesieczne"
+dzialanie = "wieksza"
+z = ["krok.roznica_do_swiadczenia", "krok.zero_podwyzszenia"]
+wynik = "0"
+podstawy = [4]
+
+[[rachunek]]
+krok = "podwyzszenie_za_dni_iloczyn"
+dzialanie = "iloczyn"
+z = ["krok.podwyzszenie_miesieczne", "krok.dni_zasilku"]
+wynik = "0"
+podstawy = [10]
+
+[[rachunek]]
+krok = "podwyzszenie_za_dni"
+dzialanie = "iloraz"
+z = ["krok.podwyzszenie_za_dni_iloczyn", "krok.dni_miesiaca"]
+wynik = "0"
+podstawy = [9, 10]
+
+[[rachunek]]
+krok = "podwyzszenie"
+dzialanie = "zaokraglij:GROSZ_OD_POLOWY"
+z = ["krok.podwyzszenie_za_dni"]
+wynik = "0.00"
+podstawy = []
+
+[[rachunek]]
+krok = "do_wyplaty"
+dzialanie = "suma"
+z = ["krok.zasilek_macierzynski", "krok.podwyzszenie"]
+wynik = "6200.00"
+podstawy = [11]
+
+[[rachunek]]
+krok = "kod"
+dzialanie = "ustal"
+z = ["dane.rodzaj"]
+wynik = "311"
+podstawy = [1]
+
+[[rachunek]]
+krok = "finansowanie"
+dzialanie = "ustal"
+z = ["dane.ojciec_a_matka_nieubezpieczona"]
+wynik = "ubezpieczenie chorobowe"
+podstawy = [7, 11]
+
+[wynik]
+zasilek_macierzynski = "6200.00"
+podwyzszenie = "0.00"
+do_wyplaty = "6200.00"
+
+[ustalenia]
+finansowanie = "ubezpieczenie chorobowe"
+kod = "311"

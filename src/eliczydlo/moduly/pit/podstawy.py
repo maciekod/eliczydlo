@@ -181,6 +181,8 @@ PIT_45_1C = Podstawa("DU/1991/350", "art. 45 ust. 1c")
 PIT_45_4 = Podstawa("DU/1991/350", "art. 45 ust. 4")
 PIT_45_7 = Podstawa("DU/1991/350", "art. 45 ust. 7")
 PIT_45_3A = Podstawa("DU/1991/350", "art. 45 ust. 3a")
+# Wpłata przed terminem zeznania: różnica między podatkiem należnym z zeznania a sumą zapłaconych zaliczek.
+PIT_45_4_1 = Podstawa("DU/1991/350", "art. 45 ust. 4 pkt 1")
 PIT_27F_1 = Podstawa("DU/1991/350", "art. 27f ust. 1")
 PIT_27F_2 = Podstawa("DU/1991/350", "art. 27f ust. 2")
 PIT_27F_2_1A = Podstawa("DU/1991/350", "art. 27f ust. 2 pkt 1 lit. a")

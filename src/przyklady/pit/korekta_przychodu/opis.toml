@@ -1,0 +1,24 @@
+pytanie = "O ile zmienia się przychód i koszty po korekcie faktury, w jakim dniu ujmuje się korektę, i kiedy korekty nie wolno ująć?"
+dzien = "dzien_zdarzenia"
+
+[pola]
+zmiana = "kwota korekty ze znakiem, bez VAT, w złotych; minus to zmniejszenie"
+przyczyna = "omyłka rachunkowa albo późniejsze zdarzenie"
+data_pierwotna = "dzień zdarzenia, którego dotyczy korekta"
+przychody_okresu = "przychody okresu rozliczeniowego przed korektą, w złotych"
+przedawnione = "czy podatek za tamten rok jest przedawniony"
+ceny_transferowe = "czy korekta dotyczy cen transferowych"
+koniec_ostatniego_okresu = "ostatni dzień przed zmianą formy albo zaprzestaniem, jeśli leży przed korektą"
+
+[kwoty]
+zmiana_przychodu = "zmiana przychodu w okresie, ze znakiem; minus to zmniejszenie przychodu"
+zwiekszenie_kosztow = "zwiększenie kosztów o przychód, którego okres nie pomieścił, w złotych"
+
+[ustalenia]
+dzien_ujecia = "dzień, w którym ujmuje się korektę"
+
+[odmowy]
+"pit.korekta_w_ryczalcie" = "korektę przychodu na ryczałcie liczy ewidencja ryczałtu"
+"pit.korekta_zero" = "korekta nie zmienia kwoty"
+"pit.korekta_przedawniona" = "podatek za tamten rok jest przedawniony, więc korekta nie zmienia bieżącego okresu"
+"pit.korekta_cen_transferowych" = "korekta cen transferowych nie jest liczona w programie"

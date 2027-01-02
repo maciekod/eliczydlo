@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 
 from eliczydlo.moduly.ordynacja.podstawy import OP_63_1
+from eliczydlo.moduly.pit.podstawy import PIT_27F_8, PIT_45_4_1
 from eliczydlo.moduly.pit.reguly import OD
 from eliczydlo.moduly.pit.reguly_zeznanie_podstawa import f_skala
 from eliczydlo.silnik.kwoty import Jednostka, Zaokraglenie
@@ -61,6 +62,7 @@ def zeznanie_skala(r: Rachunek, d: DaneZeznaniaSkali) -> Obliczenie:
             "Ulga na dzieci jest wyższa niż podatek.",
             "Policz ulgę jeszcze raz.",
             pole="dzieci_odliczenie",
+            przepisy=(PIT_27F_8,),
         )
     podatek_po_ulgach = r.roznica(
         "podatek_po_ulgach", "Podatek po ulgach", podatek_przed_dziecmi, dzieci_odliczenie
@@ -94,13 +96,21 @@ def zeznanie_skala(r: Rachunek, d: DaneZeznaniaSkali) -> Obliczenie:
     zaliczki_nalezne = r.dana("zaliczki_nalezne", "Zaliczki należne", d.zaliczki_nalezne, Jednostka.ZL)
     zaliczki_wplacone = r.dana("zaliczki_wplacone", "Zaliczki wpłacone", d.zaliczki_wplacone, Jednostka.ZL)
     do_zaplaty_przed_zerem = r.roznica(
-        "zobowiazanie_po_zaliczkach", "Zobowiązanie po zaliczkach", zobowiazanie, zaliczki_wplacone
+        "zobowiazanie_po_zaliczkach",
+        "Zobowiązanie po zaliczkach",
+        zobowiazanie,
+        zaliczki_wplacone,
+        przepisy=(PIT_45_4_1,),
     )
-    do_zaplaty = r.wieksza("do_zaplaty", "Do zapłaty", do_zaplaty_przed_zerem, zero)
+    do_zaplaty = r.wieksza("do_zaplaty", "Do zapłaty", do_zaplaty_przed_zerem, zero, przepisy=(PIT_45_4_1,))
     nadplata_przed_zerem = r.roznica(
-        "zaliczki_ponad_zobowiazanie", "Zaliczki ponad zobowiązanie", zaliczki_wplacone, zobowiazanie
+        "zaliczki_ponad_zobowiazanie",
+        "Zaliczki ponad zobowiązanie",
+        zaliczki_wplacone,
+        zobowiazanie,
+        przepisy=(PIT_45_4_1,),
     )
-    nadplata = r.wieksza("nadplata", "Nadpłata", nadplata_przed_zerem, zero)
+    nadplata = r.wieksza("nadplata", "Nadpłata", nadplata_przed_zerem, zero, przepisy=(PIT_45_4_1,))
 
     # Zwrot na dzieci najpierw zmniejsza dopłatę, a reszta wraca do podatnika razem z nadpłatą.
     zwrot_dzieci = r.dana("zwrot_dzieci", "Zwrot z ulgi na dzieci", d.dzieci_zwrot, Jednostka.ZL)

@@ -100,7 +100,7 @@ krok = "za_niska"
 dzialanie = "porownaj:MNIEJSZE"
 z = ["dane.podstawa_zadeklarowana", "krok.najnizsza_podstawa"]
 wynik = false
-podstawy = [2]
+podstawy = [1]
 
 [[rachunek]]
 krok = "podstawa_er"

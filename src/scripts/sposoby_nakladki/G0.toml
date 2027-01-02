@@ -495,6 +495,7 @@ opodatkowanie = ["CIT_ESTONSKI"]
 
 [G058]
 sprawdzono = 2027-01-02
+na_2027 = "Bez zmian w przepisach podanych niżej, sprawdzono 02.01.2027. Podstawy: art. 15 ust. 1hb pkt 1 i 4 ustawy o CIT."
 przyklad = { dzien = 2026-12-31, klucze = [{ klucz = "cit.stawka_obnizona" }, { klucz = "cit.stawka_podstawowa" }] }
 zmiana_2027_sprawdzona = true
 [[G058.dotyczy]]
@@ -502,6 +503,7 @@ opodatkowanie = ["CIT"]
 
 [G059]
 sprawdzono = 2027-01-02
+na_2027 = "Bez zmian w przepisach podanych niżej, sprawdzono 02.01.2027. Podstawy: art. 30b ust. 2 pkt 6 ustawy o PIT oraz art. 6 pkt 1 ustawy o VAT."
 przyklad = { dzien = 2026-12-31, klucze = [{ klucz = "pit.liniowy_stawka" }, { klucz = "ryczalt.stawka_7" }, { klucz = "pit.danina_stawka" }, { klucz = "pit.danina_prog" }, { klucz = "cit.stawka_obnizona" }, { klucz = "pit.dywidenda_stawka" }] }
 zmiana_2027_sprawdzona = true
 [[G059.dotyczy]]
@@ -571,6 +573,7 @@ przyklad = { dzien = 2027-01-02, klucze = [{ klucz = "fundacja.swiadczenie_stawk
 
 [G069]
 sprawdzono = 2027-01-02
+na_2027 = "Bez zmian w przepisach podanych niżej, sprawdzono 02.01.2027. Podstawy: art. 14a ust. 1 i art. 6 ust. 7 ustawy o CIT bez zmian. Od roku podatkowego fundacji rozpoczętego po 31.12.2026 zbycie mienia przekazanego fundacji nieodpłatnie przed upływem 2 lat od końca roku przekazania nie korzysta ze zwolnienia (art. 6 ust. 8 pkt 2, DU 2026 poz. 1586, art. 2 pkt 1 lit. b)."
 przyklad = { dzien = 2026-12-31, klucze = [{ klucz = "pit.liniowy_stawka" }] }
 zmiana_2027_sprawdzona = true
 [[G069.dotyczy]]
@@ -578,6 +581,7 @@ forma = ["SPOLKA_ZOO"]
 
 [G070]
 sprawdzono = 2027-01-02
+na_2027 = "Bez zmian w przepisach podanych niżej, sprawdzono 02.01.2027. Podstawy: art. 14a ust. 1 ustawy o CIT, art. 286 § 3 Kodeksu spółek handlowych oraz art. 21 ust. 1 pkt 50a ustawy o PIT."
 dlaczego = "Wydanie majątku wspólnikom przy likwidacji bez CIT w spółce jest sporne. Najnowsze znane wyroki NSA są po stronie urzędu, ale istnieje też wyrok II FSK 1422/22 w przeciwną stronę."
 przyklad = { dzien = 2026-12-31, klucze = [{ klucz = "cit.stawka_podstawowa" }, { klucz = "cit.stawka_obnizona" }, { klucz = "pit.liniowy_stawka" }] }
 zmiana_2027_sprawdzona = true
@@ -639,6 +643,7 @@ opodatkowanie = ["LINIOWY"]
 
 [G076]
 sprawdzono = 2027-01-02
+na_2027 = "Bez zmian w przepisach podanych niżej, sprawdzono 02.01.2027. Podstawy: art. 23 ust. 1 pkt 46a oraz art. 21 ust. 1 pkt 125 ustawy o PIT."
 przyklad = { dzien = 2026-12-31, klucze = [{ klucz = "vat.stawka_podstawowa" }, { klucz = "vat.pojazd_odliczenie_udzial" }, { klucz = "pit.liniowy_stawka" }] }
 zmiana_2027_sprawdzona = true
 [[G076.dotyczy]]

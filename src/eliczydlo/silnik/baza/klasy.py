@@ -335,6 +335,10 @@ TABELE: dict[str, OpisTabeli] = {
     "inwestycja_utrata": OpisTabeli(
         Klasa.DECYZJA, "pit", klucz_czynny=("inwestycja_id", "osoba_id"), klucze=(Klucz(("cofa_id",)),)
     ),
+    # Prawo IP: wolno tylko raz wpisać dzień i powód utraty, reszta kartoteki jest stała.
+    "ip_prawo": OpisTabeli(Klasa.KARTOTEKA, "pit", dopinane=("dzien_utraty", "powod_utraty")),
+    # Zapis IP cofa się stornem z `cofa_id`, a sumują się tylko zapisy czynne.
+    "ip_zapis": OpisTabeli(Klasa.ZAPIS, "pit", klucze=(Klucz(("cofa_id",)),)),
     # Reszta ulgi przypada osobie (NULL = właściciel JDG). Cofnięcie to osobny wiersz z `cofa_id`.
     "ulga_kwota": OpisTabeli(
         Klasa.DECYZJA,
@@ -589,6 +593,8 @@ TABELE: dict[str, OpisTabeli] = {
     "zaliczka_ruch_wyciagu": OpisTabeli(
         Klasa.DECYZJA, "ksiegi", klucz_czynny=("pozycja_id",), klucze=(Klucz(("cofa_id",)),)
     ),
+    # Reguła konta zakupu: jedna czynna na NIP dostawcy. Wycofana reguła zostaje w tabeli, bo dostawca może wrócić z nową.
+    "regula_konta_zakupu": OpisTabeli(Klasa.KARTOTEKA, "ksiegi", klucze=(Klucz(("nip",), gdy=(("wycofano", "IS NULL"),)),)),
     # Konta nie usuwa się, bo usunięcie odbierałoby ślad konta w zapisach, a zostaje tylko wycofanie.
     "konto": OpisTabeli(Klasa.KARTOTEKA, "ksiegi", klucze=(Klucz(("numer",)),)),
     # Czynne przypisanie jest jedno na parę układu i strony. Wycofane wiersze zostają w tabeli.

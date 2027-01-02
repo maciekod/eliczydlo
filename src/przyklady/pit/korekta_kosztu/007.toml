@@ -1,0 +1,48 @@
+opis = "E-07: JDG na KPiR, korekta −500 zakupu, koniec ostatniego okresu 31.05.2026 przy kosztach 1000; korekta ujęta 31.05.2026"
+na_dzien = 2026-06-15
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+zmiana = "-500.00"
+przyczyna = "POZNIEJSZE_ZDARZENIE"
+data_pierwotna = 2026-03-10
+koszty_okresu = "1000.00"
+przedawnione = false
+ceny_transferowe = false
+koniec_ostatniego_okresu = 2026-05-31
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 22 ust. 7c"
+cytat = "korekty dokonuje się poprzez zmniejszenie lub zwiększenie kosztów uzyskania przychodów poniesionych w okresie rozliczeniowym, w którym została otrzymana faktura korygująca"
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 22 ust. 7f"
+cytat = "korekta po likwidacji działalności gospodarczej lub zmianie formy na zryczałtowaną dokonuje się w ostatnim okresie rozliczeniowym przed zmianą"
+
+[[rachunek]]
+krok = "zmniejszenie"
+dzialanie = "mniejsza z kwoty do zmniejszenia i kosztów okresu"
+z = ["dane.zmiana", "dane.koszty_okresu"]
+wynik = "500.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "dzien_ujecia"
+dzialanie = "koniec ostatniego okresu przed korektą"
+z = ["dane.koniec_ostatniego_okresu"]
+wynik = "2026-05-31"
+podstawy = [2]
+
+[wynik]
+zmiana_kosztu = "-500.00"
+zwiekszenie_przychodu = "0.00"
+
+[ustalenia]
+dzien_ujecia = 2026-05-31

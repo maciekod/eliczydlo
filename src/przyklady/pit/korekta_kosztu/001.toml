@@ -1,0 +1,55 @@
+opis = "E-01: JDG na KPiR, korekta −500 zakupu z 10.03.2026, koszty okresu 501; korekta ujęta 15.06.2026"
+na_dzien = 2026-06-15
+brak = ["koniec_ostatniego_okresu"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+zmiana = "-500.00"
+przyczyna = "POZNIEJSZE_ZDARZENIE"
+data_pierwotna = 2026-03-10
+koszty_okresu = "501.00"
+przedawnione = false
+ceny_transferowe = false
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 22 ust. 7c"
+cytat = "korekty dokonuje się poprzez zmniejszenie lub zwiększenie kosztów uzyskania przychodów poniesionych w okresie rozliczeniowym, w którym została otrzymana faktura korygująca"
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 22 ust. 7d"
+cytat = "podatnik jest obowiązany zwiększyć przychody o kwotę, o którą nie zostały zmniejszone koszty uzyskania przychodów"
+
+[[rachunek]]
+krok = "do_zmniejszenia"
+dzialanie = "zero minus zmiana"
+z = ["dane.zmiana"]
+wynik = "500.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "zmniejszenie"
+dzialanie = "mniejsza z kwoty do zmniejszenia i kosztów okresu"
+z = ["krok.do_zmniejszenia", "dane.koszty_okresu"]
+wynik = "500.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "zwiekszenie_przychodu"
+dzialanie = "kwota do zmniejszenia minus zmniejszenie"
+z = ["krok.do_zmniejszenia", "krok.zmniejszenie"]
+wynik = "0.00"
+podstawy = [2]
+
+[wynik]
+zmiana_kosztu = "-500.00"
+zwiekszenie_przychodu = "0.00"
+
+[ustalenia]
+dzien_ujecia = 2026-06-15

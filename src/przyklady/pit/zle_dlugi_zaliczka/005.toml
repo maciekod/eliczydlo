@@ -15,12 +15,6 @@ id = "1"
 strona = "DLUZNIK"
 kwota = "4000.00"
 termin_zaplaty = 2026-11-30
-[dane.pozycje.warunki]
-regula = "pit.zly_dlug_warunki"
-dzien = 2026-12-31
-ustalenia = []
-wyniki = []
-kwoty = []
 
 [[podstawa]]
 eli = "DU/1991/350"

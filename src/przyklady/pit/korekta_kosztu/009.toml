@@ -1,0 +1,28 @@
+opis = "E-09: JDG na KPiR, korekta −500 zakupu za rok z przedawnionym podatkiem; reguła odmawia"
+na_dzien = 2026-06-15
+brak = ["koniec_ostatniego_okresu"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+zmiana = "-500.00"
+przyczyna = "POZNIEJSZE_ZDARZENIE"
+data_pierwotna = 2026-03-10
+koszty_okresu = "1000.00"
+przedawnione = true
+ceny_transferowe = false
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 22 ust. 7e pkt 1"
+cytat = "korekty dotyczącej kosztu uzyskania przychodów związanego z zobowiązaniem podatkowym, które uległo przedawnieniu"
+
+[odmowa]
+kod = "pit.korekta_przedawniona"
+pole = "przedawnione"
+z = ["dane.przedawnione"]
+podstawy = [1]

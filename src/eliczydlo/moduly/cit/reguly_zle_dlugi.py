@@ -85,7 +85,8 @@ def _kwota_pozycji(
         return r.zero(klucz, "Postępowanie dłużnika", "dłużnik jest w postępowaniu", (CIT_18F_10_1,))
     if not p.opodatkowana_w_polsce:
         return r.zero(klucz, "Brak opodatkowania w Polsce", "wierzytelność nie jest opodatkowana w Polsce", (CIT_18F_10_3,))
-    if p.strona is StronaDlugu.WIERZYCIEL and p.w_kosztach_inaczej:
+    # Ust. 13 dotyczy wierzytelności i zobowiązań z obu stron. Kwota już zaliczona do kosztów nie może wejść drugi raz.
+    if p.w_kosztach_inaczej:
         return r.zero(klucz, "Wierzytelność w kosztach inaczej", "ujęta w kosztach inaczej", (CIT_18F_13,))
 
     # Dzień 90. liczy się od dnia następnego po terminie. Przepis czyta się na dzień reguły, bo jego wersja zaczyna się

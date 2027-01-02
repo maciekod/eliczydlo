@@ -1,0 +1,31 @@
+opis = "Dziecko do 8 lat bez daty urodzenia: program nie sprawdzi wieku z art. 32, więc odmawia i nie liczy zera."
+na_dzien = 2027-05-05
+brak = ["urodzenie_dziecka"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+rodzaj = "DZIECKO_DO_8"
+okres = { od = 2027-05-01, do = 2027-05-05 }
+podstawa = "6000.00"
+inni_moga_zapewnic_opieke = false
+wykorzystane = { dzieci = "0", niepelnosprawne = "0", inni = "0" }
+
+[odmowa]
+kod = "place.brak_urodzenia_dziecka"
+pole = "urodzenie_dziecka"
+z = ["dane.urodzenie_dziecka"]
+podstawy = []
+
+[autor]
+sesja = "287-P3-PrzyklZasilki"
+dzien = 2027-01-02
+
+[[podstawa]]
+eli = "DU/1999/636"
+jednostka = "art. 32 ust. 1 pkt 1"
+cytat = "dzieckiem w wieku do ukończenia 8 lat w przypadku"

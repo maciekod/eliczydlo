@@ -689,6 +689,9 @@ def _dana(id: str, pole: str, v: object) -> WartoscDanej:
         return _lista_danych(id, pole, v)
     if isinstance(v, Mapping):
         return _wiersz(id, pole, v)
+    # Chwila z godziną, np. wyjazd w podróży, zostaje `datetime`; pole typu `datetime` ją przyjmuje.
+    if isinstance(v, datetime):
+        return v
     return _skalar(id, pole, v)
 
 

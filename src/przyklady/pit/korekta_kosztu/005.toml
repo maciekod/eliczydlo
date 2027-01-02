@@ -1,0 +1,36 @@
+opis = "E-05: JDG na KPiR, zwiększenie kosztu +200 (późniejsze zdarzenie); koszt rośnie, przychód nie; korekta ujęta 15.06.2026"
+na_dzien = 2026-06-15
+brak = ["koniec_ostatniego_okresu"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+zmiana = "200.00"
+przyczyna = "POZNIEJSZE_ZDARZENIE"
+data_pierwotna = 2026-03-10
+koszty_okresu = "0.00"
+przedawnione = false
+ceny_transferowe = false
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 22 ust. 7c"
+cytat = "korekty dokonuje się poprzez zmniejszenie lub zwiększenie kosztów uzyskania przychodów poniesionych w okresie rozliczeniowym, w którym została otrzymana faktura korygująca"
+
+[[rachunek]]
+krok = "zmiana_kosztu"
+dzialanie = "zwiększenie kosztu o kwotę korekty"
+z = ["dane.zmiana"]
+wynik = "200.00"
+podstawy = [1]
+
+[wynik]
+zmiana_kosztu = "200.00"
+zwiekszenie_przychodu = "0.00"
+
+[ustalenia]
+dzien_ujecia = 2026-06-15

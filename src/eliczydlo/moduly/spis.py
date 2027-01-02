@@ -69,6 +69,7 @@ from eliczydlo.moduly.pit import usluga_odliczenia as pit_usluga_odliczenia
 from eliczydlo.moduly.pit import usluga_ulgi_firmy as pit_usluga_ulgi_firmy
 from eliczydlo.moduly.pit import usluga_ulgi_historia as pit_usluga_ulgi_historia
 from eliczydlo.moduly.pit import usluga_ulgi_rozliczenie as pit_usluga_ulgi_rozliczenie
+from eliczydlo.moduly.pit import usluga_prawa_ip as pit_usluga_prawa_ip
 from eliczydlo.moduly.place import operacje as place_operacje
 from eliczydlo.moduly.place import reguly as place_reguly
 from eliczydlo.moduly.place import usluga_skladki_platnika as place_usluga_skladki_platnika
@@ -139,6 +140,7 @@ KODY_MODULOW: tuple[tuple[str, ...], ...] = (
     pit_usluga_ulgi_firmy.KODY_ODMOW,
     pit_usluga_ulgi_historia.KODY_ODMOW,
     pit_usluga_ulgi_rozliczenie.KODY_ODMOW,
+    pit_usluga_prawa_ip.KODY_ODMOW,
     place_reguly.KODY_ODMOW,
     place_usluga_zasilki_odczyt.KODY_ODMOW,
     place_usluga_skladki_platnika.KODY_ODMOW,

@@ -105,6 +105,17 @@ def _zagranica_de(k: Kontekst) -> None:
     usluga_zagranica.zapisz_zagranice(_firma_ryczaltowa(k), _zapis_zagranicy())
 
 
+def _wpis_dwa_procent(k: Kontekst) -> None:
+    """Wpis z punktu 8, czyli stawki 2 %, której nie ma w tabeli stawek JPK_EWP."""
+    usluga.dodaj_przychod(
+        _firma_ryczaltowa(k),
+        replace(
+            _dowod_fv(),
+            pozycje=(PozycjaPrzychodu(punkt=Punkt.P8, kwota=Decimal("5000"), vat_nalezny=None, powiazany=None),),
+        ),
+    )
+
+
 PRZYKLADY: tuple[PrzykladOperacji, ...] = (
     PrzykladOperacji(
         klucz="ryczalt.odliczenie_zapisz",
@@ -466,5 +477,29 @@ PRZYKLADY: tuple[PrzykladOperacji, ...] = (
         teksty=(("dzien", "2026-12-31"), ("bledne_wpisy", "-1")),
         wynik=None,
         kod_odmowy="ryczalt.kwota_ujemna",
+    ),
+    PrzykladOperacji(
+        klucz="ryczalt.jpk_ewp_przygotuj",
+        opis="Wpis z punktu 8, czyli stawka 2 %, której nie ma w tabeli JPK_EWP: odmowa, plik nie powstaje.",
+        przygotuj=_wpis_dwa_procent,
+        teksty=(("okres", "2026"), ("cel", "NA_ZADANIE"), ("kasowy_pit", "nie"), ("kod_urzedu", "0202")),
+        wynik=None,
+        kod_odmowy="ryczalt.jpk_stawka",
+    ),
+    PrzykladOperacji(
+        klucz="ryczalt.jpk_ewp_przygotuj",
+        opis="Rok 2026 bez wpisów, cel na żądanie: odmowa, nie ma czego przesłać.",
+        przygotuj=_ryczalt,
+        teksty=(("okres", "2026"), ("cel", "NA_ZADANIE"), ("kasowy_pit", "nie"), ("kod_urzedu", "0202")),
+        wynik=None,
+        kod_odmowy="ryczalt.jpk_brak_wpisow",
+    ),
+    PrzykladOperacji(
+        klucz="ryczalt.jpk_ewp_przygotuj",
+        opis="Rok 2026 jeszcze trwa, cel pierwszy plik: odmowa, ewidencję przesyła się po końcu roku.",
+        przygotuj=_ryczalt,
+        teksty=(("okres", "2026"), ("cel", "PIERWSZE"), ("kasowy_pit", "nie"), ("kod_urzedu", "0202")),
+        wynik=None,
+        kod_odmowy="ryczalt.jpk_rok_trwa",
     ),
 )

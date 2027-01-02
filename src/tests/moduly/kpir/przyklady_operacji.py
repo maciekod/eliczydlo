@@ -9,7 +9,8 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from eliczydlo.moduly.kpir import baza, usluga_wpis
+from eliczydlo.moduly.kpir import baza, usluga_ksiega, usluga_wpis
+from eliczydlo.moduly.kpir.dane_ksiega import ZamknijMiesiac
 from eliczydlo.moduly.kpir.dane_wpis import (
     KolumnaKpir,
     KwotaWpisu,
@@ -20,6 +21,7 @@ from eliczydlo.moduly.kpir.dane_wpis import (
     ZrodloWpisu,
 )
 from eliczydlo.silnik.kontekst import Kontekst
+from eliczydlo.silnik.okres import Okres
 from eliczydlo.silnik.transakcja import transakcja
 from tests.moduly.faktury import fabryka_faktur as fab
 from tests.operacje.przyklad import PrzykladOperacji
@@ -155,6 +157,20 @@ def _opis_dostawy_bez_numeru(k: Kontekst) -> None:
         )
 
 
+def _zamkniety_styczen_2026(k: Kontekst) -> None:
+    """Styczeń 2026 zamknięty jako pierwsze zamknięcie firmy: zamknięcie dostaje numer 1, a przykład go cofa albo zamyka ponownie."""
+    with transakcja(k.conn):
+        usluga_ksiega.zamknij_miesiac(k, ZamknijMiesiac(Okres.miesiac(2026, 1)))
+
+
+def _zamkniete_styczen_i_luty_2026(k: Kontekst) -> None:
+    """Styczeń i luty 2026 zamknięte: otwarcie stycznia trafia wtedy na późniejsze zamknięcie lutego."""
+    with transakcja(k.conn):
+        usluga_ksiega.zamknij_miesiac(k, ZamknijMiesiac(Okres.miesiac(2026, 1)))
+    with transakcja(k.conn):
+        usluga_ksiega.zamknij_miesiac(k, ZamknijMiesiac(Okres.miesiac(2026, 2)))
+
+
 PRZYKLADY: tuple[PrzykladOperacji, ...] = (
     PrzykladOperacji(
         klucz="kpir.stornuj_wpis",
@@ -209,5 +225,75 @@ PRZYKLADY: tuple[PrzykladOperacji, ...] = (
         teksty=(("wpis_id", "1"), ("numer_ksef", "KSEF-2027-0002"), ("numer_dowodu", "FV 1/2027")),
         wynik=None,
         kod_odmowy="kpir.numer_juz_jest",
+    ),
+    PrzykladOperacji(
+        klucz="kpir.zamknij_miesiac",
+        opis="Styczeń 2026 bez wpisów, zegar stoi na 31.12.2026: miesiąc się zamyka i dostaje numer zamknięcia 1.",
+        przygotuj=_bez_stanu,
+        teksty=(("miesiac", "2026-01"),),
+        wynik=1,
+    ),
+    PrzykladOperacji(
+        klucz="kpir.zamknij_miesiac",
+        opis="Grudzień 2026 to bieżący miesiąc: odmowa, miesiąc jeszcze się nie skończył.",
+        przygotuj=_bez_stanu,
+        teksty=(("miesiac", "2026-12"),),
+        wynik=None,
+        kod_odmowy="kpir.miesiac_trwa",
+    ),
+    PrzykladOperacji(
+        klucz="kpir.zamknij_miesiac",
+        opis="Luty 2026 przy otwartym styczniu: odmowa, najpierw trzeba zamknąć styczeń.",
+        przygotuj=_bez_stanu,
+        teksty=(("miesiac", "2026-02"),),
+        wynik=None,
+        kod_odmowy="kpir.poprzedni_otwarty",
+    ),
+    PrzykladOperacji(
+        klucz="kpir.zamknij_miesiac",
+        opis="Styczeń 2026 zamknięty wcześniej: odmowa, nic nie trzeba robić.",
+        przygotuj=_zamkniety_styczen_2026,
+        teksty=(("miesiac", "2026-01"),),
+        wynik=None,
+        kod_odmowy="kpir.miesiac_juz_zamkniety",
+    ),
+    PrzykladOperacji(
+        klucz="kpir.zamknij_miesiac",
+        opis="Grudzień 2025 przed początkiem KPiR: odmowa, firma nie prowadziła księgi w tym miesiącu.",
+        przygotuj=_bez_stanu,
+        teksty=(("miesiac", "2025-12"),),
+        wynik=None,
+        kod_odmowy="kpir.miesiac_bez_ksiegi",
+    ),
+    PrzykladOperacji(
+        klucz="kpir.otworz_miesiac",
+        opis="Styczeń 2026 otwarty: odmowa, nie ma zamknięcia do cofnięcia.",
+        przygotuj=_bez_stanu,
+        teksty=(("miesiac", "2026-01"), ("powod", "Poprawka po kontroli")),
+        wynik=None,
+        kod_odmowy="kpir.miesiac_nie_zamkniety",
+    ),
+    PrzykladOperacji(
+        klucz="kpir.otworz_miesiac",
+        opis="Styczeń 2026 zamknięty: otwarcie cofa zamknięcie i dostaje numer cofnięcia 1.",
+        przygotuj=_zamkniety_styczen_2026,
+        teksty=(("miesiac", "2026-01"), ("powod", "Poprawka po kontroli")),
+        wynik=1,
+    ),
+    PrzykladOperacji(
+        klucz="kpir.otworz_miesiac",
+        opis="Styczeń 2026 zamknięty, a luty zamknięty po nim: odmowa, najpierw otwórz luty.",
+        przygotuj=_zamkniete_styczen_i_luty_2026,
+        teksty=(("miesiac", "2026-01"), ("powod", "Poprawka po kontroli")),
+        wynik=None,
+        kod_odmowy="kpir.pozniejszy_zamkniety",
+    ),
+    PrzykladOperacji(
+        klucz="kpir.otworz_miesiac",
+        opis="Grudzień 2025 przed początkiem KPiR: odmowa, firma nie prowadziła księgi w tym miesiącu.",
+        przygotuj=_bez_stanu,
+        teksty=(("miesiac", "2025-12"), ("powod", "Poprawka po kontroli")),
+        wynik=None,
+        kod_odmowy="kpir.miesiac_bez_ksiegi",
     ),
 )

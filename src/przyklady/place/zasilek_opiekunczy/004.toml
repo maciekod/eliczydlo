@@ -1,0 +1,185 @@
+opis = "Inny członek rodziny (bez dzieci) w maju 2027, 1-5 dni, bez wykorzystanych dni: limit grupy C wynosi 14 dni, a łączny bez dzieci 30 dni, więc zasiłek należy się za pięć dni z podstawy 6000 zł."
+na_dzien = 2027-05-05
+brak = ["urodzenie_dziecka"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+rodzaj = "INNY_CZLONEK"
+okres = { od = 2027-05-01, do = 2027-05-05 }
+podstawa = "6000.00"
+inni_moga_zapewnic_opieke = false
+wykorzystane = { dzieci = "0", niepelnosprawne = "0", inni = "0" }
+
+[[fakt]]
+id = "limit_grupa_c"
+klucz = "place.zasilek_opieka_limit_grupa_c"
+wartosc = "14"
+podstawy = [1]
+
+[[fakt]]
+id = "limit_bez_grupy_a"
+klucz = "place.zasilek_opieka_limit_bez_grupy_a"
+wartosc = "30"
+podstawy = [2]
+
+[[fakt]]
+id = "stopa"
+klucz = "place.zasilek_opiekunczy_stopa"
+wartosc = "0.80"
+podstawy = [3]
+
+[[fakt]]
+id = "dzielnik"
+klucz = "place.dni_miesiaca_zasilkowego"
+wartosc = "30"
+podstawy = [4]
+
+[[pominiete]]
+pole = "rodzaj"
+powod = "Rodzaj wybiera grupę C i brak wieku dziecka, sam do kwoty nie wchodzi."
+podstawy = [1]
+
+[[pominiete]]
+pole = "inni_moga_zapewnic_opieke"
+powod = "Wartość false znaczy, że art. 34 nie blokuje zasiłku, więc pole nie wchodzi do rachunku."
+podstawy = [5]
+
+[autor]
+sesja = "287-P3-PrzyklZasilki"
+dzien = 2027-01-02
+
+[[podstawa]]
+eli = "DU/1999/636"
+jednostka = "art. 33 ust. 1 pkt 2"
+cytat = "14 dni w roku kalendarzowym, jeżeli opieka sprawowana jest nad innymi członkami rodziny"
+tekst = "DU-1999-636.tj-2026-854.txt:291"
+
+[[podstawa]]
+eli = "DU/1999/636"
+jednostka = "art. 33 ust. 2"
+cytat = "W przypadku gdy opieka jest sprawowana wyłącznie nad osobami, o których mowa w art. 32 ust. 1 pkt 2a, 2b i 3, zasiłek opiekuńczy przysługuje łącznie za okres niedłuższy niż 30 dni w roku kalendarzowym"
+tekst = "DU-1999-636.tj-2026-854.txt:292"
+
+[[podstawa]]
+eli = "DU/1999/636"
+jednostka = "art. 35 ust. 1"
+cytat = "Miesięczny zasiłek opiekuńczy wynosi 80 % podstawy wymiaru zasiłku"
+tekst = "DU-1999-636.tj-2026-854.txt:297"
+
+[[podstawa]]
+eli = "DU/1999/636"
+jednostka = "art. 11 ust. 5"
+cytat = "za miesiąc uważa się 30 dni"
+tekst = "DU-1999-636.tj-2026-854.txt:111"
+
+[[podstawa]]
+eli = "DU/1999/636"
+jednostka = "art. 34"
+cytat = "Zasiłek opiekuńczy nie przysługuje, jeżeli poza ubezpieczonym są inni członkowie rodziny"
+tekst = "DU-1999-636.tj-2026-854.txt:295"
+
+[[rachunek]]
+krok = "dni_okresu"
+dzialanie = "dni"
+z = ["dane.okres.od", "dane.okres.do"]
+wynik = "5"
+podstawy = []
+
+[[rachunek]]
+krok = "wykorzystane_w_grupie"
+dzialanie = "przyjmij"
+z = ["dane.wykorzystane.inni"]
+wynik = "0"
+podstawy = [1]
+
+[[rachunek]]
+krok = "wolne_w_grupie"
+dzialanie = "roznica"
+z = ["fakt.limit_grupa_c", "krok.wykorzystane_w_grupie"]
+wynik = "14"
+podstawy = [1]
+
+[[rachunek]]
+krok = "wykorzystane_lacznie"
+dzialanie = "suma"
+z = ["dane.wykorzystane.dzieci", "dane.wykorzystane.niepelnosprawne", "dane.wykorzystane.inni"]
+wynik = "0"
+podstawy = [2]
+
+[[rachunek]]
+krok = "wolne_lacznie"
+dzialanie = "roznica"
+z = ["fakt.limit_bez_grupy_a", "krok.wykorzystane_lacznie"]
+wynik = "30"
+podstawy = [2]
+
+[[rachunek]]
+krok = "dni_do_limitu_w_grupie"
+dzialanie = "mniejsza"
+z = ["krok.dni_okresu", "krok.wolne_w_grupie"]
+wynik = "5"
+podstawy = [1]
+
+[[rachunek]]
+krok = "dni_do_limitu"
+dzialanie = "mniejsza"
+z = ["krok.dni_do_limitu_w_grupie", "krok.wolne_lacznie"]
+wynik = "5"
+podstawy = [2]
+
+[[rachunek]]
+krok = "dni_zasilku"
+dzialanie = "przyjmij"
+z = ["krok.dni_do_limitu"]
+wynik = "5"
+podstawy = [2]
+
+[[rachunek]]
+krok = "dni_ponad_limit"
+dzialanie = "roznica"
+z = ["krok.dni_okresu", "krok.dni_zasilku"]
+wynik = "0"
+podstawy = [2]
+
+[[rachunek]]
+krok = "zasilek_miesieczny"
+dzialanie = "iloczyn"
+z = ["dane.podstawa", "fakt.stopa"]
+wynik = "4800.00"
+podstawy = [3]
+
+[[rachunek]]
+krok = "dni_miesiaca"
+dzialanie = "przyjmij"
+z = ["fakt.dzielnik"]
+wynik = "30"
+podstawy = [4]
+
+[[rachunek]]
+krok = "zasilek_za_dni"
+dzialanie = "iloczyn"
+z = ["krok.zasilek_miesieczny", "krok.dni_zasilku"]
+wynik = "24000.00"
+podstawy = [3]
+
+[[rachunek]]
+krok = "zasilek_surowy"
+dzialanie = "iloraz"
+z = ["krok.zasilek_za_dni", "krok.dni_miesiaca"]
+wynik = "800"
+podstawy = [3, 4]
+
+[[rachunek]]
+krok = "zasilek_opiekunczy"
+dzialanie = "zaokraglij:GROSZ_OD_POLOWY"
+z = ["krok.zasilek_surowy"]
+wynik = "800.00"
+podstawy = [3]
+
+[wynik]
+zasilek_opiekunczy = "800.00"

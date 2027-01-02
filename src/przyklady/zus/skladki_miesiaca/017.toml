@@ -215,7 +215,7 @@ podstawy = [16]
 
 [odmowa]
 kod = "zus.stopa_poza_zakresem"
-pole = "stopa_z_zus"
+pole = "stopa_wypadkowa.stopa_z_zus"
 z = ["dane.stopa_wypadkowa.stopa_z_zus"]
 podstawy = [16]
 

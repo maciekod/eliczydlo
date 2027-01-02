@@ -1,0 +1,148 @@
+opis = "Grudzień 2026, właściciel z emeryturą bez dobrowolnego ubezpieczenia: emerytalne i rentowe zero (art. 9 ust. 5)."
+na_dzien = 2026-12-31
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+tytul = "DZIALALNOSC"
+er = false
+chorobowe = true
+wypadkowe = true
+podstawy_er_od_poczatku_roku = "0"
+
+[dane.podstawa]
+rodzaj = "PELNA"
+dni_podlegania = "31"
+dni_niezdolnosci = "0"
+zwolniony = false
+
+[dane.podstawa.miesiac]
+od = 2026-12-01
+do = 2026-12-31
+
+[dane.stopa_wypadkowa]
+
+[[pominiete]]
+pole = "tytul"
+powod = "Przy miesiącu bez emerytalnego i rentowego reguła czyta tylko flagę er; ta dana nie wchodzi do kwot."
+podstawy = []
+
+[[pominiete]]
+pole = "chorobowe"
+powod = "Przy miesiącu bez emerytalnego i rentowego reguła czyta tylko flagę er; ta dana nie wchodzi do kwot."
+podstawy = []
+
+[[pominiete]]
+pole = "wypadkowe"
+powod = "Przy miesiącu bez emerytalnego i rentowego reguła czyta tylko flagę er; ta dana nie wchodzi do kwot."
+podstawy = []
+
+[[pominiete]]
+pole = "podstawy_er_od_poczatku_roku"
+powod = "Przy miesiącu bez emerytalnego i rentowego reguła czyta tylko flagę er; ta dana nie wchodzi do kwot."
+podstawy = []
+
+[[pominiete]]
+pole = "podstawa"
+powod = "Przy miesiącu bez emerytalnego i rentowego reguła czyta tylko flagę er; ta dana nie wchodzi do kwot."
+podstawy = []
+
+[[pominiete]]
+pole = "stopa_wypadkowa"
+powod = "Przy miesiącu bez emerytalnego i rentowego reguła czyta tylko flagę er; ta dana nie wchodzi do kwot."
+podstawy = []
+
+[[rachunek]]
+krok = "podstawa_er"
+dzialanie = "zero"
+z = ["dane.er"]
+wynik = "0"
+podstawy = [1]
+
+[[rachunek]]
+krok = "podstawa_er_do_limitu"
+dzialanie = "zero"
+z = ["dane.er"]
+wynik = "0"
+podstawy = [1]
+
+[[rachunek]]
+krok = "podstawa_chorobowa"
+dzialanie = "zero"
+z = ["dane.er"]
+wynik = "0"
+podstawy = [1]
+
+[[rachunek]]
+krok = "podstawa_wypadkowa"
+dzialanie = "zero"
+z = ["dane.er"]
+wynik = "0"
+podstawy = [1]
+
+[[rachunek]]
+krok = "najnizsza_podstawa"
+dzialanie = "zero"
+z = ["dane.er"]
+wynik = "0"
+podstawy = [1]
+
+[[rachunek]]
+krok = "emerytalna"
+dzialanie = "zero"
+z = ["dane.er"]
+wynik = "0"
+podstawy = [1]
+
+[[rachunek]]
+krok = "rentowa"
+dzialanie = "zero"
+z = ["dane.er"]
+wynik = "0"
+podstawy = [1]
+
+[[rachunek]]
+krok = "chorobowa"
+dzialanie = "zero"
+z = ["dane.er"]
+wynik = "0"
+podstawy = [1]
+
+[[rachunek]]
+krok = "wypadkowa"
+dzialanie = "zero"
+z = ["dane.er"]
+wynik = "0"
+podstawy = [1]
+
+[[rachunek]]
+krok = "razem"
+dzialanie = "zero"
+z = ["dane.er"]
+wynik = "0"
+podstawy = [1]
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 9 ust. 5"
+cytat = "Osoby, o których mowa w art. 6, niewymienione w ust. 4, 4a i 4c, mające ustalone prawo do emerytury lub renty podlegają dobrowolnie ubezpieczeniom emerytalnemu i rentowym."
+
+[wynik]
+podstawa_er = "0"
+podstawa_er_do_limitu = "0"
+podstawa_chorobowa = "0"
+podstawa_wypadkowa = "0"
+najnizsza_podstawa = "0"
+emerytalna = "0"
+rentowa = "0"
+chorobowa = "0"
+wypadkowa = "0"
+razem = "0"
+
+[autor]
+sesja = "254-P3-PrzykladyZus"
+dzien = 2027-01-02

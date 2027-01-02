@@ -1,0 +1,38 @@
+opis = "Dziecko do 8 lat, w roku wpisano -1 dzień wykorzystany u innych płatników: odmowa, bo liczba dni nie może być ujemna."
+na_dzien = 2027-05-05
+brak = []
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+rodzaj = "DZIECKO_DO_8"
+okres = { od = 2027-05-01, do = 2027-05-05 }
+podstawa = "6000.00"
+urodzenie_dziecka = 2019-05-10
+inni_moga_zapewnic_opieke = false
+wykorzystane = { dzieci = "-1", niepelnosprawne = "0", inni = "0" }
+
+[[pominiete]]
+pole = "rodzaj"
+powod = "Odmowa zapada przed rachunkiem tej danej."
+podstawy = [1]
+
+[odmowa]
+kod = "place.dni_ujemne"
+pole = "wykorzystane.dzieci"
+z = ["dane.wykorzystane.dzieci", "dane.podstawa", "dane.inni_moga_zapewnic_opieke", "dane.okres.do", "dane.urodzenie_dziecka"]
+podstawy = []
+
+[autor]
+sesja = "287-P3-PrzyklZasilki"
+dzien = 2027-01-02
+
+[[podstawa]]
+eli = "DU/1999/636"
+jednostka = "art. 33 ust. 1 pkt 1"
+cytat = "60 dni w roku kalendarzowym, jeżeli opieka sprawowana jest nad dziećmi, o których mowa w art. 32 ust. 1 pkt 1 i 2"
+tekst = "DU-1999-636.tj-2026-854.txt:289"

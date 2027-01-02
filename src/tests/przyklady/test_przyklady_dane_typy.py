@@ -6,7 +6,7 @@ Przykład powstaje w katalogu tymczasowym, więc test nie zależy od plików mod
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
 
@@ -110,6 +110,22 @@ def test_lista_zamiast_tabeli_jest_bledem_z_nazwa_pola() -> None:
 def test_tabela_zamiast_listy_jest_bledem_z_nazwa_pola() -> None:
     with pytest.raises(ValueError, match="Pole kody ma być listą"):
         zbuduj_dane(_Dane, {"regon": "1", "kwota": "1", "miesiac": {"od": date(2027, 1, 1), "do": date(2027, 1, 31)}, "kody": {"od": date(2027, 1, 1)}})
+
+
+@dataclass(frozen=True, slots=True)
+class _Podroz:
+    wyjazd: datetime
+
+
+def test_chwila_z_godzina_zostaje_datetime() -> None:
+    dane = zbuduj_dane(_Podroz, {"wyjazd": datetime(2027, 5, 10, 8, 0)})
+    assert dane.wyjazd == datetime(2027, 5, 10, 8, 0)
+    assert isinstance(dane.wyjazd, datetime)
+
+
+def test_sama_data_w_polu_datetime_jest_bledem() -> None:
+    with pytest.raises(ValueError, match="Pole wyjazd ma wartość"):
+        zbuduj_dane(_Podroz, {"wyjazd": date(2027, 5, 10)})
 
 
 def test_odmowa_z_polem_tabeli_przechodzi_rachunek(tmp_path: Path) -> None:

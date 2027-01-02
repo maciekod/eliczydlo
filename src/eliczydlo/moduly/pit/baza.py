@@ -778,3 +778,109 @@ def zgloszenia_roku(conn: sqlite3.Connection, rok: int) -> tuple[WierszZgloszeni
         {"rok": rok},
     ).fetchall()
     return tuple(WierszZgloszeniaRoku(*wiersz) for wiersz in wiersze)
+
+
+# Kartoteka praw IP: wiersz to (id, nazwa, rodzaj, tytul, ujecie, dzien_poczatku, dzien_utraty).
+type WierszPrawaIp = tuple[int, str, str, str, str, str, str | None]
+# Zapis IP: wiersz to (id, prawo_id, data, rodzaj, zrodlo, kwota_gr).
+type WierszZapisuIp = tuple[int, int, str, str, str | None, int]
+
+_KOLUMNY_PRAWA_IP = "id, nazwa, rodzaj, tytul, ujecie, dzien_poczatku, dzien_utraty"
+_KOLUMNY_ZAPISU_IP = "id, prawo_id, data, rodzaj, zrodlo, kwota_gr"
+
+
+def dodaj_prawo_ip(
+    conn: sqlite3.Connection,
+    *,
+    nazwa: str,
+    rodzaj: str,
+    tytul: str,
+    ujecie: str,
+    wytworzone_w_br: bool,
+    dzien_poczatku: date,
+    teraz: datetime,
+) -> int:
+    kursor = conn.execute(
+        "INSERT INTO ip_prawo (nazwa, rodzaj, tytul, ujecie, wytworzone_w_br, dzien_poczatku, utworzono) "
+        "VALUES (?, ?, ?, ?, ?, ?, ?)",
+        (nazwa, rodzaj, tytul, ujecie, int(wytworzone_w_br), dzien_poczatku.isoformat(), chwila_utc(teraz)),
+    )
+    return int(kursor.lastrowid or 0)
+
+
+def prawa_ip(conn: sqlite3.Connection) -> tuple[WierszPrawaIp, ...]:
+    # Wycofane prawo nie wchodzi do listy, a kolejność to kolejność zapisu.
+    wiersze: list[WierszPrawaIp] = conn.execute(
+        f"SELECT {_KOLUMNY_PRAWA_IP} FROM ip_prawo WHERE wycofano IS NULL ORDER BY id"
+    ).fetchall()
+    return tuple(wiersze)
+
+
+def czynne_prawo_ip(conn: sqlite3.Connection, prawo_id: int) -> WierszPrawaIp | None:
+    wiersz: WierszPrawaIp | None = conn.execute(
+        f"SELECT {_KOLUMNY_PRAWA_IP} FROM ip_prawo WHERE id = ? AND wycofano IS NULL", (prawo_id,)
+    ).fetchone()
+    return wiersz
+
+
+def zakoncz_prawo_ip(conn: sqlite3.Connection, prawo_id: int, dzien: date, powod: str) -> None:
+    # Trigger pozwala wpisać dzień utraty tylko raz, więc zakończenie drugi raz nie przejdzie.
+    conn.execute(
+        "UPDATE ip_prawo SET dzien_utraty = ?, powod_utraty = ? WHERE id = ?",
+        (dzien.isoformat(), powod, prawo_id),
+    )
+
+
+def dodaj_zapis_ip(
+    conn: sqlite3.Connection,
+    *,
+    prawo_id: int,
+    data: date,
+    rodzaj: str,
+    zrodlo: str | None,
+    kwota_gr: int,
+    opis: str,
+    teraz: datetime,
+) -> int:
+    kursor = conn.execute(
+        "INSERT INTO ip_zapis (prawo_id, data, rodzaj, zrodlo, kwota_gr, opis, utworzono) VALUES (?, ?, ?, ?, ?, ?, ?)",
+        (prawo_id, data.isoformat(), rodzaj, zrodlo, kwota_gr, opis, chwila_utc(teraz)),
+    )
+    return int(kursor.lastrowid or 0)
+
+
+def storno_zapis_ip(conn: sqlite3.Connection, zapis_id: int, powod: str, teraz: datetime) -> int:
+    # Storno powtarza zapis, żeby ślad nie zależał od wiersza, który już nie jest czynny.
+    kursor = conn.execute(
+        "INSERT INTO ip_zapis (prawo_id, data, rodzaj, zrodlo, kwota_gr, opis, cofa_id, powod_cofniecia, utworzono) "
+        "SELECT prawo_id, data, rodzaj, zrodlo, kwota_gr, opis, id, ?, ? FROM ip_zapis WHERE id = ?",
+        (powod, chwila_utc(teraz), zapis_id),
+    )
+    return int(kursor.lastrowid or 0)
+
+
+def wczytaj_zapis_ip(conn: sqlite3.Connection, zapis_id: int) -> WierszZapisuIp | None:
+    wiersz: WierszZapisuIp | None = conn.execute(
+        f"SELECT {_KOLUMNY_ZAPISU_IP} FROM ip_zapis WHERE id = ?", (zapis_id,)
+    ).fetchone()
+    return wiersz
+
+
+def zapis_ip_czynny(conn: sqlite3.Connection, zapis_id: int) -> bool:
+    # Zapis czynny nie jest stornem i nie ma storna.
+    wiersz: tuple[int] | None = conn.execute(
+        "SELECT 1 FROM ip_zapis z WHERE z.id = ? AND z.cofa_id IS NULL "
+        "AND NOT EXISTS (SELECT 1 FROM ip_zapis c WHERE c.cofa_id = z.id)",
+        (zapis_id,),
+    ).fetchone()
+    return wiersz is not None
+
+
+def czynne_zapisy_ip(conn: sqlite3.Connection, do: date) -> tuple[WierszZapisuIp, ...]:
+    # Suma liczy tylko zapisy czynne z datą do podanego dnia, po id.
+    wiersze: list[WierszZapisuIp] = conn.execute(
+        f"SELECT {_KOLUMNY_ZAPISU_IP} FROM ip_zapis z WHERE z.cofa_id IS NULL "
+        "AND NOT EXISTS (SELECT 1 FROM ip_zapis c WHERE c.cofa_id = z.id) AND z.data <= ? ORDER BY z.id",
+        (do.isoformat(),),
+    ).fetchall()
+    return tuple(wiersze)

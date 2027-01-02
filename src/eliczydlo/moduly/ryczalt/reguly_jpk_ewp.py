@@ -11,6 +11,7 @@ from eliczydlo.moduly.ryczalt.podstawy import (
     JPK_66_1_1,
     JPK_66_1_2,
     JPK_WYKAZ,
+    OP_17_1,
     SPOLKA_ZOO,
     odmowa_brak_odpowiedzi,
 )
@@ -18,7 +19,7 @@ from eliczydlo.silnik.firma import Forma, Ksiega
 from eliczydlo.silnik.okres import Okno
 from eliczydlo.silnik.rachunek import Rachunek
 from eliczydlo.silnik.slad import Obliczenie
-from eliczydlo.silnik.wybor import Brak, Gdy, Stan, Wiersz, Wybor
+from eliczydlo.silnik.wybor import Brak, Gdy, Podmiot, Stan, Wiersz, Wybor
 
 # Przesyłanie JPK_EWP obowiązuje od ewidencji za 2026 r.
 OD = date(2026, 1, 1)
@@ -62,12 +63,14 @@ def obowiazek_jpk(r: Rachunek, d: DaneJpkEwp) -> Obliczenie:
     )
 
     urzad = _urzad(r, d)
+    # Spółka przesyła ewidencję do urzędu z art. 15 ust. 13 ustawy o ryczałcie, a JDG według zamieszkania z Ordynacji.
+    podstawa_urzedu = (OP_17_1,) if r.cechy.forma is Forma.JDG else (JPK_15_13,)
     r.ustal(
         "urzad_jpk",
         "Urząd właściwy do przesłania JPK_EWP",
         urzad.name,
         "Urząd ustala się według miejsca zamieszkania, miejsca prowadzenia ewidencji albo siedziby spółki.",
-        (JPK_15_13,),
+        podstawa_urzedu,
     )
 
     if obowiazek:
@@ -110,6 +113,7 @@ JPK_EWP = Wybor(
             okno=Okno(OD, None),
         ),
     ),
+    dotyczy=(Podmiot.FIRMA, Podmiot.WSPOLNIK),
 )
 
 # Kody odmów, które rzuca usługa JPK_EWP. Kody z wierszy `Brak` są w spisie już same.

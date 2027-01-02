@@ -10,6 +10,7 @@ from enum import Enum, auto
 from eliczydlo.moduly.place.dane import Plec
 from eliczydlo.moduly.place.dane_umowa import Kup, RodzajUmowy
 from eliczydlo.moduly.place.dane_kadry import PunktArt21
+from eliczydlo.moduly.place.dane_lista import Skladnik
 
 
 class RodzajSamochodu(Enum):
@@ -57,3 +58,10 @@ class DaneKosztow:
     kup_w_roku: Decimal
     kup_autorskie_w_roku: Decimal
     zwolnione_etat_w_roku: Decimal
+
+
+@dataclass(frozen=True, slots=True)
+class KwotaSkladnika:
+    # Jeden składnik pozycji w złotych. Brak składnika na liście to brak wiersza, a nie zero.
+    skladnik: Skladnik
+    kwota: Decimal

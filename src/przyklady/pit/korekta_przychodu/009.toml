@@ -1,0 +1,28 @@
+opis = "C-09: JDG na KPiR, zmiana 0; korekta nie zmienia kwoty, więc reguła odmawia"
+na_dzien = 2026-06-15
+brak = ["koniec_ostatniego_okresu"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+zmiana = "0.00"
+przyczyna = "POZNIEJSZE_ZDARZENIE"
+data_pierwotna = 2026-03-10
+przychody_okresu = "0.00"
+przedawnione = false
+ceny_transferowe = false
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 14 ust. 1m"
+cytat = "zmniejszenie lub zwiększenie przychodów osiągniętych w okresie rozliczeniowym, w którym została wystawiona faktura korygująca"
+
+[odmowa]
+kod = "pit.korekta_zero"
+pole = "zmiana"
+z = ["dane.zmiana"]
+podstawy = [1]

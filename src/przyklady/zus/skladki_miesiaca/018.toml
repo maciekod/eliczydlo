@@ -227,7 +227,7 @@ podstawy = [22]
 
 [odmowa]
 kod = "zus.podstawa_ponizej_minimum"
-pole = "podstawa_zadeklarowana"
+pole = "podstawa.podstawa_zadeklarowana"
 z = ["dane.podstawa.podstawa_zadeklarowana", "krok.najnizsza_podstawa"]
 podstawy = [22]
 

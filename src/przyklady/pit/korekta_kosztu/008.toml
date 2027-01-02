@@ -1,0 +1,28 @@
+opis = "E-08: JDG na KPiR, korekta zerowa; korekta nie zmienia kwoty, więc reguła odmawia"
+na_dzien = 2026-06-15
+brak = ["koniec_ostatniego_okresu"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+zmiana = "0.00"
+przyczyna = "POZNIEJSZE_ZDARZENIE"
+data_pierwotna = 2026-03-10
+koszty_okresu = "0.00"
+przedawnione = false
+ceny_transferowe = false
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 22 ust. 7c"
+cytat = "korekty dokonuje się poprzez zmniejszenie lub zwiększenie kosztów uzyskania przychodów poniesionych w okresie rozliczeniowym, w którym została otrzymana faktura korygująca"
+
+[odmowa]
+kod = "pit.korekta_zero"
+pole = "zmiana"
+z = ["dane.zmiana"]
+podstawy = [1]

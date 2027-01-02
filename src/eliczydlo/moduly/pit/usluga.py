@@ -13,6 +13,7 @@ from datetime import date
 
 from eliczydlo.moduly.pit.usluga_kwartalne import termin_platnosci_zaliczki
 from eliczydlo.moduly.pit.usluga_kasowa import metoda_kasowa, zapisz_metode_kasowa
+from eliczydlo.moduly.pit.usluga_korekta import koniec_ostatniego_okresu, korekta_kosztu, korekta_przychodu
 from eliczydlo.moduly.pit.usluga_waluty import przeliczenie_waluty, roznica_kursowa
 from eliczydlo.moduly.pit.usluga_zagranica_opp import abolicyjna_roku, kwota_opp
 from eliczydlo.moduly.pit.usluga_zeznanie_termin import termin_platnosci_zeznania
@@ -42,6 +43,9 @@ __all__ = [
     "dodaj_informacje",
     "informacje_roku",
     "kwota_opp",
+    "koniec_ostatniego_okresu",
+    "korekta_kosztu",
+    "korekta_przychodu",
     "metoda_kasowa",
     "nazwa_zrodla",
     "przeliczenie_waluty",

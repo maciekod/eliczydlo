@@ -100,13 +100,13 @@ krok = "za_niska"
 dzialanie = "porownaj:MNIEJSZE"
 z = ["dane.podstawa_zadeklarowana", "krok.najnizsza_podstawa"]
 wynik = true
-podstawy = [2]
+podstawy = [1]
 
 [odmowa]
 kod = "zus.podstawa_ponizej_minimum"
 pole = "podstawa_zadeklarowana"
 z = ["dane.podstawa_zadeklarowana", "krok.najnizsza_podstawa"]
-podstawy = [2]
+podstawy = [1]
 
 [autor]
 sesja = "254-P3-PrzykladyZus"

@@ -1,0 +1,22 @@
+opis = "E-11: JDG na ryczałcie, korekta −500 zakupu; przy ewidencji ryczałtu program nie ustala kosztów, więc reguła odmawia"
+na_dzien = 2026-06-15
+brak = ["koniec_ostatniego_okresu"]
+
+[cechy]
+forma = "JDG"
+ksiega = "EWIDENCJA_RYCZALTU"
+opodatkowanie = "RYCZALT"
+vat = "CZYNNY"
+
+[dane]
+zmiana = "-500.00"
+przyczyna = "POZNIEJSZE_ZDARZENIE"
+data_pierwotna = 2026-03-10
+koszty_okresu = "1000.00"
+przedawnione = false
+ceny_transferowe = false
+
+[odmowa]
+kod = "pit.ryczalt_bez_kosztow"
+z = ["cechy.ksiega"]
+podstawy = []

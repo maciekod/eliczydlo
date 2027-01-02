@@ -1,0 +1,28 @@
+opis = "E-10: JDG na KPiR, korekta −500 zakupu z ceną transferową; reguła odmawia"
+na_dzien = 2026-06-15
+brak = ["koniec_ostatniego_okresu"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+zmiana = "-500.00"
+przyczyna = "POZNIEJSZE_ZDARZENIE"
+data_pierwotna = 2026-03-10
+koszty_okresu = "1000.00"
+przedawnione = false
+ceny_transferowe = true
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 22 ust. 7e pkt 2"
+cytat = "korekty cen transferowych, o której mowa w art. 23q"
+
+[odmowa]
+kod = "pit.korekta_cen_transferowych"
+pole = "ceny_transferowe"
+z = ["dane.ceny_transferowe"]
+podstawy = [1]

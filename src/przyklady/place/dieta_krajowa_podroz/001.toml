@@ -1,0 +1,192 @@
+opis = "Podróż 7 godzin 59 minut: poniżej 8 godzin dieta nie przysługuje."
+na_dzien = 2027-05-10
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+wyjazd = "2027-05-10T08:00"
+powrot = "2027-05-10T15:59"
+
+[dane.posilki]
+sniadania = "0"
+obiady = "0"
+kolacje = "0"
+calodzienne = false
+
+[[podstawa]]
+eli = "DU/2013/167"
+jednostka = "§ 7 ust. 1"
+cytat = "Dieta w czasie podróży krajowej jest przeznaczona na pokrycie zwiększonych kosztów wyżywienia i wynosi 45 zł za dobę podróży."
+
+[[podstawa]]
+eli = "DU/2013/167"
+jednostka = "§ 7 ust. 2 pkt 1 lit. a"
+cytat = "mniej niż 8 godzin - dieta nie przysługuje,"
+
+[[podstawa]]
+eli = "DU/2013/167"
+jednostka = "§ 7 ust. 2 pkt 1 lit. b"
+cytat = "od 8 do 12 godzin - przysługuje 50% diety,"
+
+[[podstawa]]
+eli = "DU/2013/167"
+jednostka = "§ 7 ust. 2 pkt 1 lit. c"
+cytat = "ponad 12 godzin - przysługuje dieta w pełnej wysokości;"
+
+[[podstawa]]
+eli = "DU/2013/167"
+jednostka = "§ 7 ust. 2 pkt 2 lit. a"
+cytat = "do 8 godzin - przysługuje 50% diety,"
+
+[[podstawa]]
+eli = "DU/2013/167"
+jednostka = "§ 7 ust. 2 pkt 2 lit. b"
+cytat = "ponad 8 godzin - przysługuje dieta w pełnej wysokości."
+
+[[podstawa]]
+eli = "DU/2013/167"
+jednostka = "§ 7 ust. 2"
+cytat = "Należność z tytułu diet oblicza się za czas od rozpoczęcia podróży krajowej (wyjazdu) do powrotu (przyjazdu) po wykonaniu zadania służbowego w następujący sposób:"
+
+[[podstawa]]
+eli = "DU/2013/167"
+jednostka = "§ 7 ust. 4 pkt 1"
+cytat = "śniadanie - 25% diety;"
+
+[[podstawa]]
+eli = "DU/2013/167"
+jednostka = "§ 7 ust. 4 pkt 2"
+cytat = "obiad - 50% diety;"
+
+[[podstawa]]
+eli = "DU/2013/167"
+jednostka = "§ 7 ust. 4 pkt 3"
+cytat = "kolacja - 25% diety."
+
+[[fakt]]
+id = "doba"
+klucz = "place.doba_godzin"
+wartosc = "24"
+podstawy = [7]
+
+[[fakt]]
+id = "dolny"
+klucz = "place.dieta_krajowa_prog_dolny"
+wartosc = "8"
+podstawy = [2]
+
+[[fakt]]
+id = "gorny"
+klucz = "place.dieta_krajowa_prog_gorny"
+wartosc = "12"
+podstawy = [4]
+
+[[fakt]]
+id = "doby"
+klucz = "place.dieta_krajowa_prog_doby"
+wartosc = "8"
+podstawy = [5, 6]
+
+[[fakt]]
+id = "czesc"
+klucz = "place.dieta_krajowa_czesc"
+wartosc = "0.5"
+podstawy = [3, 5]
+
+[[fakt]]
+id = "sniadanie"
+klucz = "place.dieta_krajowa_sniadanie"
+wartosc = "0.25"
+podstawy = [8]
+
+[[fakt]]
+id = "obiad"
+klucz = "place.dieta_krajowa_obiad"
+wartosc = "0.5"
+podstawy = [9]
+
+[[fakt]]
+id = "kolacja"
+klucz = "place.dieta_krajowa_kolacja"
+wartosc = "0.25"
+podstawy = [10]
+
+[[fakt]]
+id = "pelna"
+klucz = "place.dieta_krajowa"
+wartosc = "45"
+podstawy = [1]
+
+[[rachunek]]
+krok = "udzial"
+dzialanie = "ustal"
+z = ["dane.wyjazd", "dane.powrot"]
+wynik = "0"
+podstawy = [2]
+
+[[rachunek]]
+krok = "posilki_sniadania"
+dzialanie = "iloczyn"
+z = ["dane.posilki.sniadania", "fakt.sniadanie"]
+wynik = "0"
+podstawy = [8]
+
+[[rachunek]]
+krok = "posilki_obiad"
+dzialanie = "iloczyn"
+z = ["dane.posilki.obiady", "fakt.obiad"]
+wynik = "0"
+podstawy = [9]
+
+[[rachunek]]
+krok = "posilki_kolacja"
+dzialanie = "iloczyn"
+z = ["dane.posilki.kolacje", "fakt.kolacja"]
+wynik = "0"
+podstawy = [10]
+
+[[rachunek]]
+krok = "posilki"
+dzialanie = "suma"
+z = ["krok.posilki_sniadania", "krok.posilki_obiad", "krok.posilki_kolacja"]
+wynik = "0"
+podstawy = []
+
+[[rachunek]]
+krok = "netto"
+dzialanie = "roznica"
+z = ["krok.udzial", "krok.posilki"]
+wynik = "0"
+podstawy = []
+
+[[rachunek]]
+krok = "zero"
+dzialanie = "zero"
+z = ["na_dzien"]
+wynik = "0"
+podstawy = [1]
+
+[[rachunek]]
+krok = "udzial_diety"
+dzialanie = "wieksza"
+z = ["krok.netto", "krok.zero"]
+wynik = "0"
+podstawy = []
+
+[[rachunek]]
+krok = "dieta"
+dzialanie = "iloczyn"
+z = ["fakt.pelna", "krok.udzial_diety"]
+wynik = "0"
+podstawy = [1]
+
+[wynik]
+dieta = "0"
+
+[autor]
+sesja = "288-P3-PrzykladyPodroze"
+dzien = 2027-01-02

@@ -1,0 +1,58 @@
+opis = "Dziecko do 8 lat kończy 8 lat 10 maja 2027, a okres opieki kończy się tego dnia: odmowa, bo ostatni dzień okresu nie jest przed urodzinami dziecka."
+na_dzien = 2027-05-10
+brak = []
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+rodzaj = "DZIECKO_DO_8"
+okres = { od = 2027-05-09, do = 2027-05-10 }
+podstawa = "6000.00"
+urodzenie_dziecka = 2019-05-10
+inni_moga_zapewnic_opieke = false
+wykorzystane = { dzieci = "0", niepelnosprawne = "0", inni = "0" }
+
+[[fakt]]
+id = "wiek_zamkniecie"
+klucz = "place.opieka_wiek_zamkniecie"
+wartosc = "8"
+podstawy = [1]
+
+[[pominiete]]
+pole = "rodzaj"
+powod = "Odmowa zapada przed rachunkiem tej danej."
+podstawy = [1]
+
+[[pominiete]]
+pole = "podstawa"
+powod = "Odmowa zapada przed rachunkiem tej danej."
+podstawy = [1]
+
+[[pominiete]]
+pole = "inni_moga_zapewnic_opieke"
+powod = "Odmowa zapada przed rachunkiem tej danej."
+podstawy = [1]
+
+[[pominiete]]
+pole = "wykorzystane"
+powod = "Odmowa zapada przed rachunkiem tej danej."
+podstawy = [1]
+
+[odmowa]
+kod = "place.dziecko_za_duze"
+pole = "okres"
+z = ["dane.okres.do", "dane.urodzenie_dziecka"]
+podstawy = []
+
+[autor]
+sesja = "287-P3-PrzyklZasilki"
+dzien = 2027-01-02
+
+[[podstawa]]
+eli = "DU/1999/636"
+jednostka = "art. 32 ust. 1 pkt 1"
+cytat = "dzieckiem w wieku do ukończenia 8 lat w przypadku"

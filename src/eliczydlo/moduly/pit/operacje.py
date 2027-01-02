@@ -6,6 +6,7 @@ from eliczydlo.moduly.pit.operacje_forma import OPERACJE_FORMY
 from eliczydlo.moduly.pit.operacje_informacje import OPERACJE_INFORMACJE
 from eliczydlo.moduly.pit.operacje_inwestycje import OPERACJE_INWESTYCJI
 from eliczydlo.moduly.pit.operacje_inwestycje_utrata import OPERACJE_INWESTYCJI_UTRATY
+from eliczydlo.moduly.pit.operacje_ipbox import OPERACJE_IPBOX
 from eliczydlo.moduly.pit.operacje_kasowa import OPERACJE_KASOWEJ
 from eliczydlo.moduly.pit.operacje_koszt import OPERACJE_KOSZTU
 from eliczydlo.moduly.pit.operacje_kwartalne import OPERACJE_KWARTALNE
@@ -30,6 +31,7 @@ OPERACJE = (
     *OPERACJE_KOSZTU,
     *OPERACJE_INWESTYCJI,
     *OPERACJE_INWESTYCJI_UTRATY,
+    *OPERACJE_IPBOX,
     *OPERACJE_KASOWEJ,
     *OPERACJE_ZAGRANICA_OPP,
     *OPERACJE_TERMIN,

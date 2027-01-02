@@ -202,7 +202,7 @@ podstawy = [10]
 
 [odmowa]
 kod = "zus.brak_stopy_wypadkowej"
-pole = "stopa_z_zus"
+pole = "stopa_wypadkowa.stopa_z_zus"
 z = ["dane.stopa_wypadkowa.liczba_ubezpieczonych"]
 podstawy = []
 

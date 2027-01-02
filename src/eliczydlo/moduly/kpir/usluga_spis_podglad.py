@@ -32,7 +32,6 @@ _TAK = "tak"
 _NIE = "nie"
 # Spis miesięczny nie odnosi się do grudnia: tam obowiązuje spis końca roku.
 _GRUDZIEN = 12
-_SKUTEK_BEZ_VAT = "Moduł KPiR nie liczy VAT od tego spisu."
 _NAZWY_MIESIECY = (
     "styczeń", "luty", "marzec", "kwiecień", "maj", "czerwiec",
     "lipiec", "sierpień", "wrzesień", "październik", "listopad", "grudzień",
@@ -123,9 +122,6 @@ def podglad_spisu(k: Kontekst, p: ZapiszSpis, vat: PytanieVatLikwidacji | None) 
     poprzedni, roznica = _poprzedni_i_roznica(k, p, podstawa.wartosc)
     kwota, powod = _vat(k, p, vat)
     skutki = podstawa.skutki
-    if kwota is not None or powod is not None:
-        # Stary opis braku VAT przestaje być prawdą, gdy ten podgląd liczy VAT.
-        skutki = tuple(skutek for skutek in skutki if skutek != _SKUTEK_BEZ_VAT)
     return PodgladSpisuPelny(
         podstawa=podstawa,
         poprzedni=poprzedni,

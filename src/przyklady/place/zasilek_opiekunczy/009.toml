@@ -1,0 +1,38 @@
+opis = "Dziecko do 8 lat, okres od 30 kwietnia do 2 maja 2027 przechodzi przez dwa miesiące: odmowa, bo reguła liczy jeden miesiąc kalendarzowy."
+na_dzien = 2027-05-02
+brak = []
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+rodzaj = "DZIECKO_DO_8"
+okres = { od = 2027-04-30, do = 2027-05-02 }
+podstawa = "6000.00"
+urodzenie_dziecka = 2019-05-10
+inni_moga_zapewnic_opieke = false
+wykorzystane = { dzieci = "0", niepelnosprawne = "0", inni = "0" }
+
+[[pominiete]]
+pole = "rodzaj"
+powod = "Odmowa zapada przed rachunkiem tej danej."
+podstawy = [1]
+
+[odmowa]
+kod = "place.okres_poza_miesiacem"
+pole = "okres"
+z = ["dane.okres.od", "dane.okres.do", "dane.podstawa", "dane.inni_moga_zapewnic_opieke", "dane.wykorzystane.dzieci", "dane.urodzenie_dziecka"]
+podstawy = []
+
+[autor]
+sesja = "287-P3-PrzyklZasilki"
+dzien = 2027-01-02
+
+[[podstawa]]
+eli = "DU/1999/636"
+jednostka = "art. 35 ust. 1"
+cytat = "Miesięczny zasiłek opiekuńczy wynosi 80 % podstawy wymiaru zasiłku"
+tekst = "DU-1999-636.tj-2026-854.txt:297"

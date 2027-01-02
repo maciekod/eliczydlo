@@ -129,6 +129,9 @@ U_17_2 = Podstawa("DU/1998/930", "art. 17 ust. 2")
 U_17_3 = Podstawa("DU/1998/930", "art. 17 ust. 3")
 OP_63_1 = Podstawa("DU/1997/926", "art. 63 § 1")
 
+# Właściwość miejscowa urzędu według miejsca zamieszkania albo siedziby podatnika, gdy JDG przesyła JPK_EWP.
+OP_17_1 = Podstawa("DU/1997/926", "art. 17 § 1")
+
 # Zatory płatnicze: art. 11 ust. 4 do 21 ustawy o ryczałcie. Każdy ustęp ma osobną stałą, żeby ślad wskazywał właściwy przepis.
 RYCZ_11_4 = Podstawa("DU/1998/930", "art. 11 ust. 4")
 RYCZ_11_5 = Podstawa("DU/1998/930", "art. 11 ust. 5")
@@ -183,7 +186,7 @@ RYCZ_21_1G = Podstawa("DU/1998/930", "art. 21 ust. 1g")
 RYCZ_21_1H = Podstawa("DU/1998/930", "art. 21 ust. 1h")
 RYCZ_21_1I = Podstawa("DU/1998/930", "art. 21 ust. 1i pkt 1")
 
-# JPK_EWP: obowiązek z art. 66 ust. 1 pkt 1 i 2 ustawy DU/2021/2105, urząd z art. 15 ust. 13 i termin z art. 15 ust. 12
+# JPK_EWP: obowiązek z art. 66 ust. 1 pkt 1 i 2 ustawy DU/2021/2105, urząd spółki z art. 15 ust. 13 (JDG: art. 17 § 1 Ordynacji) i termin z art. 15 ust. 12
 # ustawy o ryczałcie, wykaz środków trwałych zwolniony rozporządzeniem DU/2026/1697.
 JPK_66_1_1 = Podstawa("DU/2021/2105", "art. 66 ust. 1 pkt 1")
 JPK_66_1_2 = Podstawa("DU/2021/2105", "art. 66 ust. 1 pkt 2")

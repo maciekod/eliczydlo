@@ -1,4 +1,4 @@
-opis = "Choroba od 1.09.2026, 3 pełne miesiące, zawsze od pełnej podstawy: najniższa to pełna podstawa z prognozy."
+opis = "Choroba od 1.09.2026, 10 dni, 3 pełne miesiące, zawsze od pełnej: najniższa podstawa 3000 zł jest podniesiona do pełnej z prognozy."
 na_dzien = 2026-09-01
 
 [cechy]
@@ -30,49 +30,49 @@ podstawy = [1]
 id = "okres"
 klucz = "place.okres_zasilkowy"
 wartosc = "182"
-podstawy = [2]
+podstawy = [3]
 
 [[fakt]]
 id = "stopa"
 klucz = "place.zasilek_chorobowy_stopa"
 wartosc = "0.80"
-podstawy = [3]
+podstawy = [9]
 
 [[fakt]]
 id = "dni"
 klucz = "place.dni_miesiaca_zasilkowego"
 wartosc = "30"
-podstawy = [4]
+podstawy = [12]
 
 [[fakt]]
 id = "odliczenie"
 klucz = "place.zasilek_odliczenie_od_przychodu"
 wartosc = "0.1371"
-podstawy = [5]
+podstawy = [4]
 
 [[fakt]]
 id = "minimalne"
 klucz = "rdzen.minimalne_wynagrodzenie"
 wartosc = "4806"
-podstawy = []
+podstawy = [14]
 
 [[fakt]]
 id = "udzial"
 klucz = "zus.zasilek_zadluzenie_udzial"
 wartosc = "0.01"
-podstawy = [6]
+podstawy = [5]
 
 [[fakt]]
 id = "prognoza"
 klucz = "rdzen.prognozowane_wynagrodzenie"
 wartosc = "9420"
-podstawy = []
+podstawy = [15]
 
 [[fakt]]
 id = "pelna_udzial"
 klucz = "zus.pelna_podstawa_udzial"
 wartosc = "0.60"
-podstawy = []
+podstawy = [16]
 
 [[podstawa]]
 eli = "DU/1999/636"
@@ -81,18 +81,13 @@ cytat = "po upływie 90 dni nieprzerwanego ubezpieczenia chorobowego"
 
 [[podstawa]]
 eli = "DU/1999/636"
+jednostka = "art. 4 ust. 2"
+cytat = "wlicza się poprzednie okresy ubezpieczenia chorobowego"
+
+[[podstawa]]
+eli = "DU/1999/636"
 jednostka = "art. 8 ust. 1"
-cytat = "Zasiłek chorobowy przysługuje przez okres trwania niezdolności do pracy z powodu choroby"
-
-[[podstawa]]
-eli = "DU/1999/636"
-jednostka = "art. 11 ust. 1"
-cytat = "Miesięczny zasiłek chorobowy, z zastrzeżeniem ust. 2,"
-
-[[podstawa]]
-eli = "DU/1999/636"
-jednostka = "art. 11 ust. 5"
-cytat = "za miesiąc uważa się 30 dni"
+cytat = "niedłużej jednak niż przez 182 dni"
 
 [[podstawa]]
 eli = "DU/1999/636"
@@ -106,53 +101,8 @@ cytat = "w razie wystąpienia w dniu powstania prawa do świadczenia zadłużeni
 
 [[podstawa]]
 eli = "DU/1999/636"
-jednostka = "art. 48 ust. 1"
-cytat = "Podstawę wymiaru zasiłku chorobowego przysługującego ubezpieczonemu niebędącemu pracownikiem stanowi przeciętny miesięczny przychód"
-
-[[podstawa]]
-eli = "DU/1999/636"
 jednostka = "art. 9 ust. 1"
 cytat = "wlicza się wszystkie okresy nieprzerwanej niezdolności do pracy"
-
-[[podstawa]]
-eli = "DU/1999/636"
-jednostka = "art. 11 ust. 4"
-cytat = "Zasiłek chorobowy przysługuje za każdy dzień niezdolności do pracy"
-
-[[podstawa]]
-eli = "DU/1999/636"
-jednostka = "art. 36 ust. 3"
-cytat = "jedna trzydziesta część wynagrodzenia stanowiącego podstawę wymiaru zasiłku"
-
-[[podstawa]]
-eli = "DU/1999/636"
-jednostka = "art. 2a ust. 2"
-cytat = "przedawnia się, jeżeli zadłużenie, o którym mowa w ust. 1, nie zostanie uregulowane w ciągu 6 miesięcy"
-
-[[podstawa]]
-eli = "DU/1999/636"
-jednostka = "art. 11 ust. 2 pkt 1"
-cytat = "przypada w okresie ciąży"
-
-[[podstawa]]
-eli = "DU/1999/636"
-jednostka = "art. 11 ust. 2 pkt 3"
-cytat = "powstała wskutek wypadku w drodze do pracy lub z pracy"
-
-[[podstawa]]
-eli = "DU/1999/636"
-jednostka = "art. 4 ust. 3 pkt 2"
-cytat = "jeżeli niezdolność do pracy spowodowana została wypadkiem w drodze do pracy lub z pracy"
-
-[[podstawa]]
-eli = "DU/1999/636"
-jednostka = "art. 4 ust. 3 pkt 1"
-cytat = "którzy zostali objęci ubezpieczeniem chorobowym lub przystąpili do ubezpieczenia chorobowego w ciągu 90 dni"
-
-[[podstawa]]
-eli = "DU/1999/636"
-jednostka = "art. 8 ust. 1"
-cytat = "niedłużej niż przez 270 dni"
 
 [[podstawa]]
 eli = "DU/1999/636"
@@ -166,67 +116,308 @@ cytat = "uważa się kwotę określoną w art. 18 ust. 8 ustawy o systemie ubezp
 
 [[podstawa]]
 eli = "DU/1999/636"
-jednostka = "art. 49 ust. 1 pkt 1"
-cytat = "najniższa miesięczna podstawa wymiaru składek na ubezpieczenie chorobowe za miesiąc, w którym powstało prawo do zasiłku"
+jednostka = "art. 11 ust. 1"
+cytat = "Miesięczny zasiłek chorobowy, z zastrzeżeniem ust. 2,"
 
 [[podstawa]]
 eli = "DU/1999/636"
-jednostka = "art. 50 ust. 1 pkt 1"
-cytat = "wyłącza się przychód za miesiące, w których ubezpieczony wykonywał pracę lub działalność przez mniej niż połowę miesiąca"
+jednostka = "art. 11 ust. 2"
+cytat = "Miesięczny zasiłek chorobowy wynosi 100"
 
 [[podstawa]]
 eli = "DU/1999/636"
-jednostka = "art. 50 ust. 2"
-cytat = "przyjmuje się przychód za wszystkie miesiące"
+jednostka = "art. 11 ust. 4"
+cytat = "Zasiłek chorobowy przysługuje za każdy dzień niezdolności do pracy"
+
+[[podstawa]]
+eli = "DU/1999/636"
+jednostka = "art. 11 ust. 5"
+cytat = "za miesiąc uważa się 30 dni"
+
+[[podstawa]]
+eli = "DU/1999/636"
+jednostka = "art. 36 ust. 3"
+cytat = "jedna trzydziesta część wynagrodzenia stanowiącego podstawę wymiaru zasiłku"
+
+[[podstawa]]
+eli = "DU/2025/1242"
+jednostka = "§ 1"
+cytat = "ustala się minimalne wynagrodzenie za pracę w wysokości 4806 zł"
+
+[[podstawa]]
+eli = "MP/2025/1206"
+jednostka = "poz. 1206"
+cytat = "kwota prognozowanego przeciętnego wynagrodzenia wynosi 9420 zł"
+
+[[podstawa]]
+eli = "DU/2024/497"
+jednostka = "art. 18 ust. 8"
+cytat = "stanowi zadeklarowana kwota, nie niższa jednak niż 60 % prognozowanego przeciętnego wynagrodzenia"
+
+[[pominiete]]
+pole = "najnizsza_miesiaca_prawa"
+powod = "Najniższa podstawa z miesiąca powstania prawa nie wchodzi do podstawy, bo podstawę liczy się z miesięcy z art. 48a."
+podstawy = [7]
+
+[[rachunek]]
+krok = "jeden"
+dzialanie = "jeden"
+z = []
+wynik = "1"
+podstawy = [4]
+
+[[rachunek]]
+krok = "wspolczynnik_odliczenia"
+dzialanie = "roznica"
+z = ["krok.jeden", "fakt.odliczenie"]
+wynik = "0.8629"
+podstawy = [4]
+
+[[rachunek]]
+krok = "wyczekiwanie_po_poprzednich"
+dzialanie = "roznica"
+z = ["fakt.wyczekiwanie", "dane.odpowiedzi.poprzednie_dni_ubezpieczenia"]
+wynik = "90"
+podstawy = [2]
+
+[[rachunek]]
+krok = "zero_wyczekiwania"
+dzialanie = "zero"
+z = ["krok.wyczekiwanie_po_poprzednich"]
+wynik = "0"
+podstawy = [2]
+
+[[rachunek]]
+krok = "wyczekiwanie_od_zera"
+dzialanie = "wieksza"
+z = ["krok.wyczekiwanie_po_poprzednich", "krok.zero_wyczekiwania"]
+wynik = "90"
+podstawy = [2]
+
+[[rachunek]]
+krok = "pierwszy_dzien_po_wyczekiwaniu"
+dzialanie = "przesun:DNI"
+z = ["dane.chorobowe_od", "krok.wyczekiwanie_od_zera"]
+wynik = 2026-08-30
+podstawy = [1]
 
 [[rachunek]]
 krok = "prawo_od"
 dzialanie = "ustal"
-z = ["dane.od", "dane.chorobowe_od", "fakt.wyczekiwanie"]
+z = ["dane.od", "krok.pierwszy_dzien_po_wyczekiwaniu"]
 wynik = 2026-09-01
-podstawy = [1]
+podstawy = [1, 2]
+
+[[rachunek]]
+krok = "dni_okresu_zostalo"
+dzialanie = "roznica"
+z = ["fakt.okres", "dane.odpowiedzi.dni_wykorzystane"]
+wynik = "182"
+podstawy = [3]
+
+[[rachunek]]
+krok = "zero_dni"
+dzialanie = "zero"
+z = ["krok.dni_okresu_zostalo"]
+wynik = "0"
+podstawy = [3]
+
+[[rachunek]]
+krok = "dni_okresu_od_zera"
+dzialanie = "wieksza"
+z = ["krok.dni_okresu_zostalo", "krok.zero_dni"]
+wynik = "182"
+podstawy = [3]
+
+[[rachunek]]
+krok = "dni_od_prawa"
+dzialanie = "dni"
+z = ["krok.prawo_od", "dane.do"]
+wynik = "10"
+podstawy = [6]
 
 [[rachunek]]
 krok = "dni_platne"
 dzialanie = "mniejsza"
-z = ["dane.do", "fakt.okres"]
+z = ["krok.dni_od_prawa", "krok.dni_okresu_od_zera"]
 wynik = "10"
-podstawy = [2, 8]
+podstawy = [3, 6]
+
+[[rachunek]]
+krok = "zadluzenie"
+dzialanie = "przyjmij"
+z = ["dane.odpowiedzi.zadluzenie"]
+wynik = "0"
+
+[[rachunek]]
+krok = "prog_zadluzenia"
+dzialanie = "iloczyn"
+z = ["fakt.minimalne", "fakt.udzial"]
+wynik = "48.06"
+podstawy = [5]
+
+[[rachunek]]
+krok = "wstrzymany"
+dzialanie = "porownaj:WIEKSZE"
+z = ["krok.zadluzenie", "krok.prog_zadluzenia"]
+wynik = false
+podstawy = [5]
+
+[[rachunek]]
+krok = "najnizsza_po_odliczeniu_2026_06"
+dzialanie = "iloczyn"
+z = ["dane.miesiace.0.najnizsza_podstawa", "krok.wspolczynnik_odliczenia"]
+wynik = "2588.7"
+podstawy = [7]
+
+[[rachunek]]
+krok = "najnizsza_po_odliczeniu_2026_07"
+dzialanie = "iloczyn"
+z = ["dane.miesiace.1.najnizsza_podstawa", "krok.wspolczynnik_odliczenia"]
+wynik = "2588.7"
+podstawy = [7]
+
+[[rachunek]]
+krok = "najnizsza_po_odliczeniu_2026_08"
+dzialanie = "iloczyn"
+z = ["dane.miesiace.2.najnizsza_podstawa", "krok.wspolczynnik_odliczenia"]
+wynik = "2588.7"
+podstawy = [7]
+
+[[rachunek]]
+krok = "zadeklarowana_po_odliczeniu_2026_06"
+dzialanie = "iloczyn"
+z = ["dane.miesiace.0.podstawa_chorobowa", "krok.wspolczynnik_odliczenia"]
+wynik = "5177.4"
+podstawy = [7]
+
+[[rachunek]]
+krok = "zadeklarowana_po_odliczeniu_2026_07"
+dzialanie = "iloczyn"
+z = ["dane.miesiace.1.podstawa_chorobowa", "krok.wspolczynnik_odliczenia"]
+wynik = "5177.4"
+podstawy = [7]
+
+[[rachunek]]
+krok = "zadeklarowana_po_odliczeniu_2026_08"
+dzialanie = "iloczyn"
+z = ["dane.miesiace.2.podstawa_chorobowa", "krok.wspolczynnik_odliczenia"]
+wynik = "5177.4"
+podstawy = [7]
+
+[[rachunek]]
+krok = "liczba_miesiecy"
+dzialanie = "suma"
+z = ["krok.jeden", "krok.jeden", "krok.jeden"]
+wynik = "3"
+
+[[rachunek]]
+krok = "suma_najnizszych"
+dzialanie = "suma"
+z = ["krok.najnizsza_po_odliczeniu_2026_06", "krok.najnizsza_po_odliczeniu_2026_07", "krok.najnizsza_po_odliczeniu_2026_08"]
+wynik = "7766.1"
+podstawy = [7]
+
+[[rachunek]]
+krok = "srednia_najnizsza"
+dzialanie = "iloraz"
+z = ["krok.suma_najnizszych", "krok.liczba_miesiecy"]
+wynik = "2588.7"
+podstawy = [7]
+
+[[rachunek]]
+krok = "suma_zadeklarowanych"
+dzialanie = "suma"
+z = ["krok.zadeklarowana_po_odliczeniu_2026_06", "krok.zadeklarowana_po_odliczeniu_2026_07", "krok.zadeklarowana_po_odliczeniu_2026_08"]
+wynik = "15532.2"
+podstawy = [7]
+
+[[rachunek]]
+krok = "srednia_zadeklarowana"
+dzialanie = "iloraz"
+z = ["krok.suma_zadeklarowanych", "krok.liczba_miesiecy"]
+wynik = "5177.4"
+podstawy = [7]
+
+[[rachunek]]
+krok = "zawsze_od_pelnej"
+dzialanie = "przyjmij"
+z = ["dane.zawsze_od_pelnej"]
+wynik = true
 
 [[rachunek]]
 krok = "pelna_podstawa"
 dzialanie = "iloczyn"
-z = ["fakt.prognoza", "fakt.pelna_udzial", "fakt.odliczenie"]
+z = ["fakt.prognoza", "fakt.pelna_udzial", "krok.wspolczynnik_odliczenia"]
 wynik = "4877.1108"
-podstawy = [18]
+podstawy = [8]
+
+[[rachunek]]
+krok = "najnizsza_nie_nizsza_od_pelnej"
+dzialanie = "wieksza"
+z = ["krok.srednia_najnizsza", "krok.pelna_podstawa"]
+wynik = "4877.1108"
+podstawy = [8]
+
+[[rachunek]]
+krok = "nadwyzka_zadeklarowana"
+dzialanie = "roznica"
+z = ["krok.srednia_zadeklarowana", "krok.najnizsza_nie_nizsza_od_pelnej"]
+wynik = "300.2892"
+podstawy = [7]
+
+[[rachunek]]
+krok = "nadwyzka_razy_miesiace"
+dzialanie = "iloczyn"
+z = ["krok.nadwyzka_zadeklarowana", "krok.liczba_miesiecy"]
+wynik = "900.8676"
+
+[[rachunek]]
+krok = "dwanascie_miesiecy"
+dzialanie = "suma"
+z = ["krok.jeden", "krok.jeden", "krok.jeden", "krok.jeden", "krok.jeden", "krok.jeden", "krok.jeden", "krok.jeden", "krok.jeden", "krok.jeden", "krok.jeden", "krok.jeden"]
+wynik = "12"
+
+[[rachunek]]
+krok = "nadwyzka_za_miesiace"
+dzialanie = "iloraz"
+z = ["krok.nadwyzka_razy_miesiace", "krok.dwanascie_miesiecy"]
+wynik = "75.0723"
+podstawy = [7]
 
 [[rachunek]]
 krok = "podstawa_wymiaru"
 dzialanie = "suma"
-z = ["dane.miesiace", "krok.pelna_podstawa"]
+z = ["krok.najnizsza_nie_nizsza_od_pelnej", "krok.nadwyzka_za_miesiace"]
 wynik = "4952.1831"
-podstawy = [17]
+podstawy = [7]
 
 [[rachunek]]
 krok = "zasilek_podstawa_stawka"
 dzialanie = "iloczyn"
 z = ["krok.podstawa_wymiaru", "fakt.stopa"]
 wynik = "3961.74648"
-podstawy = [3]
+podstawy = [9, 10]
+
+[[rachunek]]
+krok = "iloczyn_dni"
+dzialanie = "iloczyn"
+z = ["krok.zasilek_podstawa_stawka", "krok.dni_platne"]
+wynik = "39617.4648"
+
+[[rachunek]]
+krok = "zasilek_za_dni"
+dzialanie = "iloraz"
+z = ["krok.iloczyn_dni", "fakt.dni"]
+wynik = "1320.58216"
+podstawy = [11, 12]
 
 [[rachunek]]
 krok = "zasilek"
 dzialanie = "zaokraglij:GROSZ_OD_POLOWY"
-z = ["krok.zasilek_podstawa_stawka", "krok.dni_platne", "fakt.dni"]
+z = ["krok.zasilek_za_dni"]
 wynik = "1320.58"
-podstawy = [10]
-
-[[rachunek]]
-krok = "wstrzymany"
-dzialanie = "porownaj:WIEKSZE"
-z = ["dane.odpowiedzi.zadluzenie", "fakt.minimalne", "fakt.udzial"]
-wynik = false
-podstawy = [6]
+podstawy = [13]
 
 [wynik]
 podstawa_wymiaru = "4952.1831"

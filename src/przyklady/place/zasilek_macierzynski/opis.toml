@@ -1,0 +1,28 @@
+pytanie = "Ile zasiłku macierzyńskiego i podwyższenia do świadczenia rodzicielskiego przysługuje za miesiąc urlopu, od jakiej stopy, kto finansuje zasiłek i kiedy program odmawia?"
+dzien = "dzien_zdarzenia"
+
+[pola]
+rodzaj = "rodzaj urlopu z listy RodzajMacierzynskiego: macierzyński, uzupełniający, ojcowski, rodzicielski albo rodzicielski drugiego rodzica; wybiera stopę, kod RSA i finansowanie"
+okres = "jeden miesiąc kalendarzowy zasiłku; okres przez dwa miesiące dzieli się przed wpisaniem"
+podstawa = "podstawa wymiaru zasiłku w złotych, bez zaokrągleń"
+wniosek = "wniosek z art. 30a: data złożenia i data porodu; brak, gdy wniosku nie ma, wtedy stopa jest standardowa"
+rodzicielski_w_pierwszym_roku = "czy urlop rodzicielski wypada w pierwszym roku życia dziecka; z wnioskiem 81,5 % tylko wtedy, bez tego 70 %"
+wymiar_pracy = "część etatu wykonywana w czasie urlopu rodzicielskiego, od 0 do mniej niż 1; 0 gdy nie pracuje"
+zasilek_bezrobotnej = "zasiłek dla bezrobotnych pobierany w tym samym czasie, po zaliczce; brak, gdy go nie pobiera"
+ojciec_a_matka_nieubezpieczona = "czy ojciec pobiera urlop rodzicielski, a matka nie jest ubezpieczona w razie choroby i macierzyństwa; wtedy zasiłek finansuje budżet państwa"
+
+[kwoty]
+zasilek_macierzynski = "zasiłek za okres, zaokrąglony do grosza od połowy w górę: podstawa razy stopa razy dni przez 30"
+podwyzszenie = "podwyższenie do świadczenia rodzicielskiego za dni zasiłku, zaokrąglone do grosza od połowy w górę"
+do_wyplaty = "suma zasiłku i podwyższenia, bez zaokrągleń ponad grosz"
+
+[ustalenia]
+finansowanie = "źródło finansowania: ubezpieczenie chorobowe, a budżet państwa dla ojca i nieubezpieczonej matki w urlopie rodzicielskim"
+kod = "kod zasiłku w RSA: 311 macierzyński, 325 uzupełniający, 327 ojcowski, 319 rodzicielski"
+
+[odmowy]
+"place.okres_poza_miesiacem" = "Okres wykracza poza jeden miesiąc kalendarzowy; podziel go na miesiące"
+"place.wymiar_pracy_bledny" = "Wymiar pracy jest poza przedziałem od 0 do mniej niż 1"
+"place.wymiar_pracy_nie_dotyczy" = "Wymiar pracy powyżej zera podano przy urlopie, który go nie dotyczy"
+"place.wniosek_30a_przed_porodem" = "Wniosek z art. 30a jest wcześniejszy niż poród"
+"place.wniosek_30a_po_terminie" = "Wniosek z art. 30a złożono później niż 21 dni po porodzie"
