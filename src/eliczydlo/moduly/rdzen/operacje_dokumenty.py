@@ -41,6 +41,9 @@ _NAZWY_CELU: tuple[tuple[CelDokumentu, str], ...] = (
     (CelDokumentu.SRODEK_TRWALY, "Środek trwały"),
     (CelDokumentu.WPLATA, "Wpłata podatku"),
     (CelDokumentu.UMOWA, "Umowa albo polisa"),
+    (CelDokumentu.KPIR_WPIS, "Wpis KPiR"),
+    (CelDokumentu.RYCZALT_PRZYCHOD, "Przychód ryczałtu"),
+    (CelDokumentu.DEKRET, "Dekret w księgach"),
 )
 _NAZWY_RODZAJU: tuple[tuple[RodzajDokumentu, str], ...] = (
     (RodzajDokumentu.FAKTURA_SPRZEDAZY, "Faktura sprzedaży"),

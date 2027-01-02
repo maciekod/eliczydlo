@@ -12,6 +12,7 @@ forma = ["SPOLKA_ZOO"]
 
 [G002]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 ile_daje = "Przy 250 zł miesięcznie zdrowotna wynosi 22,50 zł (9%), na rękę zostaje 227,50 zł, a rocznie 270 zł zdrowotnej. Minimalna zdrowotna z JDG na skali to 432,54 zł miesięcznie."
 przyklad = { dzien = 2027-01-02, klucze = [{ klucz = "rdzen.zdrowotna_stawka" }, { klucz = "zus.skladka_zdrowotna_minimum" }] }
 [[G002.dotyczy]]
@@ -19,6 +20,7 @@ forma = ["SPOLKA_ZOO"]
 
 [G003]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 zdanie = "Mikroetat daje NFZ i ubezpieczenie za 9% zdrowotnej od pensji na 1/16 etatu, ale tylko gdy praca jest prawdziwa, podporządkowana i nie jesteś jedynym ani prawie jedynym wspólnikiem."
 ile_daje = "Pensja na 1/16 etatu przy minimalnym wynagrodzeniu 4950 zł to 309,38 zł brutto. Od niej idzie 9% zdrowotnej, czyli 27,84 zł miesięcznie. Składki społeczne zależą od stawek i są liczone osobno."
 przyklad = { dzien = 2027-01-02, klucze = [{ klucz = "rdzen.minimalne_wynagrodzenie" }, { klucz = "rdzen.zdrowotna_stawka" }] }
@@ -32,6 +34,7 @@ forma = ["SPOLKA_ZOO"]
 
 [G004]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 ile_daje = "Dywidenda z tego samego zysku przed CIT 9% zostawia 73,71% zysku: ze 100 000 zł zysku przed CIT zostaje 73 710 zł po PIT 19%. Etat płaci składki pracodawcy i pracownika oraz zdrowotną, więc przy zwykłych kwotach zostaje mniej. Konkretnej pensji program tu nie liczy."
 przyklad = { dzien = 2027-01-02, klucze = [{ klucz = "cit.stawka_obnizona" }, { klucz = "pit.dywidenda_stawka" }] }
 co_mowia_zle = "Nie jest prawdą, że etat jest zawsze niedopuszczalny. Przy zwykłych kwotach netto z etatu zwykle wychodzi mniej niż dywidenda z tego samego kosztu, bo dochodzą pełne składki."
@@ -40,6 +43,7 @@ forma = ["SPOLKA_ZOO"]
 
 [G005]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 ile_daje = "60 000 zł rocznie bez innych dochodów i kosztów: zdrowotna 9% to 5400 zł, PIT 12% minus kwota zmniejszająca 3600 zł to 3600 zł, netto 51 000 zł. Dywidenda z zysku przed CIT 60 000 zł daje 44 226 zł."
 przyklad = { dzien = 2027-01-02, klucze = [{ klucz = "rdzen.zdrowotna_stawka" }, { klucz = "pit.skala_stawka_i" }, { klucz = "pit.skala_kwota_zmniejszajaca" }, { klucz = "cit.stawka_obnizona" }, { klucz = "pit.dywidenda_stawka" }] }
 [[G005.dotyczy]]
@@ -47,6 +51,7 @@ forma = ["SPOLKA_ZOO"]
 
 [G006]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 ile_daje = "Dywidenda z tego samego zysku przed CIT 9% daje 73 710 zł ze 100 000 zł, czyli 73,71%. Rada nadzorcza płaci od wynagrodzenia składki emerytalne i rentowe oraz zdrowotną, więc jej wynik na rękę jest niższy. Kwot dla rady program nie liczy."
 przyklad = { dzien = 2027-01-02, klucze = [{ klucz = "cit.stawka_obnizona" }, { klucz = "pit.dywidenda_stawka" }] }
 [[G006.dotyczy]]
@@ -65,6 +70,7 @@ opodatkowanie = ["CIT"]
 
 [G008]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 ile_daje = "Przy 120 000 zł z prawami autorskimi PIT wynosi 3 600 zł, na rękę 116 400 zł. Bez praw autorskich (koszt 20%) PIT wynosi 7 920 zł, na rękę 112 080 zł. Dywidenda z 120 000 zł zysku przed CIT daje 88 452 zł (CIT 9%) lub 78 732 zł (CIT 19%)."
 przyklad = { dzien = 2027-01-02, klucze = [{ klucz = "pit.skala_stawka_i" }, { klucz = "pit.skala_kwota_zmniejszajaca" }, { klucz = "cit.stawka_obnizona" }, { klucz = "cit.stawka_podstawowa" }, { klucz = "pit.dywidenda_stawka" }] }
 [[G008.dotyczy]]
@@ -72,6 +78,7 @@ forma = ["SPOLKA_ZOO"]
 
 [G009]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 ile_daje = "Z dywidendy z 20 000 zł zysku przed CIT 9% zostaje 14 742 zł (73,71%). Przy prawach autorskich 50% przychodu jest kosztem, ale łączne koszty z tego tytułu nie mogą przekroczyć górnej granicy pierwszego przedziału skali (120 000 zł), więc wynik zależy od skali i innych dochodów."
 przyklad = { dzien = 2027-01-02, klucze = [{ klucz = "cit.stawka_obnizona" }, { klucz = "pit.dywidenda_stawka" }, { klucz = "pit.skala_prog" }] }
 
@@ -97,6 +104,7 @@ forma = ["SPOLKA_ZOO"]
 
 [G012]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 ile_daje = "Fikcyjne 60 000 zł rocznie: spółka płaci zlecenie jako koszt, a dziecko dostaje 60 000 zł. Te same 60 000 zł zysku wypłacone rodzicowi dywidendą (CIT 9%, PIT 19%) to 44 226 zł, czyli 15 774 zł mniej. Przy CIT 19% różnica wynosi 20 634 zł. Pieniądze są jednak dziecka, nie rodzica, i trzeba odjąć ewentualnie utraconą ulgę na to dziecko."
 przyklad = { dzien = 2027-01-02, klucze = [{ klucz = "cit.stawka_obnizona" }, { klucz = "cit.stawka_podstawowa" }, { klucz = "pit.dywidenda_stawka" }] }
 co_moze_pojsc_zle = "Fikcyjne zlecenie wypada z kosztów, może być ukrytym zyskiem w estońskim CIT i grozi odpowiedzialnością karną skarbową obu stronom."
@@ -107,6 +115,7 @@ tekst = "Pełnoletnie uczące się dziecko z dochodem powyżej dwunastokrotnośc
 
 [G013]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 ile_daje = "Z 240 000 zł zysku przed CIT 9% dywidenda daje 176 904 zł na rękę. Wypłaty z funkcji dla dwóch osób zwykle zostawiają więcej, ale zależy to od skali PIT, zdrowotnej 9% i wspólnego rozliczenia. Program tych kwot tu nie liczy."
 przyklad = { dzien = 2027-01-02, klucze = [{ klucz = "cit.stawka_obnizona" }, { klucz = "pit.dywidenda_stawka" }] }
 co_mowia_zle = "Źródło obiecuje korzyść bez zaznaczenia, że to porównanie z dywidendą, przy osobie bez innych dochodów, i bez uwagi o wspólnym rozliczeniu małżonków."
@@ -124,6 +133,7 @@ forma = ["SPOLKA_ZOO"]
 
 [G015]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 ile_daje = "100 000 zł zysku przed CIT daje 73 710 zł (CIT 9%) lub 65 610 zł (CIT 19%), czyli obciążenie 26,29% albo 34,39%. Przy małych kwotach powołanie bywa tańsze, a dywidenda nie zawsze jest najkorzystniejsza."
 przyklad = { dzien = 2027-01-02, klucze = [{ klucz = "cit.stawka_obnizona" }, { klucz = "cit.stawka_podstawowa" }, { klucz = "pit.dywidenda_stawka" }] }
 [[G015.dotyczy]]
@@ -131,6 +141,8 @@ forma = ["SPOLKA_ZOO"]
 
 [G016]
 sprawdzono = 2027-01-02
+na_2027 = "Od transakcji kontrolowanych w roku podatkowym rozpoczynającym się po 31.12.2026 (DU 2026 poz. 1585, art. 4 ust. 2 pkt 1) zmienia się art. 11g ust. 1 pkt 1 CIT: oprocentowanie pożyczki ustala się w oparciu o stopę zmienną, nie rzadziej niż co 3 miesiące, z bazowej stopy procentowej i marży."
+zmiana_2027_sprawdzona = true
 ile_daje = "10 000 zł zysku jako odsetki: 8100 zł netto wobec 7371 zł z dywidendy (CIT 9) i 6561 zł (CIT 19). Przykład: 200 000 zł na 8% (stawka przykładowa) to 16 000 zł odsetek: 12 960 zł zamiast 11 793,60 zł przy CIT 9."
 [[G016.dotyczy]]
 forma = ["SPOLKA_ZOO"]
@@ -138,12 +150,15 @@ opodatkowanie = ["CIT"]
 
 [G017]
 sprawdzono = 2027-01-02
+na_2027 = "Od 01.01.2027 (rok podatkowy po 31.12.2026, DU 2026 poz. 1585, art. 2 pkt 16 lit. a) ukryte zyski w estońskim CIT obejmują świadczenia bez względu na źródło finansowania, także z zysków sprzed ryczałtu. Pożyczka dla wspólnika z art. 28m ust. 3 pkt 1 nadal jest ukrytym zyskiem."
+zmiana_2027_sprawdzona = true
 [[G017.dotyczy]]
 forma = ["SPOLKA_ZOO"]
 opodatkowanie = ["CIT"]
 
 [G018]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 [[G018.dotyczy]]
 forma = ["SPOLKA_ZOO"]
 opodatkowanie = ["CIT"]
@@ -153,15 +168,19 @@ opodatkowanie = ["CIT_ESTONSKI"]
 
 [G019]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 przyklad = { dzien = 2026-12-31, klucze = [{ klucz = "cit.kapital_wlasny_dodatek" }, { klucz = "cit.kapital_wlasny_limit" }, { klucz = "cit.stawka_obnizona" }, { klucz = "nbp.stopa_referencyjna" }] }
 [[G019.dotyczy]]
 opodatkowanie = ["CIT"]
 
 [G020]
 sprawdzono = 2027-01-02
+na_2027 = "Od 01.01.2027 (DU 2026 poz. 1585, art. 1 pkt 12) art. 24 ust. 5d PIT: dochodem z umorzenia udziałów jest nadwyżka przychodu nad kosztami. Koszty ustala się proporcjonalnie do zmniejszenia wartości nominalnej albo do wypłaconej części wynagrodzenia. Zasada opodatkowania nadwyżki zostaje."
+zmiana_2027_sprawdzona = true
 
 [G021]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 przyklad = { dzien = 2027-01-02, klucze = [{ klucz = "pit.liniowy_stawka" }] }
 co_mowia_zle = "\"Kapitał 5 mln z przekształcenia wypłacisz bez podatku\" to obietnica bez podstawy w przepisie. Nie znamy takiego wyroku, który by to potwierdzał dla obniżenia kapitału po przekształceniu."
 na_2027 = "Od 01.01.2027 (DU 2026 poz. 1585, art. 1 pkt 12) art. 24 ust. 5d PIT wprost wymienia zmniejszenie wartości nominalnej udziałów i nakazuje liczyć koszt proporcjonalnie. Zasada opodatkowania nadwyżki zostaje."
@@ -170,16 +189,19 @@ forma = ["SPOLKA_ZOO"]
 
 [G022]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 [[G022.dotyczy]]
 forma = ["SPOLKA_ZOO"]
 
 [G023]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 [[G023.dotyczy]]
 forma = ["SPOLKA_ZOO"]
 
 [G024]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 przyklad = { dzien = 2027-01-02, klucze = [{ klucz = "cit.stawka_obnizona" }, { klucz = "cit.stawka_podstawowa" }, { klucz = "pit.skala_stawka_i" }, { klucz = "pit.skala_stawka_ii" }, { klucz = "zus.skladka_zdrowotna_stawka_ogolna" }] }
 [[G024.dotyczy]]
 opodatkowanie = ["CIT"]
@@ -190,6 +212,7 @@ forma = ["JDG"]
 
 [G025]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 dlaczego = "Spór o koszt w spółce istnieje. Dla Twojej kieszeni ten spór niewiele zmienia, bo nawet wygrana daje tyle samo co zwykła wypłata z powołania. Rachunek dla 12 000 zł rocznie i CIT 9%. Wypłata z powołania: spółka oszczędza 1 080 zł CIT, zarządca płaci 1 440 zł PIT (12%) i 1 080 zł zdrowotnej. Polisa uznana za koszt: spółka oszczędza te same 1 080 zł, zarządca płaci 1 440 zł PIT i, ostrożnie licząc, 1 080 zł zdrowotnej. Różnica wynosi 0 zł. Polisa nieuznana za koszt: spółka traci 1 080 zł (przy CIT 19% 2 280 zł) i płaci odsetki."
 [[G025.dotyczy]]
 forma = ["SPOLKA_ZOO"]
@@ -197,30 +220,38 @@ opodatkowanie = ["CIT"]
 
 [G026]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 przyklad = { dzien = 2027-01-02, klucze = [{ klucz = "pit.skala_stawka_i" }, { klucz = "pit.dywidenda_stawka" }, { klucz = "cit.stawka_obnizona" }, { klucz = "cit.stawka_podstawowa" }] }
 
 [G027]
 sprawdzono = 2027-01-02
+na_2027 = "Od 01.01.2027 (DU 2026 poz. 1585, art. 3 pkt 3 lit. a) przy przychodach od podmiotu powiązanego z najmu, dzierżawy i własności intelektualnej (poza prawem autorskim) stawka wynosi 17% (art. 12 ust. 1 pkt 1 lit. b), a od nadwyżki ponad 100 000 zł z tego podmiotu 15% zamiast 12,5% (art. 12 ust. 1 pkt 4). Stawka 8,5% do 100 000 zł nie zmienia się."
+zmiana_2027_sprawdzona = true
 [[G027.dotyczy]]
 opodatkowanie = ["CIT"]
 
 [G028]
 sprawdzono = 2027-01-02
+na_2027 = "Od 01.01.2027 (DU 2026 poz. 1585, art. 3 pkt 3 lit. a) ryczałt 17% dotyczy przychodów z własności intelektualnej z umowy najmu, dzierżawy lub podobnej zawartej z podmiotem powiązanym, z wyłączeniem prac chronionych prawem autorskim (art. 12 ust. 1 pkt 1 lit. b ustawy o ryczałcie)."
+zmiana_2027_sprawdzona = true
 [[G028.dotyczy]]
 opodatkowanie = ["CIT"]
 
 [G029]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 [[G029.dotyczy]]
 opodatkowanie = ["CIT"]
 
 [G030]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 [[G030.dotyczy]]
 forma = ["JDG"]
 
 [G031]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 [[G031.dotyczy]]
 forma = ["JDG"]
 opodatkowanie = ["SKALA"]
@@ -230,6 +261,7 @@ opodatkowanie = ["LINIOWY"]
 
 [G032]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 [[G032.dotyczy]]
 forma = ["JDG"]
 opodatkowanie = ["SKALA"]
@@ -242,6 +274,7 @@ opodatkowanie = ["RYCZALT"]
 
 [G033]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 [[G033.dotyczy]]
 forma = ["JDG"]
 [[G033.dotyczy]]
@@ -249,32 +282,40 @@ forma = ["SPOLKA_CYWILNA"]
 
 [G034]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 przyklad = { dzien = 2027-01-02, klucze = [{ klucz = "cit.stawka_obnizona" }, { klucz = "cit.stawka_podstawowa" }] }
 [[G034.dotyczy]]
 forma = ["JDG"]
 
 [G035]
 sprawdzono = 2027-01-02
+na_2027 = "Od 01.01.2027 (DU 2026 poz. 1585, art. 1 pkt 2) zmienia się art. 11 ust. 1 PIT, który określa przychody, i dodaje wyłączenia. Przed użyciem sprawdź nowe brzmienie tego przepisu przy prywatnym korzystaniu z rzeczy spółki."
+zmiana_2027_sprawdzona = true
 
 [G036]
 sprawdzono = 2027-01-02
+na_2027 = "Od 01.01.2027 (DU 2026 poz. 1585, art. 1 pkt 2) zmienia się art. 11 ust. 1 PIT, który określa przychody wspólnika z prywatnego korzystania. Od tej samej daty w estońskim CIT zmienia się definicja ukrytego zysku (art. 28m ust. 3). Przed zakupem sprawdź nowe brzmienie obu przepisów."
+zmiana_2027_sprawdzona = true
 [[G036.dotyczy]]
 forma = ["SPOLKA_ZOO"]
 
 [G037]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 [[G037.dotyczy]]
 forma = ["SPOLKA_ZOO"]
 opodatkowanie = ["CIT"]
 
 [G038]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 [[G038.dotyczy]]
 forma = ["SPOLKA_ZOO"]
 opodatkowanie = ["CIT"]
 
 [G039]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 [[G039.dotyczy]]
 forma = ["JDG"]
 opodatkowanie = ["SKALA"]
@@ -284,53 +325,66 @@ opodatkowanie = ["LINIOWY"]
 
 [G040]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 [[G040.dotyczy]]
 forma = ["JDG"]
 
 [G041]
 sprawdzono = 2027-01-02
+ile_daje = "Zdrowotna wspólnika jednoosobowej spółki z o.o. to 9 % przeciętnego wynagrodzenia z IV kwartału roku poprzedniego: 9 228,64 zł, czyli 830,58 zł miesięcznie. Kwota bazowa pochodzi z komunikatu, nie z tekstu ustawy."
+zmiana_2027_sprawdzona = true
 przyklad = { dzien = 2026-12-31, klucze = [{ klucz = "zus.stawka_emerytalna" }, { klucz = "zus.stawka_rentowa" }, { klucz = "zus.skladka_zdrowotna_stawka_ogolna" }, { klucz = "zus.zdrowotna_wspolnika_procent_przecietnego" }, { klucz = "rdzen.przecietne_iv_kwartal" }, { klucz = "rdzen.prognozowane_wynagrodzenie" }, { klucz = "rdzen.fp_stawka" }, { klucz = "rdzen.fgsp_stawka" }] }
 [[G041.dotyczy]]
 forma = ["SPOLKA_ZOO"]
 
 [G042]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 [[G042.dotyczy]]
 forma = ["SPOLKA_ZOO"]
 
 [G043]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 przyklad = { dzien = 2026-12-31, klucze = [{ klucz = "zus.stawka_emerytalna" }, { klucz = "zus.stawka_rentowa" }, { klucz = "rdzen.prognozowane_wynagrodzenie" }, { klucz = "rdzen.fp_stawka" }, { klucz = "rdzen.fgsp_stawka" }] }
 [[G043.dotyczy]]
 opodatkowanie = ["CIT"]
 
 [G044]
 sprawdzono = 2027-01-02
+na_2027 = "Zmiana w art. 6 ust. 1 pkt 19 ustawy o systemie ubezpieczeń społecznych (DU 2026 poz. 1752, art. 2 pkt 2) dotyczy osób na urlopach wychowawczych i doktorantów, nie fundatora. Wejście w życie po 9 miesiącach od ogłoszenia, czyli ok. wrzesień 2027 r.; dokładną datę potwierdź w Dz. U. 2026 poz. 1752."
+zmiana_2027_sprawdzona = true
 
 [G045]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 [[G045.dotyczy]]
 opodatkowanie = ["SKALA", "LINIOWY", "RYCZALT"]
 
 [G046]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 przyklad = { dzien = 2026-12-31, klucze = [{ klucz = "pit.liniowy_stawka" }, { klucz = "pit.komandytariusz_limit" }] }
 [[G046.dotyczy]]
 opodatkowanie = ["CIT"]
 
 [G047]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 
 [G048]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 
 [G049]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 [[G049.dotyczy]]
 opodatkowanie = ["LINIOWY"]
 
 [G050]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 [[G050.dotyczy]]
 forma = ["JDG"]
 opodatkowanie = ["SKALA"]
@@ -343,36 +397,50 @@ opodatkowanie = ["RYCZALT"]
 
 [G051]
 sprawdzono = 2027-01-02
+na_2027 = "Od 01.01.2027 (DU 2026 poz. 1585, art. 1 pkt 13 lit. b) po ust. 19 art. 30a PIT dodano ust. 19a: przepisu ust. 19 nie stosuje się do przychodów określonych w tym przepisie, jeżeli spełnione są warunki z ust. 19a. Od tej samej daty uchylono wejście w trakcie roku do estońskiego CIT (art. 28j ust. 5) i zmieniono ukryte zyski (art. 28m ust. 3). Stawki 10% i 20% bez zmian."
+zmiana_2027_sprawdzona = true
 [[G051.dotyczy]]
 opodatkowanie = ["CIT_ESTONSKI"]
 
 [G052]
 sprawdzono = 2027-01-02
+na_2027 = "Limit bez zmian. Od 01.01.2027 (DU 2026 poz. 1585, art. 2 pkt 16 lit. a) w art. 28m ust. 3 zmienia się wstęp: ukryte zyski obejmują świadczenia bez względu na źródło finansowania, także z zysków sprzed estońskiego CIT. Od tej definicji zależy, czy nadwyżka ponad limit jest ukrytym zyskiem."
+zmiana_2027_sprawdzona = true
 [[G052.dotyczy]]
 opodatkowanie = ["CIT_ESTONSKI"]
 
 [G053]
 sprawdzono = 2027-01-02
+na_2027 = "Od 01.01.2027 (DU 2026 poz. 1585, art. 2 pkt 16 lit. a i b) zmienia się definicja ukrytego zysku w art. 28m ust. 3 i dodaje się ust. 3a o wydatkach niezwiązanych z działalnością gospodarczą. Wyjątki w ust. 4 pkt 2 lit. a i ust. 5 czytaj z nową definicją."
+zmiana_2027_sprawdzona = true
 [[G053.dotyczy]]
 opodatkowanie = ["CIT_ESTONSKI"]
 
 [G054]
 sprawdzono = 2027-01-02
+na_2027 = "Od 01.01.2027 (DU 2026 poz. 1585, art. 1 pkt 13 lit. b) po ust. 19 art. 30a PIT dodano ust. 19a, z wyjątkiem stosowania ust. 19. Zmieniono też definicję ukrytego zysku w estońskim CIT (art. 28m ust. 3, DU 2026 poz. 1585 art. 2 pkt 16 lit. a). Przed wypłatą sprawdź warunki ust. 19a."
+zmiana_2027_sprawdzona = true
 [[G054.dotyczy]]
 opodatkowanie = ["CIT_ESTONSKI"]
 
 [G055]
 sprawdzono = 2027-01-02
+na_2027 = "Od 01.01.2027 (DU 2026 poz. 1585, art. 2 pkt 16 lit. a i b) zmienia się definicja ukrytego zysku w estońskim CIT (art. 28m ust. 3) i dodaje się ust. 3a o wydatkach niezwiązanych z działalnością gospodarczą. Brak limitu wartości auta (ust. 4 pkt 2 lit. a i ust. 5) czytaj z nową definicją."
+zmiana_2027_sprawdzona = true
 [[G055.dotyczy]]
 opodatkowanie = ["CIT_ESTONSKI"]
 
 [G056]
 sprawdzono = 2027-01-02
+na_2027 = "Od 01.01.2027 (DU 2026 poz. 1585, art. 2 pkt 15 lit. b) uchylono art. 28j ust. 5, więc w trakcie roku nie ma już wejścia w estoński CIT dla lat rozpoczynających się po 31.12.2026 (art. 4 ust. 2). Sprawozdanie z art. 5 ust. 1 przekaż do 31.01.2027."
+zmiana_2027_sprawdzona = true
 [[G056.dotyczy]]
 opodatkowanie = ["CIT"]
 
 [G057]
 sprawdzono = 2027-01-02
+na_2027 = "Od 01.01.2027 (DU 2026 poz. 1585, art. 2 pkt 15 lit. a i pkt 14) test wydatków w art. 28j ust. 1 pkt 3 lit. b obejmuje także wynagrodzenia z umowy o pracę, łącznie z innymi umowami, z co najmniej 3 osobami. Art. 28h ust. 4 określa, z jakiego zysku uznaje się wypłatę. Przy przejściu z B2B na etat sprawdź test osób i wydatków przed zmianą."
+zmiana_2027_sprawdzona = true
 [[G057.dotyczy]]
 opodatkowanie = ["CIT"]
 [[G057.dotyczy]]
@@ -380,60 +448,79 @@ opodatkowanie = ["CIT_ESTONSKI"]
 
 [G058]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 [[G058.dotyczy]]
 opodatkowanie = ["CIT"]
 
 [G059]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 [[G059.dotyczy]]
 forma = ["SPOLKA_ZOO"]
 
 [G060]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 [[G060.dotyczy]]
 forma = ["SPOLKA_ZOO"]
 
 [G061]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 [[G061.dotyczy]]
 forma = ["SPOLKA_ZOO"]
 
 [G062]
 sprawdzono = 2027-01-02
+na_2027 = "Od roku podatkowego fundacji rozpoczynającego się po 31.12.2026 (DU 2026 poz. 1586, art. 2 pkt 4 lit. a oraz art. 3 ust. 2 pkt 2) świadczenia z fundacji rodzinnej są opodatkowane 19%, zamiast 15%. Dywidenda dla fundacji dalej jest zwolniona, bo art. 6 ust. 7 CIT się nie zmienia."
+zmiana_2027_sprawdzona = true
 [[G062.dotyczy]]
 opodatkowanie = ["CIT"]
 
 [G063]
 sprawdzono = 2027-01-02
+na_2027 = "Od 01.01.2027 (DU 2026 poz. 1586, art. 1 pkt 1 i art. 3 ust. 1) zmienia się art. 21 ust. 1 pkt 157 PIT: zwolnienie dotyczy przychodów fundatora i członków jego rodziny według definicji z ust. 49, w części odpowiadającej proporcji z art. 27 ust. 4 ustawy o fundacji rodzinnej. Świadczenia z fundacji są opodatkowane 19% (art. 24q CIT, DU 2026 poz. 1586 art. 2 pkt 4 lit. a)."
+zmiana_2027_sprawdzona = true
 
 [G064]
 sprawdzono = 2027-01-02
+na_2027 = "Od roku podatkowego fundacji rozpoczynającego się po 31.12.2026 (DU 2026 poz. 1586, art. 2 pkt 1 lit. b i art. 3 ust. 2 pkt 1) nowy art. 6 ust. 8 pkt 2 CIT: zwolnienia nie stosuje się do przychodów ze zbycia mienia wniesionego do fundacji, jeżeli zbycie nastąpiło przed upływem 2 lat od końca roku wniesienia. Wyjątek: zbycie w wykonaniu nakazu organu władzy publicznej."
+zmiana_2027_sprawdzona = true
 przyklad = { dzien = 2026-12-31, klucze = [{ klucz = "pit.liniowy_stawka" }, { klucz = "fundacja.swiadczenie_stawka" }] }
 co_mowia_zle = "„Sprzedaż następnego dnia bez podatku” pomija GAAR. Od 2027 dla mienia wniesionego po 31.12.2026 sprzedaż przed upływem 2 lat od końca roku wniesienia jest opodatkowana (DU 2026 poz. 1586, art. 2 pkt 1 lit. b)."
 
 [G065]
 sprawdzono = 2027-01-02
+na_2027 = "Od roku podatkowego fundacji rozpoczynającego się po 31.12.2026 (DU 2026 poz. 1586, art. 2 pkt 5 i art. 3 ust. 2) zmienia się art. 24r ust. 1 CIT: stawki podatków z art. 19 i art. 22d zamiast stawki z art. 19. Ograniczenie zwolnienia ze zbycia mienia wniesionego (art. 6 ust. 8 pkt 2 CIT) dotyczy także tej fundacji."
+zmiana_2027_sprawdzona = true
 
 [G066]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 przyklad = { dzien = 2026-12-31, klucze = [{ klucz = "ryczalt.stawka_5" }, { klucz = "ryczalt.punkt4_stawka_nadwyzki" }, { klucz = "fundacja.swiadczenie_stawka" }] }
 co_mowia_zle = "„Do końca 2026 fundacja wynajmuje wszystko bez podatku” jest za szerokie: najem powiązanym jest opodatkowany już dziś."
 na_2027 = "Od 01.01.2027 (roku podatkowego fundacji rozpoczętego po 31.12.2026) zmiana dotyczy także mienia wniesionego wcześniej."
 
 [G067]
 sprawdzono = 2027-01-02
+na_2027 = "Od roku podatkowego fundacji rozpoczynającego się po 31.12.2026 (DU 2026 poz. 1586, art. 2 pkt 4 lit. b i art. 3 ust. 2 pkt 2) zmieniono art. 24q ust. 1a CIT, pkt 5 do 7: pożyczki dla fundatora, podmiotów powiązanych i osób fizycznych powiązanych są świadczeniem w postaci ukrytego zysku. Umorzone, przedawnione lub odpisane należności liczą się do świadczeń, chyba że były już ukrytymi zyskami z pkt 5 lub 6."
+zmiana_2027_sprawdzona = true
 
 [G068]
 sprawdzono = 2027-01-02
+na_2027 = "Przepis przejściowy (DU 2026 poz. 1586, art. 3 ust. 4): przy zwrocie mienia osobie, która była właścicielem przed wniesieniem do fundacji, do 31.12.2027 r. albo w 12 miesiącach od końca roku z art. 3 ust. 3, nie stosuje się art. 24q i 24r CIT. Darowizna jest zwolniona z podatku od spadków i darowizn, a zwrot w innej formie nie jest przychodem."
+zmiana_2027_sprawdzona = true
 przyklad = { dzien = 2027-01-02, klucze = [{ klucz = "fundacja.swiadczenie_stawka" }] }
 
 [G069]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 [[G069.dotyczy]]
 forma = ["SPOLKA_ZOO"]
 
 [G070]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 [[G070.dotyczy]]
 forma = ["SPOLKA_ZOO"]
 
@@ -442,6 +529,8 @@ sprawdzono = 2027-01-02
 
 [G072]
 sprawdzono = 2027-01-02
+na_2027 = "Zmieniono lit. b i c art. 23 ust. 1 pkt 4 PIT (DU 2026 poz. 1585, art. 1 pkt 10). Przepis stosuje się do dochodów od 01.01.2026 (art. 4 ust. 1 pkt 2)."
+zmiana_2027_sprawdzona = true
 [[G072.dotyczy]]
 forma = ["JDG"]
 opodatkowanie = ["SKALA"]
@@ -453,6 +542,7 @@ opodatkowanie = ["CIT"]
 
 [G073]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 przyklad = { dzien = 2027-01-02, klucze = [{ klucz = "pit.samochod_limit_kat_c" }, { klucz = "pit.liniowy_stawka" }, { klucz = "kpir.okres_transport" }] }
 [[G073.dotyczy]]
 forma = ["JDG"]
@@ -465,6 +555,7 @@ opodatkowanie = ["CIT"]
 
 [G074]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 przyklad = { dzien = 2027-01-02, klucze = [{ klucz = "pit.skala_stawka_i" }, { klucz = "pit.samochod_udzial_wylaczony_46a" }, { klucz = "pit.samochod_udzial_poza_majatkiem" }, { klucz = "pit.samochod_limit_kat_c" }] }
 [[G074.dotyczy]]
 forma = ["JDG"]
@@ -475,6 +566,8 @@ opodatkowanie = ["LINIOWY"]
 
 [G075]
 sprawdzono = 2027-01-02
+ile_daje = "Drugie auto, eksploatacja 12 000 zł netto rocznie, VAT czynny 23 %, użytek mieszany 50 %: wraca 1 380 zł VAT (12 000 × 23 % × 50 %). Pozostała część wydatku nie wraca. To zakup, nie oszczędność."
+zmiana_2027_sprawdzona = true
 przyklad = { dzien = 2027-01-02, klucze = [{ klucz = "vat.stawka_podstawowa" }, { klucz = "vat.pojazd_odliczenie_udzial" }, { klucz = "pit.samochod_udzial_wylaczony_46a" }, { klucz = "pit.liniowy_stawka" }] }
 [[G075.dotyczy]]
 forma = ["JDG"]
@@ -485,6 +578,7 @@ opodatkowanie = ["LINIOWY"]
 
 [G076]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 [[G076.dotyczy]]
 forma = ["JDG"]
 opodatkowanie = ["SKALA"]
@@ -494,14 +588,18 @@ opodatkowanie = ["LINIOWY"]
 
 [G077]
 sprawdzono = 2027-01-02
+ile_daje = "Od 400 zł pracownik płaci PIT 48 zł miesięcznie (12 %) albo 128 zł (32 %), bez kwoty wolnej w rachunku. Dla porównania: przy założonej wartości rynkowej 1500 zł sam PIT to 180 lub 480 zł. Własne auto i paliwo z pensji netto kosztują wyraźnie więcej."
+zmiana_2027_sprawdzona = true
 przyklad = { dzien = 2027-01-02, klucze = [{ klucz = "pit.samochod_prywatny_pozostale" }, { klucz = "pit.skala_stawka_i" }, { klucz = "pit.skala_stawka_ii" }] }
 
 [G078]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 przyklad = { dzien = 2027-01-02, klucze = [{ klucz = "vat.stawka_podstawowa" }, { klucz = "vat.pojazd_odliczenie_udzial" }, { klucz = "pit.liniowy_stawka" }, { klucz = "pit.samochod_limit_kat_c" }] }
 
 [G079]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 przyklad = { dzien = 2027-01-02, klucze = [{ klucz = "vat.stawka_podstawowa" }, { klucz = "vat.pojazd_odliczenie_udzial" }, { klucz = "pit.samochod_limit_kat_c" }, { klucz = "pit.liniowy_stawka" }] }
 co_mowia_zle = "Określenie auto z kratką myli: sama kratka przy dwóch rzędach siedzeń nie wystarcza."
 na_2027 = "Bez zmian w przepisach podanych niżej, sprawdzono 02.01.2027. Podstawy: art. 86a ust. 10 pkt 1 ustawy o VAT, art. 5a pkt 19a lit. a ustawy o PIT."
@@ -510,10 +608,12 @@ opodatkowanie = ["SKALA", "LINIOWY", "CIT"]
 
 [G080]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 przyklad = { dzien = 2027-01-02, klucze = [{ klucz = "vat.stawka_podstawowa" }, { klucz = "vat.pojazd_odliczenie_udzial" }] }
 
 [G081]
 sprawdzono = 2027-01-02
+zmiana_2027_sprawdzona = true
 przyklad = { dzien = 2027-01-02, klucze = [{ klucz = "vat.stawka_podstawowa" }, { klucz = "vat.pojazd_odliczenie_udzial" }, { klucz = "vat.pojazd_korekta_miesiace" }] }
 na_2027 = "Bez zmian w przepisach podanych niżej, sprawdzono 02.01.2027. Podstawy: art. 90b ust. 1 pkt 2, ust. 2 i ust. 6 ustawy o VAT."
 [[G081.dotyczy]]
@@ -550,3 +650,253 @@ jednostka = "art. 19 ust. 1a"
 numer = 1
 poczatek = "WSA 13.06.2024: przy wypłatach do 2 mln "
 tekst = "WSA 13.06.2024: przy wypłatach do 2 mln zł płatnik nie musi badać, czy odbiorca jest rzeczywistym właścicielem, ale gdy wie, że nie jest, nie może zastosować zwolnienia. Wyrok pierwszej instancji. Nie wiemy, czy wyrok jest prawomocny."
+
+[[G010.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 3 pkt 3 lit. a"
+cytat = "w pkt 4 wprowadzenie do wyliczenia otrzymuje brzmienie:"
+
+[[G010.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 4 ust. 1"
+cytat = "Przepisy ustaw zmienianych w art. 1 i art. 3, w brzmieniu nadanym niniejszą ustawą, stosuje się do dochodów (przychodów) uzyskanych od dnia 1 stycznia 2027 r."
+
+[[G014.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 3 pkt 3 lit. a"
+cytat = "w pkt 4 wprowadzenie do wyliczenia otrzymuje brzmienie:"
+
+[[G014.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 4 ust. 1"
+cytat = "Przepisy ustaw zmienianych w art. 1 i art. 3, w brzmieniu nadanym niniejszą ustawą, stosuje się do dochodów (przychodów) uzyskanych od dnia 1 stycznia 2027 r."
+
+[[G016.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 4 ust. 2 pkt 1"
+cytat = "1) art. 11g ust. 1 pkt 1 ustawy zmienianej w art. 2, w brzmieniu nadanym niniejszą ustawą, który stosuje się do transakcji kontrolowanych dokonywanych w roku podatkowym rozpoczynającym się po dniu 31 grudnia 2026 r.;"
+
+[[G017.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 2 pkt 16 lit. a"
+cytat = "a) w ust. 3 wprowadzenie do wyliczenia otrzymuje brzmienie:"
+
+[[G017.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 4 ust. 2"
+cytat = "Przepisy ustawy zmienianej w art. 2, w brzmieniu nadanym niniejszą ustawą, stosuje się do dochodów (przychodów) uzyskanych w roku podatkowym rozpoczynającym się po dniu 31 grudnia 2026 r., z wyjątkiem:"
+
+[[G020.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 1 pkt 12"
+cytat = "12) w art. 24 ust. 5d i 5e otrzymują brzmienie:"
+
+[[G020.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 4 ust. 1"
+cytat = "Przepisy ustaw zmienianych w art. 1 i art. 3, w brzmieniu nadanym niniejszą ustawą, stosuje się do dochodów (przychodów) uzyskanych od dnia 1 stycznia 2027 r."
+
+[[G021.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 1 pkt 12"
+cytat = "12) w art. 24 ust. 5d i 5e otrzymują brzmienie:"
+
+[[G021.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 4 ust. 1"
+cytat = "Przepisy ustaw zmienianych w art. 1 i art. 3, w brzmieniu nadanym niniejszą ustawą, stosuje się do dochodów (przychodów) uzyskanych od dnia 1 stycznia 2027 r."
+
+[[G027.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 3 pkt 3 lit. a"
+cytat = "w pkt 4 wprowadzenie do wyliczenia otrzymuje brzmienie:"
+
+[[G027.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 4 ust. 1"
+cytat = "Przepisy ustaw zmienianych w art. 1 i art. 3, w brzmieniu nadanym niniejszą ustawą, stosuje się do dochodów (przychodów) uzyskanych od dnia 1 stycznia 2027 r."
+
+[[G028.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 3 pkt 3 lit. a"
+cytat = "„1) 17 % przychodów:"
+
+[[G028.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 4 ust. 1"
+cytat = "Przepisy ustaw zmienianych w art. 1 i art. 3, w brzmieniu nadanym niniejszą ustawą, stosuje się do dochodów (przychodów) uzyskanych od dnia 1 stycznia 2027 r."
+
+[[G035.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 1 pkt 2"
+cytat = "2) w art. 11 w ust. 1"
+
+[[G035.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 4 ust. 1"
+cytat = "Przepisy ustaw zmienianych w art. 1 i art. 3, w brzmieniu nadanym niniejszą ustawą, stosuje się do dochodów (przychodów) uzyskanych od dnia 1 stycznia 2027 r."
+
+[[G036.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 1 pkt 2"
+cytat = "2) w art. 11 w ust. 1"
+
+[[G036.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 4 ust. 1"
+cytat = "Przepisy ustaw zmienianych w art. 1 i art. 3, w brzmieniu nadanym niniejszą ustawą, stosuje się do dochodów (przychodów) uzyskanych od dnia 1 stycznia 2027 r."
+
+[[G044.podstawa_dodatkowa]]
+eli = "DU/2026/1752"
+jednostka = "art. 2 pkt 2"
+cytat = "19) osobami przebywającymi na urlopach wychowawczych"
+
+[[G044.podstawa_dodatkowa]]
+eli = "DU/2026/1752"
+jednostka = "art. 9"
+cytat = "Ustawa wchodzi w życie po upływie 9 miesięcy od dnia ogłoszenia"
+
+[[G051.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 1 pkt 13 lit. b"
+cytat = "b) po ust. 19 dodaje się ust. 19a w brzmieniu:"
+
+[[G051.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 4 ust. 1"
+cytat = "Przepisy ustaw zmienianych w art. 1 i art. 3, w brzmieniu nadanym niniejszą ustawą, stosuje się do dochodów (przychodów) uzyskanych od dnia 1 stycznia 2027 r."
+
+[[G052.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 2 pkt 16 lit. a"
+cytat = "a) w ust. 3 wprowadzenie do wyliczenia otrzymuje brzmienie:"
+
+[[G052.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 4 ust. 2"
+cytat = "Przepisy ustawy zmienianej w art. 2, w brzmieniu nadanym niniejszą ustawą, stosuje się do dochodów (przychodów) uzyskanych w roku podatkowym rozpoczynającym się po dniu 31 grudnia 2026 r., z wyjątkiem:"
+
+[[G053.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 2 pkt 16 lit. a"
+cytat = "a) w ust. 3 wprowadzenie do wyliczenia otrzymuje brzmienie:"
+
+[[G053.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 4 ust. 2"
+cytat = "Przepisy ustawy zmienianej w art. 2, w brzmieniu nadanym niniejszą ustawą, stosuje się do dochodów (przychodów) uzyskanych w roku podatkowym rozpoczynającym się po dniu 31 grudnia 2026 r., z wyjątkiem:"
+
+[[G054.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 1 pkt 13 lit. b"
+cytat = "b) po ust. 19 dodaje się ust. 19a w brzmieniu:"
+
+[[G054.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 4 ust. 1"
+cytat = "Przepisy ustaw zmienianych w art. 1 i art. 3, w brzmieniu nadanym niniejszą ustawą, stosuje się do dochodów (przychodów) uzyskanych od dnia 1 stycznia 2027 r."
+
+[[G055.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 2 pkt 16 lit. a"
+cytat = "a) w ust. 3 wprowadzenie do wyliczenia otrzymuje brzmienie:"
+
+[[G055.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 4 ust. 2"
+cytat = "Przepisy ustawy zmienianej w art. 2, w brzmieniu nadanym niniejszą ustawą, stosuje się do dochodów (przychodów) uzyskanych w roku podatkowym rozpoczynającym się po dniu 31 grudnia 2026 r., z wyjątkiem:"
+
+[[G056.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 2 pkt 15 lit. b"
+cytat = "b) uchyla się ust. 5;"
+
+[[G056.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 4 ust. 2"
+cytat = "Przepisy ustawy zmienianej w art. 2, w brzmieniu nadanym niniejszą ustawą, stosuje się do dochodów (przychodów) uzyskanych w roku podatkowym rozpoczynającym się po dniu 31 grudnia 2026 r., z wyjątkiem:"
+
+[[G056.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 5 ust. 1"
+cytat = "w terminie do dnia 31 stycznia 2027 r."
+
+[[G057.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 2 pkt 15 lit. a"
+cytat = "a) w ust. 1 w pkt 3 lit. b otrzymuje brzmienie:"
+
+[[G057.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 4 ust. 2"
+cytat = "Przepisy ustawy zmienianej w art. 2, w brzmieniu nadanym niniejszą ustawą, stosuje się do dochodów (przychodów) uzyskanych w roku podatkowym rozpoczynającym się po dniu 31 grudnia 2026 r., z wyjątkiem:"
+
+[[G062.podstawa_dodatkowa]]
+eli = "DU/2026/1586"
+jednostka = "art. 2 pkt 4 lit. a"
+cytat = "w ust. 1 w części wspólnej wyrazy „15 %” zastępuje się wyrazami „19 %”"
+
+[[G062.podstawa_dodatkowa]]
+eli = "DU/2026/1586"
+jednostka = "art. 3 ust. 2 pkt 2"
+cytat = "przekazanych lub postawionych do dyspozycji przez fundację rodzinną począwszy od roku podatkowego fundacji rodzinnej rozpoczynającego się po dniu 31 grudnia 2026 r."
+
+[[G063.podstawa_dodatkowa]]
+eli = "DU/2026/1586"
+jednostka = "art. 1 pkt 1"
+cytat = "1) w ust. 1 pkt 157 otrzymuje brzmienie:"
+
+[[G063.podstawa_dodatkowa]]
+eli = "DU/2026/1586"
+jednostka = "art. 3 ust. 1"
+cytat = "Przepisy ustawy zmienianej w art. 1, w brzmieniu nadanym niniejszą ustawą, stosuje się do przychodów (dochodów) uzyskanych od dnia 1 stycznia 2027 r."
+
+[[G064.podstawa_dodatkowa]]
+eli = "DU/2026/1586"
+jednostka = "art. 2 pkt 1 lit. b"
+cytat = "b) ust. 8 otrzymuje brzmienie:"
+
+[[G064.podstawa_dodatkowa]]
+eli = "DU/2026/1586"
+jednostka = "art. 3 ust. 2 pkt 1"
+cytat = "który stosuje się do mienia wniesionego do fundacji rodzinnej lub przekazanego nieodpłatnie fundacji rodzinnej począwszy od roku podatkowego fundacji rodzinnej rozpoczynającego się po dniu 31 grudnia 2026 r."
+
+[[G065.podstawa_dodatkowa]]
+eli = "DU/2026/1586"
+jednostka = "art. 2 pkt 5"
+cytat = "5) w art. 24r w ust. 1 wyrazy"
+
+[[G065.podstawa_dodatkowa]]
+eli = "DU/2026/1586"
+jednostka = "art. 3 ust. 2"
+cytat = "stosuje się do przychodów (dochodów) uzyskanych począwszy od roku podatkowego fundacji rodzinnej rozpoczynającego się po dniu 31 grudnia 2026 r., z wyjątkiem:"
+
+[[G066.podstawa_dodatkowa]]
+eli = "DU/2026/1586"
+jednostka = "art. 2 pkt 1 lit. b"
+cytat = "b) ust. 8 otrzymuje brzmienie:"
+
+[[G066.podstawa_dodatkowa]]
+eli = "DU/2026/1586"
+jednostka = "art. 3 ust. 2"
+cytat = "stosuje się do przychodów (dochodów) uzyskanych począwszy od roku podatkowego fundacji rodzinnej rozpoczynającego się po dniu 31 grudnia 2026 r., z wyjątkiem:"
+
+[[G067.podstawa_dodatkowa]]
+eli = "DU/2026/1586"
+jednostka = "art. 2 pkt 4 lit. b"
+cytat = "– pkt 5 i 6 otrzymują brzmienie:"
+
+[[G067.podstawa_dodatkowa]]
+eli = "DU/2026/1586"
+jednostka = "art. 3 ust. 2"
+cytat = "stosuje się do przychodów (dochodów) uzyskanych począwszy od roku podatkowego fundacji rodzinnej rozpoczynającego się po dniu 31 grudnia 2026 r., z wyjątkiem:"
+
+[[G068.podstawa_dodatkowa]]
+eli = "DU/2026/1586"
+jednostka = "art. 3 ust. 4"
+cytat = "W przypadku zwrotu przez fundację rodzinną do dnia 31 grudnia 2027 r."
+
+[[G072.podstawa_dodatkowa]]
+eli = "DU/2026/1585"
+jednostka = "art. 4 ust. 1 pkt 2"
+cytat = "2) art. 23 ust. 1 pkt 4 lit. b i c ustawy zmienianej w art. 1, w brzmieniu nadanym niniejszą ustawą, które stosuje się do dochodów (przychodów) uzyskanych od dnia 1 stycznia 2026 r.;"

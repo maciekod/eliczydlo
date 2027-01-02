@@ -1,4 +1,4 @@
-opis = "Pełna podstawa w styczniu 2026 przy 17 dniach podlegania: 5652,00 zł za cały miesiąc przypada proporcjonalnie, czyli 3099,48 zł."
+opis = "Pełny miesiąc stycznia 2026 przy pełnej podstawie: najniższa podstawa to 60 % prognozy 9420 zł, czyli 5652,00 zł."
 na_dzien = 2026-01-31
 brak = ["podstawa_zadeklarowana", "podstawa_mzp"]
 
@@ -10,7 +10,7 @@ vat = "CZYNNY"
 
 [dane]
 rodzaj = "PELNA"
-dni_podlegania = "17"
+dni_podlegania = "31"
 dni_niezdolnosci = "0"
 zwolniony = false
 
@@ -22,7 +22,7 @@ do = 2026-01-31
 id = "prognoza"
 klucz = "rdzen.prognozowane_wynagrodzenie"
 wartosc = "9420"
-podstawy = [3, 4, 5]
+podstawy = [2, 3, 4]
 
 [[fakt]]
 id = "udzial"
@@ -34,11 +34,6 @@ podstawy = [1]
 eli = "DU/1998/887"
 jednostka = "art. 18 ust. 8"
 cytat = "nieniższa jednak niż 60 % prognozowanego przeciętnego wynagrodzenia miesięcznego"
-
-[[podstawa]]
-eli = "DU/1998/887"
-jednostka = "art. 18 ust. 9"
-cytat = "kwotę najniższej podstawy wymiaru składek zmniejsza się proporcjonalnie, dzieląc ją przez liczbę dni kalendarzowych tego miesiąca i mnożąc przez liczbę dni podlegania ubezpieczeniu"
 
 [[podstawa]]
 eli = "DU/1998/887"
@@ -56,18 +51,28 @@ jednostka = "art. 24"
 cytat = "Prognozowane przeciętne miesięczne wynagrodzenie brutto w gospodarce narodowej wynosi 9 420 zł."
 
 [[pominiete]]
+pole = "rodzaj"
+powod = "Rodzaj wybiera sposób ustalenia najniższej podstawy, nie wchodzi do kwot."
+podstawy = []
+
+[[pominiete]]
 pole = "miesiac"
 powod = "Miesiąc wyznacza dni miesiąca i dzień odczytu stawek, nie wchodzi do kwot."
 podstawy = []
 
 [[pominiete]]
-pole = "zwolniony"
-powod = "Miesiąc nie jest zwolniony, więc gałąź zwolnienia się nie stosuje."
+pole = "dni_podlegania"
+powod = "Pełny miesiąc: liczba dni tylko potwierdza, że część miesiąca się nie stosuje."
 podstawy = []
 
 [[pominiete]]
-pole = "rodzaj"
-powod = "Rodzaj wybiera sposób ustalenia najniższej podstawy, nie wchodzi do kwot."
+pole = "dni_niezdolnosci"
+powod = "Pełny miesiąc: dni niezdolności nie zmieniają najniższej podstawy."
+podstawy = []
+
+[[pominiete]]
+pole = "zwolniony"
+powod = "Miesiąc nie jest zwolniony, więc gałąź zwolnienia się nie stosuje."
 podstawy = []
 
 [[rachunek]]
@@ -79,21 +84,21 @@ podstawy = [1]
 
 [[rachunek]]
 krok = "najnizsza_podstawa"
-dzialanie = "ustal"
-z = ["krok.najnizsza_pelna", "dane.dni_podlegania", "dane.dni_niezdolnosci"]
-wynik = "3099.48"
+dzialanie = "suma"
+z = ["krok.najnizsza_pelna"]
+wynik = "5652.00"
 podstawy = []
 
 [[rachunek]]
 krok = "podstawa_er"
 dzialanie = "suma"
 z = ["krok.najnizsza_podstawa"]
-wynik = "3099.48"
+wynik = "5652.00"
 podstawy = []
 
 [wynik]
-podstawa_er = "3099.48"
-najnizsza_podstawa = "3099.48"
+podstawa_er = "5652.00"
+najnizsza_podstawa = "5652.00"
 
 [autor]
 sesja = "254-P3-PrzykladyZus"

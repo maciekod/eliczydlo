@@ -54,7 +54,12 @@ KODY_ODMOW: tuple[str, ...] = (
     "rdzen.powod_pusty",
 )
 
-# Rodzaje dokumentu, które wolno przypiąć do celu. Wpłata i środek trwały przyjmują też dokument INNY.
+_RODZAJE_WPISU_KSIEGI: frozenset[RodzajDokumentu] = frozenset(
+    {RodzajDokumentu.FAKTURA_SPRZEDAZY, RodzajDokumentu.FAKTURA_ZAKUPU, RodzajDokumentu.INNY}
+)
+
+# Rodzaje dokumentu, które wolno przypiąć do celu. Wpłata i środek trwały przyjmują też dokument INNY,
+# a wpisy ksiąg (KPiR, ewidencja ryczałtu, dekret) faktury sprzedaży, zakupu i dokument INNY.
 DOZWOLONE_PARY: dict[CelDokumentu, frozenset[RodzajDokumentu]] = {
     CelDokumentu.FAKTURA_SPRZEDAZY: frozenset({RodzajDokumentu.FAKTURA_SPRZEDAZY}),
     CelDokumentu.FAKTURA_ZAKUPU: frozenset({RodzajDokumentu.FAKTURA_ZAKUPU}),
@@ -62,6 +67,9 @@ DOZWOLONE_PARY: dict[CelDokumentu, frozenset[RodzajDokumentu]] = {
     CelDokumentu.SRODEK_TRWALY: frozenset({RodzajDokumentu.FAKTURA_ZAKUPU, RodzajDokumentu.INNY}),
     CelDokumentu.WPLATA: frozenset({RodzajDokumentu.WYCIAG_BANKOWY, RodzajDokumentu.INNY}),
     CelDokumentu.UMOWA: frozenset({RodzajDokumentu.INNY}),
+    CelDokumentu.KPIR_WPIS: _RODZAJE_WPISU_KSIEGI,
+    CelDokumentu.RYCZALT_PRZYCHOD: _RODZAJE_WPISU_KSIEGI,
+    CelDokumentu.DEKRET: _RODZAJE_WPISU_KSIEGI,
 }
 
 # Faktura z KSeF albo wystawiona w programie jest treścią wpisu, więc jej skanu nie odpina się ani nie wycofuje.

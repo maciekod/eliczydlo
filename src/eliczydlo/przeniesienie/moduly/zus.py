@@ -2,11 +2,11 @@
 i chorobowym, podstawy etatu, kwoty MZP i zgłoszenia wspólnika.
 
 Stary kod tytułu ma sześć cyfr, a nowy cztery. Piąta i szósta cyfra to status osoby, który stary program zapisywał
-obok kodu. Gdy nie zgadza się z aktualnym statusem w starej bazie, przeniesienie pyta użytkownika, bo nie wie,
-która wartość jest prawdziwa.
+obok kodu. Porównanie bierze status z historii statusu na dzień początku okresu. Bez historii bierze bieżący stan
+i sprawa mówi o tym wprost, bo on może być inny niż w dniu okresu.
 
-Wakacje składkowe są w starej `ulga_skladkowa`, a nowa ulga ich nie przyjmuje. Trafiają więc do oświadczeń
-rozstrzygnięcia ZUS, po jednym na każdy miesiąc okna.
+Wakacje składkowe są w starej `ulga_skladkowa`, a nowa ulga ich nie przyjmuje. Trafiają do oświadczeń
+rozstrzygnięcia ZUS, po jednym wierszu na jeden miesiąc kalendarzowy.
 """
 
 from __future__ import annotations
@@ -35,6 +35,7 @@ from eliczydlo.przeniesienie.zrodlo import Zrodlo
 from eliczydlo.silnik.baza.klasy import SqlWartosc
 
 TABELA_OSOB = "ubezpieczony"
+TABELA_HISTORII = "ubezpieczony_status_historia"
 TABELA_OKRESU = "okres_ubezpieczenia"
 TABELA_ULGI = "ulga_skladkowa"
 TABELA_ZAKRESU_STARA = "zakres_skladek_okresu"
@@ -61,13 +62,15 @@ KOD_KWOTY_MZP = "podstawa"
 ZRODLO_KWOTY_MZP = "przeniesione"
 RODZAJE_ZGLOSZEN = frozenset({"ZUA", "ZZA", "ZWUA"})
 ROLA_WSPOLPRACUJACA = "osoba_wspolpracujaca"
-# Właściciel i wspólnik to osoby, z którymi może pracować osoba współpracująca.
-ROLE_Z_KTORYMI_PRACUJE = frozenset({"wlasciciel", "wspolnik"})
+# Stary schemat zna role wlasciciel, osoba_wspolpracujaca i pracownik (migracja 0026), bez wspolnika.
+# Z właścicielem pracuje więc tylko wlasciciel.
+ROLE_Z_KTORYMI_PRACUJE = frozenset({"wlasciciel"})
 
 KOD_STATUSU = "zus.przeniesienie_kod_statusu"
 KOD_ER_BEZ_ETATU = "zus.przeniesienie_er_bez_etatu"
 KOD_WAKACJE = "zus.przeniesienie_wakacje_chorobowe"
 KOD_OKNA_BEZ_KONCA = "zus.przeniesienie_wakacje_bez_konca"
+KOD_WAKACJE_WIELE = "zus.przeniesienie_wakacje_wiele_miesiecy"
 KOD_WSPOLPRACUJACA = "zus.przeniesienie_wspolpracujaca"
 KOD_ZGLOSZENIE_BEZ_PLIKU = "zus.przeniesienie_zgloszenie_bez_pliku"
 WYBORY_SPRAWDZONO = ("sprawdzono",)
@@ -91,6 +94,15 @@ class _Osoba:
 
 
 @dataclass(frozen=True, slots=True)
+class _Wpis:
+    """Status osoby. `od` to dzień wpisu historii, a None oznacza bieżący stan bez historii."""
+
+    od: date | None
+    prawo: str
+    stopien: str
+
+
+@dataclass(frozen=True, slots=True)
 class _Etat:
     osoba_id: int
     od: date
@@ -101,10 +113,11 @@ def kartoteka(z: Zrodlo, c: Cel) -> None:
     """Przenosi okresy, a potem wiersze, które na nie wskazują. Kolejność jest ważna, bo każdy wiersz szuka swojego
     nowego numeru w tabeli rodzica, a rodzic musi być już zapisany."""
     osoby = _osoby(z)
+    historia = _historia(z)
     etaty = _etaty(z)
     osoby_okresow: dict[str, int] = {}
     for w in z.wiersze(TABELA_OKRESU):
-        _okres(c, w, osoby, etaty, osoby_okresow)
+        _okres(c, w, osoby, etaty, osoby_okresow, historia)
     for w in z.wiersze(TABELA_ULGI):
         _ulga(c, w, osoby_okresow)
     for w in z.wiersze(TABELA_ZAKRESU_STARA):
@@ -133,6 +146,7 @@ def _okres(
     osoby: Mapping[int, _Osoba],
     etaty: tuple[_Etat, ...],
     osoby_okresow: dict[str, int],
+    historia: Mapping[int, tuple[_Wpis, ...]],
 ) -> None:
     stare_id = str(w["id"])
     zrodla = (Pochodzenie(TABELA_OKRESU, stare_id),)
@@ -156,7 +170,7 @@ def _okres(
         if _zapisz(c, TABELA_OKRESU, zrodla, wiersz) is None:
             return
         osoby_okresow[stare_id] = osoba
-        _sprawa_statusu(c, zrodla, kod, osoby.get(osoba))
+        _sprawa_statusu(c, zrodla, kod, osoby.get(osoba), historia.get(osoba, ()), od)
         if podstawa_er is not None and not _etat_pokrywa(etaty, osoba, od, do):
             c.sprawa(KOD_ER_BEZ_ETATU, zrodla, _opis_er(podstawa_er), WYBORY_SPRAWDZONO)
 
@@ -172,7 +186,7 @@ def _ulga(c: Cel, w: Mapping[str, object], osoby_okresow: Mapping[str, int]) -> 
         if rodzaj == RODZAJ_WAKACJI_STARY:
             osoba = osoby_okresow.get(stary_okres)
             if osoba is not None:
-                _wakacje(c, zrodla, stare_id, osoba, od, do)
+                _wakacje(c, zrodla, osoba, od, do)
             return
         nowy_okres = c.nowe_id(Pochodzenie(TABELA_OKRESU, stary_okres), TABELA_OKRESU)
         if nowy_okres is None:
@@ -193,9 +207,14 @@ def _ulga(c: Cel, w: Mapping[str, object], osoby_okresow: Mapping[str, int]) -> 
         _zapisz(c, TABELA_ULGI, zrodla, wiersz)
 
 
-def _wakacje(c: Cel, zrodla: tuple[Pochodzenie, ...], stare_id: str, osoba: int, od: date, do: date | None) -> None:
-    """Stary program nie zapisał, czy wakacje objęły chorobowe, więc wybiera użytkownik. Każdy miesiąc okna dostaje
-    własne oświadczenie, a miesiąc liczy się, gdy okno obejmuje choćby jeden jego dzień."""
+def _wakacje(c: Cel, zrodla: tuple[Pochodzenie, ...], osoba: int, od: date, do: date | None) -> None:
+    """Wakacje składkowe ze starej `ulga_skladkowa` jako rozstrzygnięcie ZUS za jeden miesiąc.
+
+    Oświadczenie nowej bazy szuka wpisu z tym samym `od` i `do` (`oswiadczenie`), więc okno z kilku miesięcy nie
+    da się zapisać jako jeden wiersz. Podział na miesiące dałby kilka wierszy z jednego pochodzenia, a dowód
+    zgłasza to jako podwojenie. Art. 17b ust. 1 pozwala na jeden miesiąc, więc inne okno to odmowa, a wiersz
+    nadal ma swoje pochodzenie.
+    """
     if do is None:
         c.odmowa(
             KOD_OKNA_BEZ_KONCA,
@@ -204,27 +223,33 @@ def _wakacje(c: Cel, zrodla: tuple[Pochodzenie, ...], stare_id: str, osoba: int,
             "Dopisz koniec okna wakacji w starym programie i ponów przeniesienie. Stary plik zostaje bez zmian.",
         )
         return
+    if od.day != 1 or do != _koniec_miesiaca(od):
+        c.odmowa(
+            KOD_WAKACJE_WIELE,
+            zrodla,
+            f"Okno wakacji składkowych od {od.isoformat()} do {do.isoformat()} to nie jeden miesiąc kalendarzowy.",
+            "Popraw okno w starym programie tak, żeby obejmowało jeden miesiąc, i ponów przeniesienie. "
+            "Stary plik zostaje bez zmian.",
+        )
+        return
     wybor = c.sprawa(KOD_WAKACJE, zrodla, _opis_wakacji(od, do), WYBORY_WAKACJE)
     if wybor is None:
         return
-    for miesiac in _miesiace(od, do):
-        # Każdy miesiąc to osobny wiersz nowej bazy, więc jego pochodzenie musi być osobne.
-        zrodla_miesiaca = (Pochodzenie(TABELA_ULGI, f"{stare_id}:{miesiac.isoformat()}"),)
-        _zapisz(
-            c,
-            TABELA_OSWIADCZEN,
-            zrodla_miesiaca,
-            {
-                "rodzaj": RODZAJ_ROZSTRZYGNIECIA,
-                "kod": KOD_WAKACJI,
-                "od": miesiac.isoformat(),
-                "do": _koniec_miesiaca(miesiac).isoformat(),
-                "osoba_id": osoba,
-                "wartosc": wybor,
-                "data_oswiadczenia": None,
-                "kto": None,
-            },
-        )
+    _zapisz(
+        c,
+        TABELA_OSWIADCZEN,
+        zrodla,
+        {
+            "rodzaj": RODZAJ_ROZSTRZYGNIECIA,
+            "kod": KOD_WAKACJI,
+            "od": od.isoformat(),
+            "do": do.isoformat(),
+            "osoba_id": osoba,
+            "wartosc": wybor,
+            "data_oswiadczenia": None,
+            "kto": None,
+        },
+    )
 
 
 def _zakres(c: Cel, w: Mapping[str, object]) -> None:
@@ -398,6 +423,25 @@ def _osoby(z: Zrodlo) -> dict[int, _Osoba]:
     return wynik
 
 
+def _historia(z: Zrodlo) -> dict[int, tuple[_Wpis, ...]]:
+    """Wpisy historii statusu każdej osoby, od najstarszego. Wpis obowiązuje od swojego dnia."""
+    wynik: dict[int, list[_Wpis]] = {}
+    for w in z.wiersze(TABELA_HISTORII):
+        # Zły wpis historii odmawia się przy przeniesieniu osoby w module place, tu wystarczy go pominąć.
+        try:
+            nr = odczyt.calkowita("ubezpieczony_id", w["ubezpieczony_id"])
+            wynik.setdefault(nr, []).append(
+                _Wpis(
+                    od=odczyt.data("od_dnia", w["od_dnia"]),
+                    prawo=odczyt.tekst(w["prawo_emerytury_renty"]) or "",
+                    stopien=odczyt.tekst(w["stopien_niepelnosprawnosci"]) or "",
+                )
+            )
+        except ZlaWartosc:
+            continue
+    return {nr: tuple(sorted(wpisy, key=lambda wpis: wpis.od or date.min)) for nr, wpisy in wynik.items()}
+
+
 def _etaty(z: Zrodlo) -> tuple[_Etat, ...]:
     wynik: list[_Etat] = []
     for w in z.wiersze(TABELA_ETATU):
@@ -420,20 +464,42 @@ def _etat_pokrywa(etaty: tuple[_Etat, ...], osoba_id: int, od: date, do: date | 
     return any(e.osoba_id == osoba_id and e.od <= koniec and e.do >= od for e in etaty)
 
 
-def _sprawa_statusu(c: Cel, zrodla: tuple[Pochodzenie, ...], kod: str, osoba: _Osoba | None) -> None:
-    # Piąta cyfra kodu to emerytura albo renta, szósta niepełnosprawność. Brak statusu to brak porównania.
+def _status_na(osoba: _Osoba, wpisy: tuple[_Wpis, ...], dzien: date) -> _Wpis | None:
+    """Status obowiązujący `dzien`: ostatni wpis historii od tego dnia, a przed pierwszym wpisem pierwszy.
+
+    Bez historii to bieżący stan osoby, a `od` wtedy None. Brak obu pól to brak porównania."""
+    if not wpisy:
+        if osoba.prawo is None or osoba.stopien is None:
+            return None
+        return _Wpis(od=None, prawo=osoba.prawo, stopien=osoba.stopien)
+    wybrany = wpisy[0]
+    for wpis in wpisy:
+        if wpis.od is not None and wpis.od <= dzien:
+            wybrany = wpis
+    return wybrany
+
+
+def _sprawa_statusu(
+    c: Cel,
+    zrodla: tuple[Pochodzenie, ...],
+    kod: str,
+    osoba: _Osoba | None,
+    wpisy: tuple[_Wpis, ...],
+    od: date,
+) -> None:
+    # Piąta cyfra kodu to emerytura albo renta, szósta niepełnosprawność. Brak danych to brak porównania.
     if osoba is None:
         return
-    rozne = (osoba.prawo is not None and osoba.prawo != kod[4]) or (
-        osoba.stopien is not None and osoba.stopien != kod[5]
-    )
-    if rozne:
-        c.sprawa(KOD_STATUSU, zrodla, _opis_statusu(kod, osoba), WYBORY_SPRAWDZONO)
+    status = _status_na(osoba, wpisy, od)
+    if status is None:
+        return
+    if status.prawo != kod[4] or status.stopien != kod[5]:
+        c.sprawa(KOD_STATUSU, zrodla, _opis_statusu(kod, status), WYBORY_SPRAWDZONO)
 
 
 def _wspolpracuje(c: Cel, zrodla: tuple[Pochodzenie, ...], osoby: Mapping[int, _Osoba], osoba: int) -> int | None:
-    """Z kim pracuje osoba współpracująca. Stary program tego nie zapisywał, więc jedyny właściciel albo wspólnik
-    wskazuje się sam, a przy kilku pyta użytkownika. Bez odpowiedzi zostaje pusto, a `wspolpracujacy` odmawia."""
+    """Z kim pracuje osoba współpracująca. Stary program tego nie zapisywał, więc jedyny właściciel wskazuje się
+    sam, a przy kilku pyta użytkownika. Bez odpowiedzi zostaje pusto, a `wspolpracujacy` odmawia."""
     ja = osoby.get(osoba)
     if ja is None or ja.rola != ROLA_WSPOLPRACUJACA:
         return None
@@ -449,15 +515,6 @@ def _wspolpracuje(c: Cel, zrodla: tuple[Pochodzenie, ...], osoby: Mapping[int, _
         tuple(str(nr) for nr in kandydaci),
     )
     return None if wybor is None else int(wybor)
-
-
-def _miesiace(od: date, do: date) -> tuple[date, ...]:
-    wynik: list[date] = []
-    biezacy = od.replace(day=1)
-    while biezacy <= do:
-        wynik.append(biezacy)
-        biezacy = _koniec_miesiaca(biezacy) + timedelta(days=1)
-    return tuple(wynik)
 
 
 def _koniec_miesiaca(pierwszy: date) -> date:
@@ -520,12 +577,13 @@ def _iso(dzien: date | None) -> str | None:
 
 
 def _stare_id(*czesci: object) -> str:
-    # Klucz złożony dla tabel bez numeru wiersza. Ten sam zapis, co w `place.py`, żeby wskazania się zgadzały.
+    # Klucz złożony dla tabel bez numeru wiersza. Ten sam zapis co w `place.py`, żeby wskazania się zgadzały.
     return json.dumps([str(v) for v in czesci], ensure_ascii=False)
 
 
 def _plik_zgloszenia(stare_id: str, sciezka: str) -> dict[str, SqlWartosc]:
-    # Stary program nie zapisał skrótu zgłoszenia, więc plik ma tylko ścieżkę, a klucz pochodzi z numeru wiersza.
+    # Klucz pliku liczy się jak w `rdzen_dokumenty.py`: skrót tekstu z numerem wiersza, obcięty do 32 znaków.
+    # Inne moduły nie mają wspólnej funkcji, więc wzorzec jest ten sam, a nie wywołanie.
     nazwa = Path(sciezka).name
     return {
         "klucz": hashlib.sha256(f"zgloszenie_wspolnika:{stare_id}".encode("utf-8")).hexdigest()[:32],
@@ -546,10 +604,15 @@ def _typ_zgloszenia(nazwa: str) -> str:
     return "application/octet-stream"
 
 
-def _opis_statusu(kod: str, osoba: _Osoba) -> str:
+def _opis_statusu(kod: str, status: _Wpis) -> str:
+    skad = (
+        f"stan z dnia {status.od.isoformat()} z historii statusu"
+        if status.od is not None
+        else "stan bieżący, bo stara baza nie ma historii statusu tej osoby, a może się różnić od stanu z dnia okresu"
+    )
     return (
-        f"Kod tytułu w starym programie ({kod}) różni się od statusu osoby "
-        f"(emerytura lub renta: {osoba.prawo or 'brak'}, niepełnosprawność: {osoba.stopien or 'brak'}). "
+        f"Kod tytułu w starym programie ({kod}) różni się od statusu osoby ({skad}): "
+        f"emerytura lub renta {status.prawo}, niepełnosprawność {status.stopien}. "
         "Sprawdź dane przed zgłoszeniem do ZUS."
     )
 
@@ -573,7 +636,7 @@ def _opis_wspolpracy(ja: _Osoba, osoby: Mapping[int, _Osoba], kandydaci: tuple[i
     lista = "; ".join(f"{nr} {osoby[nr].imie} {osoby[nr].nazwisko}".strip() for nr in kandydaci)
     return (
         f"Stary program nie zapisał, z kim pracuje {ja.imie} {ja.nazwisko}. "
-        f"Wybierz numer właściciela albo wspólnika: {lista}."
+        f"Wybierz numer właściciela: {lista}."
     )
 
 

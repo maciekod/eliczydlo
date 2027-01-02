@@ -1,0 +1,41 @@
+opis = "Krok N03-2-2, przykład 012: spółdzielcze prawo do lokalu użytkowego 45,5 m2 po 988 zł."
+na_dzien = 2026-05-10
+brak = ["kwota_zbywcy", "wartosc_rynkowa", "wartosc_z_umowy", "przychod_czesciowy", "koszt_wytworzenia", "wlasna_praca", "wartosc_ustalona", "podstawa_wkladu"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "LINIOWY"
+vat = "CZYNNY"
+
+[dane]
+sposob = "LOKAL_SPOLDZIELCZY"
+vat_naliczony = "0"
+vat_odliczony = "0"
+koszty_zakupu = "0"
+roznice_kursowe = "0"
+montaz = "0"
+powierzchnia_m2 = "45.5"
+uzywany_przed_ewidencja = false
+udzial_licznik = 1
+udzial_mianownik = 1
+wspolnosc_malzenska = false
+malzonkowie_odrebnie = false
+
+[[fakt]]
+id = "lokal"
+klucz = "kpir.lokal_spoldzielczy_m2"
+wartosc = "988"
+podstawy = [1]
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 22g ust. 10"
+cytat = "Podatnicy mogą ustalić wartość początkową spółdzielczego prawa do lokalu użytkowego"
+
+[wynik]
+wartosc_poczatkowa = "44954.00"
+
+[autor]
+sesja = "239-P3-N03-2-2"
+dzien = 2027-01-02

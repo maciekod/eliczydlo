@@ -13,6 +13,7 @@ from eliczydlo.moduly.zus import (
     operacje_tytul,
     operacje_ulgi,
     operacje_wspolnik,
+    operacje_zasilek_chorobowy,
     operacje_zdrowotna,
     operacje_zgloszenia,
 )
@@ -28,6 +29,7 @@ OPERACJE = (
     *operacje_tytul.OPERACJE,
     *operacje_ulgi.OPERACJE,
     *operacje_wspolnik.OPERACJE,
+    *operacje_zasilek_chorobowy.OPERACJE,
     *operacje_zdrowotna.OPERACJE,
     *operacje_zgloszenia.OPERACJE,
 )

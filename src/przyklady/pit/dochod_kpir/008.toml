@@ -1,0 +1,25 @@
+opis = "Wiersz 3-16 planu: dochód z księgi."
+na_dzien = 2026-12-31
+
+[cechy]
+forma = "SPOLKA_CYWILNA"
+ksiega = "EWIDENCJA_RYCZALTU"
+opodatkowanie = "U_WSPOLNIKOW"
+vat = "CZYNNY"
+
+[dane]
+przychod = "100000.00"
+koszty = "60000.00"
+roznica_remanentu = "0.00"
+udzial_licznik = "1"
+udzial_mianownik = "1"
+
+
+[odmowa]
+kod = "pit.ryczalt_bez_kosztow"
+z = []
+podstawy = []
+
+[autor]
+sesja = "267-P3-N01-1-2i3"
+dzien = 2027-01-02

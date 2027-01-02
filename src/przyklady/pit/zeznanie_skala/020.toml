@@ -1,0 +1,265 @@
+opis = "Zwrot z ulgi na dzieci 300 zł i nadpłata 200 zł (zaliczki 1 200 zł przy podatku 1 000 zł): zwrot łączny 500 zł."
+na_dzien = 2026-12-31
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+ulga_abolicyjna = "0.00"
+ip_podatek_do_odliczenia = "0.00"
+dzieci_odliczenie = "0.00"
+dzieci_zwrot = "300.00"
+podatek_ip = "0.00"
+br_do_oddania = "0.00"
+br_zwrot = "0.00"
+zaliczki_nalezne = "0.00"
+zaliczki_wplacone = "1200.00"
+podatek_po_utracie = "0.00"
+utrata_z_wlasnym_terminem = "0.00"
+
+[dane.podstawa]
+regula = "pit.zeznanie_skala_podstawa"
+dzien = 2026-12-31
+ustalenia = []
+wyniki = []
+
+[[dane.podstawa.kwoty]]
+klucz = "podatek"
+nazwa = "Podatek z podstawy"
+wartosc = "1000.00"
+jednostka = "ZL"
+wzor = "skala"
+skladniki = []
+przepisy = []
+
+[[dane.podstawa.kwoty]]
+klucz = "dochod/dzialalnosc"
+nazwa = "Dochód z działalności"
+wartosc = "0.00"
+jednostka = "ZL"
+wzor = "podstawa"
+skladniki = []
+przepisy = []
+
+[[dane.podstawa.kwoty]]
+klucz = "strata_do_odliczenia"
+nazwa = "Strata do odliczenia"
+wartosc = "0.00"
+jednostka = "ZL"
+wzor = "strata"
+skladniki = []
+przepisy = []
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 45 ust. 4 pkt 1"
+cytat = "różnicę między podatkiem należnym wynikającym z zeznania, o którym mowa w ust. 1, a sumą zapłaconych za dany rok zaliczek, w tym również sumą zaliczek pobranych przez płatników"
+
+[[podstawa]]
+eli = "DU/1997/926"
+jednostka = "art. 63 § 1"
+cytat = "końcówki kwot wynoszące mniej niż 50 groszy pomija się, a końcówki kwot wynoszące 50 i więcej groszy podwyższa się do pełnych złotych"
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 27f ust. 8"
+cytat = "Jeżeli kwota przysługującego odliczenia na podstawie ust. 2, 3 i 4 jest wyższa od kwoty odliczonej z tytułu, o którym mowa w ust. 1"
+
+[[pominiete]]
+pole = "ip_podatek_do_odliczenia"
+powod = "Pole nie wchodzi do rachunku przy tym stanie danych."
+podstawy = []
+
+[[pominiete]]
+pole = "br_zwrot"
+powod = "Pole nie wchodzi do rachunku przy tym stanie danych."
+podstawy = []
+
+[[pominiete]]
+pole = "zaliczki_nalezne"
+powod = "Pole nie wchodzi do rachunku przy tym stanie danych."
+podstawy = []
+
+[[pominiete]]
+pole = "utrata_z_wlasnym_terminem"
+powod = "Pole nie wchodzi do rachunku przy tym stanie danych."
+podstawy = []
+
+[[rachunek]]
+krok = "podatek"
+dzialanie = "przyjmij"
+z = ["dane.podstawa.kwoty.0.wartosc"]
+wynik = "1000.00"
+podstawy = []
+
+[[rachunek]]
+krok = "ulga_abolicyjna"
+dzialanie = "przyjmij"
+z = ["dane.ulga_abolicyjna"]
+wynik = "0.00"
+podstawy = []
+
+[[rachunek]]
+krok = "podatek_przed_dziecmi_przed_zerem"
+dzialanie = "roznica"
+z = ["krok.podatek", "krok.ulga_abolicyjna"]
+wynik = "1000.00"
+podstawy = []
+
+[[rachunek]]
+krok = "zero"
+dzialanie = "zero"
+z = ["krok.podatek"]
+wynik = "0.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "podatek_przed_dziecmi"
+dzialanie = "wieksza"
+z = ["krok.podatek_przed_dziecmi_przed_zerem", "krok.zero"]
+wynik = "1000.00"
+podstawy = []
+
+[[rachunek]]
+krok = "dzieci_odliczenie"
+dzialanie = "przyjmij"
+z = ["dane.dzieci_odliczenie"]
+wynik = "0.00"
+podstawy = []
+
+[[rachunek]]
+krok = "podatek_po_ulgach"
+dzialanie = "roznica"
+z = ["krok.podatek_przed_dziecmi", "krok.dzieci_odliczenie"]
+wynik = "1000.00"
+podstawy = []
+
+[[rachunek]]
+krok = "podatek_nalezny"
+dzialanie = "zaokraglij:ZLOTY_OD_50_GR"
+z = ["krok.podatek_po_ulgach"]
+wynik = "1000.00"
+podstawy = [2]
+
+[[rachunek]]
+krok = "podatek_ip"
+dzialanie = "przyjmij"
+z = ["dane.podatek_ip"]
+wynik = "0.00"
+podstawy = []
+
+[[rachunek]]
+krok = "br_do_oddania"
+dzialanie = "przyjmij"
+z = ["dane.br_do_oddania"]
+wynik = "0.00"
+podstawy = []
+
+[[rachunek]]
+krok = "podatek_po_utracie_surowy"
+dzialanie = "przyjmij"
+z = ["dane.podatek_po_utracie"]
+wynik = "0.00"
+podstawy = []
+
+[[rachunek]]
+krok = "podatek_po_utracie"
+dzialanie = "zaokraglij:ZLOTY_OD_50_GR"
+z = ["krok.podatek_po_utracie_surowy"]
+wynik = "0.00"
+podstawy = [2]
+
+[[rachunek]]
+krok = "zobowiazanie"
+dzialanie = "suma"
+z = ["krok.podatek_nalezny", "krok.podatek_ip", "krok.br_do_oddania", "krok.podatek_po_utracie"]
+wynik = "1000.00"
+podstawy = []
+
+[[rachunek]]
+krok = "zaliczki_wplacone"
+dzialanie = "przyjmij"
+z = ["dane.zaliczki_wplacone"]
+wynik = "1200.00"
+podstawy = []
+
+[[rachunek]]
+krok = "zobowiazanie_po_zaliczkach"
+dzialanie = "roznica"
+z = ["krok.zobowiazanie", "krok.zaliczki_wplacone"]
+wynik = "-200.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "do_zaplaty"
+dzialanie = "wieksza"
+z = ["krok.zobowiazanie_po_zaliczkach", "krok.zero"]
+wynik = "0.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "zaliczki_ponad_zobowiazanie"
+dzialanie = "roznica"
+z = ["krok.zaliczki_wplacone", "krok.zobowiazanie"]
+wynik = "200.00"
+podstawy = []
+
+[[rachunek]]
+krok = "nadplata"
+dzialanie = "wieksza"
+z = ["krok.zaliczki_ponad_zobowiazanie", "krok.zero"]
+wynik = "200.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "zwrot_dzieci"
+dzialanie = "przyjmij"
+z = ["dane.dzieci_zwrot"]
+wynik = "300.00"
+podstawy = [3]
+
+[[rachunek]]
+krok = "do_zaplaty_po_zwrocie_przed_zerem"
+dzialanie = "roznica"
+z = ["krok.do_zaplaty", "krok.zwrot_dzieci"]
+wynik = "-300.00"
+podstawy = []
+
+[[rachunek]]
+krok = "do_zaplaty_po_zwrocie"
+dzialanie = "wieksza"
+z = ["krok.do_zaplaty_po_zwrocie_przed_zerem", "krok.zero"]
+wynik = "0.00"
+podstawy = []
+
+[[rachunek]]
+krok = "zwrot_i_nadplata"
+dzialanie = "suma"
+z = ["krok.zwrot_dzieci", "krok.nadplata"]
+wynik = "500.00"
+podstawy = []
+
+[[rachunek]]
+krok = "zwrot_laczny_przed_zerem"
+dzialanie = "roznica"
+z = ["krok.zwrot_i_nadplata", "krok.do_zaplaty"]
+wynik = "500.00"
+podstawy = []
+
+[[rachunek]]
+krok = "zwrot_laczny"
+dzialanie = "wieksza"
+z = ["krok.zwrot_laczny_przed_zerem", "krok.zero"]
+wynik = "500.00"
+podstawy = []
+
+[wynik]
+zwrot_laczny = "500.00"
+nadplata = "200.00"
+
+[autor]
+sesja = "256-P3-PrzykladyPit"
+dzien = 2027-01-02

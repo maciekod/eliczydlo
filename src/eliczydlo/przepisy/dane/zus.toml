@@ -818,6 +818,49 @@ wzor = { typ = "dzien_miesiaca", miesiecy_po = 1, dzien = 20 }
 przesuniecie = "NASTEPNY_ROBOCZY"
 podstawy = [{ eli = "DU/1998/887", jednostka = "art. 47 ust. 1 pkt 4" }, { eli = "DU/1997/926", jednostka = "art. 12 § 5" }]
 
+# Próg zadłużenia, od którego zasiłek chorobowy czeka na spłatę: ZAS art. 2a ust. 1.
+[[fakt]]
+klucz = "zus.zasilek_zadluzenie_udzial"
+nazwa = "Próg zadłużenia wstrzymującego zasiłek chorobowy jako udział minimalnego wynagrodzenia"
+jednostka = "ULAMEK"
+czytaj_na = "dzien_zdarzenia"
+odnawiane = "nie"
+
+[[fakt.wersja]]
+od = 2026-06-17
+od_rodzaj = "znany_od"
+odczytano_z = "DU/2026/854"
+wartosc = "0.01"
+podstawy = [{ eli = "DU/1999/636", jednostka = "art. 2a ust. 1" }]
+
+# Spłata zadłużenia przed wypłatą zasiłku: 6 miesięcy od powstania prawa, po których prawo się przedawnia (ZAS art. 2a ust. 2).
+[[termin]]
+klucz = "zus.splata_dla_zasilku"
+nazwa = "Termin spłaty zadłużenia przed wypłatą zasiłku chorobowego, 6 miesięcy od powstania prawa"
+gdzie_szukac = "ustawa o świadczeniach chorobowych (DU/1999/636) art. 2a ust. 2: 6 miesięcy od dnia powstania prawa do świadczenia"
+
+[[termin.wersja]]
+od = 2026-06-17
+od_rodzaj = "znany_od"
+odczytano_z = "DU/2026/854"
+wzor = { typ = "po_miesiacach", liczba = 6 }
+przesuniecie = "BRAK"
+podstawy = [{ eli = "DU/1999/636", jednostka = "art. 2a ust. 2" }]
+
+# Odwołanie od decyzji ZUS w sprawie świadczenia: miesiąc od doręczenia decyzji (SUS art. 83 ust. 2 odsyła do KPC art. 477(9) § 1).
+[[termin]]
+klucz = "zus.odwolanie_miesiac"
+nazwa = "Termin odwołania od decyzji ZUS w sprawie świadczenia, miesiąc od doręczenia"
+gdzie_szukac = "ustawa o SUS (DU/1998/887) art. 83 ust. 2 przez KPC (DU/1964/296) art. 477(9) § 1: miesiąc od doręczenia decyzji; dzień wolny przesuwa się wg art. 12 § 5 Ordynacji podatkowej (DU/1997/926)"
+
+[[termin.wersja]]
+od = 2026-03-25
+od_rodzaj = "znany_od"
+odczytano_z = "DU/2026/468"
+wzor = { typ = "po_miesiacach", liczba = 1 }
+przesuniecie = "NASTEPNY_ROBOCZY"
+podstawy = [{ eli = "DU/1998/887", jednostka = "art. 83 ust. 2" }, { eli = "DU/1964/296", jednostka = "art. 477(9) § 1" }, { eli = "DU/1997/926", jednostka = "art. 12 § 5" }]
+
 [[termin]]
 klucz = "zus.termin_zgloszenia"
 nazwa = "Termin zgłoszenia do ubezpieczeń po 7 dniach od zdarzenia"

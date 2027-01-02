@@ -1,0 +1,202 @@
+opis = "Wiersz 6-04 planu: podatek 8 400 zł, ulga abolicyjna 1 360 zł, wpłacone 7 000 zł: należny 7 040 zł, do zapłaty 40 zł."
+na_dzien = 2026-12-31
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+ulga_abolicyjna = "1360.00"
+ip_podatek_do_odliczenia = "0.00"
+dzieci_odliczenie = "0.00"
+dzieci_zwrot = "0.00"
+podatek_ip = "0.00"
+br_do_oddania = "0.00"
+br_zwrot = "0.00"
+zaliczki_nalezne = "0.00"
+zaliczki_wplacone = "7000.00"
+podatek_po_utracie = "0.00"
+utrata_z_wlasnym_terminem = "0.00"
+
+[dane.podstawa]
+regula = "pit.zeznanie_skala_podstawa"
+dzien = 2026-12-31
+ustalenia = []
+wyniki = []
+
+[[dane.podstawa.kwoty]]
+klucz = "podatek"
+nazwa = "Podatek z podstawy"
+wartosc = "8400.00"
+jednostka = "ZL"
+wzor = "skala"
+skladniki = []
+przepisy = []
+
+[[dane.podstawa.kwoty]]
+klucz = "dochod/dzialalnosc"
+nazwa = "Dochód z działalności"
+wartosc = "0.00"
+jednostka = "ZL"
+wzor = "podstawa"
+skladniki = []
+przepisy = []
+
+[[dane.podstawa.kwoty]]
+klucz = "strata_do_odliczenia"
+nazwa = "Strata do odliczenia"
+wartosc = "0.00"
+jednostka = "ZL"
+wzor = "strata"
+skladniki = []
+przepisy = []
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 45 ust. 4 pkt 1"
+cytat = "różnicę między podatkiem należnym wynikającym z zeznania, o którym mowa w ust. 1, a sumą zapłaconych za dany rok zaliczek, w tym również sumą zaliczek pobranych przez płatników"
+
+[[podstawa]]
+eli = "DU/1997/926"
+jednostka = "art. 63 § 1"
+cytat = "końcówki kwot wynoszące mniej niż 50 groszy pomija się, a końcówki kwot wynoszące 50 i więcej groszy podwyższa się do pełnych złotych"
+
+[[pominiete]]
+pole = "ip_podatek_do_odliczenia"
+powod = "Pole nie wchodzi do rachunku przy tym stanie danych."
+podstawy = []
+
+[[pominiete]]
+pole = "dzieci_zwrot"
+powod = "Pole nie wchodzi do rachunku przy tym stanie danych."
+podstawy = []
+
+[[pominiete]]
+pole = "br_zwrot"
+powod = "Pole nie wchodzi do rachunku przy tym stanie danych."
+podstawy = []
+
+[[pominiete]]
+pole = "zaliczki_nalezne"
+powod = "Pole nie wchodzi do rachunku przy tym stanie danych."
+podstawy = []
+
+[[pominiete]]
+pole = "utrata_z_wlasnym_terminem"
+powod = "Pole nie wchodzi do rachunku przy tym stanie danych."
+podstawy = []
+
+[[rachunek]]
+krok = "podatek"
+dzialanie = "przyjmij"
+z = ["dane.podstawa.kwoty.0.wartosc"]
+wynik = "8400.00"
+podstawy = []
+
+[[rachunek]]
+krok = "ulga_abolicyjna"
+dzialanie = "przyjmij"
+z = ["dane.ulga_abolicyjna"]
+wynik = "1360.00"
+podstawy = []
+
+[[rachunek]]
+krok = "podatek_przed_dziecmi_przed_zerem"
+dzialanie = "roznica"
+z = ["krok.podatek", "krok.ulga_abolicyjna"]
+wynik = "7040.00"
+podstawy = []
+
+[[rachunek]]
+krok = "dzieci_odliczenie"
+dzialanie = "przyjmij"
+z = ["dane.dzieci_odliczenie"]
+wynik = "0.00"
+podstawy = []
+
+[[rachunek]]
+krok = "podatek_po_ulgach"
+dzialanie = "roznica"
+z = ["krok.podatek_przed_dziecmi_przed_zerem", "krok.dzieci_odliczenie"]
+wynik = "7040.00"
+podstawy = []
+
+[[rachunek]]
+krok = "zero"
+dzialanie = "zero"
+z = ["krok.podatek_po_ulgach"]
+wynik = "0.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "podatek_nalezny"
+dzialanie = "zaokraglij:ZLOTY_OD_50_GR"
+z = ["krok.podatek_po_ulgach"]
+wynik = "7040.00"
+podstawy = [2]
+
+[[rachunek]]
+krok = "podatek_ip"
+dzialanie = "przyjmij"
+z = ["dane.podatek_ip"]
+wynik = "0.00"
+podstawy = []
+
+[[rachunek]]
+krok = "br_do_oddania"
+dzialanie = "przyjmij"
+z = ["dane.br_do_oddania"]
+wynik = "0.00"
+podstawy = []
+
+[[rachunek]]
+krok = "podatek_po_utracie_surowy"
+dzialanie = "przyjmij"
+z = ["dane.podatek_po_utracie"]
+wynik = "0.00"
+podstawy = []
+
+[[rachunek]]
+krok = "podatek_po_utracie"
+dzialanie = "zaokraglij:ZLOTY_OD_50_GR"
+z = ["krok.podatek_po_utracie_surowy"]
+wynik = "0.00"
+podstawy = [2]
+
+[[rachunek]]
+krok = "zobowiazanie"
+dzialanie = "suma"
+z = ["krok.podatek_nalezny", "krok.podatek_ip", "krok.br_do_oddania", "krok.podatek_po_utracie"]
+wynik = "7040.00"
+podstawy = []
+
+[[rachunek]]
+krok = "zaliczki_wplacone"
+dzialanie = "przyjmij"
+z = ["dane.zaliczki_wplacone"]
+wynik = "7000.00"
+podstawy = []
+
+[[rachunek]]
+krok = "zobowiazanie_po_zaliczkach"
+dzialanie = "roznica"
+z = ["krok.zobowiazanie", "krok.zaliczki_wplacone"]
+wynik = "40.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "do_zaplaty"
+dzialanie = "wieksza"
+z = ["krok.zobowiazanie_po_zaliczkach", "krok.zero"]
+wynik = "40.00"
+podstawy = [1]
+
+[wynik]
+podatek_nalezny = "7040.00"
+do_zaplaty = "40.00"
+
+[autor]
+sesja = "256-P3-PrzykladyPit"
+dzien = 2027-01-02

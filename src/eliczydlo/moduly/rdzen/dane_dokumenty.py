@@ -17,6 +17,10 @@ class CelDokumentu(Enum):
     SRODEK_TRWALY = "srodek_trwaly"
     WPLATA = "wplata"
     UMOWA = "umowa"
+    # Wartość celu to nazwa tabeli wpisu, bo kolumna `tabela` przechowuje ją bez tłumaczenia.
+    KPIR_WPIS = "kpir_wpis"
+    RYCZALT_PRZYCHOD = "ryczalt_przychod"
+    DEKRET = "dekret"
 
 
 @dataclass(frozen=True, slots=True)
@@ -172,3 +176,28 @@ class WierszTrafienia:
 class ListaTrafien:
     wiersze: tuple[WierszTrafienia, ...]
     uwagi: tuple[str, ...]
+
+
+# Numer wpisany z ręki i numer z księgi porównuje się bez wielkości liter i polskich znaków.
+_BEZ_POLSKICH_ZNAKOW = str.maketrans("ąćęłńóśźżĄĆĘŁŃÓŚŹŻ", "acelnoszzACELNOSZZ")
+
+
+def porownaj_tekst(tekst: str) -> str:
+    return tekst.strip().translate(_BEZ_POLSKICH_ZNAKOW).casefold()
+
+
+def klucz_wyszukiwania(p: SzukajWpisu, t: TrafienieWpisu) -> tuple[int, int, int, Decimal, int, int]:
+    # Kolejność: numer równy tekstowi, tekst w numerze albo opisie, różnica kwoty, różnica dni, id.
+    # Brak kryterium daje stałą wartość, więc nie przesuwa wyniku.
+    numer_rowny, zawiera = 0, 0
+    if p.tekst is not None:
+        tekst = porownaj_tekst(p.tekst)
+        numer = porownaj_tekst(t.numer)
+        numer_rowny = 0 if numer == tekst else 1
+        zawiera = 0 if tekst in numer or tekst in porownaj_tekst(t.opis) else 1
+    if p.kwota is None or t.kwota is None:
+        brak_kwoty, roznica_kwoty = 1, Decimal(0)
+    else:
+        brak_kwoty, roznica_kwoty = 0, abs(t.kwota - p.kwota)
+    roznica_dni = 0 if p.dzien is None or t.dzien is None else abs((t.dzien - p.dzien).days)
+    return numer_rowny, zawiera, brak_kwoty, roznica_kwoty, roznica_dni, t.wiersz_id

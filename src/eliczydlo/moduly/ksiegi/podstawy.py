@@ -68,6 +68,8 @@ UOR_3_3 = Podstawa("DU/1994/591", "art. 3 ust. 3")
 PIT_24A_4 = Podstawa("DU/1991/350", "art. 24a ust. 4")
 PIT_24A_5 = Podstawa("DU/1991/350", "art. 24a ust. 5")
 PIT_24A_6 = Podstawa("DU/1991/350", "art. 24a ust. 6")
+# Dochód z działalności z ksiąg: wynik ksiąg zmniejszony o dochody wolne i zwiększony o wydatki niestanowiące kosztów.
+PIT_24_1 = Podstawa("DU/1991/350", "art. 24 ust. 1")
 # Układ sprawozdania: wynik netto z art. 42, bilans z art. 46, rachunek zysków i strat z art. 47, pominięcie pozycji z art. 50 ust. 3.
 # Załączniki nr 1, 4 i 5 są w ustawie jako zestawy pozycji, więc każdy ma osobną stałą.
 UOR_42_1_1 = Podstawa("DU/1994/591", "art. 42 ust. 1 pkt 1")

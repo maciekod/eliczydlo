@@ -1,0 +1,76 @@
+opis = "Ostatnia, dwunasta rata z kwoty 1000 zł: dwanaście rat po 83,33 zł daje 999,96 zł, więc na ostatniej racie przypada reszta 0,04 zł i wychodzi 83,37 zł."
+na_dzien = 2027-12-31
+
+[cechy]
+forma = "SPOLKA_ZOO"
+ksiega = "KSIEGI_RACHUNKOWE"
+opodatkowanie = "CIT"
+vat = "CZYNNY"
+
+[dane]
+kwota = "1000.00"
+miesiecy = "12"
+numer_raty = "12"
+prog = "500.00"
+
+[[pominiete]]
+pole = "numer_raty"
+powod = "Wybiera, że rata jest ostatnia, więc na niej przypada reszta z zaokrąglenia."
+podstawy = [1]
+
+[[podstawa]]
+eli = "DU/1994/591"
+jednostka = "art. 6 ust. 2"
+cytat = "zaliczane będą koszty lub przychody dotyczące przyszłych okresów"
+
+[[rachunek]]
+krok = "ponizej_progu"
+dzialanie = "porownaj:MNIEJSZE"
+z = ["dane.kwota", "dane.prog"]
+wynik = false
+podstawy = [1]
+
+[[rachunek]]
+krok = "rowna"
+dzialanie = "iloraz"
+z = ["dane.kwota", "dane.miesiecy"]
+wynik = "83.33333333333333333333333333"
+podstawy = [1]
+
+[[rachunek]]
+krok = "zaokraglona"
+dzialanie = "zaokraglij:GROSZ_OD_POLOWY"
+z = ["krok.rowna"]
+wynik = "83.33"
+podstawy = [1]
+
+[[rachunek]]
+krok = "razem"
+dzialanie = "iloczyn"
+z = ["krok.zaokraglona", "dane.miesiecy"]
+wynik = "999.96"
+podstawy = [1]
+
+[[rachunek]]
+krok = "reszta"
+dzialanie = "roznica"
+z = ["dane.kwota", "krok.razem"]
+wynik = "0.04"
+podstawy = [1]
+
+[[rachunek]]
+krok = "rata"
+dzialanie = "suma"
+z = ["krok.zaokraglona", "krok.reszta"]
+wynik = "83.37"
+podstawy = [1]
+
+[wynik]
+rata = "83.37"
+
+[ustalenia]
+ponizej_progu = false
+
+[autor]
+sesja = "255-P3-PrzykladyPlace"
+dzien = 2027-01-02

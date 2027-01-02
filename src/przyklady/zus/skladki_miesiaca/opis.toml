@@ -1,0 +1,34 @@
+pytanie = "Ile wynoszą składki społeczne właściciela za miesiąc: emerytalna, rentowa, chorobowa, wypadkowa i ich suma, przy podstawie, rocznym limicie i stopie wypadkowej płatnika?"
+dzien = "dzien_zdarzenia"
+
+[pola]
+tytul = "rodzaj tytułu osoby: właściciel działalności, wspólnik albo osoba współpracująca"
+er = "czy miesiąc ma obowiązkowe emerytalne i rentowe"
+chorobowe = "czy miesiąc ma chorobowe"
+wypadkowe = "czy miesiąc ma wypadkowe"
+podstawy_er_od_poczatku_roku = "podstawy emerytalnej i rentowej roku przed tym miesiącem"
+podstawa = "podstawa składek za miesiąc, wyliczona przez zus/podstawa_miesiaca"
+stopa_wypadkowa = "stopa wypadkowa płatnika, liczona przez zus/stopa_wypadkowa"
+
+[kwoty]
+najnizsza_podstawa = "najniższa podstawa wymiaru składek za miesiąc"
+podstawa_er = "podstawa składek emerytalnej i rentowej za miesiąc"
+podstawa_er_do_limitu = "podstawa emerytalnej i rentowej do limitu rocznego"
+podstawa_chorobowa = "podstawa chorobowej za miesiąc, z limitem 250 % prognozy"
+podstawa_wypadkowa = "podstawa wypadkowej za miesiąc, bez limitu rocznego"
+emerytalna = "składka emerytalna za miesiąc"
+rentowa = "składka rentowa za miesiąc"
+chorobowa = "składka chorobowa za miesiąc"
+wypadkowa = "składka wypadkowa za miesiąc"
+razem = "razem składki społeczne za miesiąc"
+
+[ustalenia]
+limit_przekroczony = "czy podstawy roku z tym miesiącem przekraczają roczny limit"
+finansuje = "kto finansuje składki: ubezpieczony albo prowadzący działalność"
+
+[odmowy]
+"przepisy.brak_wartosci" = "na dany dzień brakuje stawki wypadkowej, bo rozporządzenie nie wskazało najwyższej stopy"
+"zus.brak_podstawy_mzp" = "rodzaj MZP, a podstawy Małego ZUS Plus na rok nie ma"
+"zus.brak_stopy_wypadkowej" = "przy co najmniej 10 ubezpieczonych albo bez liczby nie podano stopy z ZUS"
+"zus.podstawa_ponizej_minimum" = "zadeklarowana podstawa jest niższa od najniższej dozwolonej w tym miesiącu"
+"zus.stopa_poza_zakresem" = "stopa z ZUS jest niższa od 0,40 % albo wyższa od 8,12 %"

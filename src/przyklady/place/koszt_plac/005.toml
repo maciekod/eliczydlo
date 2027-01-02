@@ -1,0 +1,74 @@
+opis = "Składki JDG od wypłaty w maju zapłacone w terminie 21.06.2027 (20.06 to niedziela): koszt przypada na maj."
+na_dzien = 2027-05-31
+
+[cechy]
+forma = "JDG"
+ksiega = "KSIEGI_RACHUNKOWE"
+opodatkowanie = "LINIOWY"
+vat = "CZYNNY"
+
+[dane]
+rodzaj = "SKLADKI_PLATNIKA_PRACOWNIK"
+kwota = "6000"
+termin = 2027-06-21
+zaplacono = 2027-06-21
+brak = ["dzien_dowodu"]
+
+[[pominiete]]
+pole = "rodzaj"
+powod = "Rodzaj wybiera termin składek płatnika i ustalenie dnia kosztu."
+podstawy = [1]
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 22 ust. 6bb"
+cytat = "pod warunkiem że składki zostaną opłacone w terminie wynikającym z odrębnych przepisów"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 47 ust. 1 pkt 4"
+cytat = "do 20 dnia następnego miesiąca – dla pozostałych płatników składek"
+
+[[rachunek]]
+krok = "w_terminie"
+dzialanie = "porownaj_dni:NIE_WIEKSZE"
+z = ["dane.zaplacono", "dane.termin"]
+wynik = true
+podstawy = [1, 2]
+
+[[rachunek]]
+krok = "dzien_kosztu"
+dzialanie = "przyjmij"
+z = ["na_dzien"]
+wynik = 2027-05-31
+podstawy = [1]
+
+[[rachunek]]
+krok = "koszt"
+dzialanie = "suma"
+z = ["dane.kwota"]
+wynik = "6000"
+podstawy = [1]
+
+[[rachunek]]
+krok = "poza_kosztami"
+dzialanie = "zero"
+z = []
+wynik = "0"
+podstawy = [1]
+
+[wynik]
+koszt = "6000"
+poza_kosztami = "0"
+
+[ustalenia]
+dzien_kosztu = 2027-05-31
+
+[[watpliwosc]]
+pole = "termin"
+jednostka = "SUS art. 47 ust. 1"
+opis = "Termin 21.06.2027 to przesunięcie z niedzieli 20.06 na poniedziałek. Zasada dnia roboczego nie była sprawdzona w tekście ustawy; przykład przyjmuje termin z planu."
+
+[autor]
+sesja = "255-P3-PrzykladyPlace"
+dzien = 2027-01-02

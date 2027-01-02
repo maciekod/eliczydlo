@@ -1,4 +1,4 @@
-opis = "Krok N07-2-3, przykład 006: W-05, wniosek złożony 1.01.2027 jest już w miesiącu objętym zwolnieniem, więc jest za późno na styczeń 2027."
+opis = "Krok N07-2-3, przykład 006: W-05. Wniosek 1.01.2027 jest w miesiącu objętym zwolnieniem, a nie w miesiącu przed nim. Odmowa z terminu."
 na_dzien = 2027-01-01
 
 [cechy]
@@ -20,8 +20,28 @@ skladki_nalezne_w_miesiacu = true
 chorobowe_w_poprzednim = true
 chorobowe_w_miesiacu_wniosku = true
 wykorzystane_w_roku = false
-skladki = "1904.66"
+podstawa_skladek = "6019.80"
 de_minimis_wolne = "100000"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 22 ust. 1 pkt 1"
+cytat = "19,52 % podstawy wymiaru – na ubezpieczenie emerytalne"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 22 ust. 1 pkt 2"
+cytat = "8,00 % podstawy wymiaru – na ubezpieczenia rentowe"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 22 ust. 1 pkt 3"
+cytat = "2,45 % podstawy wymiaru – na ubezpieczenie chorobowe"
+
+[[podstawa]]
+eli = "DU/2002/1673"
+jednostka = "art. 28 ust. 1"
+cytat = "Stopa procentowa składki na ubezpieczenie wypadkowe dla płatnika składek zgłaszającego do ubezpieczenia wypadkowego nie więcej niż 9 ubezpieczonych wynosi 50 % najwyższej stopy procentowej"
 
 [[podstawa]]
 eli = "DU/1998/887"
@@ -35,8 +55,23 @@ cytat = "w co najmniej jednym roku z 2 ostatnich lat kalendarzowych poprzedzają
 
 [[podstawa]]
 eli = "DU/1998/887"
+jednostka = "art. 17a ust. 1 pkt 3"
+cytat = "nie wykonywał pozarolniczej działalności gospodarczej na rzecz byłego pracodawcy"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 17a ust. 1 pkt 4"
+cytat = "w miesiącu kalendarzowym poprzedzającym miesiąc złożenia wniosku jako ubezpieczony podlegał ubezpieczeniom emerytalnemu, rentowym i wypadkowemu z tytułu prowadzenia pozarolniczej działalności gospodarczej"
+
+[[podstawa]]
+eli = "DU/1998/887"
 jednostka = "art. 17a ust. 3"
 cytat = "jeżeli ubezpieczony dobrowolnie podlegał ubezpieczeniu chorobowemu w miesiącu złożenia wniosku, o którym mowa w ust. 1, oraz w miesiącu go poprzedzającym"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 17b ust. 1"
+cytat = "przysługuje wyłącznie za jeden miesiąc kalendarzowy w danym roku kalendarzowym"
 
 [[podstawa]]
 eli = "DU/1998/887"
@@ -49,23 +84,68 @@ jednostka = "art. 36d ust. 1"
 cytat = "Płatnik składek składa wniosek, o którym mowa w art. 17a ust. 1, w miesiącu poprzedzającym miesiąc kalendarzowy, który ma być objęty zwolnieniem."
 
 [[podstawa]]
+eli = "DU/2017/1831"
+jednostka = "§ 5 ust. 2"
+cytat = "Kwoty należnych składek na ubezpieczenia społeczne oraz na ubezpieczenie zdrowotne podlegają zaokrągleniu do pełnych groszy w górę"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 17a ust. 2"
+cytat = "według średniego kursu euro ogłaszanego przez Narodowy Bank Polski w ostatnim dniu roboczym roku kalendarzowego poprzedzającego rok złożenia wniosku"
+
+[[podstawa]]
 eli = "DU/1998/887"
 jednostka = "art. 17a ust. 1"
-cytat = "prowadzącego działalność, o której mowa w art. 8 ust. 6 pkt 1"
+cytat = "zwalnia się go z opłacenia należnych składek z tego tytułu na jego własne obowiązkowe ubezpieczenia emerytalne, rentowe i wypadkowe"
 
 [[rachunek]]
-krok = "zus.wakacje_termin_do"
+krok = "jeden"
+dzialanie = "jeden"
+z = []
+wynik = "1"
+podstawy = [12]
+
+[[rachunek]]
+krok = "dwa"
+dzialanie = "suma"
+z = ["krok.jeden", "krok.jeden"]
+wynik = "2"
+podstawy = [12]
+
+[[rachunek]]
+krok = "minus_jeden"
+dzialanie = "roznica"
+z = ["krok.jeden", "krok.dwa"]
+wynik = "-1"
+podstawy = [12]
+
+[[rachunek]]
+krok = "poczatek_poprzedniego"
+dzialanie = "przesun:MIESIACE"
+z = ["dane.miesiac.od", "krok.minus_jeden"]
+wynik = 2026-12-01
+podstawy = [12]
+
+[[rachunek]]
+krok = "termin_od"
+dzialanie = "porownaj_dni:NIE_MNIEJSZE"
+z = ["dane.zlozono", "krok.poczatek_poprzedniego"]
+wynik = true
+podstawy = [12]
+
+[[rachunek]]
+krok = "termin_do"
 dzialanie = "porownaj_dni:MNIEJSZE"
 z = ["dane.zlozono", "dane.miesiac.od"]
 wynik = false
-podstawy = [5]
+podstawy = [12]
 
 [[rachunek]]
-krok = "zus.wakacje_termin_od"
+krok = "termin_wniosku"
 dzialanie = "ustal"
-z = ["dane.zlozono", "dane.miesiac.od"]
-wynik = true
-podstawy = [5]
+z = ["krok.termin_od", "krok.termin_do"]
+wynik = false
+podstawy = [12]
 
 [[pominiete]]
 pole = "ubezpieczeni"
@@ -118,7 +198,7 @@ powod = "Odmowa pada przy terminie, przed wykorzystaniem zwolnienia."
 podstawy = []
 
 [[pominiete]]
-pole = "skladki"
+pole = "podstawa_skladek"
 powod = "Odmowa pada przy terminie, przed składkami."
 podstawy = []
 
@@ -130,8 +210,8 @@ podstawy = []
 [odmowa]
 kod = "zus.wakacje_termin_wniosku"
 pole = "zlozono"
-z = []
-podstawy = []
+z = ["dane.zlozono"]
+podstawy = [12]
 
 [autor]
 sesja = "235-P3-N07-2-3"

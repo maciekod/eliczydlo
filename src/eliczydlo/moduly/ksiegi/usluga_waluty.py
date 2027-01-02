@@ -2,6 +2,9 @@
 
 Wycena zapisuje dekret na dzień bilansowy, dekret odwrotny na pierwszy dzień następnego roku i wiersz
 `wycena_zobowiazania` w jednej transakcji. Pozycja bez skutku dostaje wiersz bez dekretów.
+
+Kurs to ostatnia tabela NBP ogłoszona nie później niż wskazany dzień. Szuka jej `pobierz_kurs` z rdzenia, który cofa się
+dzień po dniu i zapisuje znaleziony kurs. Pobranie idzie przed transakcją, jak w rdzeniu.
 """
 
 from __future__ import annotations
@@ -35,7 +38,8 @@ from eliczydlo.moduly.ksiegi.reguly_waluty import WYBOR_KURS_OPERACJI, WYBOR_WYC
 from eliczydlo.moduly.ksiegi.usluga_dekret import stornuj_dekret_w_transakcji, zapisz_dekret_w_transakcji
 from eliczydlo.moduly.ksiegi.usluga_okres import okres_obrotowy, okresy_obrotowe, wymagaj_ksiag
 from eliczydlo.moduly.ksiegi.usluga_rozrachunki import otwarte_rozrachunki
-from eliczydlo.moduly.rdzen.usluga import kurs_nbp
+from eliczydlo.moduly.rdzen.dane_kurs import KursNbp, PobierzKurs
+from eliczydlo.moduly.rdzen.usluga import pobierz_kurs
 from eliczydlo.silnik import dziennik
 from eliczydlo.silnik.baza.zapis import cofnij, dodaj_zapis
 from eliczydlo.silnik.kontekst import Kontekst
@@ -57,6 +61,8 @@ KODY_ODMOW: tuple[str, ...] = (
 _WALUTA_PLN = "PLN"
 # Syntetyka 030 planu wzorcowego i jej analityka to inwestycje długoterminowe, które art. 35 ust. 2 i 4 wycenia inaczej.
 _SYNTETYKA_INWESTYCJI = "030"
+# Zespół 7 planu kont to przychody. Pozostałe konta wynikowe to koszty, także konta o saldzie dwustronnym.
+_ZESPOL_PRZYCHODOW = "7"
 
 
 @dataclass(frozen=True, slots=True)
@@ -75,9 +81,7 @@ class _Pozycja:
 class _Wycena:
     # Pozycja po liczeniu: kurs NBP i wynik reguły, zanim cokolwiek zostanie zapisane.
     poz: _Pozycja
-    kurs_sredni: Decimal
-    data_kursu: date
-    tabela: str
+    kurs: KursNbp
     bilansowa: Decimal
     skutek: Decimal
     przychod: Decimal
@@ -110,16 +114,16 @@ def _kurs_sredni(k: Kontekst, p: PytanieKursuOperacji) -> tuple[Decimal | None, 
     )
     if not potrzebny:
         return None, None
-    kurs = kurs_nbp(k, p.waluta, dzien_przed(p.dzien_operacji))
+    kurs = _ostatni_kurs(k, p.waluta, dzien_przed(p.dzien_operacji))
     return kurs.kurs, kurs.data
 
 
+def _ostatni_kurs(k: Kontekst, waluta: str, dzien: date) -> KursNbp:
+    # Ostatnia tabela NBP ogłoszona nie później niż `dzien`. Brak kursu to dopiero brak tabel w ostatnich dniach.
+    return pobierz_kurs(k, PobierzKurs(waluta=waluta, dzien=dzien)).kurs
+
+
 def wycen_waluty(k: Kontekst, p: WycenWaluty) -> WynikWycenyWalut:
-    with transakcja(k.conn):
-        return _wycen_w_transakcji(k, p)
-
-
-def _wycen_w_transakcji(k: Kontekst, p: WycenWaluty) -> WynikWycenyWalut:
     okres = okres_obrotowy(k, p.okres_obrotowy_id)
     dzien = okres.okres.do
     wymagaj_ksiag(k, dzien)
@@ -135,11 +139,41 @@ def _wycen_w_transakcji(k: Kontekst, p: WycenWaluty) -> WynikWycenyWalut:
                 pole="rachunki",
                 przepisy=(),
             )
-    # Najpierw liczy się wszystkie pozycje, a dopiero potem zapisuje, żeby odmowa nie zostawiła części zapisów.
-    wyceny = tuple(_wylicz(k, poz, dzien) for poz in pozycje)
+    # Kursy pobiera się przed transakcją, bo pobranie może sięgnąć po tabelę z sieci. Liczenie i zapis są w transakcji.
+    wyceny = tuple(_wylicz(k, poz, _ostatni_kurs(k, poz.waluta, dzien), dzien) for poz in pozycje)
+    with transakcja(k.conn):
+        return _zapisz_wyceny(k, p, dzien, nastepny, wyceny)
+
+
+def _wylicz(k: Kontekst, poz: _Pozycja, kurs: KursNbp, dzien: date) -> _Wycena:
+    dane = DaneWyceny(
+        strona=poz.strona,
+        kwota_waluty=poz.kwota_waluty,
+        kurs_sredni=kurs.kurs,
+        data_kursu=kurs.data,
+        wartosc_ksiegowa=poz.wartosc_ksiegowa,
+    )
+    obliczenie = policz(WYBOR_WYCENY, dane, cechy=k.firma.na_dzien(dzien), na_dzien=dzien, przepisy=k.przepisy)
+    return _Wycena(
+        poz=poz,
+        kurs=kurs,
+        bilansowa=obliczenie.kwota("wartosc_bilansowa").wartosc,
+        skutek=obliczenie.kwota("skutek").wartosc,
+        przychod=obliczenie.kwota("przychod_finansowy").wartosc,
+        koszt=obliczenie.kwota("koszt_finansowy").wartosc,
+    )
+
+
+def _zapisz_wyceny(
+    k: Kontekst,
+    p: WycenWaluty,
+    dzien: date,
+    nastepny: OkresObrotowy,
+    wyceny: tuple[_Wycena, ...],
+) -> WynikWycenyWalut:
+    bez_roznicy = 0
     wynik_przychody = Decimal("0")
     wynik_koszty = Decimal("0")
-    bez_roznicy = 0
     for wycena in wyceny:
         wycena_id: int | None = None
         odwrocenie_id: int | None = None
@@ -155,9 +189,9 @@ def _wycen_w_transakcji(k: Kontekst, p: WycenWaluty) -> WynikWycenyWalut:
             "dzien": dzien.isoformat(),
             "waluta": wycena.poz.waluta,
             "kwota_wal": str(wycena.poz.kwota_waluty),
-            "kurs": str(wycena.kurs_sredni),
-            "tabela_nbp": wycena.tabela,
-            "data_kursu": wycena.data_kursu.isoformat(),
+            "kurs": str(wycena.kurs.kurs),
+            "tabela_nbp": wycena.kurs.tabela,
+            "data_kursu": wycena.kurs.data.isoformat(),
             "wartosc_ksiegowa_gr": na_grosze(wycena.poz.wartosc_ksiegowa),
             "wartosc_bilansowa_gr": na_grosze(wycena.bilansowa),
             "skutek_gr": na_grosze(wycena.skutek),
@@ -171,28 +205,6 @@ def _wycen_w_transakcji(k: Kontekst, p: WycenWaluty) -> WynikWycenyWalut:
         bez_roznicy=bez_roznicy,
         przychody=wynik_przychody,
         koszty=wynik_koszty,
-    )
-
-
-def _wylicz(k: Kontekst, poz: _Pozycja, dzien: date) -> _Wycena:
-    kurs = kurs_nbp(k, poz.waluta, dzien)
-    dane = DaneWyceny(
-        strona=poz.strona,
-        kwota_waluty=poz.kwota_waluty,
-        kurs_sredni=kurs.kurs,
-        data_kursu=kurs.data,
-        wartosc_ksiegowa=poz.wartosc_ksiegowa,
-    )
-    obliczenie = policz(WYBOR_WYCENY, dane, cechy=k.firma.na_dzien(dzien), na_dzien=dzien, przepisy=k.przepisy)
-    return _Wycena(
-        poz=poz,
-        kurs_sredni=kurs.kurs,
-        data_kursu=kurs.data,
-        tabela=kurs.tabela,
-        bilansowa=obliczenie.kwota("wartosc_bilansowa").wartosc,
-        skutek=obliczenie.kwota("skutek").wartosc,
-        przychod=obliczenie.kwota("przychod_finansowy").wartosc,
-        koszt=obliczenie.kwota("koszt_finansowy").wartosc,
     )
 
 
@@ -348,10 +360,10 @@ def wycena_w_wyniku(k: Kontekst, okres: Okres) -> WycenaWWyniku:
     # Liczy się w groszach, a złote wychodzą dopiero na końcu.
     przychody: dict[str, int] = {"wycena": 0, "odwrocenie": 0}
     koszty: dict[str, int] = {"wycena": 0, "odwrocenie": 0}
-    for rola, typ_salda, strona, kwota_gr in baza_waluty.obroty_wyniku(k.conn, okres.od, okres.do):
-        # Wn dodatnio, Ma ujemnie. Konto z saldem Ma to przychód, a pozostałe konta wynikowe to koszty.
+    for rola, numer, strona, kwota_gr in baza_waluty.obroty_wyniku(k.conn, okres.od, okres.do):
+        # Wn dodatnio, Ma ujemnie. Przychód to Ma minus Wn, koszt to Wn minus Ma, więc znak salda daje znak kwoty.
         wn = kwota_gr if strona == "WN" else -kwota_gr
-        if typ_salda == "MA":
+        if numer.startswith(_ZESPOL_PRZYCHODOW):
             przychody[rola] -= wn
         else:
             koszty[rola] += wn

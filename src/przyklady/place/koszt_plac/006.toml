@@ -1,0 +1,69 @@
+opis = "Składki JDG za maj zapłacone dzień po terminie 21.06.2027: koszt przypada na dzień zapłaty, 22.06.2027."
+na_dzien = 2027-05-31
+
+[cechy]
+forma = "JDG"
+ksiega = "KSIEGI_RACHUNKOWE"
+opodatkowanie = "LINIOWY"
+vat = "CZYNNY"
+
+[dane]
+rodzaj = "SKLADKI_PLATNIKA_PRACOWNIK"
+kwota = "6000"
+termin = 2027-06-21
+zaplacono = 2027-06-22
+brak = ["dzien_dowodu"]
+
+[[pominiete]]
+pole = "rodzaj"
+powod = "Rodzaj wybiera termin składek płatnika i ustalenie dnia kosztu."
+podstawy = [1]
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 22 ust. 6bb"
+cytat = "W przypadku uchybienia temu terminowi do składek tych stosuje się art. 23 ust. 1 pkt 55a i ust. 3d."
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 23 ust. 1 pkt 55a"
+cytat = "nieopłaconych do Zakładu Ubezpieczeń Społecznych składek"
+
+[[rachunek]]
+krok = "w_terminie"
+dzialanie = "porownaj_dni:NIE_WIEKSZE"
+z = ["dane.zaplacono", "dane.termin"]
+wynik = false
+podstawy = [1]
+
+[[rachunek]]
+krok = "dzien_kosztu"
+dzialanie = "przyjmij"
+z = ["dane.zaplacono"]
+wynik = 2027-06-22
+podstawy = [1, 2]
+
+[[rachunek]]
+krok = "koszt"
+dzialanie = "suma"
+z = ["dane.kwota"]
+wynik = "6000"
+podstawy = [1]
+
+[[rachunek]]
+krok = "poza_kosztami"
+dzialanie = "zero"
+z = []
+wynik = "0"
+podstawy = [1]
+
+[wynik]
+koszt = "6000"
+poza_kosztami = "0"
+
+[ustalenia]
+dzien_kosztu = 2027-06-22
+
+[autor]
+sesja = "255-P3-PrzykladyPlace"
+dzien = 2027-01-02

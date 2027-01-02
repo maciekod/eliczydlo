@@ -18,8 +18,9 @@ from eliczydlo.przeniesienie.moduly.zus import (
     KOD_ER_BEZ_ETATU,
     KOD_STATUSU,
     KOD_WAKACJE,
-    KOD_ZGLOSZENIE_BEZ_PLIKU,
+    KOD_WAKACJE_WIELE,
     KOD_WSPOLPRACUJACA,
+    KOD_ZGLOSZENIE_BEZ_PLIKU,
 )
 from eliczydlo.przeniesienie.opis import wczytaj
 from eliczydlo.przeniesienie.zrodlo import Zrodlo
@@ -35,8 +36,12 @@ CZAS = "2026-01-05T08:00:00.000Z"
 STARA_BAZA = """
 CREATE TABLE ubezpieczony (
   id INTEGER PRIMARY KEY AUTOINCREMENT, imie TEXT, nazwisko TEXT, rola TEXT NOT NULL,
-  prawo_emerytury_renty TEXT, stopien_niepelnosprawnosci TEXT, utworzono_ts TEXT,
-  entity_id TEXT NOT NULL DEFAULT ''
+  prawo_emerytury_renty TEXT NOT NULL DEFAULT '0', stopien_niepelnosprawnosci TEXT NOT NULL DEFAULT '0',
+  utworzono_ts TEXT, entity_id TEXT NOT NULL DEFAULT ''
+);
+CREATE TABLE ubezpieczony_status_historia (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, ubezpieczony_id INTEGER NOT NULL, od_dnia TEXT NOT NULL,
+  prawo_emerytury_renty TEXT NOT NULL, stopien_niepelnosprawnosci TEXT NOT NULL, entity_id TEXT NOT NULL DEFAULT ''
 );
 CREATE TABLE okres_ubezpieczenia (
   id INTEGER PRIMARY KEY AUTOINCREMENT, ubezpieczony_id INTEGER NOT NULL, kod_tytulu TEXT NOT NULL,
@@ -78,8 +83,10 @@ CREATE TABLE wspolnik_zgloszenie (
 """
 
 
-def _stara(plik: Path, *, prawo: str | None = None, rola_drugiej: str = "osoba_wspolpracujaca") -> sqlite3.Connection:
-    """Stara baza z dwiema osobami: właścicielem o numerze 1 i drugą osobą o numerze 2."""
+def _stara(plik: Path, *, prawo: str = "0", rola_drugiej: str = "osoba_wspolpracujaca") -> sqlite3.Connection:
+    """Stara baza z dwiema osobami: właścicielem o numerze 1 i drugą osobą o numerze 2.
+
+    Osoba 1 ma jeden wpis historii statusu od 0001-01-01, tak jak migracja 0302."""
     conn = sqlite3.connect(plik)
     conn.executescript(STARA_BAZA)
     _wstaw(
@@ -90,7 +97,7 @@ def _stara(plik: Path, *, prawo: str | None = None, rola_drugiej: str = "osoba_w
         nazwisko="Fikcyjny",
         rola="wlasciciel",
         prawo_emerytury_renty=prawo,
-        stopien_niepelnosprawnosci=None,
+        stopien_niepelnosprawnosci="0",
         utworzono_ts=CZAS,
     )
     _wstaw(
@@ -100,9 +107,18 @@ def _stara(plik: Path, *, prawo: str | None = None, rola_drugiej: str = "osoba_w
         imie="Anna",
         nazwisko="Fikcyjna",
         rola=rola_drugiej,
-        prawo_emerytury_renty=None,
-        stopien_niepelnosprawnosci=None,
+        prawo_emerytury_renty="0",
+        stopien_niepelnosprawnosci="0",
         utworzono_ts=CZAS,
+    )
+    _wstaw(
+        conn,
+        "ubezpieczony_status_historia",
+        ubezpieczony_id=1,
+        od_dnia="0001-01-01",
+        prawo_emerytury_renty=prawo,
+        stopien_niepelnosprawnosci="0",
+        entity_id="",
     )
     return conn
 
@@ -190,7 +206,7 @@ def test_opis_pokrywa_kolumny_tabel_zus() -> None:
 
 
 def test_kod_bez_statusu_przenosi_cztery_cyfry_bez_sprawy(tmp_path: Path) -> None:
-    # X-01: kod 051000 bez statusu osoby. Kod tytułu to 0510, a brak statusu nie daje sprawy.
+    # X-01: kod 051000 przy statusie 0 i 0. Kod tytułu to 0510, a zgodny status nie daje sprawy.
     stara_plik = tmp_path / "stara.sqlite"
     stara = _stara(stara_plik)
     _okres(stara, kod="051000", od="2026-01-01")
@@ -214,6 +230,44 @@ def test_status_inny_niz_kod_daje_sprawe_i_zapisuje_kod_czterocyfrowy(tmp_path: 
 
     assert [s.kod for s in wynik.sprawy] == [KOD_STATUSU]
     assert _zapytanie(nowa, "SELECT kod_tytulu FROM okres_ubezpieczenia") == [("0512",)]
+
+
+def test_status_bierze_sie_z_historii_na_dzien_okresu(tmp_path: Path) -> None:
+    # Status 0 do 1.03.2026, potem 1. Kod 011000 zgadza się z pierwszym okresem, a z drugim już nie.
+    stara_plik = tmp_path / "stara.sqlite"
+    stara = _stara(stara_plik)
+    _wstaw(
+        stara,
+        "ubezpieczony_status_historia",
+        ubezpieczony_id=1,
+        od_dnia="2026-03-01",
+        prawo_emerytury_renty="1",
+        stopien_niepelnosprawnosci="0",
+        entity_id="",
+    )
+    _okres(stara, kod="011000", od="2026-01-01", do="2026-02-28")
+    _okres(stara, kod="011000", od="2026-03-01")
+    stara.close()
+
+    wynik, _nowa = _przenies(tmp_path, stara_plik, "historia")
+
+    assert [s.kod for s in wynik.sprawy] == [KOD_STATUSU]
+    assert "z dnia 2026-03-01" in wynik.sprawy[0].opis
+
+
+def test_brak_historii_porownuje_z_biezacym_stanem_i_to_mowi_sprawa(tmp_path: Path) -> None:
+    stara_plik = tmp_path / "stara.sqlite"
+    stara = _stara(stara_plik)
+    stara.execute("DELETE FROM ubezpieczony_status_historia")
+    stara.execute("UPDATE ubezpieczony SET prawo_emerytury_renty = '1' WHERE id = 1")
+    stara.commit()
+    _okres(stara, kod="011000", od="2026-01-01")
+    stara.close()
+
+    wynik, _nowa = _przenies(tmp_path, stara_plik, "bez_historii")
+
+    assert [s.kod for s in wynik.sprawy] == [KOD_STATUSU]
+    assert "stan bieżący" in wynik.sprawy[0].opis
 
 
 def test_podstawa_mzp_roku_zostaje_kwota_wpisana_za_rok(tmp_path: Path) -> None:
@@ -279,8 +333,8 @@ def test_ulga_na_start_bez_konca_zostaje_bez_konca(tmp_path: Path) -> None:
     wynik, nowa = _przenies(tmp_path, stara_plik, "ulga")
 
     assert wynik.odmowy == ()
-    assert _zapytanie(nowa, 'SELECT rodzaj, od, "do", rolnik_art_5a FROM ulga_skladkowa') == [
-        ("ulga_na_start", "2026-10-01", None, None)
+    assert _zapytanie(nowa, 'SELECT rodzaj, od, "do" FROM ulga_skladkowa') == [
+        ("ulga_na_start", "2026-10-01", None)
     ]
 
 
@@ -296,9 +350,67 @@ def test_er_z_etatu_bez_wiersza_etatu_daje_sprawe(tmp_path: Path) -> None:
     assert [s.kod for s in wynik.sprawy] == [KOD_ER_BEZ_ETATU]
 
 
-def test_wakacje_bez_wiedzy_o_chorobowym_daja_sprawe_i_miesiac_po_miesiacu(tmp_path: Path) -> None:
-    # Wakacje od 1.06.2026 do 31.07.2026 są w starej `ulga_skladkowa`. Bez odpowiedzi to sprawa, a z odpowiedzią
-    # każdy miesiąc dostaje własne oświadczenie z tą samą wartością.
+def test_wakacje_jednego_miesiaca_bez_wiedzy_o_chorobowym_daja_sprawe(tmp_path: Path) -> None:
+    # Wakacje za czerwiec 2026 są w starej `ulga_skladkowa` (id 1). Bez odpowiedzi to sprawa i zero oświadczeń.
+    stara_plik = tmp_path / "stara.sqlite"
+    stara = _stara(stara_plik)
+    okres = _okres(stara, kod="011000", od="2026-01-01")
+    _wstaw(
+        stara,
+        "ulga_skladkowa",
+        okres_ubezpieczenia_id=okres,
+        rodzaj="wakacje_skladkowe",
+        obowiazuje_od="2026-06-01",
+        obowiazuje_do="2026-06-30",
+        podstawa_prawna="art. 17a",
+        utworzono_ts=CZAS,
+        byly_pracodawca=None,
+        liczona_od=None,
+    )
+    stara.close()
+
+    wynik, nowa = _przenies(tmp_path, stara_plik, "wakacje_bez")
+
+    assert [s.kod for s in wynik.sprawy] == [KOD_WAKACJE]
+    assert _zapytanie(nowa, "SELECT COUNT(*) FROM oswiadczenie") == [(0,)]
+
+
+def test_wakacje_jednego_miesiaca_z_odpowiedzia_maja_pochodzenie_starego_wiersza(tmp_path: Path) -> None:
+    stara_plik = tmp_path / "stara.sqlite"
+    stara = _stara(stara_plik)
+    okres = _okres(stara, kod="011000", od="2026-01-01")
+    _wstaw(
+        stara,
+        "ulga_skladkowa",
+        okres_ubezpieczenia_id=okres,
+        rodzaj="wakacje_skladkowe",
+        obowiazuje_od="2026-06-01",
+        obowiazuje_do="2026-06-30",
+        podstawa_prawna="art. 17a",
+        utworzono_ts=CZAS,
+        byly_pracodawca=None,
+        liczona_od=None,
+    )
+    stara.close()
+    wybor = WyborSprawy(
+        sprawa=id_sprawy(KOD_WAKACJE, (Pochodzenie("ulga_skladkowa", "1"),)),
+        wybor="przyznane_z_chorobowym",
+        powod="Sprawdzono w rozstrzygnięciu ZUS.",
+    )
+
+    wynik, nowa = _przenies(tmp_path, stara_plik, "wakacje_z", (wybor,))
+
+    assert wynik.sprawy == ()
+    assert _zapytanie(nowa, 'SELECT od, "do", wartosc, osoba_id FROM oswiadczenie') == [
+        ("2026-06-01", "2026-06-30", "przyznane_z_chorobowym", 1)
+    ]
+    assert _zapytanie(
+        nowa,
+        "SELECT stara_tabela, stare_id FROM przeniesienie_id WHERE nowa_tabela = 'oswiadczenie'",
+    ) == [("ulga_skladkowa", "1")]
+
+
+def test_wakacje_na_kilka_miesiecy_daja_odmowe_z_pochodzeniem(tmp_path: Path) -> None:
     stara_plik = tmp_path / "stara.sqlite"
     stara = _stara(stara_plik)
     okres = _okres(stara, kod="011000", od="2026-01-01")
@@ -316,22 +428,11 @@ def test_wakacje_bez_wiedzy_o_chorobowym_daja_sprawe_i_miesiac_po_miesiacu(tmp_p
     )
     stara.close()
 
-    wynik_bez, nowa_bez = _przenies(tmp_path, stara_plik, "wakacje_bez")
-    assert [s.kod for s in wynik_bez.sprawy] == [KOD_WAKACJE]
-    assert _zapytanie(nowa_bez, "SELECT COUNT(*) FROM oswiadczenie") == [(0,)]
+    wynik, nowa = _przenies(tmp_path, stara_plik, "wakacje_wiele")
 
-    wybor = WyborSprawy(
-        sprawa=id_sprawy(KOD_WAKACJE, (Pochodzenie("ulga_skladkowa", "2"),)),
-        wybor="przyznane_z_chorobowym",
-        powod="Sprawdzono w rozstrzygnięciu ZUS.",
-    )
-    wynik, nowa = _przenies(tmp_path, stara_plik, "wakacje", (wybor,))
-
-    assert wynik.sprawy == ()
-    assert _zapytanie(nowa, 'SELECT od, "do", wartosc FROM oswiadczenie ORDER BY od') == [
-        ("2026-06-01", "2026-06-30", "przyznane_z_chorobowym"),
-        ("2026-07-01", "2026-07-31", "przyznane_z_chorobowym"),
-    ]
+    assert [o.kod for o in wynik.odmowy] == [KOD_WAKACJE_WIELE]
+    assert wynik.odmowy[0].zrodla == (Pochodzenie("ulga_skladkowa", "1"),)
+    assert _zapytanie(nowa, "SELECT COUNT(*) FROM oswiadczenie") == [(0,)]
 
 
 def test_wspolpracujaca_z_jedynym_wlascicielem_wskazuje_go(tmp_path: Path) -> None:
@@ -356,6 +457,39 @@ def test_wspolpracujaca_z_jedynym_wlascicielem_wskazuje_go(tmp_path: Path) -> No
 
     assert KOD_WSPOLPRACUJACA not in [s.kod for s in wynik.sprawy]
     assert _zapytanie(nowa, "SELECT osoba_id, wspolpracuje_z_osoba_id FROM okres_ubezpieczenia") == [(2, 1)]
+
+
+def test_dwoch_wlascicieli_daje_sprawe_wspolpracujacej(tmp_path: Path) -> None:
+    stara_plik = tmp_path / "stara.sqlite"
+    stara = _stara(stara_plik)
+    _wstaw(
+        stara,
+        "ubezpieczony",
+        id=3,
+        imie="Piotr",
+        nazwisko="Fikcyjny",
+        rola="wlasciciel",
+        prawo_emerytury_renty="0",
+        stopien_niepelnosprawnosci="0",
+        utworzono_ts=CZAS,
+    )
+    _wstaw(
+        stara,
+        "okres_ubezpieczenia",
+        ubezpieczony_id=2,
+        kod_tytulu="051000",
+        obowiazuje_od="2026-01-01",
+        obowiazuje_do=None,
+        podstawa_zdrowotnej="dochod",
+        utworzono_ts=CZAS,
+        podstawa_deklarowana=None,
+        podstawa_er_z_etatu=None,
+    )
+    stara.close()
+
+    wynik, _nowa = _przenies(tmp_path, stara_plik, "dwoch_wlascicieli")
+
+    assert [s.kod for s in wynik.sprawy] == [KOD_WSPOLPRACUJACA]
 
 
 def test_zgloszenie_bez_pliku_daje_sprawe(tmp_path: Path) -> None:
@@ -410,3 +544,43 @@ def test_zgloszenie_z_plikiem_przechodzi_z_typem_pdf(tmp_path: Path) -> None:
     assert _zapytanie(nowa, "SELECT nazwa, typ_mime, sciezka FROM plik") == [
         ("zua.pdf", "application/pdf", "/var/tmp/zgloszenia/zua.pdf")
     ]
+
+
+def test_dowod_bez_brakujacych_wierszy_bez_wakacji(tmp_path: Path) -> None:
+    # Synteza: każdy stary wiersz tej kartoteki ma wpis w przeniesienie_id i odtworzenie go zwraca, więc dowód
+    # nie pokazuje brakujących wierszy ani różnic. Wakacji tu nie ma, bo ich dowód jeszcze nie odtwarza.
+    stara_plik = tmp_path / "stara.sqlite"
+    stara = _stara(stara_plik)
+    okres = _okres(stara, kod="011000", od="2026-01-01", do="2026-06-30")
+    _wstaw(
+        stara,
+        "ulga_skladkowa",
+        okres_ubezpieczenia_id=okres,
+        rodzaj="ulga_na_start",
+        obowiazuje_od="2026-01-01",
+        obowiazuje_do="2026-06-30",
+        podstawa_prawna="art. 18a ust. 1",
+        utworzono_ts=CZAS,
+        byly_pracodawca=0,
+        liczona_od="2026-01-01",
+    )
+    _wstaw(stara, "zakres_skladek_okresu", okres_ubezpieczenia_id=okres, skladka="emerytalne")
+    _wstaw(
+        stara,
+        "podstawa_etatu",
+        ubezpieczony_id=1,
+        miesiac_od="2026-03",
+        miesiac_do="2026-05",
+        kwota="5000.00",
+        utworzono_ts=CZAS,
+    )
+    _wstaw(stara, "podstawa_mzp_roku", ubezpieczony_id=1, rok=2026, kwota="1441.80", utworzono_ts=CZAS)
+    stara.close()
+
+    wynik, nowa = _przenies(tmp_path, stara_plik, "bez_brakow")
+    dowody = _dowod(stara_plik, nowa, wynik)
+
+    assert wynik.odmowy == ()
+    assert wynik.sprawy == ()
+    assert [r for t in dowody for r in t.roznice] == []
+    assert all(s.zgodna for t in dowody for s in t.sumy)

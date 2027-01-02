@@ -1,0 +1,62 @@
+opis = "Kwota 100,01 zł na dwa miesiące, pierwsza rata: 50,005 zł zaokrągla się od połowy w górę do 50,01 zł."
+na_dzien = 2027-01-31
+
+[cechy]
+forma = "SPOLKA_ZOO"
+ksiega = "KSIEGI_RACHUNKOWE"
+opodatkowanie = "CIT"
+vat = "CZYNNY"
+
+[dane]
+kwota = "100.01"
+miesiecy = "2"
+numer_raty = "1"
+prog = "0"
+
+[[pominiete]]
+pole = "numer_raty"
+powod = "Wybiera, czy rata jest ostatnia; pierwsza rata nie niesie reszty z zaokrąglenia."
+podstawy = [1]
+
+[[podstawa]]
+eli = "DU/1994/591"
+jednostka = "art. 6 ust. 2"
+cytat = "zaliczane będą koszty lub przychody dotyczące przyszłych okresów"
+
+[[rachunek]]
+krok = "ponizej_progu"
+dzialanie = "porownaj:MNIEJSZE"
+z = ["dane.kwota", "dane.prog"]
+wynik = false
+podstawy = [1]
+
+[[rachunek]]
+krok = "rowna"
+dzialanie = "iloraz"
+z = ["dane.kwota", "dane.miesiecy"]
+wynik = "50.005"
+podstawy = [1]
+
+[[rachunek]]
+krok = "zaokraglona"
+dzialanie = "zaokraglij:GROSZ_OD_POLOWY"
+z = ["krok.rowna"]
+wynik = "50.01"
+podstawy = [1]
+
+[[rachunek]]
+krok = "rata"
+dzialanie = "suma"
+z = ["krok.zaokraglona"]
+wynik = "50.01"
+podstawy = [1]
+
+[wynik]
+rata = "50.01"
+
+[ustalenia]
+ponizej_progu = false
+
+[autor]
+sesja = "255-P3-PrzykladyPlace"
+dzien = 2027-01-02

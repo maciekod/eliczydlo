@@ -11,6 +11,7 @@ from eliczydlo.moduly.pit.operacje_koszt import OPERACJE_KOSZTU
 from eliczydlo.moduly.pit.operacje_kwartalne import OPERACJE_KWARTALNE
 from eliczydlo.moduly.pit.operacje_kwoty_zeznania import OPERACJE_KWOTY_ZEZNANIA
 from eliczydlo.moduly.pit.operacje_odliczenia import OPERACJE_ODLICZEN
+from eliczydlo.moduly.pit.operacje_skladki import OPERACJE_SKLADEK
 from eliczydlo.moduly.pit.operacje_wydatki import OPERACJE_WIERZYTELNOSCI, OPERACJE_WYDATKI
 from eliczydlo.moduly.pit.operacje_uproszczone import OPERACJE_UPROSZCZONE
 from eliczydlo.moduly.pit.operacje_termin import OPERACJE_TERMIN
@@ -19,6 +20,7 @@ from eliczydlo.moduly.pit.operacje_rozliczenie_ulg import OPERACJE_ROZLICZENIA_U
 from eliczydlo.moduly.pit.operacje_ulgi_firmy import OPERACJE_HISTORII_ULG, OPERACJE_LISTY_ZGLOSZEN, OPERACJE_ZGLOSZEN_ULG
 from eliczydlo.moduly.pit.operacje_zagranica_opp import OPERACJE_ZAGRANICA_OPP
 from eliczydlo.moduly.pit.operacje_zeznanie import OPERACJE_ZEZNANIA_WYBOROW
+from eliczydlo.moduly.pit.operacje_zwolnienia import OPERACJE_PRAWA_ZWOLNIENIA
 from eliczydlo.moduly.pit.operacje_zwolnienie import OPERACJE_ZWOLNIENIA
 
 OPERACJE = (
@@ -36,6 +38,7 @@ OPERACJE = (
     *OPERACJE_KWOTY_ZEZNANIA,
     *OPERACJE_KWARTALNE,
     *OPERACJE_ODLICZEN,
+    *OPERACJE_SKLADEK,
     *OPERACJE_ULGI,
     *OPERACJE_ZGLOSZEN_ULG,
     *OPERACJE_LISTY_ZGLOSZEN,
@@ -43,4 +46,5 @@ OPERACJE = (
     *OPERACJE_ROZLICZENIA_ULG,
     *OPERACJE_ZEZNANIA_WYBOROW,
     *OPERACJE_ZWOLNIENIA,
+    *OPERACJE_PRAWA_ZWOLNIENIA,
 )

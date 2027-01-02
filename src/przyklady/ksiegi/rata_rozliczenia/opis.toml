@@ -1,0 +1,22 @@
+pytanie = "Jaka kwota raty rozliczenia w czasie przypada na miesiąc, z resztą z zaokrąglenia na ostatniej racie, a kiedy kwota jest poniżej progu albo firma nie prowadzi ksiąg rachunkowych?"
+dzien = "koniec_miesiaca_raty"
+
+[pola]
+kwota = "kwota z dekretu źródłowego, która ma być rozliczona w czasie"
+miesiecy = "liczba miesięcy rozliczenia, od miesiąca dekretu"
+numer_raty = "numer raty, liczony od pierwszego miesiąca rozliczenia; równy liczbie miesięcy to ostatnia rata"
+prog = "próg rozliczeń z polityki rachunkowości na dzień dekretu"
+
+[kwoty]
+rata = "kwota raty za miesiąc, zaokrąglona do grosza; na ostatniej racie zawiera resztę z zaokrąglenia"
+
+[ustalenia]
+ponizej_progu = "czy kwota jest niższa niż próg; przy prawdzie usługa odmawia rozliczenia w czasie"
+
+[odmowy]
+"ksiegi.nie_prowadzi_ksiag" = "Firma prowadzi KPiR, a rozliczenia w czasie są tylko w księgach rachunkowych"
+
+[[watpliwosc]]
+pole = "miesiecy"
+jednostka = "art. 6 ust. 2"
+opis = "Ustawa nie podaje metody rozłożenia kwoty na miesiące. Plan przyjmuje równe raty zaokrąglone do grosza z resztą na ostatniej racie, to założenie planu, nie wynik przepisu."

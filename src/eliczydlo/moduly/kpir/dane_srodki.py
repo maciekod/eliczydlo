@@ -315,3 +315,52 @@ class CzescRaty:
 @dataclass(frozen=True, slots=True)
 class DaneRaty:
     czesci: tuple[CzescRaty, ...]
+
+
+class PodstawaWkladu(Enum):
+    AMORTYZOWANY = auto()
+    WYDATKI = auto()
+    RYNKOWA = auto()
+
+
+@dataclass(frozen=True, slots=True)
+class DaneWartosciPoczatkowej:
+    """Pola przyjęcia potrzebne do wartości początkowej. Brak odpowiedzi to `None`, nigdy wartość domyślna."""
+
+    sposob: SposobNabycia
+    kwota_zbywcy: Decimal | None
+    vat_naliczony: Decimal
+    vat_odliczony: Decimal
+    koszty_zakupu: Decimal
+    roznice_kursowe: Decimal
+    montaz: Decimal
+    wartosc_rynkowa: Decimal | None
+    wartosc_z_umowy: Decimal | None
+    przychod_czesciowy: Decimal | None
+    koszt_wytworzenia: Decimal | None
+    wlasna_praca: Decimal | None
+    wartosc_ustalona: Decimal | None
+    podstawa_wkladu: PodstawaWkladu | None
+    powierzchnia_m2: Decimal | None
+    uzywany_przed_ewidencja: bool
+    udzial_licznik: int
+    udzial_mianownik: int
+    wspolnosc_malzenska: bool
+    malzonkowie_odrebnie: bool
+
+
+@dataclass(frozen=True, slots=True)
+class CzescDodatkowa:
+    cena_jednostkowa: Decimal
+    sztuk: int
+
+
+@dataclass(frozen=True, slots=True)
+class DaneUlepszenia:
+    """Prace ulepszeniowe roku dla jednego ulepszenia. `wczesniej_doliczone` to prace roku, które już powiększyły wartość."""
+
+    prace: Decimal
+    wczesniej_w_kosztach: Decimal
+    wczesniej_doliczone: Decimal
+    wzrost_wartosci_uzytkowej: bool
+    czesci: tuple[CzescDodatkowa, ...]

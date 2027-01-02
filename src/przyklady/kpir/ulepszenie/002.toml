@@ -1,0 +1,35 @@
+opis = "Krok N03-2-2, przykład ulepszenia 002: prace równe progowi 10 000 zł, nie są ulepszeniem."
+na_dzien = 2026-05-10
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "LINIOWY"
+vat = "CZYNNY"
+
+[dane]
+prace = "10000.00"
+wczesniej_w_kosztach = "0"
+wczesniej_doliczone = "0"
+wzrost_wartosci_uzytkowej = true
+
+[[fakt]]
+id = "prog"
+klucz = "kpir.prog_amortyzacji"
+wartosc = "10000.00"
+podstawy = [1]
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 22f ust. 3"
+cytat = "gdy wartość początkowa środka trwałego albo wartości niematerialnej i prawnej w dniu przyjęcia do używania jest wyższa niż"
+
+[wynik]
+zwiekszenie = "0"
+czesci_razem = "0"
+koszt_biezacy = "10000.00"
+koszt_do_cofniecia = "0"
+
+[autor]
+sesja = "239-P3-N03-2-2"
+dzien = 2027-01-02

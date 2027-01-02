@@ -1,0 +1,48 @@
+opis = "Wiersz 3-07 planu: dochód z księgi."
+na_dzien = 2026-12-31
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+przychod = "10000.00"
+koszty = "12000.00"
+roznica_remanentu = "0.00"
+udzial_licznik = "1"
+udzial_mianownik = "1"
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 24 ust. 2"
+cytat = "U podatników osiągających dochody z działalności gospodarczej i prowadzących księgi przychodów i rozchodów dochodem z działalności jest różnica pomiędzy przychodem w rozumieniu art. 14 a kosztami uzyskania"
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 44 ust. 2"
+cytat = "Dochodem z działalności gospodarczej stanowiącym podstawę obliczenia zaliczki u podatników prowadzących podatkowe księgi przychodów i rozchodów jest różnica pomiędzy wynikającym z tych ksiąg przychodem i kosztami jego uzyskania."
+
+[[rachunek]]
+krok = "przychod_udzialu"
+dzialanie = "przychód razy licznik przez mianownik"
+z = ["dane.przychod"]
+wynik = "10000.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "dochod"
+dzialanie = "przychód udziału minus koszty udziału"
+z = ["przychod_udzialu", "koszty_udzialu"]
+wynik = "-2000.00"
+podstawy = [1]
+
+[wynik]
+przychod_udzialu = "10000.00"
+koszty_udzialu = "12000.00"
+dochod = "-2000.00"
+
+[autor]
+sesja = "267-P3-N01-1-2i3"
+dzien = 2027-01-02

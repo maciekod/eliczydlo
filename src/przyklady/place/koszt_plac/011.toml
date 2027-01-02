@@ -1,0 +1,64 @@
+opis = "Wynagrodzenie pracownika spółki z o.o. zapłacone 10.06.2027 w terminie: koszt przypada na maj, bo spółka płaci CIT."
+na_dzien = 2027-05-31
+
+[cechy]
+forma = "SPOLKA_ZOO"
+ksiega = "KSIEGI_RACHUNKOWE"
+opodatkowanie = "CIT"
+vat = "CZYNNY"
+
+[dane]
+rodzaj = "NALEZNOSC_PRACOWNIKA"
+kwota = "6000"
+termin = 2027-06-10
+zaplacono = 2027-06-10
+brak = ["dzien_dowodu"]
+
+[[pominiete]]
+pole = "rodzaj"
+powod = "Rodzaj wybiera gałąź płac; ta sama gałąź dla wynagrodzenia, bez dnia rachunku."
+podstawy = [1]
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 15 ust. 4g"
+cytat = "Należności z tytułów, o których mowa w art. 12 ust. 1 i 6 ustawy z dnia 26 lipca 1991 r. o podatku dochodowym od osób fizycznych"
+
+[[rachunek]]
+krok = "w_terminie"
+dzialanie = "porownaj_dni:NIE_WIEKSZE"
+z = ["dane.zaplacono", "dane.termin"]
+wynik = true
+podstawy = [1]
+
+[[rachunek]]
+krok = "dzien_kosztu"
+dzialanie = "przyjmij"
+z = ["na_dzien"]
+wynik = 2027-05-31
+podstawy = [1]
+
+[[rachunek]]
+krok = "koszt"
+dzialanie = "suma"
+z = ["dane.kwota"]
+wynik = "6000"
+podstawy = [1]
+
+[[rachunek]]
+krok = "poza_kosztami"
+dzialanie = "zero"
+z = []
+wynik = "0"
+podstawy = [1]
+
+[wynik]
+koszt = "6000"
+poza_kosztami = "0"
+
+[ustalenia]
+dzien_kosztu = 2027-05-31
+
+[autor]
+sesja = "255-P3-PrzykladyPlace"
+dzien = 2027-01-02

@@ -1,0 +1,62 @@
+opis = "Koszt 600 zł z 10.12.2026, rozliczany na dwanaście miesięcy od grudnia; rata za styczeń 2027 to drugi miesiąc: 600 zł dzieli się na 12, czyli 50,00 zł. Próg 500 zł z dnia dekretu, nie z 2027 roku."
+na_dzien = 2027-01-31
+
+[cechy]
+forma = "SPOLKA_ZOO"
+ksiega = "KSIEGI_RACHUNKOWE"
+opodatkowanie = "CIT"
+vat = "CZYNNY"
+
+[dane]
+kwota = "600.00"
+miesiecy = "12"
+numer_raty = "2"
+prog = "500.00"
+
+[[pominiete]]
+pole = "numer_raty"
+powod = "Wybiera, czy rata jest ostatnia; druga rata z dwunastu nie niesie reszty z zaokrąglenia."
+podstawy = [1]
+
+[[podstawa]]
+eli = "DU/1994/591"
+jednostka = "art. 6 ust. 2"
+cytat = "zaliczane będą koszty lub przychody dotyczące przyszłych okresów"
+
+[[rachunek]]
+krok = "ponizej_progu"
+dzialanie = "porownaj:MNIEJSZE"
+z = ["dane.kwota", "dane.prog"]
+wynik = false
+podstawy = [1]
+
+[[rachunek]]
+krok = "rowna"
+dzialanie = "iloraz"
+z = ["dane.kwota", "dane.miesiecy"]
+wynik = "50"
+podstawy = [1]
+
+[[rachunek]]
+krok = "zaokraglona"
+dzialanie = "zaokraglij:GROSZ_OD_POLOWY"
+z = ["krok.rowna"]
+wynik = "50"
+podstawy = [1]
+
+[[rachunek]]
+krok = "rata"
+dzialanie = "suma"
+z = ["krok.zaokraglona"]
+wynik = "50"
+podstawy = [1]
+
+[wynik]
+rata = "50"
+
+[ustalenia]
+ponizej_progu = false
+
+[autor]
+sesja = "255-P3-PrzykladyPlace"
+dzien = 2027-01-02

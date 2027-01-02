@@ -10,6 +10,7 @@ from eliczydlo.moduly.kpir import (
     reguly_srodki_odpis,
     reguly_srodki_stawka,
     reguly_srodki_wnip,
+    reguly_srodki_wartosc,
     reguly_srodki_wspolne,
     reguly_wycena,
 )
@@ -24,6 +25,8 @@ from eliczydlo.moduly.kpir.dane_srodki import (
     DaneSprzedazy,
     DaneStawkiIndywidualnej,
     DaneStawkiWykazu,
+    DaneUlepszenia,
+    DaneWartosciPoczatkowej,
 )
 from eliczydlo.moduly.kpir.dane_srodki_odpis import DaneSymbolu
 from eliczydlo.moduly.kpir.dane_srodki_wnip import DaneWartosciFirmy, DaneWnip
@@ -37,7 +40,8 @@ WYBORY: tuple[
     | Wybor[DaneWartosciSpisu] | Wybor[DaneSymbolu] | Wybor[DaneStawkiWykazu] | Wybor[DaneWnip]
     | Wybor[DaneWartosciFirmy] | Wybor[DanePrzebiegu] | Wybor[PojazdSpecjalny] | Wybor[DaneKilometrowki]
     | Wybor[DaneKwalifikacji] | Wybor[DaneSprzedazy] | Wybor[DaneDochoduRocznego]
-    | Wybor[DaneStawkiIndywidualnej] | Wybor[DaneOdpisu] | Wybor[DaneOdpisuDoProgu] | Wybor[DaneRaty], ...,
+    | Wybor[DaneStawkiIndywidualnej] | Wybor[DaneOdpisu] | Wybor[DaneOdpisuDoProgu] | Wybor[DaneRaty]
+    | Wybor[DaneWartosciPoczatkowej] | Wybor[DaneUlepszenia], ...,
 ] = (
     WYBOR_OBOWIAZEK,
     WYBOR_BLEDOW,
@@ -53,6 +57,8 @@ WYBORY: tuple[
     reguly_srodki_wnip.WYBOR_STAWKI_WNIP,
     reguly_srodki_wnip.WYBOR_WARTOSCI_FIRMY,
     reguly_srodki_kwalifikacja.WYBOR_KWALIFIKACJI,
+    reguly_srodki_wartosc.WYBOR_WARTOSCI_POCZATKOWEJ,
+    reguly_srodki_wartosc.WYBOR_ULEPSZENIA,
     reguly_likwidacja.WYBOR_SPRZEDAZY_PO_LIKWIDACJI,
     reguly_pojazd.WYBOR_EWIDENCJA_PRZEBIEGU,
     reguly_pojazd.WYBOR_POJAZD_SPECJALNY,
@@ -63,4 +69,5 @@ KODY_ODMOW: tuple[str, ...] = (
     reguly_wycena.KODY_ODMOW + reguly_srodki_kst.KODY_ODMOW + reguly_srodki_wspolne.KODY_ODMOW
     + reguly_srodki_stawka.KODY_ODMOW + reguly_srodki_wnip.KODY_ODMOW + reguly_pojazd.KODY_ODMOW
     + reguly_srodki_kwalifikacja.KODY_ODMOW + reguly_likwidacja.KODY_ODMOW + reguly_srodki_odpis.KODY_ODMOW
+    + reguly_srodki_wartosc.KODY_ODMOW
 )

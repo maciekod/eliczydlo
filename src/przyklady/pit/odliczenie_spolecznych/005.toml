@@ -1,0 +1,46 @@
+opis = "Wiersz 2-S5 planu: składki społeczne do odliczenia."
+na_dzien = 2026-12-31
+brak = ["wymiana_informacji"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+wlasne = "10000.00"
+za_wspolpracujacych = "0.00"
+zagraniczne = "0.00"
+zagraniczne_wylaczone = "0.00"
+od_dochodu_zwolnionego = "4000.00"
+juz_rozliczone = "0.00"
+zwrocone = "0.00"
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 26 ust. 1 pkt 2 lit. a"
+cytat = "a) zapłaconych w roku podatkowym bezpośrednio na własne ubezpieczenia emerytalne, rentowe, chorobowe oraz wypadkowe podatnika oraz osób z nim współpracujących,"
+
+[[rachunek]]
+krok = "krajowe"
+dzialanie = "suma i odjęcie zwolnionego"
+z = ["dane.wlasne", "dane.za_wspolpracujacych"]
+wynik = "6000.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "odliczenie"
+dzialanie = "nie mniej niż zero"
+z = ["krajowe"]
+wynik = "6000.00"
+podstawy = [1]
+
+[wynik]
+krajowe = "6000.00"
+zagraniczne_uznane = "0.00"
+odliczenie = "6000.00"
+
+[autor]
+sesja = "267-P3-N01-1-2i3"
+dzien = 2027-01-02

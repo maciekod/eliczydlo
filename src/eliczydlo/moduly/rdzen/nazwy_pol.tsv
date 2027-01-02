@@ -85,6 +85,24 @@ ksiegi.okres_usun	okres_obrotowy_id	Numer roku	nowa
 ksiegi.okres_zakoncz	okres_obrotowy_id	Numer roku	nowa
 ksiegi.okres_zakoncz	do	Ostatni dzień roku	nowa
 ksiegi.okres_zakoncz	podstawa_zamkniecia	Przyczyna zamknięcia ksiąg	nowa
+ksiegi.dochod_podatkowy	okres	Miesiąc albo rok	nowa
+ksiegi.roznice_wpisz	miesiac	Miesiąc	nowa
+ksiegi.roznice_wpisz	roznice	Różnice między wynikiem ksiąg a podatkiem	nowa
+ksiegi.roznice_wpisz	przychody_zwolnione	Przychody wolne od podatku	nowa
+ksiegi.roznice_wpisz	przychody_nieopodatkowane_w_roku	Przychody nieopodatkowane w roku	nowa
+ksiegi.roznice_wpisz	przychody_z_ksiag_lat_ubieglych	Przychody z ksiąg lat ubiegłych	nowa
+ksiegi.roznice_wpisz	przychody_spoza_ksiag	Przychody spoza ksiąg	nowa
+ksiegi.roznice_wpisz	koszty_trwale_nkup	Trwałe wydatki niestanowiące kosztów	nowa
+ksiegi.roznice_wpisz	koszty_nkup_w_roku	Wydatki niestanowiące kosztów w roku	nowa
+ksiegi.roznice_wpisz	koszty_z_ksiag_lat_ubieglych	Koszty z ksiąg lat ubiegłych	nowa
+ksiegi.roznice_wpisz	koszty_spoza_ksiag	Koszty spoza ksiąg	nowa
+ksiegi.roznice_wpisz	zbycie_przychod	Przychód ze zbycia środków trwałych	nowa
+ksiegi.roznice_wpisz	zbycie_koszt	Koszt zbycia środków trwałych	nowa
+ksiegi.roznice_wpisz	spoleczne_wlasciciela	Składki społeczne właściciela	nowa
+ksiegi.roznice_wpisz	zdrowotna_wlasciciela	Składka zdrowotna właściciela	nowa
+ksiegi.konta_prawa_ip	prawo_id	Numer prawa	nowa
+ksiegi.konta_prawa_ip	nazwa	Nazwa konta	nowa
+ksiegi.konta_prawa_ip	syntetyki	Konta wynikowe, np. 700 i 402	nowa
 ksiegi.osoba_ustaw	osoba	Imię i nazwisko	nowa
 ksiegi.osoba_ustaw	od	Od dnia	nowa
 ksiegi.polityka_ustal	od	Pierwszy dzień roku obrotowego, od którego działa polityka	nowa

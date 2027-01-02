@@ -1,0 +1,79 @@
+opis = "Mały ZUS Plus w styczniu 2027 bez kwoty zadeklarowanej: najniższa podstawa to podstawa MZP 2465,76 zł za rok."
+na_dzien = 2027-01-31
+brak = ["podstawa_zadeklarowana"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+rodzaj = "MZP"
+dni_podlegania = "31"
+dni_niezdolnosci = "0"
+zwolniony = false
+podstawa_mzp = "2465.76"
+
+[dane.miesiac]
+od = 2027-01-01
+do = 2027-01-31
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 18c ust. 1"
+cytat = "Podstawa wymiaru składek na ubezpieczenia emerytalne i rentowe ubezpieczonego, o którym mowa w art. 8 ust. 6 pkt 1"
+
+[[pominiete]]
+pole = "rodzaj"
+powod = "Rodzaj wybiera sposób ustalenia najniższej podstawy, nie wchodzi do kwot."
+podstawy = []
+
+[[pominiete]]
+pole = "miesiac"
+powod = "Miesiąc wyznacza dni miesiąca i dzień odczytu stawek, nie wchodzi do kwot."
+podstawy = []
+
+[[pominiete]]
+pole = "dni_podlegania"
+powod = "Pełny miesiąc: liczba dni tylko potwierdza, że część miesiąca się nie stosuje."
+podstawy = []
+
+[[pominiete]]
+pole = "dni_niezdolnosci"
+powod = "Pełny miesiąc: dni niezdolności nie zmieniają najniższej podstawy."
+podstawy = []
+
+[[pominiete]]
+pole = "zwolniony"
+powod = "Miesiąc nie jest zwolniony, więc gałąź zwolnienia się nie stosuje."
+podstawy = []
+
+[[rachunek]]
+krok = "najnizsza_pelna"
+dzialanie = "suma"
+z = ["dane.podstawa_mzp"]
+wynik = "2465.76"
+podstawy = [1]
+
+[[rachunek]]
+krok = "najnizsza_podstawa"
+dzialanie = "suma"
+z = ["krok.najnizsza_pelna"]
+wynik = "2465.76"
+podstawy = []
+
+[[rachunek]]
+krok = "podstawa_er"
+dzialanie = "suma"
+z = ["krok.najnizsza_podstawa"]
+wynik = "2465.76"
+podstawy = []
+
+[wynik]
+podstawa_er = "2465.76"
+najnizsza_podstawa = "2465.76"
+
+[autor]
+sesja = "254-P3-PrzykladyZus"
+dzien = 2027-01-02

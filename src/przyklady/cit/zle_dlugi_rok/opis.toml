@@ -1,0 +1,27 @@
+pytanie = "O ile zmniejszyć albo zwiększyć podstawę opodatkowania CIT za rok z powodu złych długów, z pozycji rozrachunków, powrotów po zapłacie i reszt z lat poprzednich?"
+dzien = "koniec_okresu"
+
+[pola]
+"poczatek_roku" = "Pierwszy dzień roku podatkowego"
+"koniec_okresu" = "Ostatni dzień roku podatkowego, dzień odczytu przepisów"
+"dzien_oceny" = "Dzień złożenia zeznania, a gdy go nie ma, termin zeznania; do niego liczy się, czy wierzytelność nadal nie jest uregulowana"
+"pozycje" = "Rozrachunki z terminem: strona, kwoty, nieuregulowana część na dzień oceny i odpowiedzi podatnika. Odpowiedzi brakuje, dopóki podatnik ich nie wpisze."
+"powroty" = "Kwoty odliczone albo doliczone w latach poprzednich, które wracają po zapłacie"
+"reszty" = "Nieodliczona część zmniejszenia z lat poprzednich, ważna do trzech lat od końca roku powstania"
+
+[kwoty]
+"zmniejszenie" = "Zmniejszenie podstawy z wierzytelności"
+"zwiekszenie" = "Zwiększenie podstawy z zobowiązania"
+"powrot_wierzyciela" = "Powrót wierzyciela po zapłacie wierzytelności odliczonej w latach poprzednich"
+"powrot_dluznika" = "Powrót dłużnika: zobowiązanie zapłacone po roku, w którym je doliczono"
+"zmniejszenie_z_lat" = "Zmniejszenie z reszt z lat poprzednich"
+
+[ustalenia]
+
+[odmowy]
+"cit.zly_dlug_brak_odpowiedzi" = "Brakuje odpowiedzi potrzebnej do ulgi na złe długi"
+
+[[watpliwosc]]
+pole = "pozycje"
+jednostka = "art. 18f ust. 10 pkt 2"
+opis = "Ustawa nie mówi, na który dzień liczy się dwa lata od faktury: czy na dzień oceny, czy na 90. dzień. Przyjęto ostrożniejszy odczyt: wierzyciel na dzień oceny, dłużnik na 90. dzień."

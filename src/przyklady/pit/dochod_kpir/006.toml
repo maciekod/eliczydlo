@@ -1,0 +1,43 @@
+opis = "Wiersz 3-08 planu: dochód z księgi."
+na_dzien = 2026-12-31
+
+[cechy]
+forma = "JDG"
+ksiega = "KSIEGI_RACHUNKOWE"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+przychod = "100000.00"
+koszty = "60000.00"
+roznica_remanentu = "0.00"
+udzial_licznik = "1"
+udzial_mianownik = "1"
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 24 ust. 1"
+cytat = "U podatników, którzy prowadzą księgi rachunkowe, za dochód z działalności gospodarczej uważa się dochód wykazany na podstawie prawidłowo prowadzonych ksiąg"
+
+[[rachunek]]
+krok = "przychod_udzialu"
+dzialanie = "przychód razy licznik przez mianownik"
+z = ["dane.przychod"]
+wynik = "100000.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "dochod"
+dzialanie = "przychód udziału minus koszty udziału"
+z = ["przychod_udzialu", "koszty_udzialu"]
+wynik = "40000.00"
+podstawy = [1]
+
+[wynik]
+przychod_udzialu = "100000.00"
+koszty_udzialu = "60000.00"
+dochod = "40000.00"
+
+[autor]
+sesja = "267-P3-N01-1-2i3"
+dzien = 2027-01-02

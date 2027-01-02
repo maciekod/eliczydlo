@@ -1,0 +1,38 @@
+opis = "Krok N03-2-2, przykład 022: odliczony VAT o grosz większy niż z faktury, więc odmowa."
+na_dzien = 2026-05-10
+brak = ["wartosc_rynkowa", "wartosc_z_umowy", "przychod_czesciowy", "koszt_wytworzenia", "wlasna_praca", "wartosc_ustalona", "podstawa_wkladu", "powierzchnia_m2"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "LINIOWY"
+vat = "CZYNNY"
+
+[dane]
+sposob = "KUPNO"
+kwota_zbywcy = "20000.00"
+vat_naliczony = "4600.00"
+vat_odliczony = "4600.01"
+koszty_zakupu = "0"
+roznice_kursowe = "0"
+montaz = "0"
+uzywany_przed_ewidencja = false
+udzial_licznik = 1
+udzial_mianownik = 1
+wspolnosc_malzenska = false
+malzonkowie_odrebnie = false
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 22g ust. 3"
+cytat = "Za cenę nabycia uważa się kwotę należną zbywcy, powiększoną o koszty związane z zakupem"
+
+[odmowa]
+kod = "kpir.vat_odliczony_za_duzy"
+pole = "vat_odliczony"
+z = ["dane.vat_odliczony"]
+podstawy = [1]
+
+[autor]
+sesja = "239-P3-N03-2-2"
+dzien = 2027-01-02

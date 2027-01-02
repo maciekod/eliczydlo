@@ -466,6 +466,43 @@ def cofnij_wniosek_wyrownania(k: Kontekst, p: CofnijWniosek) -> int:
         return wniosek_id
 
 
+@dataclass(frozen=True, slots=True)
+class PozycjaNieobecnosci:
+    """Jeden czynny wpis w odczycie. Kolumny i panel w operacji pokazują te pola bez przeliczania."""
+
+    id: int
+    kod: KodNieobecnosci
+    od: date
+    do: date
+    kto_placi: Wyplacajacy | None
+    dni: int | None
+    kwota: Decimal | None
+    podstawa: Decimal | None
+    data_wyplaty: date | None
+
+
+def nieobecnosci(k: Kontekst, umowa_id: int, okres: Okres) -> tuple[PozycjaNieobecnosci, ...]:
+    """Czynne wpisy umowy nakładające się na okres, po dacie początku. Cofnięte i cofające się nie wchodzą."""
+    wiersze = baza.czynne(k.conn, umowa_id, okres, tuple(KodNieobecnosci))
+    return tuple(_pozycja(w) for w in wiersze)
+
+
+def _pozycja(w: WierszNieobecnosci) -> PozycjaNieobecnosci:
+    if w.id is None:
+        raise ValueError("Wiersz z bazy bez numeru: błąd programu.")
+    return PozycjaNieobecnosci(
+        id=w.id,
+        kod=w.kod,
+        od=w.okres.od,
+        do=w.okres.do,
+        kto_placi=w.wyplaca,
+        dni=w.dni,
+        kwota=w.kwota,
+        podstawa=w.podstawa_wymiaru,
+        data_wyplaty=w.data_wyplaty,
+    )
+
+
 def _sprawdz_w_umowie(k: Kontekst, umowa_id: int, okres: Okres) -> None:
     okno = umowa(k, umowa_id, okres.od).okno
     if okno.od > okres.od or (okno.do is not None and okres.do > okno.do):
@@ -562,6 +599,7 @@ __all__ = [
     "CofnijWniosek",
     "DodajPrzerwe",
     "OznaczWyplate",
+    "PozycjaNieobecnosci",
     "WynikZapisuNieobecnosci",
     "ZapiszChorobe",
     "ZapiszMacierzynski",
@@ -570,6 +608,7 @@ __all__ = [
     "cofnij_nieobecnosc",
     "cofnij_wniosek_wyrownania",
     "dodaj_przerwe",
+    "nieobecnosci",
     "oznacz_wyplate",
     "oznacz_wyplate_recznie",
     "zapisz_chorobe",

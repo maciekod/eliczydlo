@@ -437,20 +437,20 @@ P1a-020	N01-pit	G	pit	czeka		los w pliku paczki: regula; krok N01-1-4; brak uzas
 P1a-021	N01-pit	E	pit	czeka		los w pliku paczki: regula; krok N01-1-1; brak uzasadnienia w pliku losów
 P1a-022	N01-pit	H	pit	fakt	pit.liniowy_stawka	brak uzasadnienia w pliku losów
 P1a-023	N01-pit	B	pit	czeka		los w pliku paczki: regula; krok N01-1-1; brak uzasadnienia w pliku losów
-P1a-024	N01-pit	G	pit	czeka		los w pliku paczki: regula; krok N01-1-2; brak uzasadnienia w pliku losów
+P1a-024	N01-pit	G	pit	regula	pit.odliczenie_spolecznych	los w pliku paczki: regula; krok N01-1-2; brak uzasadnienia w pliku losów
 P1a-025	N01-pit	D	pit	czeka		los w pliku paczki: regula; krok N01-1-2; zeznanie w 2z4 woła tę samą regułę
 P1a-026	N01-pit	D	pit	fakt	pit.zdrowotna_limit_odliczenia	brak uzasadnienia w pliku losów
 P1a-027	N01-pit	D	pit	fakt	pit.zdrowotna_limit_odliczenia	brak uzasadnienia w pliku losów
 P1a-028	N01-pit	B		poza		kwota bazowa nie wchodzi do rachunku, liczy się kwota z obwieszczenia
 P1a-029	N01-pit	F		poza		obowiązek ministra; w danych jako odnawiane i gdzie_szukac
-P1a-030	N01-pit	G	pit	czeka		los w pliku paczki: regula; krok N01-1-2; brak uzasadnienia w pliku losów
+P1a-030	N01-pit	G	pit	regula	pit.odliczenie_zdrowotnej	los w pliku paczki: regula; krok N01-1-2; brak uzasadnienia w pliku losów
 P1a-031	N01-pit	F	pit	czeka		los w pliku paczki: regula; krok N01-1-2; brak uzasadnienia w pliku losów
 P1a-032	N01-pit	F	pit	czeka		los w pliku paczki: regula; krok N01-1-1; brak uzasadnienia w pliku losów
 P1a-033	N01-pit	F	pit	czeka		los w pliku paczki: regula; krok N01-1-1; brak uzasadnienia w pliku losów
 P1a-034	N01-pit	G	pit	czeka		los w pliku paczki: regula; krok N01-1-2; brak uzasadnienia w pliku losów
 P1a-035	N01-pit	F	pit	czeka		los w pliku paczki: regula; krok N01-1-2; brak uzasadnienia w pliku losów
 P1a-036	N01-pit	B	pit	czeka		los w pliku paczki: regula; krok N01-1-1; odmowa pit.zdrowotna_na_skali w N01-1-2
-P1a-037	N01-pit	E	pit	czeka		los w pliku paczki: regula; krok N01-1-3; różnicę remanentu daje kpir
+P1a-037	N01-pit	E	pit	regula	pit.dochod_kpir	los w pliku paczki: regula; krok N01-1-3; różnicę remanentu daje kpir
 P1a-038	N01-pit	D	pit	czeka		los w pliku paczki: regula; krok N01-1-3; kompletność spisów sprawdza kpir.usluga.dochod_roku, wołane w N01-1-11a
 P1a-039	N01-pit	D	pit	czeka		los w pliku paczki: regula; krok N01-1-3; brak uzasadnienia w pliku losów
 P1a-040	N01-pit	F	pit	czeka		los w pliku paczki: regula; krok N01-1-1; kwoty innych źródeł daje 2z4
@@ -482,7 +482,7 @@ P1a-065	N01-pit	F	pit	czeka		los w pliku paczki: regula; krok N01-1-7; dane pit.
 P1a-066	N01-pit	G	pit	czeka		los w pliku paczki: regula; krok N01-1-7; dana pit.zwolnienie_spadek_etatow; skutek według terminów zeznań
 P1a-067	N01-pit	F	pit	fakt	pit.zwolnienie_utrata	brak uzasadnienia w pliku losów
 P1a-068	N01-pit	B	pit	czeka		los w pliku paczki: regula; krok N01-1-4; ust. 10 obejmuje też ust. 6b, pole bez_zaliczki w N01-1-5 i N01-1-6
-P1a-069	N01-pit	F	pit	czeka		los w pliku paczki: regula; krok N01-1-3; obie strony; warunki z art. 26i i 90 dni w N01-4-14
+P1a-069	N01-pit	F	pit	regula	pit.zle_dlugi_zaliczka	los w pliku paczki: regula; krok N01-1-3; obie strony; warunki z art. 26i i 90 dni w N01-4-14
 P1a-070	N01-pit	B	pit	czeka		los w pliku paczki: regula; krok N01-2-4, N01-2-6; przykład z zaliczkami płatników należy do N01-2-6
 P1a-071	N01-pit	E	pit	czeka		los w pliku paczki: regula; krok N01-1-12; program nie pisze wniosku
 P1a-072	N01-pit	D	pit	czeka		los w pliku paczki: regula; krok N01-1-12; kwotę odsetek liczy ordynacja, koniec z art. 53a § 1

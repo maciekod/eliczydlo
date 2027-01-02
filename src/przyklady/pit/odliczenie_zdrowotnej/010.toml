@@ -1,0 +1,29 @@
+opis = "Wiersz 2-Z10 planu: składka zdrowotna do odliczenia."
+na_dzien = 2028-12-31
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "LINIOWY"
+vat = "CZYNNY"
+
+[dane]
+zaplacone = "100.00"
+w_kosztach = "0.00"
+odliczone_przy_innej_formie = "0.00"
+zwrocone = "0.00"
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 30c ust. 2 pkt 2"
+cytat = "składki na ubezpieczenie zdrowotne zapłacone w roku podatkowym na podstawie ustawy z dnia 27 sierpnia 2004 r. o świadczeniach opieki zdrowotnej finansowanych ze środków publicznych"
+
+
+[odmowa]
+kod = "przepisy.brak_wartosci"
+z = []
+podstawy = []
+
+[autor]
+sesja = "267-P3-N01-1-2i3"
+dzien = 2027-01-02

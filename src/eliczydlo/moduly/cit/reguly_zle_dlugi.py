@@ -21,7 +21,6 @@ from eliczydlo.moduly.cit.podstawy import (
     CIT_18F_10_1,
     CIT_18F_10_2,
     CIT_18F_10_3,
-    CIT_18F_11,
     CIT_18F_13,
     CIT_18F_17,
     CIT_18F_18,
@@ -32,6 +31,7 @@ from eliczydlo.silnik.firma import Forma, Opodatkowanie
 from eliczydlo.silnik.kwoty import Jednostka, Zaokraglenie
 from eliczydlo.silnik.odmowa import Odmowa
 from eliczydlo.silnik.okres import Okno
+from eliczydlo.silnik.podstawa import Podstawa
 from eliczydlo.silnik.rachunek import Rachunek, Relacja
 from eliczydlo.silnik.slad import Kwota, Obliczenie
 from eliczydlo.silnik.wybor import Gdy, Wiersz, Wybor
@@ -41,17 +41,15 @@ KODY_ODMOW: tuple[str, ...] = ("cit.zly_dlug_brak_odpowiedzi",)
 
 @dataclass(frozen=True, slots=True)
 class _Stale:
-    # Liczby dni i lat z przepisów czyta się raz, bo drugi odczyt tego samego faktu wymagałby klucza `jako`.
-    dni: Kwota
+    # Lata z przepisów czyta się raz, bo drugi odczyt tego samego faktu wymagałby klucza `jako`.
     lata_odliczenia: Kwota
     lata_od_faktury: Kwota
 
 
 def _stale(r: Rachunek) -> _Stale:
     return _Stale(
-        dni=r.przepis("cit.zle_dlugi_dni"),
         lata_odliczenia=r.przepis("cit.zle_dlugi_lata_odliczenia"),
-        lata_od_faktury=r.przepis("cit.zle_dlugi_lata_od_faktury"),
+        lata_od_faktury=r.przepis("cit.zle_dlugi_lat_od_faktury"),
     )
 
 
@@ -72,22 +70,27 @@ def _sprawdz_odpowiedzi(i: int, p: PozycjaZlegoDlugu) -> None:
             )
 
 
-def _kwota_pozycji(r: Rachunek, i: int, p: PozycjaZlegoDlugu, d: DaneZlychDlugow, st: _Stale) -> Kwota:
+def _kwota_pozycji(
+    r: Rachunek, i: int, p: PozycjaZlegoDlugu, d: DaneZlychDlugow, st: _Stale, przepis_wyboru: Podstawa
+) -> Kwota:
     klucz = f"kwota.{i}"
     # Wierzyciel może zmniejszyć podstawę tylko, gdy wybrał ulgę. Bez wyboru pytań się nie zadaje.
     if p.strona is StronaDlugu.WIERZYCIEL and not p.wybrana:
-        return r.zero(klucz, "Zmniejszenie podstawy", "wierzyciel nie wybrał ulgi", (CIT_25_19_1,))
+        return r.zero(klucz, "Zmniejszenie podstawy", "wierzyciel nie wybrał ulgi", (przepis_wyboru,))
     _sprawdz_odpowiedzi(i, p)
     if p.powiazany:
         return r.zero(klucz, "Kontrahent powiązany", "kontrahent jest powiązany", (CIT_18F_18,))
-    if p.strona is StronaDlugu.DLUZNIK and p.postepowanie:
+    # Warunek dotyczy dłużnika w obu stronach transakcji, więc wierzyciel z dłużnikiem w postępowaniu też dostaje zero.
+    if p.postepowanie:
         return r.zero(klucz, "Postępowanie dłużnika", "dłużnik jest w postępowaniu", (CIT_18F_10_1,))
     if not p.opodatkowana_w_polsce:
         return r.zero(klucz, "Brak opodatkowania w Polsce", "wierzytelność nie jest opodatkowana w Polsce", (CIT_18F_10_3,))
     if p.strona is StronaDlugu.WIERZYCIEL and p.w_kosztach_inaczej:
         return r.zero(klucz, "Wierzytelność w kosztach inaczej", "ujęta w kosztach inaczej", (CIT_18F_13,))
 
-    dzien_90 = r.przesun(f"dzien_90.{i}", "Dzień 90. dnia od terminu", p.termin, st.dni, (CIT_18F_1_1, CIT_18F_1_2, CIT_18F_11))
+    # Dzień 90. liczy się od dnia następnego po terminie. Przepis czyta się na dzień reguły, bo jego wersja zaczyna się
+    # w trakcie roku, a okres zaliczki może być wcześniejszy.
+    dzien_90 = r.termin("cit.zle_dlugi_dni", p.termin, jako=f"dzien_90.{i}", wersja_na=r.dzien).dzien
     w_poczatku = r.porownaj_dni(
         f"po_poczatku.{i}", "Dzień 90. nie wcześniej niż początek roku", dzien_90, Relacja.NIE_MNIEJSZE, d.poczatek_roku, (CIT_18F_1_1,)
     )
@@ -147,8 +150,10 @@ def _wynik(r: Rachunek, d: DaneZlychDlugow, z_latami: bool) -> Obliczenie:
     st = _stale(r)
     zmniejszenia: list[Kwota] = []
     zwiekszenia: list[Kwota] = []
+    # Ten sam wzór liczy rok i zaliczkę, ale „może być zmniejszona” ma w roku art. 18f ust. 1 pkt 1, a w zaliczce art. 25 ust. 19 pkt 1.
+    przepis_wyboru = CIT_18F_1_1 if z_latami else CIT_25_19_1
     for i, p in enumerate(d.pozycje):
-        kwota = _kwota_pozycji(r, i, p, d, st)
+        kwota = _kwota_pozycji(r, i, p, d, st, przepis_wyboru)
         (zmniejszenia if p.strona is StronaDlugu.WIERZYCIEL else zwiekszenia).append(kwota)
     powroty_wierzyciela: list[Kwota] = []
     powroty_dluznika: list[Kwota] = []

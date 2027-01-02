@@ -62,7 +62,7 @@ def _osoba(k: Kontekst) -> int:
             id=None,
             imie="Pracownik",
             nazwisko="Testowy",
-            pesel=None,
+            pesel="90010100016",
             data_urodzenia=date(1990, 1, 1),
             kobieta=False,
             nip=None,
@@ -120,8 +120,8 @@ def _ciaza(umowa_id: int, okres: Okres, wyplacajacy: DaneWyplacajacego) -> Zapis
         podstawa=UzupelnieniePodstawy(
             miesiace=(),
             wynagrodzenie_pelnego_miesiaca=Decimal("5177.40"),
-            kwartalne=None,
-            roczne=None,
+            kwartalne=Decimal(0),
+            roczne=Decimal(0),
             minimalne_ma_zastosowanie=True,
         ),
     )
@@ -260,6 +260,7 @@ def test_zasilek_bez_listy_przy_wynagrodzeniu_odmowa(k: Kontekst) -> None:
 
 def test_operacje_nieobecnosci_klucze() -> None:
     assert {o.klucz for o in OPERACJE_NIEOBECNOSCI} == {
+        "place.nieobecnosci",
         "place.dodaj_przerwe",
         "place.zapisz_chorobe",
         "place.zapisz_macierzynski",

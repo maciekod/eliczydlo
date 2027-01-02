@@ -18,6 +18,7 @@ from eliczydlo.moduly.vat import (
     operacje_przeliczenie,
     operacje_proporcja,
     operacje_rejestracja,
+    operacje_remanent,
     operacje_sme,
     operacje_stan_ue,
     operacje_wpis,
@@ -44,4 +45,5 @@ OPERACJE = (
     *operacje_oss_kwoty.OPERACJE,
     *operacje_sme.OPERACJE,
     *operacje_procedury.OPERACJE,
+    *operacje_remanent.OPERACJE,
 )

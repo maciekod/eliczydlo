@@ -295,6 +295,23 @@ CIT_7_3 = Podstawa("DU/1992/86", "art. 7 ust. 3")
 # Koszt uzyskania przychodów równy odpisom z art. 16a do 16m, art. 15 ust. 6.
 CIT_15_6 = Podstawa("DU/1992/86", "art. 15 ust. 6")
 
+# Różnice kursowe, art. 9b: metoda podatkowa albo rachunkowa, wybór i rezygnacja, trzy lata, przejście, wycena walut.
+CIT_9B_1_2 = Podstawa("DU/1992/86", "art. 9b ust. 1 pkt 2")
+CIT_9B_1_1 = Podstawa("DU/1992/86", "art. 9b ust. 1 pkt 1")
+CIT_9B_2 = Podstawa("DU/1992/86", "art. 9b ust. 2")
+CIT_9B_3 = Podstawa("DU/1992/86", "art. 9b ust. 3")
+CIT_9B_4 = Podstawa("DU/1992/86", "art. 9b ust. 4")
+CIT_9B_5 = Podstawa("DU/1992/86", "art. 9b ust. 5")
+CIT_9B_6 = Podstawa("DU/1992/86", "art. 9b ust. 6")
+
+# Różnice kursowe zrealizowane, art. 15a: dodatnie i ujemne, kurs średni i faktyczny, odchylenie 5 %, dzień kursu.
+CIT_15A_1 = Podstawa("DU/1992/86", "art. 15a ust. 1")
+CIT_15A_2 = Podstawa("DU/1992/86", "art. 15a ust. 2")
+CIT_15A_3 = Podstawa("DU/1992/86", "art. 15a ust. 3")
+CIT_15A_4 = Podstawa("DU/1992/86", "art. 15a ust. 4")
+CIT_15A_5 = Podstawa("DU/1992/86", "art. 15a ust. 5")
+CIT_15A_6 = Podstawa("DU/1992/86", "art. 15a ust. 6")
+
 # Koszt z dopłat i zysku zatrzymanego, art. 15cb: koszt roku, limit, pokrycie straty, 3 lata, zwrot, przejęcie.
 CIT_15CB_1 = Podstawa("DU/1992/86", "art. 15cb ust. 1")
 CIT_15CB_2 = Podstawa("DU/1992/86", "art. 15cb ust. 2")

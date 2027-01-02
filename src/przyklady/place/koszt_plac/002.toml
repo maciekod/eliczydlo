@@ -1,0 +1,64 @@
+opis = "Wynagrodzenie za maj zapłacone w dniu terminu: granica wlicza się, koszt przypada na 31.05.2027."
+na_dzien = 2027-05-31
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+rodzaj = "NALEZNOSC_PRACOWNIKA"
+kwota = "6000"
+termin = 2027-06-10
+zaplacono = 2027-06-10
+brak = ["dzien_dowodu"]
+
+[[pominiete]]
+pole = "rodzaj"
+powod = "Rodzaj wybiera gałąź płac; ta sama gałąź dla wynagrodzenia, bez dnia rachunku."
+podstawy = [1]
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 22 ust. 6ba"
+cytat = "stanowią koszty uzyskania przychodów w miesiącu, za który są należne, pod warunkiem że zostały wypłacone lub postawione do dyspozycji w terminie wynikającym z przepisów prawa pracy, umowy lub innego stosunku prawnego łączącego strony"
+
+[[rachunek]]
+krok = "w_terminie"
+dzialanie = "porownaj_dni:NIE_WIEKSZE"
+z = ["dane.zaplacono", "dane.termin"]
+wynik = true
+podstawy = [1]
+
+[[rachunek]]
+krok = "dzien_kosztu"
+dzialanie = "przyjmij"
+z = ["na_dzien"]
+wynik = 2027-05-31
+podstawy = [1]
+
+[[rachunek]]
+krok = "koszt"
+dzialanie = "suma"
+z = ["dane.kwota"]
+wynik = "6000"
+podstawy = [1]
+
+[[rachunek]]
+krok = "poza_kosztami"
+dzialanie = "zero"
+z = []
+wynik = "0"
+podstawy = [1]
+
+[wynik]
+koszt = "6000"
+poza_kosztami = "0"
+
+[ustalenia]
+dzien_kosztu = 2027-05-31
+
+[autor]
+sesja = "255-P3-PrzykladyPlace"
+dzien = 2027-01-02

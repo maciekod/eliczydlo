@@ -1,0 +1,48 @@
+opis = "Firma prowadzi KPiR, a nie księgi rachunkowe, więc rozliczenie kosztu w czasie nie dotyczy jej i program odmawia."
+na_dzien = 2027-01-31
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+kwota = "1000.00"
+miesiecy = "12"
+numer_raty = "1"
+prog = "500.00"
+
+[[pominiete]]
+pole = "kwota"
+powod = "Odmowa zapada przed rachunkiem tej danej."
+podstawy = [1]
+
+[[pominiete]]
+pole = "miesiecy"
+powod = "Odmowa zapada przed rachunkiem tej danej."
+podstawy = [1]
+
+[[pominiete]]
+pole = "numer_raty"
+powod = "Odmowa zapada przed rachunkiem tej danej."
+podstawy = [1]
+
+[[pominiete]]
+pole = "prog"
+powod = "Odmowa zapada przed rachunkiem tej danej."
+podstawy = [1]
+
+[[podstawa]]
+eli = "DU/1994/591"
+jednostka = "art. 6 ust. 2"
+cytat = "zaliczane będą koszty lub przychody dotyczące przyszłych okresów"
+
+[odmowa]
+kod = "ksiegi.nie_prowadzi_ksiag"
+z = ["dane.kwota"]
+podstawy = [1]
+
+[autor]
+sesja = "255-P3-PrzykladyPlace"
+dzien = 2027-01-02

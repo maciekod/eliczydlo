@@ -1,0 +1,59 @@
+opis = "Mały ZUS Plus bez podstawy na rok: program nie zgaduje podstawy i odmawia."
+na_dzien = 2027-01-31
+brak = ["podstawa_mzp", "podstawa_zadeklarowana"]
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+rodzaj = "MZP"
+dni_podlegania = "31"
+dni_niezdolnosci = "0"
+zwolniony = false
+
+[dane.miesiac]
+od = 2027-01-01
+do = 2027-01-31
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 18c ust. 1"
+cytat = "Podstawa wymiaru składek na ubezpieczenia emerytalne i rentowe ubezpieczonego, o którym mowa w art. 8 ust. 6 pkt 1"
+
+[[pominiete]]
+pole = "rodzaj"
+powod = "Rodzaj wybiera sposób ustalenia najniższej podstawy, nie wchodzi do kwot."
+podstawy = []
+
+[[pominiete]]
+pole = "miesiac"
+powod = "Miesiąc wyznacza dni miesiąca i dzień odczytu stawek, nie wchodzi do kwot."
+podstawy = []
+
+[[pominiete]]
+pole = "dni_podlegania"
+powod = "Pełny miesiąc: liczba dni tylko potwierdza, że część miesiąca się nie stosuje."
+podstawy = []
+
+[[pominiete]]
+pole = "dni_niezdolnosci"
+powod = "Pełny miesiąc: dni niezdolności nie zmieniają najniższej podstawy."
+podstawy = []
+
+[[pominiete]]
+pole = "zwolniony"
+powod = "Miesiąc nie jest zwolniony, więc gałąź zwolnienia się nie stosuje."
+podstawy = []
+
+[odmowa]
+kod = "zus.brak_podstawy_mzp"
+pole = "podstawa_mzp"
+z = []
+podstawy = [1]
+
+[autor]
+sesja = "254-P3-PrzykladyZus"
+dzien = 2027-01-02

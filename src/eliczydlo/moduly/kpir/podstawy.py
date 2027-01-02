@@ -89,6 +89,17 @@ PIT_22N_4 = Podstawa("DU/1991/350", "art. 22n ust. 4")
 PIT_24A_3_4A = Podstawa("DU/1991/350", "art. 24a ust. 3 pkt 4 lit. a")
 PIT_24A_3_4B = Podstawa("DU/1991/350", "art. 24a ust. 3 pkt 4 lit. b")
 
+# Wartość początkowa według sposobu nabycia (art. 22g ust. 1, 3, 4, 9, 10, 11 i 17) oraz ulepszenie środka trwałego.
+PIT_22G_1 = Podstawa("DU/1991/350", "art. 22g ust. 1")
+PIT_22G_1_1 = Podstawa("DU/1991/350", "art. 22g ust. 1 pkt 1")
+PIT_22G_1_1A = Podstawa("DU/1991/350", "art. 22g ust. 1 pkt 1a")
+PIT_22G_1_3 = Podstawa("DU/1991/350", "art. 22g ust. 1 pkt 3")
+PIT_22G_3 = Podstawa("DU/1991/350", "art. 22g ust. 3")
+PIT_22G_4 = Podstawa("DU/1991/350", "art. 22g ust. 4")
+PIT_22G_9 = Podstawa("DU/1991/350", "art. 22g ust. 9")
+PIT_22G_11 = Podstawa("DU/1991/350", "art. 22g ust. 11")
+PIT_22G_17 = Podstawa("DU/1991/350", "art. 22g ust. 17")
+
 # Zawieszenie działalności: składniki nie podlegają amortyzacji od miesiąca po zawieszeniu (art. 22c pkt 5).
 PIT_22C_5 = Podstawa("DU/1991/350", "art. 22c pkt 5")
 

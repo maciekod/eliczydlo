@@ -853,3 +853,726 @@ klucz = "cit.stawka_podstawowa"
 
 [[G015.przyklad.klucze]]
 klucz = "pit.dywidenda_stawka"
+
+[G021]
+nazwa = "Obniżenie kapitału zakładowego ze zwrotem wkładów"
+werdykt = "DZIALA_WARUNKOWO"
+dotyczy_opis = "Sp. z o.o. z kapitałem ponad potrzeby. Przy gotówce wniesionej na udziały reguła jest jasna, sporny jest wariant po przekształceniu JDG."
+zdanie = "Zwrot z obniżenia kapitału jest bez PIT tylko do wysokości kosztu udziałów, a po przekształceniu JDG tym kosztem jest podatkowa wartość majątku firmy, nie kwota kapitału."
+warunki = ["Uchwała u notariusza, ogłoszenie, zaspokojenie wierzycieli, wypłata po wpisie", "Zostaje co najmniej 5000 zł kapitału", "Koszt: wydatek na udziały albo wartość z art. 22 ust. 1f przy aporcie", "Przekształcenie to nie aport: przed wysokim kapitałem i obniżką trzeba interpretacji"]
+kroki = ["Ustal dokumentami koszt swoich udziałów", "Po przekształceniu wystąp o interpretację", "Uchwała, postępowanie z wierzycielami, wpis w KRS", "Wypłać i rozlicz PIT od nadwyżki"]
+ile_daje = "Gotówka: 50 000 zł wpłaty i zwrot 25 000 zł to 0 zł PIT (przykład z H01). Po przekształceniu: zwrot 100 000 zł to 0 zł przy uznaniu kosztu albo 19 000 zł PIT bez kosztu. Niczego nie zyskuje się ponad to, co sam włożyłeś."
+co_moze_pojsc_zle = "Urząd opodatkuje całość 19% z odsetkami, układ z zawyżonym kapitałem może zostać uznany za sztuczny, kapitał z zysku nie ma kosztu."
+co_mowia_zle = "\"Kapitał 5 mln z przekształcenia wypłacisz bez podatku\" to obietnica bez podstawy w przepisie. Nie znamy takiego wyroku, który by to potwierdzał dla obniżenia kapitału po przekształceniu."
+na_2027 = "Od 01.01.2027 (DU 2026 poz. 1585, art. 1 pkt 12) art. 24 ust. 5d PIT wprost wymienia zmniejszenie wartości nominalnej udziałów i nakazuje liczyć koszt proporcjonalnie. Zasada opodatkowania nadwyżki zostaje."
+dlaczego = "Teza, że po przekształceniu JDG koszt udziałów mógł w ogóle nie powstać, jest błędna. Art. 24 ust. 5d PIT odsyła do art. 22 ust. 1ł, który ustala koszt udziałów spółki z przekształcenia: podatkowa wartość składników majątku z dnia objęcia, nie wyższa niż rynkowa. Dziś ust. 5d mówi o umorzeniu, ale od 1.01.2027 wprost wymienia zmniejszenie wartości nominalnej i nakazuje liczyć koszt proporcjonalnie. Niepewna zostaje wysokość kosztu, np. wpływ długów firmy. Koszt nie równa się nominałowi kapitału."
+przeciw = []
+karty = ["H01", "N01"]
+wartosc = []
+sprawdzono = 2027-01-02
+koniec_wedlug = "KALENDARZ"
+po_koncu = ""
+kroki_po_koncu = []
+wstrzymane = ""
+
+[[G021.dotyczy]]
+forma = ["SPOLKA_ZOO"]
+
+[[G021.za]]
+zrodlo = "0112-KDIL2-1.4011.527.2025.4.KF, 15.07.2025, czytany fragment: https://www.inforlex.pl/dok/tresc,FOB0000000000007001310,Interpretacja-indywidualna-z-dnia-15-lipca-2025-r-Dyrektor-Krajowej-Informacji-Skarbowej-sygn-0112-KDIL2-1-4011-527-2025-4-KF.html"
+teza = "Przy obniżeniu nominału udziałów spółka pobiera 19% PIT z uwzględnieniem proporcjonalnych kosztów. Wkłady były pieniężne."
+
+[[G021.za]]
+zrodlo = "0114-KDIP3-1.4011.336.2025.1.AK, 30.05.2025, czytany fragment: https://www.inforlex.pl/dok/tresc,FOB0000000000006970940,Koszty-uzyskania-przychodu-przy-sprzedazy-udzialow-w-spolce-powstalej-z-przeksztalcenia-jednoosobowej-dzialalnosci-gospodarczej-na-gruncie-ustawy-PIT-Interpretacja-indywidualna-z-dnia-30-maja-2025-r.html"
+teza = "Po przekształceniu JDG koszt udziałów liczy się według art. 22 ust. 1ł. Dotyczyło sprzedaży udziałów."
+
+[[G021.orzeczenia]]
+sygnatura = "I SA/Lu 525/24"
+teza = "Sprawa pokrewna, nie o obniżeniu kapitału: WSA uchylił interpretację i uznał, że wypłata z kapitału zapasowego zysku z JDG sprzed przekształcenia nie jest przychodem z udziału w zyskach. Prawomocność niesprawdzona."
+
+[[G021.podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 22 ust. 1ł"
+cytat = "W przypadku odpłatnego zbycia udziałów (akcji) spółki powstałej z przekształcenia przedsiębiorcy będącego osobą fizyczną w spółkę kapitałową, koszt uzyskania przychodów ustala się"
+sha256 = []
+
+[[G021.podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 24 ust. 5d"
+cytat = "nad kosztami uzyskania przychodu obliczonymi zgodnie z art. 22 ust. 1f, 1g, 1ga, 1gb, 1gc, 1ł albo 1t, albo art. 23 ust. 1 pkt 38 albo 38c."
+sha256 = []
+
+[[G021.podstawa]]
+eli = "DU/2026/1585"
+jednostka = "art. 1 pkt 12"
+cytat = "koszty te ustala się w takiej proporcji, w jakiej pozostaje wartość, o jaką została zmniejszona wartość nominalna udziału (akcji), do jej wartości nominalnej przed tym zmniejszeniem"
+sha256 = []
+
+[[G021.podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 24 ust. 5 pkt 1"
+cytat = "1) przychody z umorzenia udziałów (akcji) lub ze zmniejszenia ich wartości;"
+sha256 = []
+
+[[G021.podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 24 ust. 5d"
+cytat = "Dochodem, o którym mowa w ust. 5 pkt 1, jest nadwyżka przychodu otrzymanego w związku z umorzeniem nad kosztami uzyskania przychodu"
+sha256 = []
+
+[[G021.podstawa]]
+eli = "DU/2026/1585"
+jednostka = "art. 1 pkt 12"
+cytat = "12) w art. 24 ust. 5d i 5e otrzymują brzmienie:"
+sha256 = []
+
+[[G021.podstawa]]
+eli = "DU/2026/1585"
+jednostka = "art. 4 ust. 1"
+cytat = "Przepisy ustaw zmienianych w art. 1 i art. 3, w brzmieniu nadanym niniejszą ustawą, stosuje się do dochodów (przychodów) uzyskanych od dnia 1 stycznia 2027 r."
+sha256 = ["30148f5c4a8a8c1609dbfffb5818d5d27f653ea13adb628aceb78380ba1074a3"]
+
+[G021.przyklad]
+dzien = 2027-01-02
+
+[[G021.przyklad.klucze]]
+klucz = "pit.liniowy_stawka"
+
+[G026]
+nazwa = "Płatne poręczenie za spółkę"
+werdykt = "DZIALA_WARUNKOWO"
+dotyczy = []
+dotyczy_opis = "Wspólnik lub zarząd poręczający prawdziwy dług spółki, z miejscem w progu 12%."
+zdanie = "Rynkową opłatę za prawdziwe poręczenie można dostać bez składek, ze skalą PIT, ale to zwykle małe kwoty."
+warunki = ["Bank lub kontrahent naprawdę wymaga poręczenia", "Zgoda zgromadzenia (art. 15 KSH) i pełnomocnik (art. 210) dla członka zarządu", "Opłata rynkowa", "Poręczający odpowiada całym majątkiem prywatnym", "Koszt w CIT niepewny dla członka organu (art. 16 ust. 1 pkt 38a) i podlega limitowi finansowania dłużnego"]
+kroki = ["Uchwała ze zgodą", "Pisemna umowa o odpłatne poręczenie z porównaniem stawek", "Wypłata i PIT w zeznaniu rocznym"]
+ile_daje = "Przykład: 1% od 500 000 zł to 5000 zł: 4400 zł netto przy 12% wobec 3685,50 zł z dywidendy (CIT 9) i 3280,50 zł (CIT 19). Zysk ok. 700 do 1100 zł rocznie przy ryzyku 500 000 zł."
+co_moze_pojsc_zle = "Uruchomienie poręczenia, zakwestionowanie kosztu, na estońskim CIT ukryty zysk. Przy regularnym odpłatnym poręczaniu możliwy status podatnika VAT (usługa zwolniona)."
+co_mowia_zle = "\"12% bez ZUS\" pomija, że w progu 32% sposób przegrywa z dywidendą CIT 9 (68% wobec 73,71%)."
+na_2027 = "BEZ ZMIAN"
+dlaczego = ""
+za = []
+przeciw = []
+orzeczenia = []
+karty = ["H01", "N01"]
+wartosc = []
+sprawdzono = 2027-01-02
+koniec_wedlug = "KALENDARZ"
+po_koncu = ""
+kroki_po_koncu = []
+wstrzymane = ""
+
+[[G026.podstawa]]
+eli = "DU/2000/1037"
+jednostka = "art. 15 § 1"
+cytat = "Zawarcie przez spółkę kapitałową umowy kredytu, pożyczki, poręczenia lub innej podobnej"
+sha256 = []
+
+[[G026.podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 20 ust. 1"
+cytat = "Za przychody z innych źródeł, o których mowa w art. 10 ust. 1 pkt 9, uważa się w szczególności"
+sha256 = ["e1b9b0cd77b9d5b13255dc11743341647c844050ff9524621b4c26d9e2d4abc8"]
+
+[[G026.podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 43 ust. 1 pkt 39"
+cytat = "39) usługi w zakresie udzielania poręczeń, gwarancji i wszelkich innych zabezpieczeń transakcji finansowych"
+sha256 = []
+
+[G026.przyklad]
+dzien = 2027-01-02
+
+[[G026.przyklad.klucze]]
+klucz = "pit.skala_stawka_i"
+
+[[G026.przyklad.klucze]]
+klucz = "pit.dywidenda_stawka"
+
+[[G026.przyklad.klucze]]
+klucz = "cit.stawka_obnizona"
+
+[[G026.przyklad.klucze]]
+klucz = "cit.stawka_podstawowa"
+
+[G034]
+nazwa = "Przekształcenie firmy transportowej z przeniesieniem licencji"
+werdykt = "DZIALA_WARUNKOWO"
+dotyczy_opis = "Przewoźnik w JDG, który i tak chce przejść na spółkę z o.o."
+zdanie = "Przy przekształceniu JDG w spółkę z o.o. organ decyzją przenosi uprawnienia z zezwolenia i licencji za ułamek ceny nowych, ale sama ta oszczędność nie uzasadnia spółki."
+warunki = ["Przekształcenie według KSH, a nie nowa spółka z aportem lub sprzedażą (art. 13 ust. 2 pkt 2 ustawy o transporcie drogowym, DU 2025 poz. 1490, ich nie wymienia).", "Spółka spełnia wymagania dla przewoźnika (siedziba, dobra reputacja, zdolność finansowa, certyfikat kompetencji).", "Wniosek o przeniesienie składa spółka; przeniesienie nie dzieje się samo.", "Bez 9 % CIT w roku przekształcenia i następnym."]
+kroki = ["Przed planem przekształcenia zapytaj organ, który wydał zezwolenie i licencję, o dokumenty i termin.", "Policz podatek JDG kontra spółka, także estoński CIT po przekształceniu.", "Przekształć i po wpisie złóż wniosek o przeniesienie uprawnień, wypisów i licencji.", "Zadbaj, żeby nie wozić bez uprawnienia w okresie przejścia."]
+ile_daje = "Opłata za przeniesienie to 5 % opłaty za udzielenie (§ 10 rozporządzenia, t.j. DU 2021 poz. 1220), np. licencja wspólnotowa na rzeczy: 200 zł zamiast 4 000 zł (do 5 lat) albo 400 zł zamiast 8 000 zł (do 10 lat), plus odpowiednio zezwolenie; opłat za wypisy nie liczyłem. Po stronie podatku: przy 200 000 zł zysku CIT 19 % zamiast 9 % to 20 000 zł rocznie przez dwa lata."
+co_moze_pojsc_zle = "Spółka nie spełni wymagań i nie dostanie przeniesienia. Utrata 9 % kosztuje wielokrotnie więcej niż opłata. Dywidenda jest opodatkowana drugi raz."
+co_mowia_zle = "'Opłata 10 %, 550 zł zamiast 5 500 zł' nie zgadza się z § 10 rozporządzenia: jest 5 % opłaty. 19 % nie jest konieczne na zawsze: po 2 latach może wrócić 9 %, a estoński CIT (10 % mały) jest dostępny od razu po przekształceniu, jeśli spełnione są warunki."
+na_2027 = "BEZ ZMIAN w KSH i art. 19 ust. 1a CIT. Ustawa transportowa ma zmiany proceduralne od 1.01.2027 (DU 2026 poz. 875); art. 13 ust. 2 w sprawdzonym tekście nie ma nowego brzmienia."
+dlaczego = ""
+za = []
+przeciw = []
+orzeczenia = []
+karty = ["K03", "N08"]
+wartosc = []
+sprawdzono = 2027-01-02
+koniec_wedlug = "KALENDARZ"
+po_koncu = ""
+kroki_po_koncu = []
+wstrzymane = ""
+
+[[G034.dotyczy]]
+forma = ["JDG"]
+
+[[G034.podstawa]]
+eli = "DU/2000/1037"
+jednostka = "art. 584(2) § 2"
+cytat = "Spółka przekształcona pozostaje podmiotem w szczególności zezwoleń, koncesji oraz"
+sha256 = []
+
+[[G034.podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 19 ust. 1a pkt 2"
+cytat = "w wyniku przekształcenia przedsiębiorcy będącego osobą fizyczną wykonującą we własnym imieniu działalność gospodarczą"
+sha256 = []
+
+[G034.przyklad]
+dzien = 2027-01-02
+
+[[G034.przyklad.klucze]]
+klucz = "cit.stawka_obnizona"
+
+[[G034.przyklad.klucze]]
+klucz = "cit.stawka_podstawowa"
+
+[G041]
+nazwa = "Drugi wspólnik, żeby nie płacić ZUS"
+werdykt = "DZIALA_WARUNKOWO"
+dotyczy_opis = "Spółki z o.o. (CIT klasyczny lub estoński), VAT czynny lub zwolniony. Sens głównie zamiast jednoosobowej spółki, nie automatycznie zamiast JDG."
+zdanie = "Spółka z dwoma wspólnikami nie tworzy składek z samych udziałów, a SN uznał to także przy 99%, lecz udział czysto pozorny nadal jest ryzykiem."
+warunki = ["Drugi wspólnik faktycznie nabył udziały (wkład wniesiony, wpis w KRS) i nie jest figurantem na papierze.", "Żaden przepis nie podaje bezpiecznego progu udziału. SN III UZP 8/23 mówi o 99%, sądy niższe orzekały też odwrotnie.", "Brak innego tytułu oznacza brak NFZ i emerytury.", "Etat, zlecenie, powołanie (zdrowotna 9%) lub B2B ze spółką mają własne składki."]
+kroki = ["Wybierz wspólnika, któremu naprawdę chcesz dać udziały i prawa (także na wypadek rozwodu, śmierci, sporu).", "Zapisz w umowie spółki zasady zbycia i spłaty udziałów.", "Zmień umowę albo sprzedaj udziały, zgłoś do KRS.", "Wyrejestruj się z ZUS jako wspólnik jednoosobowej spółki, zapewnij sobie NFZ."]
+ile_daje = "Zdrowotna wspólnika jednoosobowej spółki z o.o. to 9 % przeciętnego wynagrodzenia z IV kwartału roku poprzedniego: 9 228,64 zł, czyli 830,58 zł miesięcznie. Kwota bazowa pochodzi z komunikatu, nie z tekstu ustawy."
+co_moze_pojsc_zle = "Spór z ZUS przy udziale symbolicznym, zaległości z odsetkami. Drugi wspólnik ma prawa do zysku i informacji. Koszty pełnej księgowości. Brak świadczeń."
+co_mowia_zle = "Zdanie, że sam drugi wspólnik zawsze wystarcza, pomija spory przy udziałach pozornych. Dawne bezpieczne 5 do 15% nie wynika z przepisu. Liczba ok. 2,6 tys. zł jest trochę zaniżona (2 757 zł w 2026)."
+na_2027 = "BEZ ZMIAN w przepisie. Kwoty 2027 wzrosną wraz z nową prognozą płacy i progiem zdrowotnej."
+dlaczego = ""
+za = []
+przeciw = []
+karty = ["K03", "N03"]
+wartosc = []
+sprawdzono = 2027-01-02
+koniec_wedlug = "KALENDARZ"
+po_koncu = ""
+kroki_po_koncu = []
+wstrzymane = ""
+
+[[G041.dotyczy]]
+forma = ["SPOLKA_ZOO"]
+
+[[G041.orzeczenia]]
+sygnatura = "III UZP 8/23 (uchwała SN, 21.02.2024)"
+teza = "Wspólnik dwuosobowej spółki z o.o. z 99% udziałów nie podlega ubezpieczeniom jako wspólnik jednoosobowej spółki."
+
+[[G041.orzeczenia]]
+sygnatura = "III AUa 584/24 (SA w Poznaniu, 2.04.2025)"
+teza = "Spółka z drugim wspólnikiem mającym 1% nie była jednoosobowa; apelacja oddalona, z powołaniem III UZP 8/23."
+
+[[G041.orzeczenia]]
+sygnatura = "III AUa 652/23"
+teza = "Pogląd przeciwny: 9 udziałów drugiego wspólnika nie odebrało spółce charakteru jednoosobowej."
+
+[[G041.podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 8 ust. 6 pkt 4"
+cytat = "wspólnika jednoosobowej spółki z ograniczoną odpowiedzialnością oraz wspólników spółki jawnej, komandytowej lub partnerskiej;"
+sha256 = []
+
+[G041.przyklad]
+dzien = 2026-12-31
+
+[[G041.przyklad.klucze]]
+klucz = "zus.stawka_emerytalna"
+
+[[G041.przyklad.klucze]]
+klucz = "zus.stawka_rentowa"
+
+[[G041.przyklad.klucze]]
+klucz = "zus.skladka_zdrowotna_stawka_ogolna"
+
+[[G041.przyklad.klucze]]
+klucz = "zus.zdrowotna_wspolnika_procent_przecietnego"
+
+[[G041.przyklad.klucze]]
+klucz = "rdzen.przecietne_iv_kwartal"
+
+[[G041.przyklad.klucze]]
+klucz = "rdzen.prognozowane_wynagrodzenie"
+
+[[G041.przyklad.klucze]]
+klucz = "rdzen.fp_stawka"
+
+[[G041.przyklad.klucze]]
+klucz = "rdzen.fgsp_stawka"
+
+[G043]
+nazwa = "Jednoosobowa prosta spółka akcyjna bez ZUS"
+werdykt = "DZIALA_WARUNKOWO"
+dotyczy_opis = "PSA (CIT), jedyny akcjonariusz, który nie wnosi pracy ani usług i ma NFZ z innego tytułu lub opłaca go dobrowolnie."
+zdanie = "Akcjonariusz PSA ma ZUS tylko wtedy, gdy wkładem jest jego praca lub usługi, więc sam jedyny akcjonariusz składek nie płaci."
+warunki = ["Akcje objęte za pieniądze lub aport, nie za pracę lub usługi.", "Wynagrodzenie z powołania do zarządu rodzi zdrowotną 9%; etat lub zlecenie ze spółką mają składki.", "Brak innego tytułu oznacza brak NFZ i emerytury.", "Czynności z samym sobą jako jedynym członkiem zarządu wymagają szczególnej formy (sprawdź art. KSH z notariuszem)."]
+kroki = ["Załóż PSA z wkładem pieniężnym.", "Nie obejmuj akcji za pracę.", "Ustal, jak wypłacasz pieniądze (dywidenda 19%) i skąd masz NFZ."]
+ile_daje = "Wobec jednoosobowej z o.o. 2026: 2 757,35 zł miesięcznie, 33 088 zł rocznie. PSA płaci CIT i pełną księgowość; wobec JDG zwykle trzeba policzyć całość (przykłady w G041 dla spółki z 9% CIT)."
+co_moze_pojsc_zle = "Praca dla spółki bez umowy przy wkładzie z pracy to pełny ZUS. Brak świadczeń. Zmiana ustawy w przyszłości."
+co_mowia_zle = "Porównanie do 2 618,87 zł jest nieaktualne lub niepełne: przy dużym ZUS 2026 suma to ok. 2 757 zł. Liczba ok. 770 zł zdrowotnej jest nieaktualna (830,58 zł)."
+na_2027 = "BEZ ZMIAN (w pobranych aktach nie ma zmiany)."
+dlaczego = ""
+za = []
+przeciw = []
+orzeczenia = []
+karty = ["N07"]
+wartosc = []
+sprawdzono = 2027-01-02
+koniec_wedlug = "KALENDARZ"
+po_koncu = ""
+kroki_po_koncu = []
+wstrzymane = ""
+
+[[G043.dotyczy]]
+opodatkowanie = ["CIT"]
+
+[[G043.podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 8 ust. 6 pkt 4a"
+cytat = "akcjonariusza prostej spółki akcyjnej wnoszącego do spółki wkład, którego przedmiotem jest świadczenie pracy lub usług;"
+sha256 = []
+
+[[G043.podstawa]]
+eli = "DU/2004/2135"
+jednostka = "art. 66 ust. 1 pkt 35a"
+cytat = "35a) osoby powołane do pełnienia funkcji na mocy aktu powołania oraz prokurenci, które z tego tytułu pobierają wynagrodzenie podlegające opodatkowaniu podatkiem dochodowym"
+sha256 = ["5b922179ffcf17b7546c946f7d8a80078202429f5820e9b4fae0e49edcbb9173"]
+
+[G043.przyklad]
+dzien = 2026-12-31
+
+[[G043.przyklad.klucze]]
+klucz = "zus.stawka_emerytalna"
+
+[[G043.przyklad.klucze]]
+klucz = "zus.stawka_rentowa"
+
+[[G043.przyklad.klucze]]
+klucz = "rdzen.prognozowane_wynagrodzenie"
+
+[[G043.przyklad.klucze]]
+klucz = "rdzen.fp_stawka"
+
+[[G043.przyklad.klucze]]
+klucz = "rdzen.fgsp_stawka"
+
+[G073]
+nazwa = "Używane auto amortyzowane w 30 miesięcy"
+werdykt = "DZIALA_WARUNKOWO"
+dotyczy_opis = "JDG na skali i liniowym oraz spółki na klasycznym CIT, z autem w środkach trwałych. Nie ryczałt i nie estoński CIT. Status VAT obojętny."
+zdanie = "Używane auto można amortyzować w 30 miesięcy zamiast 5 lat, ale to tylko przyspiesza koszt i nie podnosi limitu."
+warunki = ["Poprzednik używał auta co najmniej 6 miesięcy i umiesz to udowodnić.", "Auto pierwszy raz wchodzi do Twojej ewidencji, a stawkę wybierasz od razu.", "Limit 100 000, 150 000 lub 225 000 zł dalej obcina każdy odpis.", "Auto jest Twoją własnością. Przy darowiźnie odpisy co do zasady nie są kosztem."]
+kroki = ["Zdobądź dowód używania przez poprzednika: dowód rejestracyjny, datę pierwszej rejestracji, historię pojazdu, umowę.", "Przy wpisie do ewidencji środków trwałych ustal okres 30 miesięcy (stawka 40%).", "Księguj odpisy od następnego miesiąca, z proporcją limitu."]
+ile_daje = "Fikcyjnie: auto spalinowe o wartości 180 000 zł, limit 100 000 zł. Stawka 40%: koszt 40 000 zł rocznie przez 2,5 roku. Stawka 20%: 20 000 zł rocznie przez 5 lat. Razem w obu 100 000 zł i 19 000 zł podatku mniej przy 19%. W pierwszych latach 7 600 zamiast 3 800 zł rocznie. Sam zysk z czasu to przy 5% rocznie około 1 200 zł łącznie."
+co_moze_pojsc_zle = "Brak dowodu 6 miesięcy cofa stawkę do 20% z dopłatą i odsetkami. Przy sprzedaży im więcej odpisów w kosztach, tym wyższy dochód."
+co_mowia_zle = "Liczba 72 000 zł kosztu rocznie przy aucie 180 tys. jest zła dla zwykłego spalinowego. Po limicie 100 000 zł to 40 000 zł. 72 000 zł jest możliwe dla auta elektrycznego (limit 225 000 zł)."
+na_2027 = "BEZ ZMIAN w art. 22j (CIT art. 16j). Zmienia się tylko sposób dowodzenia emisji CO2 do limitu 150 000 zł."
+dlaczego = ""
+za = []
+przeciw = []
+orzeczenia = []
+karty = ["F08", "N05"]
+wartosc = []
+sprawdzono = 2027-01-02
+koniec_wedlug = "KALENDARZ"
+po_koncu = ""
+kroki_po_koncu = []
+wstrzymane = ""
+
+[[G073.dotyczy]]
+forma = ["JDG"]
+opodatkowanie = ["SKALA"]
+
+[[G073.dotyczy]]
+forma = ["JDG"]
+opodatkowanie = ["LINIOWY"]
+
+[[G073.dotyczy]]
+opodatkowanie = ["CIT"]
+
+[[G073.podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 22j ust. 1 pkt 2"
+cytat = "2) dla środków transportu, w tym samochodów osobowych – 30 miesięcy;"
+sha256 = []
+
+[[G073.podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 22j ust. 2 pkt 1"
+cytat = "jeżeli podatnik udowodni, że przed ich nabyciem były wykorzystywane przez podmiot inny niż podatnik co najmniej przez okres 6 miesięcy"
+sha256 = []
+
+[G073.przyklad]
+dzien = 2027-01-02
+
+[[G073.przyklad.klucze]]
+klucz = "pit.samochod_limit_kat_c"
+
+[[G073.przyklad.klucze]]
+klucz = "pit.liniowy_stawka"
+
+[[G073.przyklad.klucze]]
+klucz = "kpir.okres_transport"
+
+[G074]
+nazwa = "Kup auto prywatnie, potem wprowadź do firmy"
+werdykt = "DZIALA_WARUNKOWO"
+dotyczy_opis = "JDG na skali i liniowym. Na ryczałcie bez sensu (brak kosztów). Najlepiej wychodzi u zwolnionego z VAT."
+zdanie = "Możesz amortyzować prywatnie kupione auto od ceny zakupu, nie wyższej niż rynkowa, ale VAT z zakupu przepada, a późniejsza sprzedaż jest przychodem firmy."
+warunki = ["Kupiłeś auto odpłatnie (nie darowizna) i nie było wcześniej amortyzowane.", "Wartość: cena zakupu, a gdy auto było używane przed wpisem, nie więcej niż wartość rynkowa w dniu wpisu.", "Odpisy w kosztach tylko do limitu 100, 150 lub 225 tys. zł.", "Bez prawa do odliczenia VAT od zakupu; z eksploatacji 50%."]
+kroki = ["Zachowaj dowód zakupu i zapisz wycenę rynkową z dnia wpisu (np. ogłoszenia).", "Sprawdź emisję CO2 i limit.", "Wpisz auto do ewidencji środków trwałych; dla używanego możesz przyjąć minimum 30 miesięcy.", "Od następnego miesiąca księguj odpisy i 75% (lub 100%) kosztów."]
+ile_daje = "Przykład: auto 60 000 zł, skala 12%, 3 lata, eksploatacja 12 000 zł rocznie. Odpisy 60 000 x (12% + 9%) = 12 600 zł, do tego 75% zamiast 20% eksploatacji = ok. 4158 zł. Po 3 latach sprzedaż za 35 000 zł: ok. 4200 zł PIT i, u czynnego VAT-owca, ok. 6545 zł VAT. Netto ok. 6000 zł (czynny VAT) albo ok. 12 500 zł (zwolniony) więcej niż przy aucie trzymanym prywatnie. Przy 60 000 zł odpisów na liniowym korzyść brutto to 14 340 zł."
+co_moze_pojsc_zle = "Sprzedaż z firmy, także w 6 lat po wycofaniu, to przychód. Urząd zwykle liczy VAT od sprzedaży, choć przy zakupie nic nie odliczyłeś. Zawyżona wycena."
+co_mowia_zle = "„Pełna cena z VAT” dotyczy tylko kosztów PIT w limicie, nie daje zwrotu VAT."
+na_2027 = "BEZ ZMIAN co do wyceny. Zmienia się tylko lista dowodów emisji CO2 (świadectwo zgodności i inne obok CEPiK), stosowana wstecz od 2026."
+dlaczego = ""
+za = []
+przeciw = []
+orzeczenia = []
+karty = ["N05"]
+wartosc = []
+sprawdzono = 2027-01-02
+koniec_wedlug = "KALENDARZ"
+po_koncu = ""
+kroki_po_koncu = []
+wstrzymane = ""
+
+[[G074.dotyczy]]
+forma = ["JDG"]
+opodatkowanie = ["SKALA"]
+
+[[G074.dotyczy]]
+forma = ["JDG"]
+opodatkowanie = ["LINIOWY"]
+
+[[G074.podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 22g ust. 1 pkt 1"
+cytat = "w razie odpłatnego nabycia – cenę ich nabycia, a jeżeli były używane przez podatnika przed wprowadzeniem ich do ewidencji środków trwałych oraz wartości niematerialnych i prawnych i nie były wcześniej amortyzowane – cenę ich nabycia, niewyższą jednak od ich wartości rynkowej;"
+sha256 = []
+
+[G074.przyklad]
+dzien = 2027-01-02
+
+[[G074.przyklad.klucze]]
+klucz = "pit.skala_stawka_i"
+
+[[G074.przyklad.klucze]]
+klucz = "pit.samochod_udzial_wylaczony_46a"
+
+[[G074.przyklad.klucze]]
+klucz = "pit.samochod_udzial_poza_majatkiem"
+
+[[G074.przyklad.klucze]]
+klucz = "pit.samochod_limit_kat_c"
+
+[G075]
+nazwa = "Dwa samochody w jednej firmie"
+werdykt = "DZIALA_WARUNKOWO"
+dotyczy_opis = "JDG na skali i liniowym (czynne w VAT i zwolnione), także bez pracowników."
+zdanie = "Ustawa nie ogranicza liczby aut, ale każde musi mieć osobny, prawdziwy powód związany z przychodem i osobno udowodnione używanie w firmie."
+warunki = ["Oba auta są faktycznie używane w działalności", "Da się wyjaśnić, czemu jedno nie wystarcza (różne zadania, ładunek, teren, ekipy)", "Gdy autem jeździ też rodzina lub ty prywatnie: 50% VAT i 75% kosztów używania, osobno dla każdego", "Limit wartości i limit 75% działają na każde auto osobno"]
+kroki = ["Zapisz przed zakupem, do czego służy każde auto", "Zbieraj zlecenia, adresy i terminy pokazujące równoległe potrzeby", "Przypisz faktury do numeru rejestracyjnego", "Nie przypisuj firmie auta, którym jeździ tylko domownik"]
+ile_daje = "Drugie auto, eksploatacja 12 000 zł netto rocznie, VAT czynny 23 %, użytek mieszany 50 %: wraca 1 380 zł VAT (12 000 × 23 % × 50 %). Pozostała część wydatku nie wraca. To zakup, nie oszczędność."
+co_moze_pojsc_zle = "Urząd uzna drugie auto za prywatne i usunie koszty oraz VAT z odsetkami."
+co_mowia_zle = "Określenie podwójna pula kosztów sugeruje zysk, a każda złotówka wydana na drugie auto wraca tylko w części."
+na_2027 = "BEZ ZMIAN."
+dlaczego = ""
+za = []
+przeciw = []
+orzeczenia = []
+karty = ["F05", "N05"]
+wartosc = []
+sprawdzono = 2027-01-02
+koniec_wedlug = "KALENDARZ"
+po_koncu = ""
+kroki_po_koncu = []
+wstrzymane = ""
+
+[[G075.dotyczy]]
+forma = ["JDG"]
+opodatkowanie = ["SKALA"]
+
+[[G075.dotyczy]]
+forma = ["JDG"]
+opodatkowanie = ["LINIOWY"]
+
+[[G075.podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 22 ust. 1"
+cytat = "Kosztami uzyskania przychodów są koszty poniesione w celu osiągnięcia przychodów lub zachowania albo zabezpieczenia źródła przychodów, z wyjątkiem kosztów wymienionych w art. 23."
+sha256 = ["240feae57de9556922bdebc571c1ffc10fa68230894c36d75fca390757740947"]
+
+[G075.przyklad]
+dzien = 2027-01-02
+
+[[G075.przyklad.klucze]]
+klucz = "vat.stawka_podstawowa"
+
+[[G075.przyklad.klucze]]
+klucz = "vat.pojazd_odliczenie_udzial"
+
+[[G075.przyklad.klucze]]
+klucz = "pit.samochod_udzial_wylaczony_46a"
+
+[[G075.przyklad.klucze]]
+klucz = "pit.liniowy_stawka"
+
+[G077]
+nazwa = "Auto służbowe prywatnie za ryczałt 250/400 zł"
+werdykt = "DZIALA_WARUNKOWO"
+dotyczy = []
+dotyczy_opis = "Pracodawcy (spółki i JDG) wobec pracowników na umowie o pracę. Nie dla właściciela JDG ani wspólnika bez etatu."
+zdanie = "Pracownik ma przychód tylko 250 lub 400 zł miesięcznie, ale przepis mówi wyłącznie o pracowniku, więc członek zarządu z samego powołania nie ma pewności i bezpieczniej wycenić mu świadczenie rynkowo."
+warunki = ["Odbiorca jest pracownikiem.", "250 zł: auto elektryczne, wodorowe lub o mocy do 60 kW; 400 zł: pozostałe.", "Przy części miesiąca 1/30 za każdy dzień prywatnego użycia.", "U czynnego VAT-owca 50% VAT, a w kosztach ostrożnie 75% wydatków."]
+kroki = ["Spisz z pracownikiem zasady prywatnego używania auta.", "Dolicz 250 lub 400 zł do przychodu na liście płac i potrąć PIT oraz składki.", "Dla zarządu bez etatu lub wspólnika zawrzyj odpłatny najem po cenie rynkowej albo opodatkuj wartość rynkową."]
+ile_daje = "Od 400 zł pracownik płaci PIT 48 zł miesięcznie (12 %) albo 128 zł (32 %), bez kwoty wolnej w rachunku. Dla porównania: przy założonej wartości rynkowej 1500 zł sam PIT to 180 lub 480 zł. Własne auto i paliwo z pensji netto kosztują wyraźnie więcej."
+co_moze_pojsc_zle = "Zastosowanie ryczałtu do osoby bez etatu daje zaległość u płatnika. Ukryty zysk w estońskim CIT, gdy korzysta wspólnik."
+co_mowia_zle = "Trzeba mieć „tytuł (umowa o pracę, kontrakt)” jest zbyt szerokie: przepis wymienia pracownika. Paliwo: według interpretacji ogólnej MF DD3.8201.1.2020 (ustalone z wyszukiwarki) mieści się w ryczałcie."
+na_2027 = "BEZ ZMIAN."
+dlaczego = ""
+za = []
+przeciw = []
+orzeczenia = []
+karty = ["N05"]
+wartosc = []
+sprawdzono = 2027-01-02
+koniec_wedlug = "KALENDARZ"
+po_koncu = ""
+kroki_po_koncu = []
+wstrzymane = ""
+
+[[G077.podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 12 ust. 2a"
+cytat = "Wartość pieniężną nieodpłatnego świadczenia przysługującego pracownikowi z tytułu wykorzystywania samochodu służbowego do celów prywatnych ustala się w wysokości:"
+sha256 = []
+
+[G077.przyklad]
+dzien = 2027-01-02
+
+[[G077.przyklad.klucze]]
+klucz = "pit.samochod_prywatny_pozostale"
+
+[[G077.przyklad.klucze]]
+klucz = "pit.skala_stawka_i"
+
+[[G077.przyklad.klucze]]
+klucz = "pit.skala_stawka_ii"
+
+[G078]
+nazwa = "Pełny VAT i 100% kosztów od auta (VAT-26 i ewidencja)"
+werdykt = "DZIALA_WARUNKOWO"
+dotyczy = []
+dotyczy_opis = "Czynni podatnicy VAT, JDG i spółki, z autem rzeczywiście tylko firmowym."
+zdanie = "100% VAT i kosztów używania jest możliwe tylko przy zerowym użytku prywatnym, zasadach używania, ewidencji każdego przejazdu i VAT-26 w terminie."
+warunki = ["Żadnych jazd prywatnych, także przez pracownika czy rodzinę", "Zasady używania i ewidencja od pierwszego dnia takiego używania", "Ewidencja: numer, stany licznika, każdy wyjazd z datą, celem, trasą, kilometrami i kierowcą", "VAT-26 do 25. dnia miesiąca po pierwszym wydatku, nie później niż w dniu wysłania ewidencji JPK", "Spóźniony VAT-26 daje pełny VAT dopiero od miesiąca złożenia", "Limit wartości auta (225, 150, 100 tys. zł) nadal obowiązuje przy kosztach nabycia i leasingu", "Zmiana sposobu używania w ciągu 60 miesięcy (auto do 15 000 zł: 12) wymaga korekty VAT"]
+kroki = ["Spisz regulamin i wyklucz użytek prywatny", "Ustal, gdzie auto parkuje po pracy", "Zacznij ewidencję ze stanem licznika", "Złóż VAT-26 w terminie", "Potwierdzaj ewidencję na koniec każdego okresu", "Przy zmianie używania zaktualizuj VAT-26 i zrób korektę"]
+ile_daje = "Auto 180 000 zł netto: dodatkowy VAT 20 700 zł. Przy limicie 100 tys. zł PIT od wartości auta się nie zwiększa. Eksploatacja 12 000 zł netto rocznie: 100% daje 2 760 zł VAT i 2 280 zł PIT 19% (5 040 zł), mieszane daje 1 380 zł i ok. 1 907 zł (3 287 zł). Różnica ok. 1 753 zł rocznie. Drugie, prywatne auto może kosztować więcej niż ten zysk."
+co_moze_pojsc_zle = "Jeden udowodniony prywatny wyjazd może podważyć 100% od początku: dopłata VAT i PIT z odsetkami, dodatkowe zobowiązanie VAT i odpowiedzialność karna skarbowa."
+co_mowia_zle = "Liczba 41,4 tys. VAT z 180 tys. netto jest dobra, ale pełne koszty nie oznaczają, że cała cena auta wejdzie w koszty."
+na_2027 = "BEZ ZMIAN."
+dlaczego = ""
+za = []
+przeciw = []
+orzeczenia = []
+karty = ["N05"]
+wartosc = []
+sprawdzono = 2027-01-02
+koniec_wedlug = "KALENDARZ"
+po_koncu = ""
+kroki_po_koncu = []
+wstrzymane = ""
+
+[[G078.podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 86a ust. 4 pkt 1"
+cytat = "sposób wykorzystywania tych pojazdów przez podatnika, zwłaszcza określony w ustalonych przez niego zasadach ich używania, dodatkowo potwierdzony prowadzoną przez podatnika dla tych pojazdów ewidencją przebiegu pojazdu, wyklucza ich użycie"
+sha256 = []
+
+[[G078.podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 86a ust. 13"
+cytat = "W przypadku niezłożenia w terminie informacji, o której mowa w ust. 12, uznaje się, że pojazd samochodowy jest wykorzystywany wyłącznie do działalności gospodarczej podatnika dopiero od pierwszego dnia miesiąca, w którym podatnik złoży tę informację."
+sha256 = ["97c81fcb877aa9798a19b363b225370071f9c02dc46c55f5e81186606bd7af3d"]
+
+[G078.przyklad]
+dzien = 2027-01-02
+
+[[G078.przyklad.klucze]]
+klucz = "vat.stawka_podstawowa"
+
+[[G078.przyklad.klucze]]
+klucz = "vat.pojazd_odliczenie_udzial"
+
+[[G078.przyklad.klucze]]
+klucz = "pit.liniowy_stawka"
+
+[[G078.przyklad.klucze]]
+klucz = "pit.samochod_limit_kat_c"
+
+[G079]
+nazwa = "Auto z kratką: pełny VAT i brak limitu"
+werdykt = "DZIALA_WARUNKOWO"
+dotyczy_opis = "Czynni VAT-owcy (pełny VAT) oraz firmy na skali, liniowym i CIT (brak limitu kosztów). Ryczałt i estoński CIT korzystają głównie po stronie VAT."
+zdanie = "Van z jednym rzędem siedzeń i stałą przegrodą albo pickup z pojedynczą kabiną, po dodatkowym badaniu i z adnotacją, nie ma limitu i ograniczenia 50% VAT."
+warunki = ["Jeden rząd siedzeń i przegroda, przy tym rodzaj wielozadaniowy lub van albo otwarta skrzynia; albo kabina z jednym rzędem i osobne nadwozie ładunkowe.", "Zaświadczenie okręgowej stacji kontroli pojazdów i adnotacja w dowodzie rejestracyjnym.", "Pickup z podwójną kabiną i van z dwoma rzędami siedzeń tych warunków nie spełniają.", "Po przeróbce (dołożone siedzenia, demontaż przegrody) prawo przepada."]
+kroki = ["Przed zakupem sprawdź liczbę rzędów siedzeń i adnotację w dowodzie.", "Jeśli brak adnotacji, zrób dodatkowe badanie i uzyskaj wpis przed odliczeniem 100%.", "Trzymaj kopię zaświadczenia i dowodu. Ewidencja przebiegu i VAT-26 nie są wtedy potrzebne.", "Nie używaj auta prywatnie."]
+ile_daje = "Fikcyjnie: auto 150 000 zł netto i 34 500 zł VAT, spalinowe, 19% PIT. Jako ciężarowe: VAT 34 500 zł i 150 000 zł kosztu. Jako osobowe mieszane: VAT 17 250 zł i 100 000 zł kosztu w odpisach. Różnica: 17 250 zł VAT i około 9 500 zł PIT, razem około 26 750 zł. Z wydanej złotówki netto wraca nadal tylko stawka podatku."
+co_moze_pojsc_zle = "Homologacja N1 bez wymaganej konstrukcji i adnotacji nic nie daje. Prywatne wyjazdy vanem nie są kosztem i przy 100% VAT mogą wymagać naliczenia VAT od nieodpłatnej usługi."
+co_mowia_zle = "Określenie auto z kratką myli: sama kratka przy dwóch rzędach siedzeń nie wystarcza."
+na_2027 = "Bez zmian w przepisach podanych niżej, sprawdzono 02.01.2027. Podstawy: art. 86a ust. 10 pkt 1 ustawy o VAT, art. 5a pkt 19a lit. a ustawy o PIT."
+dlaczego = ""
+za = []
+przeciw = []
+orzeczenia = []
+karty = ["F08", "N05"]
+wartosc = []
+sprawdzono = 2027-01-02
+koniec_wedlug = "KALENDARZ"
+po_koncu = ""
+kroki_po_koncu = []
+wstrzymane = ""
+
+[[G079.dotyczy]]
+opodatkowanie = ["SKALA", "LINIOWY", "CIT"]
+
+[[G079.podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 5a pkt 19a lit. a"
+cytat = "a) pojazdu samochodowego mającego jeden rząd siedzeń, który oddzielony jest od części przeznaczonej do przewozu ładunków ścianą lub trwałą przegrodą:"
+sha256 = []
+
+[[G079.podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 86a ust. 10 pkt 1"
+cytat = "pkt 1 i 2 stwierdza się na podstawie dodatkowego badania technicznego przeprowadzonego przez okręgową stację kontroli pojazdów"
+sha256 = []
+
+[G079.przyklad]
+dzien = 2027-01-02
+
+[[G079.przyklad.klucze]]
+klucz = "vat.stawka_podstawowa"
+
+[[G079.przyklad.klucze]]
+klucz = "vat.pojazd_odliczenie_udzial"
+
+[[G079.przyklad.klucze]]
+klucz = "pit.samochod_limit_kat_c"
+
+[[G079.przyklad.klucze]]
+klucz = "pit.liniowy_stawka"
+
+[G080]
+nazwa = "Kupuj auto na fakturę 23% zamiast VAT marży"
+werdykt = "DZIALA_WARUNKOWO"
+dotyczy = []
+dotyczy_opis = "Czynni podatnicy VAT ze sprzedażą opodatkowaną (JDG, spółki). Nie dla zwolnionych z VAT."
+zdanie = "Z faktury 23% odzyskasz 50% lub 100% VAT, a z faktury marża nic, więc przy tej samej cenie brutto wygrywa faktura 23%."
+warunki = ["Sprzedawca faktycznie nalicza VAT (nie marża, nie zwolnienie).", "100% tylko przy wyłącznym użyciu z ewidencją i VAT-26.", "Auto od dealera z UE: WNT nie ma, gdy sprzedawca opodatkował używane auto marżą. Potrzebny VAT-UE, faktura 0% i rozliczenie podatku należnego. Nowy środek transportu to zawsze osobne zasady.", "Auto niezarejestrowane w Polsce: akcyza, której nie odliczysz."]
+kroki = ["Przed zakupem zapytaj, jaką fakturę dostaniesz.", "Porównaj cenę marży z ceną brutto z VAT pomniejszoną o odliczenie.", "Przy zakupie z UE zarejestruj się do VAT-UE, sprawdź przebieg i wiek auta, rozlicz WNT i akcyzę (do końca 2026 także płatność VAT w 14 dni, gdy przepis tego wymaga)."]
+ile_daje = "123 000 zł brutto z 23%: VAT 23 000, odliczasz 11 500 (50%) albo 23 000 (100%). Auto na marży opłaca się dopiero poniżej 111 500 zł (50%) albo 100 000 zł (100%), gdy oba przekraczają limit 100 000 zł; dla tańszych aut też porównuj cenę po odliczeniu. Przy sprzedaży 100 000 zł brutto płacisz ok. 18 699 zł VAT niezależnie od tego, czy kupiłeś na marży czy z VAT, bo auto nie było towarem do odsprzedaży."
+co_moze_pojsc_zle = "Dealer z UE wystawi fakturę marżową i nie będzie czego odliczyć. Oszustwo w łańcuchu przy tanim aucie z importu. Spóźniony VAT-26."
+co_mowia_zle = "Liczba 111 500 zł jest dobra tylko dla odliczenia 50%. „WNT bez dodatkowych warunków” jest nieprawdą."
+na_2027 = "Od 1.01.2027 uchylone art. 103 ust. 4 i 5 (Dz.U. 2026 poz. 1270), czyli przepis o 14 dniach przy nabyciu środków transportu rozliczanych w JPK. Proporcje odliczenia bez zmian."
+dlaczego = ""
+za = []
+przeciw = []
+orzeczenia = []
+karty = ["N05"]
+wartosc = []
+sprawdzono = 2027-01-02
+koniec_wedlug = "KALENDARZ"
+po_koncu = ""
+kroki_po_koncu = []
+wstrzymane = ""
+
+[[G080.podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 86a ust. 1"
+cytat = "W przypadku wydatków związanych z pojazdami samochodowymi kwotę podatku naliczonego, o której mowa w art. 86 ust. 2, stanowi 50 % kwoty podatku:"
+sha256 = ["7ea8ea09fd2e5954a66be0b72852bee8eb909ee275ebaeb58c86928af25d61ef"]
+
+[[G080.podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 120 ust. 19"
+cytat = "Obniżenia kwoty lub zwrotu różnicy podatku należnego nie stosuje się do nabywanych przez podatnika towarów używanych, dzieł sztuki, przedmiotów kolekcjonerskich i antyków, jeżeli podlegały opodatkowaniu zgodnie z ust. 4 i 5."
+sha256 = []
+
+[G080.przyklad]
+dzien = 2027-01-02
+
+[[G080.przyklad.klucze]]
+klucz = "vat.stawka_podstawowa"
+
+[[G080.przyklad.klucze]]
+klucz = "vat.pojazd_odliczenie_udzial"
+
+[G081]
+nazwa = "Korekta VAT na plus przy sprzedaży auta"
+werdykt = "DZIALA_WARUNKOWO"
+dotyczy_opis = "Czynni VAT (skala, liniowy, ryczałt, CIT), którzy przy zakupie auta odliczyli 50% VAT i sprzedają je przed końcem okresu korekty."
+zdanie = "Sprzedając z VAT auto, od którego odliczyłeś połowę, odzyskujesz część drugiej połowy za miesiące, które zostały do końca 60 (dla auta do 15 000 zł: 12)."
+warunki = ["Przy nabyciu odliczone 50% VAT z faktury. Zakup na VAT marża albo bez VAT nie daje czego korygować.", "Sprzedaż w ciągu 60 miesięcy licząc od miesiąca nabycia lub oddania do używania; przy wartości początkowej do 15 000 zł w ciągu 12 miesięcy.", "Sprzedaż opodatkowana VAT od całej ceny.", "Przy sprzedaży mieszanej ze zwolnioną korekta liczona z proporcją."]
+kroki = ["Znajdź fakturę zakupu i kwotę odliczonego VAT.", "Policz pełne miesiące okresu korekty, które zostały, łącznie z miesiącem sprzedaży.", "Kwota = nieodliczony VAT z zakupu x pozostałe miesiące / 60.", "Wystaw fakturę sprzedaży i ujmij korektę w JPK za miesiąc sprzedaży."]
+ile_daje = "Auto 180 000 zł netto: VAT 41 400 zł, odliczone 20 700 zł. Sprzedaż w 37. miesiącu: 20 700 x 24/60 = 8 280 zł. Ale przy cenie 90 000 zł brutto płacisz 16 829 zł VAT należnego. Zwykła sprzedaż auta firmowego i tak jest z VAT, więc korekta to odzysk, który po prostu trzeba wpisać. Po 60 miesiącach wynosi 0."
+co_moze_pojsc_zle = "Pominięcie korekty (tracisz pieniądze) albo liczenie jej latami z art. 91 zamiast miesiącami z art. 90b."
+co_mowia_zle = "Rachunek 8 280 zł się zgadza, ale nie mówi o VAT od ceny sprzedaży ani o progu 15 000 zł."
+na_2027 = "Bez zmian w przepisach podanych niżej, sprawdzono 02.01.2027. Podstawy: art. 90b ust. 1 pkt 2, ust. 2 i ust. 6 ustawy o VAT."
+dlaczego = ""
+za = []
+przeciw = []
+orzeczenia = []
+karty = ["N10"]
+wartosc = []
+sprawdzono = 2027-01-02
+koniec_wedlug = "KALENDARZ"
+po_koncu = ""
+kroki_po_koncu = []
+wstrzymane = ""
+
+[[G081.dotyczy]]
+opodatkowanie = ["SKALA", "LINIOWY", "RYCZALT", "CIT"]
+
+[[G081.podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 90b ust. 1 pkt 2"
+cytat = "2) w odniesieniu do którego kwotę podatku naliczonego stanowiła kwota, o której mowa w art. 86a ust. 1, nastąpi zmiana jego wykorzystywania na wykorzystywanie wyłącznie do działalności gospodarczej, podatnik jest uprawniony"
+sha256 = ["e32bca699c805721e02d17fd2397b5312048883b6772824353748dd8afa791f4"]
+
+[[G081.podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 90b ust. 2"
+cytat = "2. W przypadku gdy w okresie korekty, o której mowa w ust. 1, nastąpi sprzedaż pojazdu samochodowego, uznaje się, że wykorzystanie tego pojazdu zostało zmienione na wykorzystanie wyłącznie do działalności gospodarczej"
+sha256 = []
+
+[[G081.podstawa]]
+eli = "DU/2004/535"
+jednostka = "art. 90b ust. 6"
+cytat = "6. W przypadku pojazdów samochodowych o wartości początkowej nieprzekraczającej 15 000 zł korekty, o której mowa w ust. 1, dokonuje się, jeżeli zmiana ich wykorzystywania nastąpiła w okresie 12 miesięcy"
+sha256 = ["be035e0e70e876b5f7372cb088e2d153f4058c3c4168d454de1a50a99d1daf59"]
+
+[G081.przyklad]
+dzien = 2027-01-02
+
+[[G081.przyklad.klucze]]
+klucz = "vat.stawka_podstawowa"
+
+[[G081.przyklad.klucze]]
+klucz = "vat.pojazd_odliczenie_udzial"
+
+[[G081.przyklad.klucze]]
+klucz = "vat.pojazd_korekta_miesiace"

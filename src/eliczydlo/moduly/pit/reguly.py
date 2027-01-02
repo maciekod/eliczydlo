@@ -5,7 +5,9 @@ from __future__ import annotations
 from datetime import date
 
 from eliczydlo.moduly.pit import (
+    dane_dochod,
     reguly_br,
+    reguly_dochod,
     reguly_danina,
     reguly_data_przychodu,
     reguly_dzieci,
@@ -22,6 +24,7 @@ from eliczydlo.moduly.pit import (
     reguly_platnosci,
     reguly_przychod,
     reguly_rozwojowe,
+    reguly_skladki,
     reguly_termin,
     reguly_ulgi_asi_terminal,
     reguly_ulgi_domy,
@@ -44,6 +47,7 @@ from eliczydlo.moduly.pit.dane_br import KosztyBr, OddanieZwrotu, UlgaBr, ZwrotB
 from eliczydlo.moduly.pit.dane_danina import DaneDaniny
 from eliczydlo.moduly.pit.dane_data_przychodu import DanePrzychodu
 from eliczydlo.moduly.pit.dane_przychod import DanePrzychoduInnego
+from eliczydlo.moduly.pit.dane_skladki import DaneSpolecznych, DaneZdrowotnej
 from eliczydlo.moduly.pit.dane_rozwojowe import DaneKosztuRozwojowego
 from eliczydlo.moduly.pit.dane_dzieci import DaneUlgiNaDzieci
 from eliczydlo.moduly.pit.dane_forma import DaneFormy
@@ -64,6 +68,7 @@ from eliczydlo.moduly.pit.dane_wspolne import DaneDzieci, DanePrawa, DaneWspolne
 from eliczydlo.moduly.pit.dane_wydatki import DaneNabytejWierzytelnosci, DaneWydatku
 from eliczydlo.moduly.pit.dane_zagranica_opp import DaneAbolicji, DaneOpp
 from eliczydlo.moduly.pit.dane_zle_dlugi import DanePozycjiDlugu, DaneWarunkow, DaneZlychDlugow
+from eliczydlo.moduly.pit.dane_zwolnienia import KODY_ODMOW as KODY_PRAWA_ZWOLNIENIA
 from eliczydlo.moduly.pit.dane_zwolnienia import DaneKosztowPracowniczych, DaneZwolnienia
 from eliczydlo.moduly.pit.dane_ulgi_firmy import (
     DaneAsi,
@@ -114,6 +119,7 @@ KODY_ODMOW: tuple[str, ...] = (
     *reguly_zwolnienia.KODY_ODMOW,
     *reguly_zwolnienie.KODY_ODMOW,
     *KODY_ZAPISU_ZWOLNIENIA,
+    *KODY_PRAWA_ZWOLNIENIA,
     *reguly_inwestycje.KODY_ODMOW,
     *reguly_inwestycje_utrata.KODY_ODMOW,
     *reguly_koszt.KODY_ODMOW,
@@ -125,6 +131,7 @@ KODY_ODMOW: tuple[str, ...] = (
     *reguly_ulgi_domy.KODY_ODMOW,
     *reguly_uproszczone.KODY_ODMOW,
     *reguly_wplata.KODY_ODMOW,
+    *reguly_skladki.KODY_ODMOW,
 )
 
 PODATEK_ROCZNY = Wybor[DanePodatku](
@@ -203,7 +210,11 @@ WYBORY: tuple[
     | Wybor[DaneTerminal]
     | Wybor[DaneWot]
     | Wybor[DaneRobotyzacja]
-    | Wybor[DaneZbyciaRobota],
+    | Wybor[DaneZbyciaRobota]
+    | Wybor[DaneSpolecznych]
+    | Wybor[DaneZdrowotnej]
+    | Wybor[dane_dochod.DaneDochoduKpir]
+    | Wybor[dane_dochod.DaneZlychDlugow],
     ...,
 ] = (
     PODATEK_ROCZNY,
@@ -234,6 +245,8 @@ WYBORY: tuple[
     *reguly_termin.WYBORY,
     *reguly_uproszczone.WYBORY,
     *reguly_wplata.WYBORY,
+    *reguly_skladki.WYBORY,
+    *reguly_dochod.WYBORY,
     *reguly_ulgi_firmy.WYBORY,
     *reguly_ulgi_przychody.WYBORY,
     *reguly_ulgi_asi_terminal.WYBORY,

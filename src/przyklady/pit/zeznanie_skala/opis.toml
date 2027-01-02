@@ -2,6 +2,7 @@ pytanie = "Ile PIT-36 wychodzi do zapłaty albo nadpłaty po ulgach, zaliczkach 
 dzien = "dzien_zdarzenia"
 
 [pola]
+podstawa = "wynik podstawy obliczenia podatku z pit.zeznanie_skala_podstawa: podatek, dochód z działalności i strata"
 ulga_abolicyjna = "ulga abolicyjna w złotych, odejmowana od podatku z podstawy"
 ip_podatek_do_odliczenia = "podatek IP Box do odliczenia w złotych"
 dzieci_odliczenie = "ulga na dzieci odliczona od podatku w złotych"
@@ -9,14 +10,25 @@ dzieci_zwrot = "część ulgi na dzieci, której nie dało się odliczyć, zwrac
 podatek_ip = "podatek IP Box doliczany do zobowiązania w złotych"
 br_do_oddania = "ulga BR do oddania w złotych"
 br_zwrot = "ulga BR zwracana w złotych"
-zaliczki_nalezne = "zaliczki pobrane przez płatnika w złotych"
-zaliczki_wplacone = "zaliczki wpłacone przez podatnika w złotych"
+zaliczki_nalezne = "zaliczki należne za rok, z PIT-11 i zaliczka małżonka, w złotych"
+zaliczki_wplacone = "zaliczki wpłacone w złotych: wpłaty podatnika razem z zaliczkami pobranymi przez płatnika"
 podatek_po_utracie = "podatek po utracie zwolnienia przed zaokrągleniem w złotych"
 utrata_z_wlasnym_terminem = "utrata zwolnienia z własnym terminem w złotych"
 
 [kwoty]
-
-[ustalenia]
+podatek_nalezny = "podatek należny z zeznania po zaokrągleniu do pełnych złotych"
+do_zaplaty = "kwota do zapłaty po zaliczkach, zero gdy zaliczki są wyższe"
+do_zaplaty_po_zwrocie = "kwota do zapłaty po odjęciu zwrotu z ulgi na dzieci, zero gdy zwrot jest wyższy"
+nadplata = "nadpłata, gdy zaliczki przekraczają zobowiązanie, zero w przeciwnym razie"
+zwrot_laczny = "zwrot łączny z urzędu: zwrot z ulgi na dzieci i nadpłata po zaliczeniu dopłaty, zero gdy ich nie ma"
+br_zwrot = "zwrot ulgi BR, wykazany w zeznaniu poza zobowiązaniem"
+dochod_dzialalnosci = "dochód z działalności z podstawy, przechodzi bez zmian"
+strata_do_odliczenia = "strata z działalności do odliczenia w kolejnych latach"
+saldo_zeznania = "saldo zeznania po zaokrągleniu do pełnych złotych, dodatnie to dopłata, ujemne to zwrot"
 
 [odmowy]
 "pit.dzieci_ponad_podatek" = "ulga na dzieci jest wyższa niż podatek po ulgach"
+"pit.zeznanie_inna_forma" = "JDG rozlicza się liniowo, więc nie składa PIT-36"
+"pit.przy_ryczalcie" = "przy ryczałcie nie liczy się podatku od dochodu"
+"pit.licz_dla_wspolnika" = "spółka cywilna nie płaci podatku, płacą wspólnicy"
+"pit.podatnik_nie_osoba" = "spółka z o.o. płaci CIT, a nie PIT"

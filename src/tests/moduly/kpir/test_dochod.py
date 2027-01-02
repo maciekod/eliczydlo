@@ -1,9 +1,8 @@
-"""Przychody, koszty i dochód KPiR (N03-1-5): przykłady dochodu 001, 003, 004 i U5-1 do U5-14 z opisu kroku.
+"""Przychody, koszty i dochód KPiR (N03-1-5): przykłady dochodu 001, 003, 004 i U5-1 do U5-17 z opisu kroku.
 
 Każdy przykład ma osobny test z wartością z opisu. Reguła dochodu liczy się przez `policz` z prawdziwym zbiorem
-przepisów. Pozycje spisu podaje się ceną zakupu przy ilości 1, więc suma pozycji to wartość z opisu. Przykłady
-U5-6, U5-10, U5-15 w części i U5-17 nie mają tu testu, bo wymagają wpisu bez oznaczenia albo danych 22p, których
-zwykły zapis nie tworzy. Są wymienione w raporcie.
+przepisów. Pozycje spisu podaje się ceną zakupu przy ilości 1, więc suma pozycji to wartość z opisu. Wpis bez
+oznaczenia tworzy się tak jak przy przeniesieniu starej księgi, bo zwykły zapis go nie tworzy.
 """
 
 from __future__ import annotations

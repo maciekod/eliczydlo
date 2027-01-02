@@ -1,0 +1,225 @@
+opis = "Grudzień 2026, 10 ubezpieczonych i stopa z ZUS 0,39 %: poniżej najniższej stopy 0,40 %, program odmawia."
+na_dzien = 2026-12-31
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+tytul = "DZIALALNOSC"
+er = true
+chorobowe = true
+wypadkowe = true
+podstawy_er_od_poczatku_roku = "0"
+
+[dane.podstawa]
+rodzaj = "PELNA"
+dni_podlegania = "31"
+dni_niezdolnosci = "0"
+zwolniony = false
+
+[dane.podstawa.miesiac]
+od = 2026-12-01
+do = 2026-12-31
+
+[dane.stopa_wypadkowa]
+liczba_ubezpieczonych = "10"
+stopa_z_zus = "0.0039"
+
+[[fakt]]
+id = "limit_ubez"
+klucz = "rdzen.wypadkowa_limit_ubezpieczonych"
+wartosc = "9"
+podstawy = [10]
+
+[[fakt]]
+id = "minimum"
+klucz = "zus.wypadkowa_stopa_min"
+wartosc = "0.0040"
+podstawy = [16]
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 18 ust. 8"
+cytat = "nieniższa jednak niż 60 % prognozowanego przeciętnego wynagrodzenia miesięcznego"
+
+[[podstawa]]
+eli = "MP/2025/1206"
+jednostka = "poz. 1"
+cytat = "w roku 2026 wynosi 282 600 zł, a przyjęta do jej ustalenia kwota prognozowanego przeciętnego wynagrodzenia wynosi 9420 zł"
+
+[[podstawa]]
+eli = "DU/2026/62"
+jednostka = "art. 24"
+cytat = "Prognozowane przeciętne miesięczne wynagrodzenie brutto w gospodarce narodowej wynosi 9 420 zł."
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 19 ust. 1"
+cytat = "nie może być wyższa od kwoty odpowiadającej trzydziestokrotności prognozowanego przeciętnego wynagrodzenia miesięcznego w gospodarce narodowej na dany rok kalendarzowy"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 20 ust. 3"
+cytat = "nie może przekraczać miesięcznie 250 % prognozowanego przeciętnego wynagrodzenia"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 22 ust. 1 pkt 1"
+cytat = "19,52 % podstawy wymiaru – na ubezpieczenie emerytalne"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 22 ust. 1 pkt 2"
+cytat = "8,00 % podstawy wymiaru – na ubezpieczenia rentowe"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 22 ust. 1 pkt 3"
+cytat = "2,45 % podstawy wymiaru – na ubezpieczenie chorobowe"
+
+[[podstawa]]
+eli = "DU/2025/1874"
+jednostka = "zał. 2 (B-05)"
+cytat = "Wydobywanie węgla kamiennego i węgla brunatnego (lignitu)"
+
+[[podstawa]]
+eli = "DU/2002/1673"
+jednostka = "art. 28 ust. 1"
+cytat = "nie więcej niż 9 ubezpieczonych wynosi 50 % najwyższej stopy procentowej"
+
+[[podstawa]]
+eli = "DU/2025/1874"
+jednostka = "§ 6 ust. 2"
+cytat = "zaokrągla się zgodnie z zasadą matematyczną"
+
+[[podstawa]]
+eli = "DU/2022/1771"
+jednostka = "§ 5 ust. 2"
+cytat = "podlegają zaokrągleniu do pełnych groszy w górę, jeżeli końcówka jest równa lub wyższa od 0,50 grosza"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 20 ust. 1"
+cytat = "Podstawę wymiaru składek na ubezpieczenie chorobowe oraz ubezpieczenie wypadkowe stanowi podstawa wymiaru składek na ubezpieczenie emerytalne i ubezpieczenia rentowe"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 16 ust. 4 pkt 1"
+cytat = "finansują w całości, z własnych środków, sami ubezpieczeni"
+
+[[podstawa]]
+eli = "DU/2002/1673"
+jednostka = "art. 28 ust. 2"
+cytat = "co najmniej 10 ubezpieczonych ustala Zakład jako iloczyn stopy procentowej składki"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 22 ust. 1 pkt 4"
+cytat = "od 0,40 % do 8,12 % podstawy wymiaru – na ubezpieczenie wypadkowe"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 18c ust. 1"
+cytat = "Podstawa wymiaru składek na ubezpieczenia emerytalne i rentowe ubezpieczonego, o którym mowa w art. 8 ust. 6 pkt 1"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 18c ust. 8"
+cytat = "może zadeklarować jako podstawę wymiaru składek na ubezpieczenia emerytalne i rentowe kwotę wyższą niż podstawa"
+
+[[podstawa]]
+eli = "DU/2025/1242"
+jednostka = "§ 1"
+cytat = "Od dnia 1 stycznia 2026 r. ustala się minimalne wynagrodzenie za pracę w wysokości 4806 zł"
+
+[[podstawa]]
+eli = "DU/2026/1213"
+jednostka = "§ 1"
+cytat = "Od dnia 1 stycznia 2027 r. ustala się minimalne wynagrodzenie za pracę w wysokości 4950 zł"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 18a ust. 1"
+cytat = "nieniższa jednak niż 30 % kwoty minimalnego wynagrodzenia"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 18 ust. 8a"
+cytat = "zadeklarowanie przez ubezpieczonego kwoty wyższej niż obowiązująca go najniższa podstawa wymiaru składek oznacza rezygnację"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 16 ust. 5a"
+cytat = "finansuje w całości z własnych środków osoba prowadząca pozarolniczą działalność"
+
+[[pominiete]]
+pole = "tytul"
+powod = "Tytuł nie wchodzi do stopy; odmowa zapada przed składkami."
+podstawy = []
+
+[[pominiete]]
+pole = "er"
+powod = "Flaga er nie wchodzi do stopy; odmowa zapada przed składkami."
+podstawy = []
+
+[[pominiete]]
+pole = "chorobowe"
+powod = "Flaga chorobowe nie wchodzi do stopy; odmowa zapada przed składkami."
+podstawy = []
+
+[[pominiete]]
+pole = "wypadkowe"
+powod = "Flaga wypadkowe nie wchodzi do stopy; odmowa zapada przed składkami."
+podstawy = []
+
+[[pominiete]]
+pole = "podstawy_er_od_poczatku_roku"
+powod = "Poprzednie podstawy nie wchodzą do stopy; odmowa zapada przed limitem."
+podstawy = []
+
+[[pominiete]]
+pole = "podstawa.rodzaj"
+powod = "Podstawa nie wchodzi do stopy; odmowa zapada przed składkami."
+podstawy = []
+
+[[pominiete]]
+pole = "podstawa.dni_podlegania"
+powod = "Dni podlegania nie wchodzą do stopy; odmowa zapada przed składkami."
+podstawy = []
+
+[[pominiete]]
+pole = "podstawa.dni_niezdolnosci"
+powod = "Dni niezdolności nie wchodzą do stopy; odmowa zapada przed składkami."
+podstawy = []
+
+[[pominiete]]
+pole = "podstawa.zwolniony"
+powod = "Zwolnienie nie wchodzi do stopy; odmowa zapada przed składkami."
+podstawy = []
+
+[[rachunek]]
+krok = "maly_platnik"
+dzialanie = "porownaj:NIE_WIEKSZE"
+z = ["dane.stopa_wypadkowa.liczba_ubezpieczonych", "fakt.limit_ubez"]
+wynik = false
+podstawy = [10]
+
+[[rachunek]]
+krok = "stopa_od_minimum"
+dzialanie = "porownaj:NIE_MNIEJSZE"
+z = ["dane.stopa_wypadkowa.stopa_z_zus", "fakt.minimum"]
+wynik = false
+podstawy = [16]
+
+[odmowa]
+kod = "zus.stopa_poza_zakresem"
+pole = "stopa_wypadkowa.stopa_z_zus"
+z = ["dane.stopa_wypadkowa.stopa_z_zus"]
+podstawy = [16]
+
+[autor]
+sesja = "254-P3-PrzykladyZus"
+dzien = 2027-01-02

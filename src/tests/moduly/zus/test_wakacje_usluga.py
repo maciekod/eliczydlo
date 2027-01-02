@@ -27,9 +27,11 @@ from eliczydlo.moduly.rdzen.usluga_zapisy import oswiadczenie
 from eliczydlo.moduly.zus import usluga_kartoteka
 from eliczydlo.moduly.zus.dane_kartoteka import PodstawaZdrowotnej, Skladka, ZapiszOkres, ZmianaPodstawy
 from eliczydlo.moduly.zus.dane_wakacje import ZapisanyWniosek
-from eliczydlo.moduly.zus.dane_wakacje import RozstrzygnijWakacje, WniosekWakacji, WynikWniosku
+from eliczydlo.moduly.zus.dane_wakacje import CofnijWakacje, RozstrzygnijWakacje, WniosekWakacji, WynikWniosku
 from eliczydlo.moduly.zus.usluga_wakacje_wniosek import (
     RODZAJ_WNIOSKU,
+    cofnij_wakacje,
+    podglad_cofnij_wakacje,
     podglad_rozstrzygnij_wakacje,
     podglad_zapisz_wniosek,
     rozstrzygnij_wakacje,
@@ -219,7 +221,7 @@ def test_zapis_wniosku_zapisuje_oswiadczenie(k: Kontekst) -> None:
     assert wpis.data_oswiadczenia == ZLOZONO
 
 
-def test_brak_kursu_nie_zapisuje_wniosku(k: Kontekst) -> None:
+def test_w26_brak_kursu_nie_zapisuje_wniosku(k: Kontekst) -> None:
     k = _w_firmie(k, JDG)
     osoba = _osoba(k, "Jan", PESEL_WLASCICIELA, Rola.WLASCICIEL, nip=NIP_WLASCICIELA)
     _okres_platnika(k, osoba)
@@ -251,3 +253,24 @@ def _rozstrzygniecie(osoba_id: int, wynik: str) -> RozstrzygnijWakacje:
         data=date(2027, 1, 5),
         chorobowe_zwolnione=wynik == "przyznane_z_chorobowym",
     )
+
+
+def _cofnij(k: Kontekst, osoba_id: int, powod: str) -> None:
+    p = CofnijWakacje(osoba_id=osoba_id, miesiac=STYCZEN_2027, powod=powod)
+    podglad = podglad_cofnij_wakacje(k, p)
+    cofnij_wakacje(replace(k, potwierdzony_podglad=potwierdzenie.skrot(podglad)), p)
+
+
+def test_cofniecie_usuwa_zapisany_wniosek(k: Kontekst) -> None:
+    k, osoba = _jdg(k)
+    _zapisz(k, _wniosek(osoba))
+    assert oswiadczenie(k, RODZAJ_WNIOSKU, KOD_WAKACJI, STYCZEN_2027, osoba) is not None
+    _cofnij(k, osoba, "Pomyłka we wniosku")
+    assert oswiadczenie(k, RODZAJ_WNIOSKU, KOD_WAKACJI, STYCZEN_2027, osoba) is None
+
+
+def test_cofniecie_bez_wpisu_to_odmowa(k: Kontekst) -> None:
+    k, osoba = _jdg(k)
+    with pytest.raises(Odmowa) as blad:
+        _cofnij(k, osoba, "Pomyłka we wniosku")
+    assert blad.value.kod == "zus.wakacje_brak_wpisu"

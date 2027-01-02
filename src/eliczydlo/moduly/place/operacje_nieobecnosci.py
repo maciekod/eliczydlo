@@ -15,13 +15,14 @@ from eliczydlo.moduly.place.dane_choroba import PolecenieChoroby
 from eliczydlo.moduly.place.dane_macierzynski import PolecenieMacierzynskiego, RodzajMacierzynskiego, Wniosek30a
 from eliczydlo.moduly.place.dane_nieobecnosci import KodNieobecnosci, PrzyczynaChoroby, RodzajOpieki
 from eliczydlo.moduly.place.dane_opieka import PolecenieOpieki, WykorzystaneDni
-from eliczydlo.moduly.place.dane_platnik import DaneWyplacajacego
+from eliczydlo.moduly.place.dane_platnik import DaneWyplacajacego, Wyplacajacy
 from eliczydlo.moduly.place.dane_podstawa_zasilku import UzupelnieniePodstawy
 from eliczydlo.moduly.place.usluga_nieobecnosci import (
     CofnijNieobecnosc,
     CofnijWniosek,
     DodajPrzerwe,
     OznaczWyplate,
+    PozycjaNieobecnosci,
     WynikZapisuNieobecnosci,
     ZapiszChorobe,
     ZapiszMacierzynski,
@@ -30,6 +31,7 @@ from eliczydlo.moduly.place.usluga_nieobecnosci import (
     cofnij_nieobecnosc,
     cofnij_wniosek_wyrownania,
     dodaj_przerwe,
+    nieobecnosci,
     oznacz_wyplate_recznie,
     zapisz_chorobe,
     zapisz_macierzynski,
@@ -38,7 +40,7 @@ from eliczydlo.moduly.place.usluga_nieobecnosci import (
 )
 from eliczydlo.silnik.kontekst import Kontekst
 from eliczydlo.silnik.okres import Okres
-from eliczydlo.operacje.deklaracja import Operacja, PoleWejscia, WynikKarta, Skutek
+from eliczydlo.operacje.deklaracja import KolumnaWyniku, Operacja, PoleWejscia, Skutek, WynikKarta, WynikLista
 
 
 class KodPrzerwy(Enum):
@@ -71,6 +73,8 @@ class FormaChoroby:
     dni_okresu_zasilkowego: int
     dni_bez_prawa: int
     wynagrodzenie_pelnego_miesiaca: Decimal | None
+    kwartalne: Decimal | None
+    roczne: Decimal | None
     minimalne_ma_zastosowanie: bool | None
     stawka_zakladowa: Decimal | None
     po_ustaniu: bool
@@ -92,6 +96,8 @@ class FormaMacierzynskiego:
     zasilek_bezrobotnej: Decimal | None
     ojciec_a_matka_nieubezpieczona: bool
     wynagrodzenie_pelnego_miesiaca: Decimal | None
+    kwartalne: Decimal | None
+    roczne: Decimal | None
     minimalne_ma_zastosowanie: bool | None
     po_ustaniu: bool
     zus_od_poprzedniego_roku: bool
@@ -111,11 +117,20 @@ class FormaOpieki:
     dni_niepelnosprawne: int
     dni_inni: int
     wynagrodzenie_pelnego_miesiaca: Decimal | None
+    kwartalne: Decimal | None
+    roczne: Decimal | None
     minimalne_ma_zastosowanie: bool | None
     po_ustaniu: bool
     zus_od_poprzedniego_roku: bool
     liczba_ubezpieczonych: int | None
     lista_id: int | None
+
+
+@dataclass(frozen=True, slots=True)
+class FormaOdczytu:
+    umowa_id: int
+    od: date
+    do: date
 
 
 @dataclass(frozen=True, slots=True)
@@ -168,13 +183,15 @@ def _platnik(
     )
 
 
-def _podstawa(wynagrodzenie: Decimal | None, minimalne: bool | None) -> UzupelnieniePodstawy:
+def _podstawa(
+    wynagrodzenie: Decimal | None, kwartalne: Decimal | None, roczne: Decimal | None, minimalne: bool | None
+) -> UzupelnieniePodstawy:
     # Formularz nie ma list płac, więc podstawę daje wpisane wynagrodzenie za pełny miesiąc.
     return UzupelnieniePodstawy(
         miesiace=(),
         wynagrodzenie_pelnego_miesiaca=wynagrodzenie,
-        kwartalne=None,
-        roczne=None,
+        kwartalne=kwartalne,
+        roczne=roczne,
         minimalne_ma_zastosowanie=minimalne,
     )
 
@@ -193,7 +210,7 @@ def _choroba(k: Kontekst, f: FormaChoroby) -> WynikZapisuNieobecnosci:
         dni_okresu_zasilkowego=f.dni_okresu_zasilkowego,
         dni_bez_prawa=f.dni_bez_prawa,
         stawka_zakladowa=f.stawka_zakladowa,
-        podstawa=_podstawa(f.wynagrodzenie_pelnego_miesiaca, f.minimalne_ma_zastosowanie),
+        podstawa=_podstawa(f.wynagrodzenie_pelnego_miesiaca, f.kwartalne, f.roczne, f.minimalne_ma_zastosowanie),
     )
     wyplacajacy = _platnik(f.po_ustaniu, f.zus_od_poprzedniego_roku, f.liczba_ubezpieczonych)
     return zapisz_chorobe(k, ZapiszChorobe(polecenie=polecenie, wyplacajacy=wyplacajacy, lista_id=f.lista_id))
@@ -210,7 +227,7 @@ def _macierzynski(k: Kontekst, f: FormaMacierzynskiego) -> WynikZapisuNieobecnos
         wymiar_pracy=f.wymiar_pracy,
         zasilek_bezrobotnej=f.zasilek_bezrobotnej,
         ojciec_a_matka_nieubezpieczona=f.ojciec_a_matka_nieubezpieczona,
-        podstawa=_podstawa(f.wynagrodzenie_pelnego_miesiaca, f.minimalne_ma_zastosowanie),
+        podstawa=_podstawa(f.wynagrodzenie_pelnego_miesiaca, f.kwartalne, f.roczne, f.minimalne_ma_zastosowanie),
     )
     wyplacajacy = _platnik(f.po_ustaniu, f.zus_od_poprzedniego_roku, f.liczba_ubezpieczonych)
     return zapisz_macierzynski(k, ZapiszMacierzynski(polecenie=polecenie, wyplacajacy=wyplacajacy, lista_id=f.lista_id))
@@ -224,10 +241,14 @@ def _opieka(k: Kontekst, f: FormaOpieki) -> WynikZapisuNieobecnosci:
         urodzenie_dziecka=f.urodzenie_dziecka,
         inni_moga_zapewnic_opieke=f.inni_moga_zapewnic_opieke,
         dni_u_innych=WykorzystaneDni(dzieci=f.dni_dzieci, niepelnosprawne=f.dni_niepelnosprawne, inni=f.dni_inni),
-        podstawa=_podstawa(f.wynagrodzenie_pelnego_miesiaca, f.minimalne_ma_zastosowanie),
+        podstawa=_podstawa(f.wynagrodzenie_pelnego_miesiaca, f.kwartalne, f.roczne, f.minimalne_ma_zastosowanie),
     )
     wyplacajacy = _platnik(f.po_ustaniu, f.zus_od_poprzedniego_roku, f.liczba_ubezpieczonych)
     return zapisz_opieke(k, ZapiszOpieke(polecenie=polecenie, wyplacajacy=wyplacajacy, lista_id=f.lista_id))
+
+
+def _odczyt(k: Kontekst, f: FormaOdczytu) -> tuple[PozycjaNieobecnosci, ...]:
+    return nieobecnosci(k, f.umowa_id, Okres(f.od, f.do))
 
 
 def _wyplata(k: Kontekst, f: FormaWyplaty) -> None:
@@ -280,6 +301,18 @@ _POLA_PODSTAWY: tuple[PoleWejscia, ...] = (
         nieobowiazkowe=True,
     ),
     PoleWejscia(
+        nazwa="kwartalne",
+        etykieta="Wynagrodzenie z kwartału poprzedzającego",
+        podpowiedz="Puste, gdy nie ma kwartału w podstawie.",
+        nieobowiazkowe=True,
+    ),
+    PoleWejscia(
+        nazwa="roczne",
+        etykieta="Wynagrodzenie z roku poprzedzającego",
+        podpowiedz="Puste, gdy nie ma roku w podstawie.",
+        nieobowiazkowe=True,
+    ),
+    PoleWejscia(
         nazwa="minimalne_ma_zastosowanie",
         etykieta="Minimalne wynagrodzenie ma zastosowanie",
         nieobowiazkowe=True,
@@ -309,12 +342,43 @@ type OperacjaNieobecnosci = (
     | Operacja[FormaChoroby, WynikZapisuNieobecnosci, Never, Never]
     | Operacja[FormaMacierzynskiego, WynikZapisuNieobecnosci, Never, Never]
     | Operacja[FormaOpieki, WynikZapisuNieobecnosci, Never, Never]
+    | Operacja[FormaOdczytu, tuple[PozycjaNieobecnosci, ...], PozycjaNieobecnosci, Never]
     | Operacja[FormaWyplaty, None, Never, Never]
     | Operacja[FormaCofniecia, int, Never, Never]
     | Operacja[FormaWniosku, int, Never, Never]
 )
 
 OPERACJE_NIEOBECNOSCI: tuple[OperacjaNieobecnosci, ...] = (
+    Operacja(
+        klucz="place.nieobecnosci",
+        nazwa="Nieobecności umowy",
+        opis="Czynne wpisy przerw i zasiłków umowy w okresie, z kwotami i dniem wypłaty. Nic nie zapisuje.",
+        skutek=Skutek.ODCZYT,
+        polecenie=FormaOdczytu,
+        wykonaj=_odczyt,
+        pola=(*_POLA_OKRESU,),
+        wynik=WynikLista(
+            kolumny=(
+                KolumnaWyniku(nazwa="kod", naglowek="Kod", nazwy=tuple((kod, kod.value) for kod in KodNieobecnosci)),
+                KolumnaWyniku(nazwa="od", naglowek="Od"),
+                KolumnaWyniku(nazwa="do", naglowek="Do"),
+                KolumnaWyniku(
+                    nazwa="kto_placi",
+                    naglowek="Kto płaci",
+                    nazwy=((Wyplacajacy.PLATNIK, "płatnik"), (Wyplacajacy.ZUS, "ZUS")),
+                    brak="przerwa",
+                ),
+                KolumnaWyniku(nazwa="dni", naglowek="Dni", brak=""),
+                KolumnaWyniku(nazwa="kwota", naglowek="Kwota", brak=""),
+            ),
+            pusto="W tym okresie nie ma nieobecności tej umowy.",
+            panel=(
+                KolumnaWyniku(nazwa="podstawa", naglowek="Podstawa wymiaru", brak=""),
+                KolumnaWyniku(nazwa="data_wyplaty", naglowek="Dzień wypłaty", brak=""),
+            ),
+        ),
+        ekran="/place/nieobecnosci",
+    ),
     Operacja(
         klucz="place.dodaj_przerwe",
         nazwa="Przerwa w zatrudnieniu",

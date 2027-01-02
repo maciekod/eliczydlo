@@ -1,0 +1,69 @@
+opis = "Składki spółki z o.o. od wypłaty w maju zapłacone 15.06.2027, w terminie: koszt przypada na maj, a spółka płaci na CIT."
+na_dzien = 2027-05-31
+
+[cechy]
+forma = "SPOLKA_ZOO"
+ksiega = "KSIEGI_RACHUNKOWE"
+opodatkowanie = "CIT"
+vat = "CZYNNY"
+
+[dane]
+rodzaj = "SKLADKI_PLATNIKA_PRACOWNIK"
+kwota = "6000"
+termin = 2027-06-15
+zaplacono = 2027-06-15
+brak = ["dzien_dowodu"]
+
+[[pominiete]]
+pole = "rodzaj"
+powod = "Rodzaj wybiera termin składek płatnika i ustalenie dnia kosztu."
+podstawy = [1]
+
+[[podstawa]]
+eli = "DU/1992/86"
+jednostka = "art. 15 ust. 4h"
+cytat = "Składki z tytułu należności, o których mowa w ust. 4g, określone w ustawie z dnia 13 października 1998 r. o systemie ubezpieczeń społecznych, w części finansowanej przez płatnika składek"
+
+[[podstawa]]
+eli = "DU/1998/887"
+jednostka = "art. 47 ust. 1 pkt 3"
+cytat = "do 15 dnia następnego miesiąca – dla płatników składek posiadających osobowość prawną"
+
+[[rachunek]]
+krok = "w_terminie"
+dzialanie = "porownaj_dni:NIE_WIEKSZE"
+z = ["dane.zaplacono", "dane.termin"]
+wynik = true
+podstawy = [1, 2]
+
+[[rachunek]]
+krok = "dzien_kosztu"
+dzialanie = "przyjmij"
+z = ["na_dzien"]
+wynik = 2027-05-31
+podstawy = [1]
+
+[[rachunek]]
+krok = "koszt"
+dzialanie = "suma"
+z = ["dane.kwota"]
+wynik = "6000"
+podstawy = [1]
+
+[[rachunek]]
+krok = "poza_kosztami"
+dzialanie = "zero"
+z = []
+wynik = "0"
+podstawy = [1]
+
+[wynik]
+koszt = "6000"
+poza_kosztami = "0"
+
+[ustalenia]
+dzien_kosztu = 2027-05-31
+
+[autor]
+sesja = "255-P3-PrzykladyPlace"
+dzien = 2027-01-02

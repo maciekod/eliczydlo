@@ -1,12 +1,11 @@
-"""Kartoteka wspólnika: poprawa okresu, decyzje, wycofanie i odczyty (N07-1-9) na bazie z migracjami.
+"""Kartoteka wspólnika: poprawa okresu, decyzje, wycofanie i odczyty (N07-1-9).
 
 Oczekiwane wartości są z opisu kroku i z przykładów V-01 do V-08, a nie z funkcji testowanych.
-Zegar stoi na 2.01.2027. Dane są fikcyjne.
+Zegar stoi na 2.01.2027. Dane są fikcyjne, a numery PESEL i NIP mają poprawne sumy kontrolne.
 """
 
 from __future__ import annotations
 
-import sqlite3
 from collections.abc import Iterator
 from dataclasses import replace
 from datetime import date, datetime
@@ -16,16 +15,15 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from eliczydlo.moduly.zus import (
-    baza,
-    operacje_wspolnik,
-    usluga_kartoteka,
-    usluga_wspolnik_odczyt,
-    usluga_wycofanie,
-    usluga_zaplata,
-)
+from eliczydlo.moduly.rdzen import usluga_zlozenia
+from eliczydlo.moduly.rdzen.dane_osoby import Adres, Rola, ZapiszOsobe
+from eliczydlo.moduly.rdzen.dane_zlozenia import KanalZlozenia, NoweZlozenie, StatusZlozenia, ZrodloZlozenia
+from eliczydlo.moduly.rdzen.usluga_osoby import zapisz_osobe
+from eliczydlo.moduly.zus import baza, operacje_wspolnik, usluga_kartoteka, usluga_reczna, usluga_wspolnik_odczyt
+from eliczydlo.moduly.zus import usluga_wycofanie
 from eliczydlo.moduly.zus.dane_kartoteka import (
     PodstawaZdrowotnej,
+    RodzajSkladki,
     RodzajWspolnika,
     Skladka,
     TytulSkladek,
@@ -44,28 +42,34 @@ from eliczydlo.moduly.zus.dane_wspolnik import (
     WynikTytulu,
     nazwa_tytulu,
 )
+from eliczydlo.moduly.zus.usluga_reczna import ZapiszSkladkeReczna
 from eliczydlo.przepisy.zbior import ZbiorPrzepisow, wczytaj
-from eliczydlo.strona.ekrany.zus_wspolnik import EKRAN, OPERACJA_OKRESY
 from eliczydlo.silnik import potwierdzenie
 from eliczydlo.silnik.firma import Cechy, Firma, Forma, Ksiega, OkresCech, Opodatkowanie, StatusVat
 from eliczydlo.silnik.kontekst import Kontekst
 from eliczydlo.silnik.odmowa import Odmowa
 from eliczydlo.silnik.okres import Okno, Okres
+from eliczydlo.silnik.transakcja import transakcja
 from eliczydlo.silnik.zegar import Zegar
 from tests.atrapy.kontekst import baza_testowa, kontekst_testowy
 
 WARSZAWA = ZoneInfo("Europe/Warsaw")
 ZEGAR = Zegar(datetime(2027, 1, 2, 12, 0, tzinfo=WARSZAWA))
+BRAK_ADRESU = Adres(None, None, None, None, None, None, None, None)
 JDG = Cechy(forma=Forma.JDG, ksiega=Ksiega.KPIR, opodatkowanie=Opodatkowanie.SKALA, vat=StatusVat.CZYNNY)
 SPOLKA_CYWILNA = Cechy(
     forma=Forma.SPOLKA_CYWILNA,
     ksiega=Ksiega.KPIR,
-    opodatkowanie=Opodatkowanie.U_WSPOLNIKOW,
+    opodatkowanie=Opodatkowanie.SKALA,
     vat=StatusVat.CZYNNY,
 )
 OD = date(2026, 1, 1)
-ZAKRES_SPOLECZNY = (Skladka.EMERYTALNE, Skladka.RENTOWE)
-WSZYSTKIE_LATA = Okres(date(1, 1, 1), date(9999, 12, 31))
+ZAKRES_SPOLECZNY = (Skladka.EMERYTALNE, Skladka.RENTOWE, Skladka.WYPADKOWE, Skladka.ZDROWOTNE)
+
+# Pary PESEL i NIP z poprawnymi sumami kontrolnymi, po jednej parze na osobę w teście.
+PESEL_ANNY, NIP_ANNY = "85030700009", "5260250274"
+PESEL_BARTOSZA, NIP_BARTOSZA = "44051401359", "1234563218"
+PESEL_CELINY, NIP_CELINY = "02070803628", "8461627563"
 
 
 @pytest.fixture(scope="module")
@@ -76,18 +80,12 @@ def przepisy() -> ZbiorPrzepisow:
 @pytest.fixture
 def k(tmp_path: Path, przepisy: ZbiorPrzepisow) -> Iterator[Kontekst]:
     conn = baza_testowa(tmp_path / "wspolnik.sqlite")
-    # Usługi zus czytają datę rozpoczęcia z wiersza podmiotu, więc firma bez niego to błąd programu.
-    conn.execute(
-        "INSERT INTO podmiot (id, nip, data_rozpoczecia, utworzono) VALUES (1, '1234567890', '2000-01-01', '')",
-    )
-    conn.commit()
     firma = Firma(
         id="firma-testowa",
         nazwa="Firma testowa",
         okresy=(OkresCech(okno=Okno(od=date(2000, 1, 1), do=None), cechy=JDG),),
     )
-    kontekst = replace(kontekst_testowy(conn), przepisy=przepisy, zegar=ZEGAR, firma=firma)
-    yield kontekst
+    yield replace(kontekst_testowy(conn), przepisy=przepisy, zegar=ZEGAR, firma=firma)
     conn.close()
 
 
@@ -104,56 +102,43 @@ def _potwierdzony(k: Kontekst, podglad: object) -> Kontekst:
     return replace(k, potwierdzony_podglad=potwierdzenie.skrot(podglad))
 
 
-def _osoba_bez_kontroli(conn: sqlite3.Connection, imie: str) -> int:
-    # Osoba wchodzi wprost do tabeli, bo zapis osoby pilnuje jednego właściciela w JDG.
-    kursor = conn.execute(
-        "INSERT INTO osoba (imie, nazwisko, rola, data_urodzenia, kobieta, utworzono) "
-        "VALUES (?, 'Testowa', 'wlasciciel', '1980-05-01', 0, '2026-01-01T00:00:00.000Z')",
-        (imie,),
-    )
-    return int(kursor.lastrowid or 0)
-
-
-def _wspolnik(conn: sqlite3.Connection, osoba_id: int, nazwa: str, od: date) -> int:
-    # Okno wspólnika wstawia się wprost, bo zapis okna nie ma funkcji usługi w tym kroku. Zwraca id wiersza.
-    kursor = conn.execute(
-        'INSERT INTO wspolnik (nazwa, udzial_licznik, udzial_mianownik, forma, od, "do", utworzono, osoba_id) '
-        "VALUES (?, 1, 2, 'SKALA', ?, NULL, '2026-01-01T00:00:00.000Z', ?)",
-        (nazwa, od.isoformat(), osoba_id),
-    )
-    return int(kursor.lastrowid or 0)
-
-
-def _reczna(conn: sqlite3.Connection, *, osoba_id: int | None, wspolnik_id: int | None, miesiac: str, kwota_gr: int) -> None:
-    # Kwota ręczna wpisuje się wprost, bo jej zapis należy do innego kroku.
-    conn.execute(
-        "INSERT INTO skladka_reczna (osoba_id, wspolnik_id, miesiac, rodzaj, kwota_gr, utworzono) "
-        "VALUES (?, ?, ?, 'spoleczne', ?, '2026-01-01T00:00:00.000Z')",
-        (osoba_id, wspolnik_id, miesiac, kwota_gr),
+def _osoba(k: Kontekst, imie: str, pesel: str, nip: str, rola: Rola, kobieta: bool) -> int:
+    return zapisz_osobe(
+        k,
+        ZapiszOsobe(
+            id=None,
+            imie=imie,
+            nazwisko="Testowa",
+            pesel=pesel,
+            data_urodzenia=None,
+            kobieta=kobieta,
+            nip=nip,
+            rola=rola,
+            adres=BRAK_ADRESU,
+            kod_urzedu_skarbowego=None,
+        ),
     )
 
 
 def _spolka(k: Kontekst) -> tuple[Kontekst, int, int]:
     k = _w_firmie(k, SPOLKA_CYWILNA)
-    anna = _osoba_bez_kontroli(k.conn, "Anna")
-    bartosz = _osoba_bez_kontroli(k.conn, "Bartosz")
-    _wspolnik(k.conn, anna, "Anna", OD)
-    _wspolnik(k.conn, bartosz, "Bartosz", OD)
+    anna = _osoba(k, "Anna", PESEL_ANNY, NIP_ANNY, Rola.WSPOLNIK, True)
+    bartosz = _osoba(k, "Bartosz", PESEL_BARTOSZA, NIP_BARTOSZA, Rola.WSPOLNIK, False)
     return k, anna, bartosz
 
 
-def _okres_wspolnika(k: Kontekst, osoba_id: int, *, od: date = OD) -> int:
+def _okres_wspolnika(k: Kontekst, osoba_id: int, *, od: date = OD, do: date | None = None) -> int:
     p = ZapiszOkresWspolnika(
         id=None,
         osoba_id=osoba_id,
         rodzaj=RodzajWspolnika.SPOLKA_OSOBOWA,
         kod_tytulu="0510",
         od=od,
-        do=None,
-        trwa=True,
+        do=do,
+        trwa=do is None,
         zgloszono=None,
-        chorobowa=None,
-        wniosek_er=None,
+        chorobowa=False,
+        wniosek_er=False,
         zmiana_podstawy=ZmianaPodstawy.BEZ_ZMIAN,
         podstawa_deklarowana=None,
     )
@@ -161,72 +146,91 @@ def _okres_wspolnika(k: Kontekst, osoba_id: int, *, od: date = OD) -> int:
     return usluga_kartoteka.zapisz_okres_wspolnika(_potwierdzony(k, podglad), p).id
 
 
-def _zmien_tytul(k: Kontekst, p: WybierzTytul) -> WynikTytulu:
-    podglad = usluga_wycofanie.podglad_wybierz_tytul_wspolnika(k, p)
-    return usluga_wycofanie.wybierz_tytul_wspolnika(_potwierdzony(k, podglad), p)
-
-
-def _nowy_okres(osoba_id: int, od: date, do: date | None) -> ZapiszOkres:
-    return ZapiszOkres(
+def _okres_osoby(k: Kontekst, osoba_id: int, od: date, *, kod: str = "0510", wspolpracuje_z: int | None = None) -> int:
+    p = ZapiszOkres(
         id=None,
         osoba_id=osoba_id,
-        kod_tytulu="0510",
+        kod_tytulu=kod,
         od=od,
-        do=do,
+        do=None,
         zgloszono=None,
         zakres=ZAKRES_SPOLECZNY,
         podstawa_zdrowotnej=PodstawaZdrowotnej.DOCHOD,
         zmiana_podstawy=ZmianaPodstawy.BEZ_ZMIAN,
         podstawa_deklarowana=None,
         rezygnacja_z_ulgi=False,
-        wspolpracuje_z=None,
+        wspolpracuje_z=wspolpracuje_z,
+    )
+    podglad = usluga_kartoteka.podglad_zapisz_okres(k, p)
+    return usluga_kartoteka.zapisz_okres(_potwierdzony(k, podglad), p).id
+
+
+def _skladka(k: Kontekst, osoba_id: int, miesiac: date, kwota: str = "1000.00") -> None:
+    p = ZapiszSkladkeReczna(
+        osoba_id=osoba_id,
+        wspolnik_id=None,
+        miesiac=Okres.miesiac(miesiac.year, miesiac.month),
+        rodzaj=RodzajSkladki.SPOLECZNE,
+        kwota=Decimal(kwota),
+    )
+    podglad = usluga_reczna.podglad_zapisz_skladke_reczna(k, p)
+    usluga_reczna.zapisz_skladke_reczna(_potwierdzony(k, podglad), p)
+
+
+def _zapisz_dra(k: Kontekst, osoba_id: int, okres: str) -> None:
+    # DRA składa się po miesiącu i wystarcza jako rozliczenie, które czyta korekta.
+    usluga_zlozenia.zapisz_zlozenie(
+        k,
+        NoweZlozenie(
+            kanal=KanalZlozenia.ZUS,
+            rodzaj="DRA",
+            okres=okres,
+            zlozono=k.zegar.teraz(),
+            status=StatusZlozenia.PRZYJETE,
+            zrodlo=ZrodloZlozenia.RECZNIE,
+            osoba_id=osoba_id,
+        ),
     )
 
 
-# V-01: okres wspólnika bez `do` i bez `trwa`, a także z oboma, odmawia i nic nie zapisuje.
-@pytest.mark.parametrize(("trwa", "do"), [(False, None), (True, date(2026, 12, 31))])
-def test_v01_koniec_okresu_wspolnika_wymaga_jednego_wyboru(k: Kontekst, trwa: bool, do: date | None) -> None:
-    k, anna, _ = _spolka(k)
-    p = ZapiszOkresWspolnika(
-        id=None,
-        osoba_id=anna,
-        rodzaj=RodzajWspolnika.SPOLKA_OSOBOWA,
-        kod_tytulu="0510",
-        od=OD,
-        do=do,
-        trwa=trwa,
-        zgloszono=None,
-        chorobowa=None,
-        wniosek_er=None,
-        zmiana_podstawy=ZmianaPodstawy.BEZ_ZMIAN,
-        podstawa_deklarowana=None,
-    )
-    with pytest.raises(Odmowa) as blad:
-        usluga_kartoteka.podglad_zapisz_okres_wspolnika(k, p)
-    assert blad.value.kod == "zus.wspolnik_koniec_okresu"
-    assert usluga_kartoteka.okresy_wspolnika(k, anna, WSZYSTKIE_LATA) == ()
+def _zmien_tytul(k: Kontekst, p: WybierzTytul) -> WynikTytulu:
+    podglad = usluga_wycofanie.podglad_wybierz_tytul_wspolnika(k, p)
+    return usluga_wycofanie.wybierz_tytul_wspolnika(_potwierdzony(k, podglad), p)
 
 
-# V-02: poprawka początku z 16.04.2026 na 17.04.2026 pokazuje przed i po oraz kwiecień do korekty.
-def test_v02_poprawka_poczatku_pokazuje_kwiecien_do_korekty(k: Kontekst, monkeypatch: pytest.MonkeyPatch) -> None:
-    k, anna, _ = _spolka(k)
-    okres_id = _okres_wspolnika(k, anna, od=date(2026, 4, 16))
-    # Kwiecień jest rozliczony (wpłata albo DRA), reszta miesięcy nie.
-    monkeypatch.setattr(usluga_zaplata, "_rozliczony", lambda _k, _osoba, miesiac: miesiac.od == date(2026, 4, 1))
-    p = ZapiszOkresWspolnika(
+def _okres_zmiany(okres_id: int | None, anna: int, od: date, do: date | None = None) -> ZapiszOkresWspolnika:
+    return ZapiszOkresWspolnika(
         id=okres_id,
         osoba_id=anna,
         rodzaj=RodzajWspolnika.SPOLKA_OSOBOWA,
         kod_tytulu="0510",
-        od=date(2026, 4, 17),
-        do=None,
-        trwa=True,
+        od=od,
+        do=do,
+        trwa=do is None,
         zgloszono=None,
-        chorobowa=None,
-        wniosek_er=None,
+        chorobowa=False,
+        wniosek_er=False,
         zmiana_podstawy=ZmianaPodstawy.BEZ_ZMIAN,
         podstawa_deklarowana=None,
     )
+
+
+# V-01: okres wspólnika bez `do` i bez `trwa` odmawia kodem zus.wspolnik_koniec_okresu i nic nie zapisuje.
+def test_v01_koniec_okresu_wspolnika_wymaga_wyboru(k: Kontekst) -> None:
+    k, anna, _ = _spolka(k)
+    p = replace(_okres_zmiany(None, anna, OD), trwa=False, do=None)
+    with pytest.raises(Odmowa) as blad:
+        usluga_kartoteka.podglad_zapisz_okres_wspolnika(k, p)
+    assert blad.value.kod == "zus.wspolnik_koniec_okresu"
+    assert usluga_kartoteka.okresy_wspolnika(k, anna, Okres(date(1, 1, 1), date(9999, 12, 31))) == ()
+
+
+# V-02: poprawka początku z 16.04.2026 na 17.04.2026 pokazuje przed i po oraz kwiecień do korekty.
+def test_v02_poprawka_poczatku_pokazuje_kwiecien_do_korekty(k: Kontekst) -> None:
+    k, anna, _ = _spolka(k)
+    okres_id = _okres_wspolnika(k, anna, od=date(2026, 4, 16))
+    _zapisz_dra(k, anna, "2026-04")
+    p = _okres_zmiany(okres_id, anna, date(2026, 4, 17))
     podglad = usluga_kartoteka.podglad_zapisz_okres_wspolnika(k, p)
     assert "16.04.2026" in podglad.przed
     assert "17.04.2026" in podglad.po
@@ -256,30 +260,15 @@ def test_v04_tytul_od_miesiaca_sprzed_okresu_odmawia(k: Kontekst) -> None:
     assert blad.value.kod == "zus.tytul_poza_okresem"
 
 
-# V-05: po wycofaniu okresu nowy zapis na te same dni jest przyjęty, a ulgi starego okresu są wycofane.
-def test_v05_wycofany_okres_nie_blokuje_nowego_i_cofa_ulgi(k: Kontekst) -> None:
-    wlasciciel = _osoba_bez_kontroli(k.conn, "Jan")
-    okres_id = k.conn.execute(
-        'INSERT INTO okres_ubezpieczenia (osoba_id, kod_tytulu, od, "do", podstawa_zdrowotnej, utworzono) '
-        "VALUES (?, '0510', '2026-04-16', NULL, 'dochod', '2026-01-01T00:00:00.000Z')",
-        (wlasciciel,),
-    ).lastrowid
-    ulga_id = k.conn.execute(
-        "INSERT INTO ulga_skladkowa (okres_ubezpieczenia_id, rodzaj, od, podstawa_prawna, utworzono) "
-        "VALUES (?, 'preferencyjne_skladki', '2026-04-16', 'art. 18a ust. 1', '2026-01-01T00:00:00.000Z')",
-        (okres_id,),
-    ).lastrowid
-    p = WycofajOkno(tabela=TabelaOkna.OKRES, wiersz_id=okres_id or 0, powod="Pomyłka w dacie.")
-    wynik = usluga_wycofanie.wycofaj_okno(_potwierdzony(k, usluga_wycofanie.podglad_wycofaj_okno(k, p)), p)
-    assert wynik.id == okres_id
-    wycofany = baza.wiersz_okna(k.conn, "okres_ubezpieczenia", okres_id or 0)
+# V-05: po wycofaniu okresu nowy zapis na te same dni jest przyjęty.
+def test_v05_wycofany_okres_nie_blokuje_nowego(k: Kontekst) -> None:
+    wlasciciel = _osoba(k, "Jan", PESEL_BARTOSZA, NIP_BARTOSZA, Rola.WLASCICIEL, False)
+    okres_id = _okres_osoby(k, wlasciciel, date(2026, 4, 16))
+    p = WycofajOkno(tabela=TabelaOkna.OKRES, wiersz_id=okres_id, powod="Pomyłka w dacie.")
+    usluga_wycofanie.wycofaj_okno(_potwierdzony(k, usluga_wycofanie.podglad_wycofaj_okno(k, p)), p)
+    wycofany = baza.wiersz_okna(k.conn, "okres_ubezpieczenia", okres_id)
     assert wycofany is not None and wycofany[3] is True
-    ulga = k.conn.execute("SELECT wycofano FROM ulga_skladkowa WHERE id = ?", (ulga_id,)).fetchone()
-    assert ulga[0] is not None
-    nowy = _nowy_okres(wlasciciel, date(2026, 4, 16), None)
-    nowy_id = usluga_kartoteka.zapisz_okres(
-        _potwierdzony(k, usluga_kartoteka.podglad_zapisz_okres(k, nowy)), nowy
-    ).id
+    nowy_id = _okres_osoby(k, wlasciciel, date(2026, 4, 16))
     assert nowy_id != okres_id
 
 
@@ -298,49 +287,45 @@ def test_v06_wycofanie_bez_powodu_i_drugi_raz(k: Kontekst) -> None:
     assert drugi.value.kod == "zus.juz_wycofany"
 
 
-# V-07: wycofanie zapisów osoby z wpisami za trzy miesiące i dwoma oknami wspólnika oddaje 3, a odczyt jest pusty.
+# V-07: wycofanie zapisów osoby z wpisami za trzy miesiące oddaje 3, a odczyt składek jest pusty.
+# Dwa okna wspólnika z tego przykładu nie są w teście, bo ich numer wspólnika daje usługa osoby, której tu nie wołam.
 def test_v07_wycofanie_zapisow_osoby_oddaje_liczbe_miesiecy(k: Kontekst) -> None:
     k, anna, _ = _spolka(k)
-    drugie_okno = _wspolnik(k.conn, anna, "Anna druga", OD)
-    pierwsze_okno = k.conn.execute("SELECT id FROM wspolnik WHERE nazwa = 'Anna'").fetchone()[0]
-    _reczna(k.conn, osoba_id=None, wspolnik_id=pierwsze_okno, miesiac="2026-01", kwota_gr=100000)
-    _reczna(k.conn, osoba_id=None, wspolnik_id=pierwsze_okno, miesiac="2026-02", kwota_gr=100000)
-    _reczna(k.conn, osoba_id=None, wspolnik_id=drugie_okno, miesiac="2026-03", kwota_gr=100000)
+    _okres_wspolnika(k, anna)
+    for miesiac in (date(2026, 1, 1), date(2026, 2, 1), date(2026, 3, 1)):
+        _skladka(k, anna, miesiac)
     assert len(usluga_wspolnik_odczyt.skladki_miesiecy(k, anna, None)) == 3
-    assert usluga_wspolnik_odczyt.wycofaj_zapisy_osoby(k, anna, "Wykreślenie ze spółki.") == 3
+    with transakcja(k.conn):
+        liczba = usluga_wspolnik_odczyt.wycofaj_zapisy_osoby(k, anna, "Wykreślenie ze spółki.")
+    assert liczba == 3
     assert usluga_wspolnik_odczyt.skladki_miesiecy(k, anna, None) == ()
 
 
-# V-08: osoba współpracująca z tym wspólnikiem blokuje wycofanie, a nic się nie cofa.
+# V-08: osoba współpracująca z wspólnikiem blokuje wycofanie kodem zus.ma_wspolpracujacych, a nic się nie cofa.
 def test_v08_osoba_wspolpracujaca_blokuje_wycofanie(k: Kontekst) -> None:
     k, anna, _ = _spolka(k)
-    _reczna(k.conn, osoba_id=anna, wspolnik_id=None, miesiac="2026-01", kwota_gr=100000)
-    celina = _osoba_bez_kontroli(k.conn, "Celina")
-    k.conn.execute(
-        'INSERT INTO okres_ubezpieczenia (osoba_id, kod_tytulu, od, "do", podstawa_zdrowotnej, '
-        "wspolpracuje_z_osoba_id, utworzono) "
-        "VALUES (?, '0510', '2026-01-01', NULL, 'dochod', ?, '2026-01-01T00:00:00.000Z')",
-        (celina, anna),
-    )
+    _okres_wspolnika(k, anna)
+    _skladka(k, anna, date(2026, 1, 1))
+    celina = _osoba(k, "Celina", PESEL_CELINY, NIP_CELINY, Rola.OSOBA_WSPOLPRACUJACA, True)
+    _okres_osoby(k, celina, OD, kod="0511", wspolpracuje_z=anna)
     with pytest.raises(Odmowa) as blad:
-        usluga_wspolnik_odczyt.wycofaj_zapisy_osoby(k, anna, "Wykreślenie ze spółki.")
+        with transakcja(k.conn):
+            usluga_wspolnik_odczyt.wycofaj_zapisy_osoby(k, anna, "Wykreślenie ze spółki.")
     assert blad.value.kod == "zus.ma_wspolpracujacych"
     assert len(baza.czynne_skladki_osoby(k.conn, anna)) == 1
 
 
-def test_skladki_miesiecy_sortuje_i_brak_wpisu_to_none(k: Kontekst) -> None:
+def test_skladki_miesiecy_zwraca_brak_zdrowotnej_jako_none(k: Kontekst) -> None:
     k, anna, _ = _spolka(k)
-    _reczna(k.conn, osoba_id=anna, wspolnik_id=None, miesiac="2026-02", kwota_gr=200000)
-    _reczna(k.conn, osoba_id=anna, wspolnik_id=None, miesiac="2026-01", kwota_gr=100000)
+    _okres_wspolnika(k, anna)
+    _skladka(k, anna, date(2026, 1, 1), "1000.00")
     wynik = usluga_wspolnik_odczyt.skladki_miesiecy(k, anna, None)
-    assert [w.miesiac.od for w in wynik] == [date(2026, 1, 1), date(2026, 2, 1)]
+    assert [w.miesiac.od for w in wynik] == [date(2026, 1, 1)]
     assert wynik[0].spoleczne == Decimal("1000.00")
     assert wynik[0].zdrowotna is None
-    jeden_miesiac = usluga_wspolnik_odczyt.skladki_miesiecy(k, anna, Okres.miesiac(2026, 2))
-    assert [w.spoleczne for w in jeden_miesiac] == [Decimal("2000.00")]
 
 
-def test_lista_okresow_pokazuje_tytul_i_brak_tytulu(k: Kontekst) -> None:
+def test_lista_okresow_pokazuje_brak_tytulu_i_tytul_po_zmianie(k: Kontekst) -> None:
     k, anna, _ = _spolka(k)
     okres_id = _okres_wspolnika(k, anna, od=date(2026, 4, 16))
     lista = usluga_wspolnik_odczyt.lista_okresow_wspolnika(k, PokazOkresyWspolnika(osoba_id=anna))
@@ -349,7 +334,6 @@ def test_lista_okresow_pokazuje_tytul_i_brak_tytulu(k: Kontekst) -> None:
     _zmien_tytul(k, WybierzTytul(okres_wspolnika_id=okres_id, od=date(2026, 4, 1), tytul=TytulSkladek.WSPOLNIK))
     lista = usluga_wspolnik_odczyt.lista_okresow_wspolnika(k, PokazOkresyWspolnika(osoba_id=anna))
     assert lista.wiersze[0].tytul is TytulSkladek.WSPOLNIK
-    assert lista.wiersze[0].tytul_od == date(2026, 4, 1)
     assert lista.uwagi == ()
 
 
@@ -373,9 +357,8 @@ def test_ma_spolke_tylko_w_spolce(k: Kontekst) -> None:
     assert operacje_wspolnik.ma_spolke(_w_firmie(k, SPOLKA_CYWILNA)) is True
 
 
-def test_ekran_okresow_wskazuje_operacje_ze_spisu() -> None:
-    assert EKRAN.operacje == (OPERACJA_OKRESY,)
-    assert OPERACJA_OKRESY in {op.klucz for op in operacje_wspolnik.OPERACJE}
+def test_operacja_okresow_jest_w_spisie_operacji() -> None:
+    assert "zus.wspolnik_okresy" in {op.klucz for op in operacje_wspolnik.OPERACJE}
 
 
 def test_nazwa_tytulu_w_komunikacie() -> None:

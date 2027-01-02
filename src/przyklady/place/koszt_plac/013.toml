@@ -1,0 +1,74 @@
+opis = "Zlecenie JDG: rachunek wystawiony 31.05.2027, zapłacone 28.05: kosztem jest późniejszy z dnia rachunku i dnia zapłaty, czyli 31.05.2027."
+na_dzien = 2027-05-31
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+rodzaj = "ZLECENIE"
+kwota = "6000"
+zaplacono = 2027-05-28
+dzien_dowodu = 2027-05-31
+brak = ["termin"]
+
+[[pominiete]]
+pole = "rodzaj"
+powod = "Rodzaj wybiera gałąź zlecenia z dniem rachunku."
+podstawy = [1]
+
+[[pominiete]]
+pole = "termin"
+powod = "Zlecenie nie ma terminu płatności, więc termin nie wchodzi do rachunku."
+podstawy = [1]
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 22 ust. 6b"
+cytat = "uważa się dzień wystawienia faktury (rachunku) lub innego dowodu stanowiącego podstawę do zaksięgowania (ujęcia) kosztu"
+
+[[rachunek]]
+krok = "zaplata_po_dowodzie"
+dzialanie = "porownaj_dni:MNIEJSZE"
+z = ["dane.dzien_dowodu", "dane.zaplacono"]
+wynik = false
+podstawy = [1]
+
+[[rachunek]]
+krok = "dzien_kosztu"
+dzialanie = "przyjmij"
+z = ["dane.dzien_dowodu"]
+wynik = 2027-05-31
+podstawy = [1]
+
+[[rachunek]]
+krok = "koszt"
+dzialanie = "suma"
+z = ["dane.kwota"]
+wynik = "6000"
+podstawy = [1]
+
+[[rachunek]]
+krok = "poza_kosztami"
+dzialanie = "zero"
+z = []
+wynik = "0"
+podstawy = [1]
+
+[wynik]
+koszt = "6000"
+poza_kosztami = "0"
+
+[ustalenia]
+dzien_kosztu = 2027-05-31
+
+[[watpliwosc]]
+pole = "dzien_dowodu"
+jednostka = "art. 22 ust. 6b, art. 23 ust. 1 pkt 55"
+opis = "Przy zleceniu przykład bierze późniejszy z dnia rachunku i dnia zapłaty; tekst ust. 6b mówi o dniu rachunku. Pytanie do prowadzącego (patrz opis wyboru)."
+
+[autor]
+sesja = "255-P3-PrzykladyPlace"
+dzien = 2027-01-02

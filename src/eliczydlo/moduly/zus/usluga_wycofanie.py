@@ -1,6 +1,7 @@
 """Wycofanie wpisu kartoteki wspólnika, cofnięcie decyzji o chorobowej i tytule oraz wybór tytułu w granicach okresu.
 
 Każdy zapis najpierw pokazuje podgląd, potem idzie przez potwierdzenie i dziennik w jednej transakcji.
+Złożone zgłoszenie okresu wspólnika blokuje wycofanie jak poprawkę; tę blokadę dopisze N07-2-6, bez importu tutaj.
 """
 
 from __future__ import annotations

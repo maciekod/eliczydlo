@@ -396,6 +396,20 @@ wartosc = "12"
 podstawy = [{ eli = "DU/1991/350", jednostka = "art. 22a ust. 1" }, { eli = "DU/1991/350", jednostka = "art. 22b ust. 1" }]
 
 [[fakt]]
+klucz = "kpir.lokal_spoldzielczy_m2"
+nazwa = "Kwota za metr kwadratowy do wartości początkowej spółdzielczego prawa do lokalu użytkowego"
+jednostka = "ZL"
+czytaj_na = "poczatek_roku_podatkowego"
+odnawiane = "nie"
+
+[[fakt.wersja]]
+od = 2025-01-09
+od_rodzaj = "znany_od"
+odczytano_z = "DU/2025/163"
+wartosc = "988"
+podstawy = [{ eli = "DU/1991/350", jednostka = "art. 22g ust. 10" }]
+
+[[fakt]]
 klucz = "kpir.miesiace_w_roku"
 nazwa = "Liczba miesięcy w roku, przez którą dzieli się roczną stawkę odpisów"
 jednostka = "MIESIACE"

@@ -2222,8 +2222,8 @@ wzor = { typ = "po_dniach", liczba = 14 }
 przesuniecie = "BRAK"
 podstawy = [{ eli = "DU/2013/167", jednostka = "§ 5 ust. 1" }]
 
-# Stawki kilometrówki: rozporządzenie KM (DU/2002/271) ze zmianą DU/2023/5. Tekstów nie ma w zbiorze, więc wpis nie
-# podaje podstawy ELI. Wartości z planu N06-place-2-11 nie są sprawdzone w tekście: opiekun aktów ma je potwierdzić.
+# Stawki kilometrówki: rozporządzenie KM (DU/2002/271) ze zmianą DU/2023/5. Tekstów nie ma w zbiorze, więc wpisy nie
+# mają żadnej wersji. Brak wersji daje odmowę z `gdzie_szukac`, a nie wartość. Opiekun aktów dobiera teksty i dopisuje wersje.
 [[fakt]]
 klucz = "place.kilometrowka_samochod_do_900"
 nazwa = "Stawka za 1 km przebiegu samochodu osobowego o pojemności do 900 cm3"
@@ -2231,14 +2231,6 @@ jednostka = "ZL"
 czytaj_na = "dzien_zdarzenia"
 odnawiane = "nie"
 gdzie_szukac = "§ 2 pkt 1 lit. a rozporządzenia KM, zmiana DU/2023/5 (plan 64, N06-place-2-11; tekst nie w zbiorze)"
-
-[[fakt.wersja]]
-od = 2023-01-17
-od_rodzaj = "znany_od"
-odczytano_z = "plan 64, N06-place-2-11"
-wartosc = "0.89"
-zrodlo = { nazwa = "rozporządzenie KM (DU/2002/271) ze zmianą DU/2023/5, § 2 pkt 1 lit. a", adres = "plan 64, N06-place-2-11; tekstu nie ma w zbiorze" }
-podstawy = []
 
 [[fakt]]
 klucz = "place.kilometrowka_samochod_ponad_900"
@@ -2248,14 +2240,6 @@ czytaj_na = "dzien_zdarzenia"
 odnawiane = "nie"
 gdzie_szukac = "§ 2 pkt 1 lit. b rozporządzenia KM, zmiana DU/2023/5 (plan 64, N06-place-2-11; tekst nie w zbiorze)"
 
-[[fakt.wersja]]
-od = 2023-01-17
-od_rodzaj = "znany_od"
-odczytano_z = "plan 64, N06-place-2-11"
-wartosc = "1.15"
-zrodlo = { nazwa = "rozporządzenie KM (DU/2002/271) ze zmianą DU/2023/5, § 2 pkt 1 lit. b", adres = "plan 64, N06-place-2-11; tekstu nie ma w zbiorze" }
-podstawy = []
-
 [[fakt]]
 klucz = "place.kilometrowka_motocykl"
 nazwa = "Stawka za 1 km przebiegu motocykla"
@@ -2263,14 +2247,6 @@ jednostka = "ZL"
 czytaj_na = "dzien_zdarzenia"
 odnawiane = "nie"
 gdzie_szukac = "§ 2 pkt 2 rozporządzenia KM, zmiana DU/2023/5 (plan 64, N06-place-2-11; tekst nie w zbiorze)"
-
-[[fakt.wersja]]
-od = 2023-01-17
-od_rodzaj = "znany_od"
-odczytano_z = "plan 64, N06-place-2-11"
-wartosc = "0.69"
-zrodlo = { nazwa = "rozporządzenie KM (DU/2002/271) ze zmianą DU/2023/5, § 2 pkt 2", adres = "plan 64, N06-place-2-11; tekstu nie ma w zbiorze" }
-podstawy = []
 
 [[fakt]]
 klucz = "place.kilometrowka_motorower"
@@ -2280,10 +2256,33 @@ czytaj_na = "dzien_zdarzenia"
 odnawiane = "nie"
 gdzie_szukac = "§ 2 pkt 3 rozporządzenia KM, zmiana DU/2023/5 (plan 64, N06-place-2-11; tekst nie w zbiorze)"
 
+# Potrącenia z wynagrodzenia: granice z art. 87 § 3 Kodeksu pracy, tekst z DU/2026/1245.
+[[fakt]]
+klucz = "place.potracenie_alimenty"
+nazwa = "Część wynagrodzenia, do której można potrącić świadczenia alimentacyjne"
+jednostka = "ULAMEK"
+czytaj_na = "dzien_zdarzenia"
+odnawiane = "nie"
+gdzie_szukac = "art. 87 § 3 pkt 1 Kodeksu pracy (DU/1974/141)"
+
 [[fakt.wersja]]
-od = 2023-01-17
+od = 2026-11-05
 od_rodzaj = "znany_od"
-odczytano_z = "plan 64, N06-place-2-11"
-wartosc = "0.42"
-zrodlo = { nazwa = "rozporządzenie KM (DU/2002/271) ze zmianą DU/2023/5, § 2 pkt 3", adres = "plan 64, N06-place-2-11; tekstu nie ma w zbiorze" }
-podstawy = []
+odczytano_z = "DU/2026/1245"
+wartosc = "0.6"
+podstawy = [{ eli = "DU/1974/141", jednostka = "art. 87 § 3 pkt 1" }]
+
+[[fakt]]
+klucz = "place.potracenie_inne"
+nazwa = "Część wynagrodzenia, do której można potrącić inne egzekwowane należności"
+jednostka = "ULAMEK"
+czytaj_na = "dzien_zdarzenia"
+odnawiane = "nie"
+gdzie_szukac = "art. 87 § 3 pkt 2 Kodeksu pracy (DU/1974/141)"
+
+[[fakt.wersja]]
+od = 2026-11-05
+od_rodzaj = "znany_od"
+odczytano_z = "DU/2026/1245"
+wartosc = "0.5"
+podstawy = [{ eli = "DU/1974/141", jednostka = "art. 87 § 3 pkt 2" }]

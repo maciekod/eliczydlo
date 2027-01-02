@@ -43,9 +43,9 @@ from eliczydlo.silnik.wybor import Brak, Gdy, Stan, Wiersz, Wybor
 OD_PRZEBIEGU = date(2014, 4, 1)
 OD_POJAZDU_SPECJALNEGO = date(2014, 6, 1)
 # Najstarszy tekst PIT w zbiorze, DU/2024/226 (tj.), ma ust. 5 art. 23 o ewidencji potwierdzanej na koniec miesiąca
-# w tym samym brzmieniu co późniejsze teksty (DU/2025/163, DU/2026/592). Od dnia wejścia w życie tego tekstu, 9.02.2024,
-# tak jak przy amortyzacji z tego samego aktu. Metadane zbioru podają stan prawny 6.02.2024, rozbieżność do sprawdzenia.
-# Starszych tekstów w zbiorze nie ma, więc przed tym dniem program odmawia.
+# w tym samym brzmieniu co późniejsze teksty (DU/2025/163, DU/2026/592). Dzień 9.02.2024 jest najstarszym dniem
+# reguly według przykładu NS w pliku przykładów N03. Metadane tekstu DU/2024/226 podają stan prawny 6.02.2024,
+# rozbieżność do sprawdzenia przez opiekuna aktów. Starszych tekstów w zbiorze nie ma, więc przed tym dniem program odmawia.
 OD_KILOMETROWKI = date(2024, 2, 9)
 
 KODY_ODMOW: tuple[str, ...] = (

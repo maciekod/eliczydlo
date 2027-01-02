@@ -1,0 +1,161 @@
+opis = "Wiersz 6-07 planu: podatek 500 zł, ulga na dzieci 500,01 zł: odmowa pit.dzieci_ponad_podatek."
+na_dzien = 2026-12-31
+
+[cechy]
+forma = "JDG"
+ksiega = "KPIR"
+opodatkowanie = "SKALA"
+vat = "CZYNNY"
+
+[dane]
+ulga_abolicyjna = "0.00"
+ip_podatek_do_odliczenia = "0.00"
+dzieci_odliczenie = "500.01"
+dzieci_zwrot = "0.00"
+podatek_ip = "0.00"
+br_do_oddania = "0.00"
+br_zwrot = "0.00"
+zaliczki_nalezne = "0.00"
+zaliczki_wplacone = "0.00"
+podatek_po_utracie = "0.00"
+utrata_z_wlasnym_terminem = "0.00"
+
+[dane.podstawa]
+regula = "pit.zeznanie_skala_podstawa"
+dzien = 2026-12-31
+ustalenia = []
+wyniki = []
+
+[[dane.podstawa.kwoty]]
+klucz = "podatek"
+nazwa = "Podatek z podstawy"
+wartosc = "500.00"
+jednostka = "ZL"
+wzor = "skala"
+skladniki = []
+przepisy = []
+
+[[dane.podstawa.kwoty]]
+klucz = "dochod/dzialalnosc"
+nazwa = "Dochód z działalności"
+wartosc = "0.00"
+jednostka = "ZL"
+wzor = "podstawa"
+skladniki = []
+przepisy = []
+
+[[dane.podstawa.kwoty]]
+klucz = "strata_do_odliczenia"
+nazwa = "Strata do odliczenia"
+wartosc = "0.00"
+jednostka = "ZL"
+wzor = "strata"
+skladniki = []
+przepisy = []
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 45 ust. 4 pkt 1"
+cytat = "różnicę między podatkiem należnym wynikającym z zeznania, o którym mowa w ust. 1, a sumą zapłaconych za dany rok zaliczek, w tym również sumą zaliczek pobranych przez płatników"
+
+[[podstawa]]
+eli = "DU/1991/350"
+jednostka = "art. 27f ust. 8"
+cytat = "Jeżeli kwota przysługującego odliczenia na podstawie ust. 2, 3 i 4 jest wyższa od kwoty odliczonej z tytułu, o którym mowa w ust. 1"
+
+[[pominiete]]
+pole = "ip_podatek_do_odliczenia"
+powod = "Pole nie wchodzi do rachunku przy tym stanie danych."
+podstawy = []
+
+[[pominiete]]
+pole = "dzieci_zwrot"
+powod = "Pole nie wchodzi do rachunku przy tym stanie danych."
+podstawy = []
+
+[[pominiete]]
+pole = "podatek_ip"
+powod = "Pole nie wchodzi do rachunku przy tym stanie danych."
+podstawy = []
+
+[[pominiete]]
+pole = "br_do_oddania"
+powod = "Pole nie wchodzi do rachunku przy tym stanie danych."
+podstawy = []
+
+[[pominiete]]
+pole = "br_zwrot"
+powod = "Pole nie wchodzi do rachunku przy tym stanie danych."
+podstawy = []
+
+[[pominiete]]
+pole = "zaliczki_nalezne"
+powod = "Pole nie wchodzi do rachunku przy tym stanie danych."
+podstawy = []
+
+[[pominiete]]
+pole = "zaliczki_wplacone"
+powod = "Pole nie wchodzi do rachunku przy tym stanie danych."
+podstawy = []
+
+[[pominiete]]
+pole = "podatek_po_utracie"
+powod = "Pole nie wchodzi do rachunku przy tym stanie danych."
+podstawy = []
+
+[[pominiete]]
+pole = "utrata_z_wlasnym_terminem"
+powod = "Pole nie wchodzi do rachunku przy tym stanie danych."
+podstawy = []
+
+[[rachunek]]
+krok = "podatek"
+dzialanie = "przyjmij"
+z = ["dane.podstawa.kwoty.0.wartosc"]
+wynik = "500.00"
+podstawy = []
+
+[[rachunek]]
+krok = "ulga_abolicyjna"
+dzialanie = "przyjmij"
+z = ["dane.ulga_abolicyjna"]
+wynik = "0.00"
+podstawy = []
+
+[[rachunek]]
+krok = "podatek_przed_dziecmi_przed_zerem"
+dzialanie = "roznica"
+z = ["krok.podatek", "krok.ulga_abolicyjna"]
+wynik = "500.00"
+podstawy = []
+
+[[rachunek]]
+krok = "zero"
+dzialanie = "zero"
+z = ["krok.podatek"]
+wynik = "0.00"
+podstawy = [1]
+
+[[rachunek]]
+krok = "podatek_przed_dziecmi"
+dzialanie = "wieksza"
+z = ["krok.podatek_przed_dziecmi_przed_zerem", "krok.zero"]
+wynik = "500.00"
+podstawy = []
+
+[[rachunek]]
+krok = "dzieci_odliczenie"
+dzialanie = "przyjmij"
+z = ["dane.dzieci_odliczenie"]
+wynik = "500.01"
+podstawy = []
+
+[odmowa]
+kod = "pit.dzieci_ponad_podatek"
+pole = "dzieci_odliczenie"
+z = ["krok.podatek_przed_dziecmi", "dane.dzieci_odliczenie"]
+podstawy = [2]
+
+[autor]
+sesja = "256-P3-PrzykladyPit"
+dzien = 2027-01-02

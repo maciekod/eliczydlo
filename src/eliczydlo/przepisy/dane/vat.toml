@@ -1479,6 +1479,23 @@ odczytano_z = "DU/2025/775"
 wartosc = "12"
 podstawy = [{ eli = "DU/2004/535", jednostka = "art. 21 ust. 3" }]
 
+# Remanent likwidacyjny: bezczynność trwa co najmniej 10 miesięcy, po których liczy się VAT od towarów ze spisu (art. 14 ust. 3).
+[[fakt]]
+klucz = "vat.remanent_bezczynnosc"
+nazwa = "Liczba miesięcy bezczynności, po której powstaje obowiązek VAT od remanentu"
+jednostka = "MIESIACE"
+czytaj_na = "dzien_zdarzenia"
+odnawiane = "nie"
+gdzie_szukac = "art. 14 ust. 3 ustawy o VAT (10 miesięcy bez wykonywania czynności opodatkowanych)"
+
+[[fakt.wersja]]
+od = 2025-05-16
+od_rodzaj = "znany_od"
+odczytano_z = "DU/2025/775"
+wartosc = "10"
+podstawy = [{ eli = "DU/2004/535", jednostka = "art. 14 ust. 3" }]
+zbior = ["V1-056"]
+
 # Kwartalne rozliczanie VAT (art. 99 ust. 3a, 4, 4a, 4b). Wartości z tekstu DU/2025/775 (od 16.05.2025) i DU/2026/1263 (od 26.08.2026).
 [[fakt]]
 klucz = "vat.kwartal_zal15_prog"
@@ -1654,6 +1671,20 @@ od_rodzaj = "znany_od"
 odczytano_z = "DU/2026/1263"
 wartosc = "2"
 podstawy = [{ eli = "DU/2004/535", jednostka = "art. 22a ust. 5" }]
+
+# Remanent likwidacyjny: dostawa towarów ze spisu z natury jest zwolniona przez 12 miesięcy od dnia opodatkowania (art. 14 ust. 7).
+[[termin]]
+klucz = "vat.remanent_zwolnienie_dostawy"
+nazwa = "Koniec zwolnienia dostawy towarów ze spisu z natury"
+gdzie_szukac = "art. 14 ust. 7 ustawy o VAT (12 miesięcy od dnia opodatkowania)"
+
+[[termin.wersja]]
+od = 2025-05-16
+od_rodzaj = "znany_od"
+odczytano_z = "DU/2025/775"
+wzor = { typ = "po_miesiacach", liczba = 12 }
+przesuniecie = "BRAK"
+podstawy = [{ eli = "DU/2004/535", jednostka = "art. 14 ust. 7" }]
 
 # Deklaracja OSS za kwartał: do ostatniego dnia miesiąca po kwartale. Weekend nie przesuwa terminu (art. 130c ust. 3).
 [[termin]]

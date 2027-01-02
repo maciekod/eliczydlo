@@ -1,6 +1,5 @@
 opis = "Stopa z ZUS równa najniższej stopie ustawy 0,40 % jest przyjęta."
 na_dzien = 2026-06-30
-brak = ["liczba_ubezpieczonych"]
 
 [cechy]
 forma = "JDG"
@@ -9,7 +8,14 @@ opodatkowanie = "SKALA"
 vat = "CZYNNY"
 
 [dane]
+liczba_ubezpieczonych = "10"
 stopa_z_zus = "0.0040"
+
+[[fakt]]
+id = "limit"
+klucz = "rdzen.wypadkowa_limit_ubezpieczonych"
+wartosc = "9"
+podstawy = [1]
 
 [[fakt]]
 id = "minimum"
@@ -27,6 +33,13 @@ podstawy = [1]
 eli = "DU/1998/887"
 jednostka = "art. 22 ust. 1 pkt 4"
 cytat = "od 0,40 % do 8,12 % podstawy wymiaru"
+
+[[rachunek]]
+krok = "maly_platnik"
+dzialanie = "porownaj:NIE_WIEKSZE"
+z = ["dane.liczba_ubezpieczonych", "fakt.limit"]
+wynik = false
+podstawy = [1]
 
 [[rachunek]]
 krok = "stopa_od_minimum"

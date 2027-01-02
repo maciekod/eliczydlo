@@ -134,10 +134,9 @@ def _nieuregulowane(r: RozrachunekZWplatami, dzien: date) -> Decimal:
     return max(Decimal(0), r.kwota - wplacono)
 
 
-def _dzien_90(k: Kontekst, termin: date, na_dzien: date) -> date:
-    # Ustawa liczy od dnia następnego po terminie, więc 90. dzień to termin plus 90 dni (art. 18f ust. 11).
-    dni = k.przepisy.wartosc("cit.zle_dlugi_dni", na_dzien)
-    return termin + timedelta(days=int(dni.wartosc))
+def _dzien_90(k: Kontekst, termin: date, rok_do: date) -> date:
+    # Przepis czyta się na koniec roku, tak jak reguła, bo jego wersja zaczyna się w trakcie roku.
+    return k.przepisy.termin("cit.zle_dlugi_dni", termin, wersja_na=rok_do).dzien
 
 
 def _blokuje_rok(dzien_90: date, okres: Okres, ma_wczesniejszy_wpis: bool) -> bool:
@@ -289,7 +288,7 @@ def _historia(
     return tuple(powroty), tuple(lata), tuple(reszty)
 
 
-def _dane(k: Kontekst, okres: Okres, dzien_oceny: date, zrodlo: ZrodloPrzychodow) -> _Dane:
+def _dane(k: Kontekst, okres: Okres, dzien_oceny: date, zrodlo: ZrodloPrzychodow, rok_do: date) -> _Dane:
     rozrachunki = rozrachunki_z_wplatami(k, dzien_oceny)
     odpowiedzi = _odpowiedzi(k, okres, zrodlo)
     wczesniej = _rozliczone_wczesniej(k, okres)
@@ -302,7 +301,7 @@ def _dane(k: Kontekst, okres: Okres, dzien_oceny: date, zrodlo: ZrodloPrzychodow
         # Rozrachunek bez wpisu należy do źródła „inne”, bo tam trafia każdy nowy dług.
         if odp is None and zrodlo is not ZrodloPrzychodow.INNE:
             continue
-        dzien_90 = _dzien_90(k, r.termin, okres.do)
+        dzien_90 = _dzien_90(k, r.termin, rok_do)
         if odp is None and not _blokuje_rok(dzien_90, okres, r.id in wczesniej):
             continue
         pozycje.append(_pozycja(k, r, odp, dzien_oceny))
@@ -322,7 +321,7 @@ def korekta_zlych_dlugow(
     k: Kontekst, okres: Okres, rok: Okres, dzien_oceny: date, na_zaliczke: bool, zrodlo: ZrodloPrzychodow
 ) -> Obliczenie:
     """Pełne kwoty ulgi z wyboru roku albo zaliczki. Limit do dochodu robi usługa roku, nie ta funkcja."""
-    dane = _dane(k, okres, dzien_oceny, zrodlo).dane
+    dane = _dane(k, okres, dzien_oceny, zrodlo, rok.do).dane
     wybor = WYBOR_ZLE_DLUGI_ZALICZKA if na_zaliczke else WYBOR_ZLE_DLUGI_ROK
     return policz(wybor, dane, cechy=k.firma.na_dzien(rok.do), na_dzien=rok.do, przepisy=k.przepisy)
 
@@ -375,7 +374,7 @@ def _wiersz_dzien_90(dane: _Dane, baza: Wiersz, p: PozycjaZlegoDlugu, kwota_gr: 
 
 
 def _plan(k: Kontekst, rok: Okres, dzien_oceny: date, zrodlo: ZrodloPrzychodow) -> _Plan:
-    dane = _dane(k, rok, dzien_oceny, zrodlo)
+    dane = _dane(k, rok, dzien_oceny, zrodlo, rok.do)
     wynik = policz(WYBOR_ZLE_DLUGI_ROK, dane.dane, cechy=k.firma.na_dzien(rok.do), na_dzien=rok.do, przepisy=k.przepisy)
     baza = _okres_zrodlo(rok, zrodlo)
     inne: list[Wiersz] = []
@@ -589,7 +588,7 @@ def zle_dlugi(k: Kontekst, p: PokazZleDlugi) -> ListaZlychDlugow:
             continue
         if r.termin > p.okres.do or r.id in odpowiedzi:
             continue
-        dzien_90 = _dzien_90(k, r.termin, p.okres.do)
+        dzien_90 = _dzien_90(k, r.termin, rok_podatkowy(k, p.okres.do).do)
         if not _blokuje_rok(dzien_90, p.okres, r.id in wczesniej):
             if dzien_90 < p.okres.od:
                 uwagi.append(_uwaga_starszego(r, dzien_90))
